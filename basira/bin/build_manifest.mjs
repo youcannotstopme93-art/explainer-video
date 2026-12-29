@@ -39,6 +39,12 @@ export const INPUTS = [
   "bin/film_evidence.mjs",
   "bin/settings_v2.mjs",
   "VERSIONS.lock",
+  "bin/constitution_v2.mjs",
+  "bin/title_regression.mjs",
+  "bin/title_sync_tests.mjs",
+  "bin/sfx_level_tests.mjs",
+  "bin/verify_versions.mjs",
+  "bin/build_manifest.mjs",
 ];
 
 const EPISODE_INPUTS = ["episode.json", "sfx-cues.json", "words_aligned_real_20261229.json", "public/music.mp3"];
