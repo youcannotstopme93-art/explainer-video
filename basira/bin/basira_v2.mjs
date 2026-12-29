@@ -687,8 +687,10 @@ async function gate(film) {
   // every verdict is journalled as it lands, so a run cut by the window keeps
   // its evidence and the next window resumes at the last rule examined
   const report = await runGate(doc, { ...runCtx,
-    gateJournal: path.join(OUT, "gate_pass1.jsonl"),
-    gateState: path.join(OUT, "gate_pass1.state.json") });
+    // the journal belongs to one film: a checkpoint from a different film would
+    // replay that film's answers, and the gate would grade a file it never read
+    gateJournal: path.join(OUT, `gate_pass1_${filmSha.slice(0, 12)}.jsonl`),
+    gateState: path.join(OUT, `gate_pass1_${filmSha.slice(0, 12)}.state.json`) });
   // the report exists before the proof rule is evaluated on the second pass, and
   // it is bound to this run, this film and these settings
   const writeGateReport = (decision) => {
@@ -720,8 +722,8 @@ async function gate(film) {
   // other rule, and that is what the history stores.
   const decisionWithoutProof = summarize(report.items.filter((i) => i.id !== "NO_SUCCESS_WITHOUT_PROOF")).decision;
   const items2 = (await runGate(doc, { ...runCtx, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
-    gateJournal: path.join(OUT, "gate_pass2.jsonl"),
-    gateState: path.join(OUT, "gate_pass2.state.json") })).items;
+    gateJournal: path.join(OUT, `gate_pass2_${filmSha.slice(0, 12)}.jsonl`),
+    gateState: path.join(OUT, `gate_pass2_${filmSha.slice(0, 12)}.state.json`) })).items;
   report.items = items2;
   // the summary must describe the items that ship, not an earlier pass over
   // the same rules. Derive both from items2 in one place.
