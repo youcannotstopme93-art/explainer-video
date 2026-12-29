@@ -177,6 +177,15 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
 
   // a moment where the engine itself draws nothing cannot score; a title that
   // never draws ink at any of its three moments is the defect
+  // the gate only prints a summary; when a person needs the table itself, this
+  // writes every moment with its coverage next to the film's own out/.
+  if (process.env.BASIRA_TITLE_DUMP) {
+    try {
+      const fs2 = await import("node:fs");
+      fs2.writeFileSync(process.env.BASIRA_TITLE_DUMP, JSON.stringify(out, null, 1));
+      console.error(`[titlecheck] wrote ${out.length} moments to ${process.env.BASIRA_TITLE_DUMP}`);
+    } catch (e) { console.error(`[titlecheck] dump failed: ${e.message}`); }
+  }
   const scored = out.filter((o) => o.coverage != null);
   const empty = out.filter((o) => o.coverage == null);
   if (!scored.length)
