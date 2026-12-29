@@ -6,18 +6,23 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const sampleFilm = path.join(SYSTEM, "projects", "roanoke_sample", "out", "episode.mp4");
-if (!fs.existsSync(sampleFilm)) {
-  // the sample film is 28 MB and is not shipped inside the package: this check
-  // needs a film, and it says so instead of pretending it passed
-  console.log(`SKIP ${"gate smoke".padEnd(28)} ${"the real gate reaches a verdict".padEnd(24)} no film at projects/roanoke_sample/out/episode.mp4 — this check runs where a film exists`);
-  process.exit(0);
+// The sample film is 28 MB and is not shipped inside the package. Rather than
+// skip — a skip that exits 0 reads as a pass — this runs the gate on a project
+// that does have a film: the sample if it was built, otherwise the real episode
+// at /tmp/roanoke_final. A gate that crashes is what this exists to catch, and a
+// crash shows up the same way on either film.
+const sampleDir = path.join(SYSTEM, "projects", "roanoke_sample");
+const realDir = "/tmp/roanoke_final";
+const dir = [sampleDir, realDir].find((d) => fs.existsSync(path.join(d, "out", "episode.mp4")));
+if (!dir) {
+  console.log(`BAD  ${"gate smoke".padEnd(28)} ${"the real gate reaches a verdict".padEnd(24)} no film in ${sampleDir} or ${realDir} — the gate was never exercised`);
+  process.exit(1);
 }
-const r = spawnSync(process.execPath, [path.join(SYSTEM, "bin", "basira.mjs"),
-  path.join(SYSTEM, "projects", "roanoke_sample"), "--gate-only"], { encoding: "utf8", timeout: 600000 });
+const r = spawnSync(process.execPath, [path.join(SYSTEM, "bin", "basira_v2.mjs"), dir, "--gate-only"],
+  { encoding: "utf8", timeout: 600000 });
 const out = `${r.stdout || ""}${r.stderr || ""}`;
 const crashed = /ReferenceError|TypeError|is not defined|before initialization/.test(out);
 const verdict = /\[basira\] gate: (PASS|FAIL|UNVERIFIED)/.exec(out);
 const ok = r.status === 0 && !crashed && Boolean(verdict);
-console.log(`${ok ? "ok  " : "BAD "} ${"gate smoke".padEnd(28)} ${"the real gate reaches a verdict".padEnd(24)} want no crash got ${crashed ? "a crash: " + (/ReferenceError.*|TypeError.*/.exec(out) || [""])[0].slice(0, 60) : (verdict ? verdict[0].replace("[basira] gate: ", "verdict ") : "no verdict")}`);
+console.log(`${ok ? "ok  " : "BAD "} ${"gate smoke".padEnd(28)} ${"the real gate reaches a verdict".padEnd(24)} (${dir}) want no crash got ${crashed ? "a crash: " + (/ReferenceError.*|TypeError.*/.exec(out) || [""])[0].slice(0, 60) : (verdict ? verdict[0].replace("[basira] gate: ", "verdict ") : "no verdict")}`);
 if (!ok) process.exitCode = 1;

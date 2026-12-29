@@ -5,9 +5,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { verifyReport } from "./report.mjs";
 
-const dir = process.argv[2] || "projects/roanoke_sample";
+// The sample project ships without a film, so its gate log only exists after
+// someone runs the build there. When it has no log, the real episode's log is
+// the same shape and tests the same thing; only when neither exists is this a
+// failure — and then it fails as a check, not as a usage error.
+const candidates = [process.argv[2], "projects/roanoke_sample", "/tmp/roanoke_final"].filter(Boolean);
+const dir = candidates.find((d) => fs.existsSync(path.join(d, "out", "build_log.json")));
+if (!dir) {
+  console.log(`BAD  no build_log.json in any of: ${candidates.join(", ")} — run the gate on an episode first`);
+  console.log("SELFTEST FAILED: 0/0 — nothing was tested");
+  process.exit(1);
+}
 const file = path.join(dir, "out", "build_log.json");
-if (!fs.existsSync(file)) { console.error(`no ${file} — run the build or the gate first`); process.exit(2); }
 const real = JSON.parse(fs.readFileSync(file, "utf8")).gate;
 const clone = () => JSON.parse(JSON.stringify(real));
 
