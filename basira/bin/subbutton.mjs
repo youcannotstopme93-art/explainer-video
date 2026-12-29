@@ -109,7 +109,7 @@ const D = dists.length ? dists[Math.floor(dists.length / 2)] : 300;
 // encode smears any surviving magenta outward by a pixel or two, and a faint
 // violet rim on a dark plate is exactly what the owner rejected. Coverage below
 // 0.35 is treated as nothing, and the ramp is re-normalised above it.
-const LO = 0.55, HI = 0.90;
+const CUT = 0.6;   // alpha below this is field, not button
 const DESPILL = 18; // blue may not sit more than this above green on a cut edge
 const frameBytes = DW * DH * 4;
 const webm = path.join(OUT, "keyed.webm");
@@ -150,23 +150,18 @@ function transform(raw) {
   for (let i = 0; i < DW * DH; i++) {
     const r = raw[i * 4], g = raw[i * 4 + 1], b = raw[i * 4 + 2];
     const alpha = Math.hypot(r - M[0], g - M[1], b - M[2]) / D;
-    if (alpha <= LO) continue;
-    if (alpha >= HI) {
-      outBuf[i * 4] = r; outBuf[i * 4 + 1] = g; outBuf[i * 4 + 2] = b; outBuf[i * 4 + 3] = 255;
-      opaqueTotal++;
-      continue;
-    }
-    const a2 = Math.min(1, (alpha - LO) / (HI - LO));
-    const cr = (r - (1 - alpha) * M[0]) / alpha;
-    const cg = (g - (1 - alpha) * M[1]) / alpha;
+    // Hard cut, no feathering: the asset carries a soft shadow between the field
+    // and the pill, and every feathered pixel of it composites as a purple ring.
+    // A pixel is either the button or it is the field; the contour is the shape.
+    if (alpha < CUT) continue;
+    // hard alpha, but the colour is still unmixed: copying the raw pixel keeps
+    // the magenta blend in the edge and the halo check counts it (832 pixels)
+    const cr = Math.max(0, Math.min(255, (r - (1 - alpha) * M[0]) / alpha));
+    const cg = Math.max(0, Math.min(255, (g - (1 - alpha) * M[1]) / alpha));
     const cbRaw = (b - (1 - alpha) * M[2]) / alpha;
-    // despill: violet is red and blue high with green low; cap blue to green
-    const cb = Math.min(cbRaw, cg + DESPILL);
-    outBuf[i * 4] = Math.round(Math.max(0, Math.min(255, cr)));
-    outBuf[i * 4 + 1] = Math.round(Math.max(0, Math.min(255, cg)));
-    outBuf[i * 4 + 2] = Math.round(Math.max(0, Math.min(255, cb)));
-    outBuf[i * 4 + 3] = Math.round(a2 * 255);
-    edgeTotal++;
+    const cb = Math.max(0, Math.min(255, Math.min(cbRaw, cg + DESPILL)));
+    outBuf[i * 4] = Math.round(cr); outBuf[i * 4 + 1] = Math.round(cg); outBuf[i * 4 + 2] = Math.round(cb); outBuf[i * 4 + 3] = 255;
+    opaqueTotal++;
   }
   // The magenta field spreads one pixel into the edge of the button, and that
   // ring is the halo the owner rejected. Two passes, in this order:
