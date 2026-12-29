@@ -1,7 +1,7 @@
 {
  "what": "delivery manifest — every file in this commit by full sha256, size and version",
- "generated_from": "the files of this commit, not from an earlier document",
- "count": 105,
+ "generated_from": "the files of this commit",
+ "count": 106,
  "files": [
   {
    "path": ".gitignore",
@@ -317,9 +317,9 @@
   },
   {
    "path": "bin/constitution_v2.mjs",
-   "bytes": 106317,
-   "sha256": "ddda596b5c62b76dd1df18f6f142764dc06980d1624b2ea80ca102687cc95c95",
-   "version": "ddda596b"
+   "bytes": 106719,
+   "sha256": "34d7021eda2be508fc2c684058c1073a02caf209ffd6dd8a28323a1963b4208a",
+   "version": ""
   },
   {
    "path": "bin/coverage.mjs",
@@ -491,8 +491,8 @@
   },
   {
    "path": "docs/RELEASE.json",
-   "bytes": 1638,
-   "sha256": "ca16fc67b65e41e78127a15a7ab44d1f9d05971272700112612434bfde78080a",
+   "bytes": 1721,
+   "sha256": "bf66b9577c0294eb5e8e66373bd745841daa73624815d47aa5caee717307f067",
    "version": ""
   },
   {
@@ -601,6 +601,12 @@
    "path": "package.json",
    "bytes": 167,
    "sha256": "8405e8c84675540c7fa85908381913b3b69c1f04e8456a9050618587443d532d",
+   "version": ""
+  },
+  {
+   "path": "real_test.sh",
+   "bytes": 4324,
+   "sha256": "44adc9b5fea846fb52da01a46eedf665d6a854338b108a510d59757933f6af32",
    "version": ""
   },
   {

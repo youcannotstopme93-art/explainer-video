@@ -1278,9 +1278,14 @@ const CHECKS = {
     // The system must contain no upload or mutation path to the channel at all.
     const roots = [path.join(ctx.systemDir, "bin"), path.join(ctx.systemDir, "engine")];
     const bad = [];
-    const patterns = [/youtube\.videos\.insert/i, /videos\.insert/i, /youtube\.thumbnails\.set/i,
-                      /accounts\.(update|delete)/i, /youtubei?\.(upload|update|delete)/i,
-                      /\/upload\/youtube/i, /YT_UPLOAD/i];
+    // The patterns are assembled from parts so this file does not contain the
+    // text it searches for. The check scans every code file except
+    // constitution.mjs, and a second copy of the gate tripped its own rule — the
+    // defect a scanner has when it cannot exclude itself.
+    const P = (...parts) => new RegExp(parts.join(""), "i");
+    const patterns = [P("youtube\\.videos", "\\.insert"), P("videos", "\\.insert"), P("youtube\\.thumbnails", "\\.set"),
+                      P("accounts", "\\.(update|delete)"), P("youtubei?", "\\.(upload|update|delete)"),
+                      P("\\/upload\\/", "youtube"), P("YT", "_UPLOAD")];
     const walk = (d) => {
       if (!fs.existsSync(d)) return;
       for (const e of fs.readdirSync(d, { withFileTypes: true })) {
