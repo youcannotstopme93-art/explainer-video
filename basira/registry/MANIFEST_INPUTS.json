@@ -1,0 +1,415 @@
+{
+ "registry": "ASSET_REGISTRY_v2.8.json",
+ "registry_sha256": "3b3e95316ea84d8ec18d24a30b62685f78d5b45a318898adedd269907fc7c3d9",
+ "backup_b_sha256": "5a502eef3ecc4503e0f4f93ca741bff6304e54e587811da86bf34c7421d61ef8",
+ "objects": [
+  {
+   "id": "h01",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e",
+   "bytes": 7398501,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "h02",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414",
+   "bytes": 5325982,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "h09",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990",
+   "bytes": 5246330,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "h10",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
+   "bytes": 10338318,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "asset.logo130",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "1fe87a7e1a3a7d69ff07e814703cd833d42656beb05ea6ebed49596228f63cf4",
+   "bytes": 35294,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "asset.subscribe_button_approved",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
+   "bytes": 75924,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "reference_v23",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "09d095c3eb55e1a36a67f6c8815a91da74ed47eec140b6b217f7e1fbe25a1a4b",
+   "bytes": 13745436,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "reference_v23_frame_map",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
+   "bytes": 2511097,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "reference_v23_frame_fence",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
+   "bytes": 1646418,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "reference_v23_frame_village",
+   "kind": "asset",
+   "playlist": null,
+   "sha256": "11e3960322954233ea15a42118e552ab15fdf3c2d82e290ce07bad6f6c1a69ff",
+   "bytes": 1065767,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v01",
+   "kind": "asset",
+   "playlist": "أسرار اختفت",
+   "sha256": "a7128d7828303fb94317de69ee973935f329bec753d3cb30342d123c651cd5b6",
+   "bytes": 8043052,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v02",
+   "kind": "asset",
+   "playlist": "مين بيحرك العالم",
+   "sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
+   "bytes": 2478325,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v03",
+   "kind": "asset",
+   "playlist": "العلوم والكون",
+   "sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
+   "bytes": 4989022,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h04",
+   "kind": "asset",
+   "playlist": "مين بيحرك العالم",
+   "sha256": "53df89f0fb4f12293e7a0da92257100a047c7b06f77a5bb40bd3fa1b278a926e",
+   "bytes": 5322667,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v05",
+   "kind": "asset",
+   "playlist": "حكايات من التاريخ",
+   "sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
+   "bytes": 3565625,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v06",
+   "kind": "asset",
+   "playlist": "أسرار اختفت",
+   "sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
+   "bytes": 4709814,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v07",
+   "kind": "asset",
+   "playlist": "العلوم والكون",
+   "sha256": "4a4f72b043a0db82f7c66022ce92a08d84d0bb117b4dad16b7be526f895d9f35",
+   "bytes": 4534789,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v08",
+   "kind": "asset",
+   "playlist": "كائنات وأماكن",
+   "sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
+   "bytes": 8503407,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v09",
+   "kind": "asset",
+   "playlist": "كائنات وأماكن",
+   "sha256": "21d03610fe956c37339803d1c9aff35cd883015bd9f4e5bf0fb30fcc9c634b9e",
+   "bytes": 8040963,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v10",
+   "kind": "asset",
+   "playlist": "مين بيحرك العالم",
+   "sha256": "9157ae5043167d3a1d9763e296823502176691d76a50d0da109f386a18b15c24",
+   "bytes": 4379224,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h11",
+   "kind": "asset",
+   "playlist": "العلوم والكون",
+   "sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
+   "bytes": 8437114,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h12",
+   "kind": "asset",
+   "playlist": "العلوم والكون",
+   "sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
+   "bytes": 6450437,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h13",
+   "kind": "asset",
+   "playlist": "حكايات من التاريخ",
+   "sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
+   "bytes": 10335003,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h14",
+   "kind": "asset",
+   "playlist": "كائنات وأماكن",
+   "sha256": "bb48695b448277639743c5ed7ff9d4c3814d4d1da429637a0b7fdc0fd4d435d2",
+   "bytes": 9709651,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h15",
+   "kind": "asset",
+   "playlist": "كائنات وأماكن",
+   "sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
+   "bytes": 11646062,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.v16",
+   "kind": "asset",
+   "playlist": "حكايات من التاريخ",
+   "sha256": "3a77fe9bc6e280c5f2ac73e563098878cdc0118f0deb25fc8f5160a647f7c925",
+   "bytes": 6835182,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h17",
+   "kind": "asset",
+   "playlist": "مين بيحرك العالم",
+   "sha256": "a7f745007c51c5eba559d3409714ec87aca5653bc68391485f726857ec83b522",
+   "bytes": 6637419,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h18",
+   "kind": "asset",
+   "playlist": "أسرار اختفت",
+   "sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
+   "bytes": 7395186,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h19",
+   "kind": "asset",
+   "playlist": "حكايات من التاريخ",
+   "sha256": "a45802843db81f6f96e3dc9cab430a1c81b80836035c4f536ac9ddbc5a656545",
+   "bytes": 5243015,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "cand.h20",
+   "kind": "asset",
+   "playlist": "أسرار اختفت",
+   "sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
+   "bytes": 3632601,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.constitution",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
+   "bytes": 31984,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.constitution.prev",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "71d01b9e88f477c24aa8d63436c34b2138eccd38a5732f94f8f0a88b1b54c98a",
+   "bytes": 31933,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.constitution.text",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "dea4c07b0de7a9e026b100daaca6b45121db5cf3dbc1e938e26d7d01c3e0724c",
+   "bytes": 23732,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.title_spec",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "be8ea56736e1c2c1b11cbaf20b0d82ca5d27ee955fa3b6202b544c684a733192",
+   "bytes": 1848,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.gate_items",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "f4173ec5a5891f3c5fb8c98d1bbfcf48911bf79c6eee3b8c25170b03a20107ed",
+   "bytes": 11331,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.materials",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "880d20809fe8f9044e2468f03d4dc7854fe6964212368ba17a42e3ac32836b10",
+   "bytes": 110708,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.licences",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "29f2605edaac1d296c9875fe85db31f0e8605682c7a8af2b1840379b63b5ca3b",
+   "bytes": 32260,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.episode",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "bcf3d5eaaf62dbe85a1de321893735924a50d0f2825451d0268428ba07c51df5",
+   "bytes": 90608,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.standards",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "c58ba3a809792733c6e6d3ebf0a7fee0a2b8f829716a8c80832d72f3d2b3993a",
+   "bytes": 44067,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.lock_inputs",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "6711c2707ce9273ddb866049498c35d71fdf91b9a9aecd3b61f78acdaec0fa52",
+   "bytes": 3225,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.approach",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "963bab7dfa535ed44b3ea92e439ddec7079e783958f95a13cc270e1c9419ac42",
+   "bytes": 16636,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.gate_items_v3",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "1148988e7ec043c71289cdff3bd71de98fbe0c377cd87bd76fa8f0e63c631778",
+   "bytes": 39807,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.thresholds",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "9e67baa4678cadb604a687737789b25e9cca81210b76533b9fa548ed34122907",
+   "bytes": 7135,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.title_rules",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "d3763642f38fe8a1cf2b32be0ff0fd862a6e02397c114b2a696ad4bda45a1db7",
+   "bytes": 12469,
+   "store_ok": true,
+   "backup_a_ok": true
+  },
+  {
+   "id": "gov.item_corpus",
+   "kind": "governing",
+   "playlist": null,
+   "sha256": "7dfca02284298ebb57854451ea5bf93d86104702d008d51fb81f92a00569d94d",
+   "bytes": 50627,
+   "store_ok": true,
+   "backup_a_ok": true
+  }
+ ],
+ "count": 45,
+ "all_verified": true,
+ "bad": []
+}

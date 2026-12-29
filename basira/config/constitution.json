@@ -1,0 +1,849 @@
+{
+ "constitution": "دستور إنتاج بصيرة",
+ "version": "2.8",
+ "source_file": "BASIRA_CONSTITUTION_v3-3eed0072.txt",
+ "source_sha256": "9a619218b9a8deeb3712f132a3a94c5bb85c996fbcf036374aeb7e786db6892b",
+ "note": "هذا الملف هو المصدر الحاكم لقائمة فحوص البوابة. البوابة تبني فحوصها من هنا ولا تعرف أي قاعدة مكتوبة في الكود. | غياب الميتاداتا من ملف مش دليل على إن مفيش رخصة: الحالة الصحيحة للمجهول هي EXEMPT_OWNER_APPROVED أو UNVERIFIED، مش FAIL ولا اتهام. الاستثناء EXEMPT_OWNER_APPROVED محدود بحلقة رونوك والمواد القديمة ومينفعش يتورّث لحلقة تانية. — v2.8: SFX_BALANCE (measured cue levels, ducking in speech, clipping, audio report)",
+ "rule_types": {
+  "mandatory": {
+   "result": "PASS|FAIL|UNVERIFIED",
+   "blocks_approval": true,
+   "note": "UNVERIFIED عمرها ما تتحسب PASS"
+  },
+  "quality": {
+   "result": "MEASURED",
+   "blocks_approval": false
+  },
+  "human": {
+   "result": "PENDING_REVIEW",
+   "blocks_approval": true,
+   "note": "يحكم فيها صاحب القناة"
+  },
+  "EXEMPT_OWNER_APPROVED": "مادة مستثناة بموافقة صاحب القناة — حالة مستقلة، مش PASS ومش FAIL، ومحدودة بمشروعها"
+ },
+ "rules": [
+  {
+   "id": "ASSETS_REFERENCE_SHA",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ١",
+   "text": "الأصول المرجعية الأحد عشر وبصماتها وسجلات القرارات ما تتعدلش ولا تتحذفش من غير موافقة",
+   "threshold": null,
+   "check": "check_assets_sha",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "VOICE_SOURCE_UNTOUCHED",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٢",
+   "text": "ملفات الراوي والموسيقى الأصلية ما تتلمسش: لا قص ولا سرعة ولا مستوى",
+   "threshold": null,
+   "check": "check_source_audio_sha",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "NARRATOR_IN_MIX",
+   "type": "mandatory",
+   "section": "الصوت",
+   "text": "الراوي لازم يكون مسموع في الفيلم: مغلف الطاقة لصوت الفيلم يتقارن بمغلف الريكورد المعتمد على نوافذ ثانية واحدة، والتطابق الضعيف = FAIL (نغمة أو صمت أو تسجيل تاني)",
+   "threshold": {
+    "min_correlation": 0.7,
+    "window_s": 1,
+    "floor_lufs": -45
+   },
+   "check": "check_narrator_in_mix",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة: تحقق من وجود الراوي بمطابقة الإشارة"
+  },
+  {
+   "id": "MUSIC_SOURCE_UNTOUCHED",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٢",
+   "text": "ملف الموسيقى الأصلي ما يتلمسش",
+   "threshold": null,
+   "check": "check_source_music_sha",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "LOGO_130",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٣",
+   "text": "اللوجو الأصلي بحجم 130 من غير إعادة تصميم",
+   "threshold": null,
+   "check": "check_logo_asset",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "LOGO_IN_FILM",
+   "type": "mandatory",
+   "section": "الصورة",
+   "text": "اللوجو لازم يكون موجود على فريمات الفيلم نفسه في موضعه وحجمه المعتمدين، مقارنةً بالملف المعتمد، مش بصمة الملف بس",
+   "threshold": {
+    "min_ssim": 0.45,
+    "why": "the healthy sample measured 0.748/0.763/0.763 in the logo box and 0.050/0.054/0.058 at a wrong position, so 0.45 separates a drawn logo from an absent one"
+   },
+   "check": "check_logo_in_film",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة: اللوجو يتفحص في الفريمات مش بصمة الـPNG"
+  },
+  {
+   "id": "LICENSE_EVERY_ASSET",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٤",
+   "text": "كل مادة أو موسيقى أو مؤثر له مصدر ورخصة مسجلين",
+   "threshold": null,
+   "check": "check_licenses",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "NO_SUCCESS_WITHOUT_PROOF",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٥",
+   "text": "لا إعلان نجاح من غير دليل يتعاد: نفس الفيلم لازم ياخد نفس القرار في تشغيلين بوابة منفصلين، وأي فيلم جديد يحتاج إثباته هو",
+   "threshold": null,
+   "check": "check_gate_rerun",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "YOUTUBE_READONLY",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٦",
+   "text": "الصلاحية على يوتيوب للفرجة وسحب المراجع بس، ممنوع رفع",
+   "threshold": null,
+   "check": "check_youtube_scope",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "NO_MISSING_BEFORE_SOURCE",
+   "type": "mandatory",
+   "section": "قواعد ممنوع كسرها ٧",
+   "text": "مفيش أصل يتبلغ إنه ناقص قبل التأكد من المصدر الرسمي",
+   "threshold": null,
+   "check": "check_missing_claims",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "DELIVERY_1080P",
+   "type": "mandatory",
+   "section": "القفلات وزر الاشتراك",
+   "text": "التسليم النهائي بدقة 1080p",
+   "threshold": [
+    1920,
+    1080
+   ],
+   "check": "check_resolution",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "NO_BLACK_FRAMES",
+   "type": "mandatory",
+   "section": "الصورة",
+   "text": "مفيش فريم أسود في الفيلم: مسح الفريمات اللي بيتقاس لازم يقرر، مش يتسجل ويتساب",
+   "threshold": {
+    "max_gap_seconds": 0.5,
+    "ymax_floor": 32
+   },
+   "check": "check_no_black_frames",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة: فحص الفريمات السودا يتحول لقاعدة"
+  },
+  {
+   "id": "FILM_LENGTH_MATCHES_AUDIO",
+   "type": "mandatory",
+   "section": "الصورة",
+   "text": "طول الفيلم لازم يطابق طول الريكورد المعتمد: الميكس الأقصر بيقطع ذيل الفيلم و -shortest بيخفيها",
+   "threshold": null,
+   "check": "check_film_length",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة: طول الفيلم وعدد الفريمات يطابق الريكورد"
+  },
+  {
+   "id": "MASTER_LUFS",
+   "type": "mandatory",
+   "section": "الصوت",
+   "text": "الماستر ‎-16 LUFS على المكس النهائي",
+   "threshold": -16.0,
+   "check": "check_lufs",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TRUE_PEAK",
+   "type": "mandatory",
+   "section": "الصوت",
+   "text": "True Peak ‎-1.5 dBTP على المكس النهائي",
+   "threshold": -1.5,
+   "check": "check_true_peak",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TITLE_SYNC",
+   "type": "mandatory",
+   "section": "الهوية والعناوين",
+   "text": "العنوان يظهر مع الكلمة المنطوقة بمحاذاة حقيقية على صوت الراوي",
+   "threshold": 0.25,
+   "check": "check_title_sync",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TITLE_IN_BLOCK",
+   "type": "mandatory",
+   "section": "الهوية والعناوين",
+   "text": "العنوان ما يقعش بره البلوك",
+   "threshold": null,
+   "check": "check_title_in_block",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TITLE_IN_FILM",
+   "type": "mandatory",
+   "section": "العناوين",
+   "text": "العنوان لازم يكون موجود على الفيلم نفسه في وقته: الطبقة المتوقعة تُرسم بنفس الصفحة والخط والحجم والموضع وتُقارن ببكسلات الفيلم في ٣ لحظات لكل عنوان. غياب العنوان أو نص مختلف أو خط مختلف أو مربعات فارغة أو حجم غلط = FAIL",
+   "threshold": {
+    "min_coverage": 0.55,
+    "max_stray_ink": 0.35,
+    "ink_luminance": 140,
+    "min_delta": 45,
+    "why": "0.55 coverage and 0.35 stray ink are the approved floors: the healthy sample measured worst coverage 0.65 and most stray ink 0.032, so the floors sit below the real measurement without admitting a missing or mismatched title"
+   },
+   "check": "check_title_in_film",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة: العناوين تتقاس من بكسلات الفيلم بمقارنة الطبقة المتوقعة"
+  },
+  {
+   "id": "DIGITS_LATIN",
+   "type": "mandatory",
+   "section": "الهوية والعناوين",
+   "text": "الأرقام 0-9 لاتينية",
+   "threshold": null,
+   "check": "check_digits",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "ARABIC_RTL",
+   "type": "mandatory",
+   "section": "أنواع القواعد في البوابة",
+   "text": "اتجاه RTL صحيح في كل نص عربي",
+   "threshold": null,
+   "check": "check_rtl",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "ARABIC_SHAPING",
+   "type": "mandatory",
+   "section": "أنواع القواعد في البوابة",
+   "text": "ظهور الحروف والتشكيل من غير قص، واتصال الحروف",
+   "threshold": null,
+   "check": "check_arabic_shaping",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "ENDCARDS",
+   "type": "mandatory",
+   "section": "القفلات وزر الاشتراك",
+   "text": "عشر قفلات للريلز (ثانيتين) وعشر للطويل (٣ ثواني) بأصواتها",
+   "threshold": null,
+   "check": "check_endcards",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "SUBSCRIBE_BUTTON",
+   "type": "mandatory",
+   "section": "القفلات وزر الاشتراك",
+   "text": "زر الاشتراك من الملف النظيف أسفل اليمين عند الدقيقة ٥، وعند ١٠ لو الحلقة أطول من ١٠ دقايق",
+   "threshold": null,
+   "check": "check_subscribe",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "BLOCK_BOUNDARIES",
+   "type": "mandatory",
+   "section": "الهوية والعناوين",
+   "text": "حدود البلوكات على نهايات الجمل",
+   "threshold": null,
+   "check": "check_block_bounds",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "VIDEO_SHARE_60_40",
+   "type": "quality",
+   "section": "المواد البصرية",
+   "text": "هدف التوزيع 60% فيديو و40% صور — هدف جودة مش سبب رفض",
+   "threshold": 0.6,
+   "check": "check_video_share",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MOTION_PER_MINUTE",
+   "type": "quality",
+   "section": "الموشن جرافيكس",
+   "text": "هدف 8 عناصر أو حركات في الدقيقة، يتسجل ويتراجع ومش سبب رفض",
+   "threshold": 8,
+   "check": "check_motion_per_minute",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MUSIC_MINUS_19DB",
+   "type": "quality",
+   "section": "الصوت",
+   "text": "الموسيقى أقل من الراوي بـ19dB، ويتقاس من مساري الموسيقى والراوي في الميكس نفسه، مش من فرق LUFS بين ملفين",
+   "threshold": -19.0,
+   "check": "check_music_under_narrator",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TITLE_SIZE_NUMERIC",
+   "type": "quality",
+   "section": "الهوية والعناوين",
+   "text": "الرقم الكبير 16–17% من ارتفاع الفريم",
+   "threshold": [
+    0.16,
+    0.17
+   ],
+   "check": "check_title_sizes",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TITLE_SIZE_TEXT",
+   "type": "quality",
+   "section": "الهوية والعناوين",
+   "text": "العنوان النصي 7–8% من ارتفاع الفريم",
+   "threshold": [
+    0.07,
+    0.08
+   ],
+   "check": "check_title_sizes",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TITLE_SIZE_GOLD",
+   "type": "quality",
+   "section": "الهوية والعناوين",
+   "text": "السطر الذهبي الصغير 2.5–3% من ارتفاع الفريم",
+   "threshold": [
+    0.025,
+    0.03
+   ],
+   "check": "check_title_sizes",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "NO_TEXT_BOX",
+   "type": "quality",
+   "section": "الهوية والعناوين",
+   "text": "من غير أي صندوق ورا النص",
+   "threshold": null,
+   "check": "check_no_text_box",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "VIDEO_MIN_1080P",
+   "type": "quality",
+   "section": "المواد البصرية",
+   "text": "مواد الفيديو مش أقل من 1080p",
+   "threshold": [
+    1920,
+    1080
+   ],
+   "check": "check_source_resolution",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "ARCHIVE_FRAME",
+   "type": "quality",
+   "section": "المواد البصرية",
+   "text": "الصور الأرشيفية بإطار أبيض وميل بسيط",
+   "threshold": null,
+   "check": "check_archive_frame",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "SHOT_LIST_APPROVED",
+   "type": "mandatory",
+   "section": "إضافات نظام",
+   "source": "إضافة نظام — مش قرار صاحب القناة، والموافقة مطلوبة",
+   "text": "شيت مشاهد معتمد قبل الرندر: كل بلوك له مشهد معتمد بتاريخ وموافقة قبل بداية البناء، وإلا FAIL",
+   "threshold": null,
+   "check": "check_shot_list",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة: شيت مشاهد معتمد قبل الرندر"
+  },
+  {
+   "id": "NO_GENERATED_AS_DOCUMENT",
+   "type": "mandatory",
+   "section": "إضافات نظام",
+   "source": "إضافة نظام — مش قرار صاحب القناة، والموافقة مطلوبة",
+   "text": "ممنوع تقديم صورة مولّدة كأنها وثيقة حقيقية: أي مادة مولّدة معروضة كوثيقة = FAIL",
+   "threshold": null,
+   "check": "check_generated_not_document",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة: ممنوع تقديم مولّد كأنه وثيقة حقيقية"
+  },
+  {
+   "id": "NO_WEAK_VIDEO_FOR_RATIO",
+   "type": "mandatory",
+   "section": "إضافات نظام",
+   "source": "إضافة نظام — مش قرار صاحب القناة، والموافقة مطلوبة",
+   "text": "ممنوع استخدام فيديو أقل من ١٠٨٠p عشان الوصول لنسبة ٦٠/٤٠: أي مادة فيديو أقل من ١٠٨٠p = FAIL",
+   "threshold": null,
+   "check": "check_no_weak_video_for_ratio",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة: ممنوع فيديو ضعيف عشان نسبة ٦٠/٤٠"
+  },
+  {
+   "id": "TEMPLATE_NOT_REPEATED",
+   "type": "mandatory",
+   "section": "إضافات نظام",
+   "source": "إضافة نظام — مش قرار صاحب القناة، والموافقة مطلوبة",
+   "text": "الموشن يخدم الحكاية: قالب واحد مينفعش يشيل الحلقة — أي قالب فوق ٦٠٪ من العناصر المولّدة = FAIL",
+   "threshold": {
+    "max_share": 0.6
+   },
+   "check": "check_template_repetition",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة: الموشن يخدم الحكاية بدون قالب مكرر"
+  },
+  {
+   "id": "GATE_TESTED_ON_GOOD_AND_BAD",
+   "type": "mandatory",
+   "section": "إضافات من ملف صاحب القناة",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
+   "text": "اختبار البوابة على ملف سليم وملف معطوب: لازم سجل اختبار فيه حالات فاشلة وحالات سليمة، وكلها متصرفة زي المتوقع",
+   "threshold": null,
+   "check": "check_gate_selftest"
+  },
+  {
+   "id": "BLOCK_TIMING_LOG",
+   "type": "mandatory",
+   "section": "إضافات من ملف صاحب القناة",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
+   "text": "سجل توقيت لكل بلوك: كل بلوك لازم يكون معاه طوله المرندر وعدد الـchunks، وانحرافه عن المعلن أقل من ٠.٥ ثانية",
+   "threshold": null,
+   "check": "check_block_timing_log"
+  },
+  {
+   "id": "RUN_FILES_SEPARATE",
+   "type": "mandatory",
+   "section": "إضافات من ملف صاحب القناة",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
+   "text": "ملفات التشغيل منفصلة عن الأصول المرجعية: ممنوع أي لوج أو تقرير أو مخرج جوه مجلد الأصول المرجعية",
+   "threshold": null,
+   "check": "check_run_files_separate"
+  },
+  {
+   "id": "MAP_SELF_DRAWING",
+   "type": "mandatory",
+   "section": "إضافات من ملف صاحب القناة",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
+   "text": "الخريطة بترسم نفسها وتشرح المسار: مسار متحرك + تسميات + تحكم في الكاميرا (zoom/pan)",
+   "threshold": null,
+   "check": "check_map_self_drawing"
+  },
+  {
+   "id": "GRADE_IDENTITY",
+   "type": "mandatory",
+   "section": "إضافات من ملف صاحب القناة",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة: هوية اللون والـgrade",
+   "text": "هوية اللون: الحلقة تسمّي الـgrade اللي اتبنت بيه، والاسم يكون مسجل في config/grades.json، والرندر يطبّق ثوابته فعلاً",
+   "threshold": null,
+   "check": "check_grade_identity"
+  },
+  {
+   "id": "VISIBLE_GLYPH_HEIGHT",
+   "type": "quality",
+   "section": "إضافات من ملف صاحب القناة",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": "قاعدة من ملف صاحب القناة: ارتفاع الحرف الظاهر مش نسبة من الفريم",
+   "text": "ارتفاع الحرف الظاهر يتقاس من طبقة العنوان المرسومة (صندوق الحبر) مش من CSS: الوسيط لازم يكون بين ٧٠ و٩٦px عند ١٠٨٠",
+   "threshold": {
+    "min_px": 70,
+    "max_px": 96
+   },
+   "check": "check_visible_glyph_height"
+  },
+  {
+   "id": "NO_MODERN_ELEMENTS",
+   "type": "quality",
+   "section": "المواد البصرية",
+   "text": "مفيش عناصر عصرية في المشاهد التاريخية",
+   "threshold": null,
+   "check": "check_no_modern_elements",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "TEMPLATE_AS_LAYER",
+   "type": "quality",
+   "section": "المواد البصرية",
+   "text": "القالب طبقة فوق الفيديو والوثيقة، مش بديل ليهم",
+   "threshold": null,
+   "check": "check_template_as_layer",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MAP_NO_MODERN_BORDERS",
+   "type": "quality",
+   "section": "الخرائط",
+   "text": "من غير حدود أو طرق حديثة في المواضيع التاريخية",
+   "threshold": null,
+   "check": "check_map_no_modern_borders",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MAP_GOLD_OVERLAY",
+   "type": "quality",
+   "section": "الخرائط",
+   "text": "رسم ذهبي متحرك فوق الخرائط الأصلية لما تكون موجودة",
+   "threshold": null,
+   "check": "check_map_gold_overlay",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MOTION_VARIETY",
+   "type": "quality",
+   "section": "الموشن جرافيكس",
+   "text": "تنوع: رسوم توضيحية، Line Art، عدادات، مخططات، لوحات أدلة، انتقالات سينمائية",
+   "threshold": null,
+   "check": "check_motion_variety",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "SFX_SEPARATE_TRACKS",
+   "type": "quality",
+   "section": "الصوت",
+   "text": "المؤثرات في مسارات منفصلة ومربوطة بأحداث على الشاشة",
+   "threshold": null,
+   "check": "check_sfx_tracks",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MIX_IS_NEW_FILE",
+   "type": "quality",
+   "section": "الصوت",
+   "text": "المكس النهائي ملف جديد: صوت الفيلم نفسه (مش الحاوية) لازم يختلف عن الريكورد المعتمد",
+   "threshold": null,
+   "check": "check_mix_is_new_file_audio",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "QUALITY_TITLE_SCALE_BY_DENSITY",
+   "type": "quality",
+   "section": "العناوين على الخرايط — قاعدة صاحب المشروع ٧:٥٨ ص",
+   "text": "حجم العناوين وأسماء الأماكن في الخريطة يُحسب من مساحة المشهد: عنوان الخريطة 92–96px عند 1080، والعنوان النصي العادي يخضع لقاعدة TITLE_SIZE_TEXT (7–8%). القاعدتان منفصلتان بالسياق",
+   "threshold": {
+    "gold_line_px": [
+     34,
+     36
+    ],
+    "place_name_px": [
+     38,
+     40
+    ],
+    "navy_outline_px": [
+     2.5,
+     3.0
+    ],
+    "min_clearance_px_route": 40,
+    "min_clearance_px_window": 40,
+    "density_scale_range": [
+     0.94,
+     1.04
+    ],
+    "formula": "scale = clamp(1.06 - 0.02*(visible_labels-3), 0.94, 1.04)",
+    "map_title_px_at_1080": [
+     92,
+     96
+    ]
+   },
+   "check": "check_title_scale_density",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "type": "mandatory",
+   "section": "المواد — قرار صاحب القناة ٢٨ ديسمبر ٢٠٢٦",
+   "text": "ممنوع دخول أي مادة أو موسيقى أو مؤثر في حلقة جديدة من غير مصدر ورابط ورخصة مسجّلة قبل البناء. الفحص على مدخلات المشروع (materials_manifest.json أو materials جوه episode.json) مش على الناتج بس",
+   "threshold": null,
+   "check": "check_materials_before_build",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "SFX_SOURCED",
+   "type": "mandatory",
+   "section": "المؤثرات — قرار صاحب القناة ٢٨ ديسمبر ٢٠٢٦",
+   "text": "كل مؤثر بيتختار لكل حدث من مكتبة متخصصة، ومعه في السجل: اسم الملف والمصدر والرابط والرخصة وسجل الرخصة وبصمته وإخلاء يوتيوب المربّح. المستوى نفسه بيتقاس في SFX_BALANCE",
+   "threshold": {
+    "levels_db_under_narrator": {
+     "impact": -10,
+     "opening_hit": -14,
+     "riser": -18,
+     "whoosh": -22,
+     "ui": -24,
+     "ambience": -26
+    },
+    "must_clear": "monetized YouTube",
+    "enforced_by": "SFX_BALANCE (measured), not by this rule"
+   },
+   "check": "check_sfx_sourced",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "SFX_BALANCE",
+   "type": "mandatory",
+   "section": "الصوت",
+   "text": "مستوى كل مؤثر بيتظبط من قياس مش من رقم ثابت: ممنوع يعلى عن مستوى الراوي اللحظي ناقص هامش الأمان في أي لحظة كلام، وممنوع يعلى عن هدفه بأكثر من ١dB، وممنوع clipping، وتقرير الصوت لازم يكون موجود ويوصف الميكس اللي على القرص",
+   "threshold": {
+    "safety_db": 10,
+    "target_tolerance_db": 1,
+    "duck_db": -6,
+    "duck_ramp_ms": 250,
+    "duck_ratio": 4,
+    "duck_attack_ms": 25,
+    "envelope": {
+     "full_s": 1.5,
+     "drop_db": -6,
+     "fade_from_s": 3.0,
+     "fade_len_s": 1.0
+    },
+    "mobile_floor_db": -55,
+    "speech_floor_lufs": -35,
+    "mix_rise_limit_db": 0.5
+   },
+   "check": "check_sfx_balance",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة على الميكس: مستوى كل مؤثر من قياس، ممنوع يعدّي الراوي، ducking مقاس، تقرير صوت"
+  },
+  {
+   "id": "RENDER_COMPLETE",
+   "type": "mandatory",
+   "section": "خط الإنتاج — ثبات البناء",
+   "text": "بلوك فاشل ميتحسبش ناجح: أي بلوك مات في الرندر لازم يظهر FAIL في البوابة مع السبب، ومينفعش يتخطى بصمت",
+   "threshold": null,
+   "check": "check_render_complete",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "BUILD_GATE_SETTINGS_MATCH",
+   "type": "mandatory",
+   "section": "تطابق إعدادات البناء والفحص — قرار صاحب القناة ٢٨ ديسمبر ٢٠٢٦",
+   "text": "البوابة لازم تفحص نفس الإعداد اللي البناء اشتغل بيه. البناء يكتب بصمة كل ما يؤثر على المخرج في out/build_settings.json (ملفات + ثوابت: الخطوط وأحجامها وأوزانها، الألوان، preset/crf/threads، أبعاد الإطار، مواضع النصوص)، والفحص يعيد حسابها ويقارن. اختلاف = FAIL بالفرق بالاسم والقيمتين. الملف مش موجود = UNVERIFIED مش PASS. ممنوع default ساكت على أي جهة",
+   "threshold": null,
+   "check": "check_build_settings_match",
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "FILM_MATCHES_BUILD",
+   "type": "mandatory",
+   "section": "البوابة",
+   "text": "البوابة بتفحص الفيلم اللي البناء كتبه: بصمة الفيلم على القرص لازم تطابق البصمة المسجلة في build_settings، وأي فيلم قديم أو مستبدل = FAIL",
+   "threshold": null,
+   "check": "check_film_matches_build",
+   "origin": "owner_instruction",
+   "origin_date": "2026-12-28",
+   "origin_reason": "تعليم صاحب القناة: ربط الفيلم بالبناء ومنع فحص ملف قديم أو مستبدل"
+  },
+  {
+   "id": "HUMAN_MOTION_BEAUTY",
+   "type": "human",
+   "section": "أنواع القواعد في البوابة",
+   "text": "جمال الحركة — يحكم فيها صاحب القناة",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "HUMAN_COMPOSITION",
+   "type": "human",
+   "section": "أنواع القواعد في البوابة",
+   "text": "قوة التكوين — يحكم فيها صاحب القناة",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "HUMAN_MAP_STORY",
+   "type": "human",
+   "section": "الخرائط",
+   "text": "فهم الحكاية من الخريطة والصوت مقفول — مراجعة بشرية",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "HUMAN_MATERIAL_FIT",
+   "type": "human",
+   "section": "أنواع القواعد في البوابة",
+   "text": "مناسبة المادة للجملة — مراجعة بشرية",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "HUMAN_ARABIC",
+   "type": "human",
+   "section": "أنواع القواعد في البوابة",
+   "text": "صحة اللغة العربية والتشكيل — مراجعة بشرية",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "HUMAN_LEVEL_ABOVE_B01",
+   "type": "human",
+   "section": "الموشن جرافيكس",
+   "text": "المستوى المطلوب أعلى من أفضل شغل سابق b01 — الحكم مراجعة بشرية",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "HUMAN_FILM_APPROVAL",
+   "type": "human",
+   "section": "خطوات كل حلقة",
+   "text": "موافقة صاحب القناة على الفيلم النهائي. نجاح البوابة لوحده مش اعتماد",
+   "threshold": null,
+   "check": null,
+   "origin": "owner_file",
+   "origin_date": "",
+   "origin_reason": ""
+  },
+  {
+   "id": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
+   "type": "mandatory",
+   "section": "إضافات النظام",
+   "text": "طول الفيلم يساوي طول الماستر (فارق أقل من فريم واحد)، وصوت القفلة مسموع في آخر ثواني القفلة",
+   "threshold": {
+    "length_tolerance_frames": 1,
+    "endcard_audio_floor_db": -60
+   },
+   "check": "check_film_matches_master_and_endcard_audio",
+   "origin": "system_addition",
+   "origin_date": "2026-12-28",
+   "origin_reason": "الفيلم اتقصّ عند طول الصوت بسبب -shortest، فالقفلة ضاعت. القاعدة تقيس الطول مقابل الماستر وتتأكد إن صوت القفلة موجود"
+  }
+ ],
+ "type_decisions": [
+  {
+   "rules": [
+    "NO_TEXT_BOX",
+    "VIDEO_MIN_1080P",
+    "NO_MODERN_ELEMENTS"
+   ],
+   "type": "quality",
+   "decided_at": "2026-12-28",
+   "decided_by": "owner (channel owner)",
+   "decision": "keep as quality targets — not mandatory",
+   "why": "the owner decided the classification is his choice, not an oversight; recorded so it cannot be mistaken for one"
+  }
+ ]
+}

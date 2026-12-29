@@ -1,0 +1,30 @@
+{
+  "written_at": "2026-12-29T00:11:51.392Z",
+  "root": "/tmp/work",
+  "files": {
+    "config/constitution.json": {
+      "sha256": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
+      "bytes": 31984
+    },
+    "bin/constitution.mjs": {
+      "sha256": "627d25db42e2cd8e670b4bf5ce7b7ddef3464cdec5648ca66f898edc439d9e6b",
+      "bytes": 104987
+    },
+    "bin/basira.mjs": {
+      "sha256": "c2f729564b31db9dc90af90e609dc976b84b007ae679c18eedbea40743128f80",
+      "bytes": 44793
+    },
+    "bin/gate_selftest.mjs": {
+      "sha256": "cdcf5062e219d50850e924e6f9f3cafc8990dcfc2b29cca2abb2a36898cd44fc",
+      "bytes": 40442
+    },
+    "engine/block.html": {
+      "sha256": "9d0b783dc87be340fd1495db9da3fb6b36041d2b9a8b487cbf8c927a0b39c5a1",
+      "bytes": 9945
+    },
+    "bin/subbutton.mjs": {
+      "sha256": "a5692fa7200213b0291f618eadc3a757746261f3b48827ddfdfe7df0070555fd",
+      "bytes": 11074
+    }
+  }
+}

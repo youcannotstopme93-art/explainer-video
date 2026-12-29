@@ -1,0 +1,1737 @@
+{
+ "registry_id": "basira-asset-registry",
+ "version": "2.9",
+ "date": "2026-12-29",
+ "seeded_from": {
+  "file": "BASIRA_FIXED_ASSETS_20261227_5a217e90.json",
+  "sha256": "5a217e90ad10f4bfa5d01c69a7c9db9690ca645d87c551840738965a5a11d639",
+  "bytes": 11364,
+  "version": "2026-12-26"
+ },
+ "custodian": "main agent",
+ "rule": [
+  "no agent may declare an asset missing before requesting it from the custodian",
+  "identity is id + sha256, never an agent-local path",
+  "the gate compares the hash of the file actually used against this registry",
+  "approved assets are immutable; a different hash is a different asset",
+  "in_custody=false means not in this space, not missing"
+ ],
+ "assets": [
+  {
+   "id": "h01",
+   "kind": "closer.horizontal",
+   "subject": "أسرار اختفت",
+   "filename": "basira_h_01_secrets_fog_wide-6b4c516c.mp4",
+   "sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e",
+   "bytes": 7398501,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e"
+  },
+  {
+   "id": "h02",
+   "kind": "closer.horizontal",
+   "subject": "أسرار اختفت",
+   "filename": "basira_h_02_secrets_house_wide-20644c37.mp4",
+   "sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414",
+   "bytes": 5325982,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414"
+  },
+  {
+   "id": "h03",
+   "kind": "closer.horizontal",
+   "subject": "العلوم والكون",
+   "filename": "basira_h_03_cosmos_milkyway_wide-889708b0.mp4",
+   "sha256": "e03c27eb940295eb593d8b80f975dd2f6aa228cf1fb2d5f39af85e85587800c3",
+   "bytes": 6453752,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "h04",
+   "kind": "closer.horizontal",
+   "subject": "العلوم والكون",
+   "filename": "basira_h_04_cosmos_waterfall_wide-00970e22.mp4",
+   "sha256": "92284bf04c326bd9a75448109210b8b975e8a0191c0d896da124ad03743176b6",
+   "bytes": 8440429,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "h05",
+   "kind": "closer.horizontal",
+   "subject": "مين بيحرك العالم",
+   "filename": "basira_h_05_world_city_wide-863f220d.mp4",
+   "sha256": "43fff3716ea5f648b2138c94df220cf4cad1020a3fac8531f58e6893f2b45eb7",
+   "bytes": 6640622,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "h06",
+   "kind": "closer.horizontal",
+   "subject": "مين بيحرك العالم",
+   "filename": "basira_h_06_world_skyline_wide-78fdbec4.mp4",
+   "sha256": "839211f292d0df68f41696c65713bae92708d234a0c25d0a4d89354f65f236e1",
+   "bytes": 3635916,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "h07",
+   "kind": "closer.horizontal",
+   "subject": "كائنات وأماكن",
+   "filename": "basira_h_07_places_coast_wide-8451d78a.mp4",
+   "sha256": "d1761a4560e4336f090b558ed9e09dcb45f21ad9cf78e24d59541c26e7614e6a",
+   "bytes": 9712918,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "h08",
+   "kind": "closer.horizontal",
+   "subject": "كائنات وأماكن",
+   "filename": "basira_h_08_places_river_wide-39273ea3.mp4",
+   "sha256": "b0d6fc2f755880a85a807969c30cbe1ed78e876552cc707316a7abe3124ec653",
+   "bytes": 11649309,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "h09",
+   "kind": "closer.horizontal",
+   "subject": "حكايات من التاريخ",
+   "filename": "basira_h_09_history_karnak_wide-109941fe.mp4",
+   "sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990",
+   "bytes": 5246330,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990"
+  },
+  {
+   "id": "h10",
+   "kind": "closer.horizontal",
+   "subject": "حكايات من التاريخ",
+   "filename": "basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+   "sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
+   "bytes": 10338318,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e"
+  },
+  {
+   "id": "v01",
+   "kind": "closer.vertical",
+   "subject": "أسرار اختفت",
+   "filename": "basira_v_01_secrets_fog-9dfe2c3a.mp4",
+   "sha256": "a0935517ea574a692e530f42f3c59b4b0242f73f3a8d33f5a7bcc9b199f4e120",
+   "bytes": 8045879,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v02",
+   "kind": "closer.vertical",
+   "subject": "أسرار اختفت",
+   "filename": "basira_v_02_secrets_house-c6e28787.mp4",
+   "sha256": "4f0240c84d948f5d5935b81eba051d9ac9f8957dd970fd4b24c8e93b8e662293",
+   "bytes": 4712561,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v03",
+   "kind": "closer.vertical",
+   "subject": "العلوم والكون",
+   "filename": "basira_v_03_cosmos_milkyway-cabf02b6.mp4",
+   "sha256": "5f2d6774c60b744a54cfc84edaee4340612d2ae2a494921e93bf151e1375cf9a",
+   "bytes": 4537660,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v04",
+   "kind": "closer.vertical",
+   "subject": "العلوم والكون",
+   "filename": "basira_v_04_cosmos_waterfall-357e6282.mp4",
+   "sha256": "4faf8fde681b6126e3665c3d3c47387cdfb7c841f94bbfc60c66784a472659ff",
+   "bytes": 4991893,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v05",
+   "kind": "closer.vertical",
+   "subject": "مين بيحرك العالم",
+   "filename": "basira_v_05_world_city_night-fb313565.mp4",
+   "sha256": "d16db7da297766af063bf13496870a35a1c3f03d8beee2bb84b1769b2d9b92d4",
+   "bytes": 4381847,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v06",
+   "kind": "closer.vertical",
+   "subject": "مين بيحرك العالم",
+   "filename": "basira_v_06_world_skyline-26331fee.mp4",
+   "sha256": "fab9a02a91fef17367b8a322116a9a011a3b58f42e179bf156e946c7cc59a4aa",
+   "bytes": 2481196,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v07",
+   "kind": "closer.vertical",
+   "subject": "كائنات وأماكن",
+   "filename": "basira_v_07_places_coast-3949c553.mp4",
+   "sha256": "a73b57455781d9492deef2eb28675d3be5f849de4ffe52c00f9d4bbd3ba27733",
+   "bytes": 8505950,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v08",
+   "kind": "closer.vertical",
+   "subject": "كائنات وأماكن",
+   "filename": "basira_v_08_places_river-dc28f10d.mp4",
+   "sha256": "9f49d5d879941fd833734bfb25c48eb2dd37f009eae73a7a8a6adbb43ccc8c39",
+   "bytes": 8043542,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v09",
+   "kind": "closer.vertical",
+   "subject": "حكايات من التاريخ",
+   "filename": "basira_v_09_history_karnak-82ea7810.mp4",
+   "sha256": "a057c3a47aaeb4d1c307412b03a6bdeb0ac44240830c3b6c28ab138ad546a972",
+   "bytes": 3568496,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "v10",
+   "kind": "closer.vertical",
+   "subject": "حكايات من التاريخ",
+   "filename": "basira_v_10_history_ayutthaya-ea1389a1.mp4",
+   "sha256": "8ec3ccab12d9482be8d60ca8288db887aeff4c7688a9e89deea1b96c959c5623",
+   "bytes": 6838053,
+   "spec": {
+    "w": null,
+    "h": null,
+    "fps": null,
+    "seconds": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": false,
+   "local_sha256": null
+  },
+  {
+   "id": "asset.logo130",
+   "kind": "logo",
+   "subject": "all",
+   "filename": "logo130.png",
+   "sha256": "1fe87a7e1a3a7d69ff07e814703cd833d42656beb05ea6ebed49596228f63cf4",
+   "bytes": 35294,
+   "spec": {
+    "probe": null
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "1fe87a7e1a3a7d69ff07e814703cd833d42656beb05ea6ebed49596228f63cf4",
+   "local_file": "logo130-a1c7890f.png",
+   "film_uses": {
+    "sha256": "cc629844b6b6881449895c3bbab7fe024eab645bd12e9cfbfa8f3a08ae863aee",
+    "bytes": 35445,
+    "paths": [
+     "ROANOKE_PROJECT/public/logo130.png",
+     "ASSETS_EPISODE/logo130.png",
+     "fixed_assets/cards/logo130.png"
+    ],
+    "note": "النسخة المستخدمة فعليًا في الفيلم — بصمتها مختلفة عن الأصل المسجل. الفرق المقاس: دائرة أكبر ~2% · متوسط ألفا الحافة 63.3 مقابل 54.4 · مفيش فرق في اللون أو النص أو الرسم. صاحب القناة قرر الاحتفاظ بالشكل الحالي وعدم إعادة الرندر (294406536). الأصل المعتمد لم يتغير ولم يُستبدل.",
+    "approved_asset_unchanged": true,
+    "decision": "294406536 — الشكل الحالي مقبول، مفيش إعادة رندر، والمسألة في تقرير القرارات"
+   }
+  },
+  {
+   "id": "asset.subscribe_button_approved",
+   "kind": "overlay",
+   "subject": "all",
+   "filename": "subscribe_button_approved.mp4",
+   "sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
+   "bytes": 75924,
+   "spec": {
+    "probe": [
+     1920,
+     1080,
+     "24/1",
+     2.987
+    ]
+   },
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
+   "local_file": "subscribe_button_approved-66cb9768.mp4"
+  },
+  {
+   "id": "reference_v23",
+   "kind": "reference.asset",
+   "subject": "مرجع الهوية البصرية",
+   "filename": "roanoke_hook_FULL_v23_1080.mp4",
+   "sha256": "09d095c3eb55e1a36a67f6c8815a91da74ed47eec140b6b217f7e1fbe25a1a4b",
+   "bytes": 13745436,
+   "spec": {},
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "09d095c3eb55e1a36a67f6c8815a91da74ed47eec140b6b217f7e1fbe25a1a4b",
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "reference_v23_frame_map",
+   "kind": "reference.asset",
+   "subject": "مرجع الهوية البصرية",
+   "filename": "map_1150.png",
+   "sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
+   "bytes": 2511097,
+   "spec": {},
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "reference_v23_frame_fence",
+   "kind": "reference.asset",
+   "subject": "مرجع الهوية البصرية",
+   "filename": "fence_350.png",
+   "sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
+   "bytes": 1646418,
+   "spec": {},
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "reference_v23_frame_village",
+   "kind": "reference.asset",
+   "subject": "مرجع الهوية البصرية",
+   "filename": "village_250.png",
+   "sha256": "11e3960322954233ea15a42118e552ab15fdf3c2d82e290ce07bad6f6c1a69ff",
+   "bytes": 1065767,
+   "spec": {},
+   "licence": "owner-provided",
+   "status": "approved",
+   "in_custody": true,
+   "local_sha256": "11e3960322954233ea15a42118e552ab15fdf3c2d82e290ce07bad6f6c1a69ff",
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "cand.v01",
+   "kind": "closer.vertical",
+   "subject": "secrets.fog",
+   "filename": "video-111802fa.mp4",
+   "sha256": "a7128d7828303fb94317de69ee973935f329bec753d3cb30342d123c651cd5b6",
+   "bytes": 8043052,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "a7128d7828303fb94317de69ee973935f329bec753d3cb30342d123c651cd5b6",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "أسرار اختفت",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: غابة بضباب",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v02",
+   "kind": "closer.vertical",
+   "subject": "world.skyline",
+   "filename": "video-1858670f.mp4",
+   "sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
+   "bytes": 2478325,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "مين بيحرك العالم",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: برج/مبنى غامق وقت الغروب",
+   "binding_confidence": "medium"
+  },
+  {
+   "id": "cand.v03",
+   "kind": "closer.vertical",
+   "subject": "cosmos.waterfall",
+   "filename": "video-214f6c09.mp4",
+   "sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
+   "bytes": 4989022,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "العلوم والكون",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: مياه وشلال وصخور من فوق",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h04",
+   "kind": "closer.horizontal",
+   "subject": "world.skyline",
+   "filename": "video-231057c5.mp4",
+   "sha256": "53df89f0fb4f12293e7a0da92257100a047c7b06f77a5bb40bd3fa1b278a926e",
+   "bytes": 5322667,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "53df89f0fb4f12293e7a0da92257100a047c7b06f77a5bb40bd3fa1b278a926e",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "مين بيحرك العالم",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: نفق/ممر غامق بنور",
+   "binding_confidence": "medium"
+  },
+  {
+   "id": "cand.v05",
+   "kind": "closer.vertical",
+   "subject": "history.karnak",
+   "filename": "video-349b9528.mp4",
+   "sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
+   "bytes": 3565625,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "حكايات من التاريخ",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: أعمدة الكرنك",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v06",
+   "kind": "closer.vertical",
+   "subject": "secrets.house",
+   "filename": "video-46d83dbd.mp4",
+   "sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
+   "bytes": 4709814,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "أسرار اختفت",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: كابينة/بيت غامق تحت مطر",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v07",
+   "kind": "closer.vertical",
+   "subject": "cosmos.milkyway",
+   "filename": "video-6b7c1d5a.mp4",
+   "sha256": "4a4f72b043a0db82f7c66022ce92a08d84d0bb117b4dad16b7be526f895d9f35",
+   "bytes": 4534789,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "4a4f72b043a0db82f7c66022ce92a08d84d0bb117b4dad16b7be526f895d9f35",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "العلوم والكون",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: سماء مرصعة",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v08",
+   "kind": "closer.vertical",
+   "subject": "places.river",
+   "filename": "video-78d4aae0.mp4",
+   "sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
+   "bytes": 8503407,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "كائنات وأماكن",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: نهر وتلال خضرا",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v09",
+   "kind": "closer.vertical",
+   "subject": "places.coast",
+   "filename": "video-7f6bcc9f.mp4",
+   "sha256": "21d03610fe956c37339803d1c9aff35cd883015bd9f4e5bf0fb30fcc9c634b9e",
+   "bytes": 8040963,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "21d03610fe956c37339803d1c9aff35cd883015bd9f4e5bf0fb30fcc9c634b9e",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "كائنات وأماكن",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: ساحل وتلال ذهبي",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v10",
+   "kind": "closer.vertical",
+   "subject": "world.city",
+   "filename": "video-b5cecc9b.mp4",
+   "sha256": "9157ae5043167d3a1d9763e296823502176691d76a50d0da109f386a18b15c24",
+   "bytes": 4379224,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "9157ae5043167d3a1d9763e296823502176691d76a50d0da109f386a18b15c24",
+   "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
+   "playlist": "مين بيحرك العالم",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: مبنى مدينة بالليل",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h11",
+   "kind": "closer.horizontal",
+   "subject": "cosmos.waterfall",
+   "filename": "video-00cdc39f.mp4",
+   "sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
+   "bytes": 8437114,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "العلوم والكون",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: مياه وشلال وصخور من فوق",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h12",
+   "kind": "closer.horizontal",
+   "subject": "cosmos.milkyway",
+   "filename": "video-0570d3c6.mp4",
+   "sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
+   "bytes": 6450437,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "العلوم والكون",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: سماء مرصعة",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h13",
+   "kind": "closer.horizontal",
+   "subject": "history.ayutthaya",
+   "filename": "video-12acc3a4.mp4",
+   "sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
+   "bytes": 10335003,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "حكايات من التاريخ",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: معابد أثرية من فوق",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h14",
+   "kind": "closer.horizontal",
+   "subject": "places.coast",
+   "filename": "video-26f1f959.mp4",
+   "sha256": "bb48695b448277639743c5ed7ff9d4c3814d4d1da429637a0b7fdc0fd4d435d2",
+   "bytes": 9709651,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "bb48695b448277639743c5ed7ff9d4c3814d4d1da429637a0b7fdc0fd4d435d2",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "كائنات وأماكن",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: ساحل وتلال",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h15",
+   "kind": "closer.horizontal",
+   "subject": "places.river",
+   "filename": "video-2e9d9b49.mp4",
+   "sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
+   "bytes": 11646062,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "كائنات وأماكن",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: نهر بمراكب وكوبري",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.v16",
+   "kind": "closer.vertical",
+   "subject": "history.ayutthaya",
+   "filename": "video-388d1057.mp4",
+   "sha256": "3a77fe9bc6e280c5f2ac73e563098878cdc0118f0deb25fc8f5160a647f7c925",
+   "bytes": 6835182,
+   "spec": {
+    "w": 1080,
+    "h": 1920,
+    "fps": "30/1",
+    "frames": 60,
+    "seconds": 2.0,
+    "audio_codec": "aac",
+    "audio_seconds": 2.005333
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "3a77fe9bc6e280c5f2ac73e563098878cdc0118f0deb25fc8f5160a647f7c925",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "حكايات من التاريخ",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: معابد أثرية من فوق",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h17",
+   "kind": "closer.horizontal",
+   "subject": "world.city",
+   "filename": "video-87ac88fc.mp4",
+   "sha256": "a7f745007c51c5eba559d3409714ec87aca5653bc68391485f726857ec83b522",
+   "bytes": 6637419,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "a7f745007c51c5eba559d3409714ec87aca5653bc68391485f726857ec83b522",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "مين بيحرك العالم",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: شارع مدينة بالليل بعربيات",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h18",
+   "kind": "closer.horizontal",
+   "subject": "secrets.fog",
+   "filename": "video-db57ecc9.mp4",
+   "sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
+   "bytes": 7395186,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "أسرار اختفت",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: شجر كثيف بضباب وسور",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h19",
+   "kind": "closer.horizontal",
+   "subject": "history.karnak",
+   "filename": "video-e44076e3.mp4",
+   "sha256": "a45802843db81f6f96e3dc9cab430a1c81b80836035c4f536ac9ddbc5a656545",
+   "bytes": 5243015,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "a45802843db81f6f96e3dc9cab430a1c81b80836035c4f536ac9ddbc5a656545",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "حكايات من التاريخ",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: جدار حجر منقوش",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "cand.h20",
+   "kind": "closer.horizontal",
+   "subject": "secrets.house",
+   "filename": "video-ff3b7690.mp4",
+   "sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
+   "bytes": 3632601,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "frames": 90,
+    "seconds": 3.0,
+    "audio_codec": "aac",
+    "audio_seconds": 3.008
+   },
+   "licence": "owner-provided",
+   "status": "received-unverified",
+   "in_custody": true,
+   "local_sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
+   "source": "رفع صاحب القناة 2026-12-29",
+   "playlist": "أسرار اختفت",
+   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "open_questions": [
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+   ],
+   "binding_evidence": "visual: مبنى غامق وقت الغروب",
+   "binding_confidence": "high"
+  },
+  {
+   "id": "plate.b01",
+   "kind": "plate",
+   "filename": "b01_bg_v043.mp4",
+   "sha256": "5e00677ced156d99e86ff28145d849da0836ab63ec9d63f452ad2fad8e2bf633",
+   "bytes": 63469897,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b01"
+  },
+  {
+   "id": "plate.b02",
+   "kind": "plate",
+   "filename": "b02_bg_v003.mp4",
+   "sha256": "3c85a8a7ad5af89318a8b2ffdf6dc5a7a1abaa6701327d92ef8518c547d46b73",
+   "bytes": 52580912,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b02"
+  },
+  {
+   "id": "plate.b03",
+   "kind": "plate",
+   "filename": "b03_bg_v001.mp4",
+   "sha256": "d22c09e1e17b892eba5e17efccc2cc351d8de90f93a7189219f41a2b94f724ed",
+   "bytes": 35063038,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b03"
+  },
+  {
+   "id": "plate.b04",
+   "kind": "plate",
+   "filename": "b04_bg_cfr.mp4",
+   "sha256": "353a6ac9600fc89168e81da1c8438d51f1de686f423a2a04676bb59480ba39e0",
+   "bytes": 40887568,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b04"
+  },
+  {
+   "id": "plate.b05",
+   "kind": "plate",
+   "filename": "b05_bg_cfr.mp4",
+   "sha256": "0d44c479f1a10a1b7c7a02a017a0ab051329f15149b5dd61f40092fbbf3a22a3",
+   "bytes": 44573329,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b05"
+  },
+  {
+   "id": "plate.b06",
+   "kind": "plate",
+   "filename": "b06_bg_cfr.mp4",
+   "sha256": "d32c721e344366a10f1985f333db3ab76d254f228e75c3e2b7f6a31e8b1837d4",
+   "bytes": 17281538,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b06"
+  },
+  {
+   "id": "plate.b07",
+   "kind": "plate",
+   "filename": "b07_bg_cfr.mp4",
+   "sha256": "8b4d26ac61824853dc20653acbd6ad6f1877ed0c6da61f0b47319fa701c5fde1",
+   "bytes": 15483654,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b07"
+  },
+  {
+   "id": "plate.b08",
+   "kind": "plate",
+   "filename": "b08_bg_cfr.mp4",
+   "sha256": "6fb61e9865a9af903523fda0ed67a263f7d624c2b8c26060e1763ae1b4e6ab34",
+   "bytes": 15893154,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b08"
+  },
+  {
+   "id": "plate.b09",
+   "kind": "plate",
+   "filename": "b09_bg_v013.mp4",
+   "sha256": "bfc95281a6dde259302323a8c6b1142afa810ca312e0e99a1fea57b8e361924a",
+   "bytes": 37619345,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b09"
+  },
+  {
+   "id": "plate.b10",
+   "kind": "plate",
+   "filename": "b10_bg_v008.mp4",
+   "sha256": "08b7e2fdd6d4bbaf218787d251d761b0cf1aa3269a9d2dfc75282857581d223a",
+   "bytes": 40455051,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b10"
+  },
+  {
+   "id": "plate.b11",
+   "kind": "plate",
+   "filename": "b11_bg_v006.mp4",
+   "sha256": "b7ce37b71c19f1641e71473410be6a740b51da7ebbdf6d472f025726eac9d9a4",
+   "bytes": 23126343,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b11"
+  },
+  {
+   "id": "plate.b12",
+   "kind": "plate",
+   "filename": "b12_bg_v001.mp4",
+   "sha256": "ea62df875b6c96f89db67d7dc5bdf6f861ea7020e1009d70ecdfed1902806b7b",
+   "bytes": 27059696,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b12"
+  },
+  {
+   "id": "plate.b13",
+   "kind": "plate",
+   "filename": "b13_bg_v001.mp4",
+   "sha256": "1d59680fc98505f1f631d564780761f2eb0e8c5def231f61eb642c026878b08f",
+   "bytes": 28419689,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b13"
+  },
+  {
+   "id": "plate.b14",
+   "kind": "plate",
+   "filename": "b14_bg_v001.mp4",
+   "sha256": "a573cd7ef26b590c213ebd1c2d6670411128703922adda07f6b4aaebddd62dbc",
+   "bytes": 31858811,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b14"
+  },
+  {
+   "id": "plate.b15",
+   "kind": "plate",
+   "filename": "b15_bg_v001.mp4",
+   "sha256": "2f488730772a43a4df91afb46d317e2eb87155cb9f134493e6dd0827f366d8be",
+   "bytes": 30770593,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b15"
+  },
+  {
+   "id": "plate.b16",
+   "kind": "plate",
+   "filename": "b16_bg_v001.mp4",
+   "sha256": "26c37175d32a312a7dc530ba7f3967614893202f62b45a3b6238c41fef4850d1",
+   "bytes": 27757426,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b16"
+  },
+  {
+   "id": "plate.b17",
+   "kind": "plate",
+   "filename": "b17_bg_v001.mp4",
+   "sha256": "d835a52a66128cc6488d63c6117f7c976c3dda5e887db429fa2f08796e60dada",
+   "bytes": 30132841,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b17"
+  },
+  {
+   "id": "plate.b18",
+   "kind": "plate",
+   "filename": "b18_bg_v001.mp4",
+   "sha256": "37aa3d7689dc671b8f5a817f8ff5f66c77cf2de7d3a81ef22741608a573556ef",
+   "bytes": 30382964,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b18"
+  },
+  {
+   "id": "plate.b19",
+   "kind": "plate",
+   "filename": "b19_bg_v001.mp4",
+   "sha256": "a83da7342b2ae4bd54f8cb60a9eec1975dc8d76b43ec4403d8e6a7c15b52b223",
+   "bytes": 36799146,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b19"
+  },
+  {
+   "id": "plate.b20",
+   "kind": "plate",
+   "filename": "b20_bg_v001.mp4",
+   "sha256": "60657e83a707dc3420b96defd302b8e763b33b127a0e78a13b31e9d6b1304f7d",
+   "bytes": 26565266,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b20"
+  },
+  {
+   "id": "plate.b21",
+   "kind": "plate",
+   "filename": "b21_bg_v001.mp4",
+   "sha256": "84698c1b82cae708cb773f14c7564a902e89e05f7ae53e24ca18ee1564f9d0b7",
+   "bytes": 34635999,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b21"
+  },
+  {
+   "id": "plate.b22",
+   "kind": "plate",
+   "filename": "b22_bg_v001.mp4",
+   "sha256": "a626a122a7c51a3abb2a7d0bd1f17d39a8b3ca219dd170d21a477abe68e1e577",
+   "bytes": 28330418,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b22"
+  },
+  {
+   "id": "plate.b23",
+   "kind": "plate",
+   "filename": "b23_bg_v001.mp4",
+   "sha256": "f77e6e64fc87016d46f972cb1d5e973afad57b2365ac39e22e9a69e4b6f9ac29",
+   "bytes": 34026177,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b23"
+  },
+  {
+   "id": "plate.b24",
+   "kind": "plate",
+   "filename": "b24_bg_v001.mp4",
+   "sha256": "b710cde5635d8e19831e17a9d54c2407826bfd7948fba8f65b7f0baeebeea73a",
+   "bytes": 27446582,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b24"
+  },
+  {
+   "id": "plate.b25",
+   "kind": "plate",
+   "filename": "b25_bg_v001.mp4",
+   "sha256": "efe68230d9d0938386271732df62c2d32184973ec41392e5fdacc47f9d747387",
+   "bytes": 29906313,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b25"
+  },
+  {
+   "id": "plate.b26",
+   "kind": "plate",
+   "filename": "b26_bg_v001.mp4",
+   "sha256": "90146dc04d52cce59ae8f6b00557bf248b09583a0aa1e5aa867035fd0079297e",
+   "bytes": 29552964,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b26"
+  },
+  {
+   "id": "plate.b27",
+   "kind": "plate",
+   "filename": "b27_bg_v001.mp4",
+   "sha256": "3c2acc9b5e42f671f8c555f16dc6aa1a9d58f7d30e4ccad53f471a34284fd4e7",
+   "bytes": 30007808,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b27"
+  },
+  {
+   "id": "plate.b28",
+   "kind": "plate",
+   "filename": "b28_bg_v001.mp4",
+   "sha256": "17a623fc0ce238b6330fe590d63c2bf12a1724cb4801fa7c4d76f9c74b793df6",
+   "bytes": 88622172,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b28"
+  },
+  {
+   "id": "plate.b29",
+   "kind": "plate",
+   "filename": "b29_bg_v001.mp4",
+   "sha256": "7bd613a489f0db484fa218d5bc29323ca712775b3bda3dda63b8f1317ff41f97",
+   "bytes": 61318434,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b29"
+  },
+  {
+   "id": "plate.b30",
+   "kind": "plate",
+   "filename": "b30_bg_v001.mp4",
+   "sha256": "ef74f260467cb578bf4320e5d8b3d27d862339d8a23bb05dffc9e6d60c9d8e0d",
+   "bytes": 64045771,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b30"
+  },
+  {
+   "id": "plate.b31",
+   "kind": "plate",
+   "filename": "b31_bg_v001.mp4",
+   "sha256": "882f431c43c0d958a121993e7a07e319357b9ca4bbfb31e79eaee46ac5497f23",
+   "bytes": 54957590,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true,
+   "block": "b31"
+  },
+  {
+   "id": "font.amiri",
+   "kind": "font",
+   "filename": "amiri.ttf",
+   "sha256": "ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7",
+   "bytes": 431116,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true
+  },
+  {
+   "id": "font.cairo",
+   "kind": "font",
+   "filename": "cairo.ttf",
+   "sha256": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+   "bytes": 599548,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true
+  },
+  {
+   "id": "font.lemonada",
+   "kind": "font",
+   "filename": "lemonada.ttf",
+   "sha256": "84134e9e1da7d593839073157980a4d38296d2be10b61469a8f3169204959ad9",
+   "bytes": 189204,
+   "status": "approved",
+   "source": "added in registry v2.9 from the project files",
+   "in_custody": true
+  }
+ ],
+ "system": [
+  {
+   "id": "gov.constitution",
+   "filename": "constitution.json",
+   "sha256": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
+   "bytes": 31984,
+   "role": "الدستور 2.8 · 65 قاعدة · المرجع الحاكم الأول · المعتمد مع 42c10690 في 2026-12-29 02:13",
+   "status": "governing",
+   "in_custody": true,
+   "supersedes": "71d01b9e88f477c24aa8d63436c34b2138eccd38a5732f94f8f0a88b1b54c98a",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:36"
+  },
+  {
+   "id": "gov.constitution.prev",
+   "filename": "constitution-88a44f4d.json",
+   "sha256": "71d01b9e88f477c24aa8d63436c34b2138eccd38a5732f94f8f0a88b1b54c98a",
+   "bytes": 31933,
+   "role": "الدستور 2.8 السابق — محفوظ، مش ساري",
+   "status": "superseded",
+   "in_custody": true
+  },
+  {
+   "id": "gov.constitution.text",
+   "filename": "CONSTITUTION_5f10e219.txt",
+   "sha256": "dea4c07b0de7a9e026b100daaca6b45121db5cf3dbc1e938e26d7d01c3e0724c",
+   "bytes": 23732,
+   "role": "النص المقروء للدستور · مطابق لـ5f10e219",
+   "status": "governing",
+   "in_custody": true
+  },
+  {
+   "id": "gov.title_spec",
+   "filename": "title_spec-f79bbef7.json",
+   "sha256": "be8ea56736e1c2c1b11cbaf20b0d82ca5d27ee955fa3b6202b544c684a733192",
+   "bytes": 1848,
+   "role": "مواصفات العناوين المعتمدة v1.1",
+   "status": "governing",
+   "in_custody": true
+  },
+  {
+   "id": "gov.gate_items",
+   "filename": "gate_items-a13ec929.json",
+   "sha256": "f4173ec5a5891f3c5fb8c98d1bbfcf48911bf79c6eee3b8c25170b03a20107ed",
+   "bytes": 11331,
+   "role": "آخر تشغيل بوابة على الفيلم · run 6ed9a939",
+   "status": "governing",
+   "in_custody": true
+  },
+  {
+   "id": "gov.materials",
+   "filename": "materials_manifest-50b16d7d.json",
+   "sha256": "880d20809fe8f9044e2468f03d4dc7854fe6964212368ba17a42e3ac32836b10",
+   "bytes": 110708,
+   "role": "مانيفست مواد الحلقة",
+   "status": "governing",
+   "in_custody": true
+  },
+  {
+   "id": "gov.licences",
+   "filename": "licences_101-6dd042a2.json",
+   "sha256": "29f2605edaac1d296c9875fe85db31f0e8605682c7a8af2b1840379b63b5ca3b",
+   "bytes": 32260,
+   "role": "سجل الرخص",
+   "status": "governing",
+   "in_custody": true
+  },
+  {
+   "id": "gov.episode",
+   "filename": "episode-f24b1c76.json",
+   "sha256": "bcf3d5eaaf62dbe85a1de321893735924a50d0f2825451d0268428ba07c51df5",
+   "bytes": 90608,
+   "role": "ملف الحلقة",
+   "status": "governing",
+   "in_custody": true
+  },
+  {
+   "id": "gov.standards",
+   "filename": "BASIRA_STANDARDS_v3.json",
+   "sha256": "c58ba3a809792733c6e6d3ebf0a7fee0a2b8f829716a8c80832d72f3d2b3993a",
+   "bytes": 44067,
+   "role": "معايير بصيرة v3 — مقفول في LOCK_INPUTS كـgoverning_file، لكن مفيش بند بوابة بيقرأ منه",
+   "status": "governing",
+   "in_custody": true,
+   "enforced_by_gate": false,
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:36"
+  },
+  {
+   "id": "gov.lock_inputs",
+   "filename": "LOCK_INPUTS.json",
+   "sha256": "6711c2707ce9273ddb866049498c35d71fdf91b9a9aecd3b61f78acdaec0fa52",
+   "bytes": 3225,
+   "role": "قفل المدخلات — 11 مدخل / 10 ملفات: 7 حاكمة و4 أصول مرجعية",
+   "status": "governing",
+   "in_custody": true,
+   "known_defect": "بيسجل BASIRA_STANDARDS_v3 بحجم 43,984 بدل 44,067 — البصمة صح والحجم قديم بـ83 بايت",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:36"
+  },
+  {
+   "id": "gov.approach",
+   "filename": "NEHJ_BASIRA_v3.md",
+   "sha256": "963bab7dfa535ed44b3ea92e439ddec7079e783958f95a13cc270e1c9419ac42",
+   "bytes": 16636,
+   "role": "مستند نهج بصيرة v3 — العمود الفقري للشكل والبناء",
+   "status": "governing",
+   "in_custody": true,
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "gov.gate_items_v3",
+   "filename": "gate_items_v3.json",
+   "sha256": "1148988e7ec043c71289cdff3bd71de98fbe0c377cd87bd76fa8f0e63c631778",
+   "bytes": 39807,
+   "role": "تعريف بنود البوابة v3 (مختلف عن gov.gate_items اللي هو مخرج تشغيل)",
+   "status": "governing",
+   "in_custody": true,
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "gov.thresholds",
+   "filename": "thresholds_v3.json",
+   "sha256": "9e67baa4678cadb604a687737789b25e9cca81210b76533b9fa548ed34122907",
+   "bytes": 7135,
+   "role": "عتبات البوابة v3",
+   "status": "governing",
+   "in_custody": true,
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "gov.title_rules",
+   "filename": "title_rules_v3.py",
+   "sha256": "d3763642f38fe8a1cf2b32be0ff0fd862a6e02397c114b2a696ad4bda45a1db7",
+   "bytes": 12469,
+   "role": "قواعد العناوين v3 (كود)",
+   "status": "governing",
+   "in_custody": true,
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  },
+  {
+   "id": "gov.item_corpus",
+   "filename": "BASIRA_ITEM_CORPUS_v3.json",
+   "sha256": "7dfca02284298ebb57854451ea5bf93d86104702d008d51fb81f92a00569d94d",
+   "bytes": 50627,
+   "role": "كوربس بنود بصيرة v3",
+   "status": "governing",
+   "in_custody": true,
+   "source": "LOCK_INPUTS.json entry",
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+  }
+ ],
+ "changelog": [
+  "gov.constitution -> 5f10e219 (المعتمد الحالي)، والقديم 71d01b9e اتحفظ كـgov.constitution.prev",
+  "gov.standards added (BASIRA_STANDARDS_v3 c58ba3a8) مع enforced_by_gate=false",
+  "gov.lock_inputs added (LOCK_INPUTS 6711c270) مع العيب المعروف في حقل الحجم",
+  "كل صفوف system اتحققت بالبصمة والحجم عند الحارس ودخلت المخزن والاحتياطي",
+  "v2.3: أضيف 5 ملفات حاكمة و4 أصول مرجعية من LOCK_INPUTS — مستند النهج، تعريف بنود البوابة، العتبات، قواعد العناوين، كوربس البنود، والفيلم المرجعي v23 وثلاثة فريمات",
+  "v2.4: سطر asset.logo130 بقى فيه film_uses — بصمة النسخة المستخدمة فعليًا في الفيلم مختلفة عن المعتمدة، مسجلة بوضوح، والأصل المعتمد ما اتغيرش",
+  "v2.5: أضيف playlists (5 Playlists × قفلتين لكل نوع) وusage_rules لكل نوع قفلة",
+  "v2.6: استقبال 10 قفلات مرفوعة (1 أفقي · 9 رأسي) — بصمات جديدة مختلفة عن السجل، مسجلة كـcand.* بحالة received-unverified، القديم محفوظ",
+  "v2.7: استقبال الـ20 قفلة كاملة (10 أفقي · 10 رأسي) — بصمات جديدة، مسجلة cand.* بحالة received-unverified",
+  "v2.8: ربط الـ20 قفلة بالـPlaylists والمواضيع من نمط التسمية في السجل + مطابقة الفريمات. 18 ربط بثقة عالية، 2 متوسطة."
+ ],
+ "known_defects": [
+  "LOCK_INPUTS.json: حقل bytes قديم في 3 من 6 ملفات (gate_items_v3 36,063 مقابل 39,807 · BASIRA_ITEM_CORPUS 50,002 مقابل 50,627 · BASIRA_STANDARDS 43,984 مقابل 44,067). البصمات الست كلها صحيحة. يعني حقل الحجم في القفل مش موثوق، والبصمة هي الحكم.",
+  "gov.gate_items (11,331 · f4173ec5) هو مخرج تشغيل بوابة، مش تعريف البنود. التعريف هو gov.gate_items_v3 (39,807 · 1148988e).",
+  "gov.standards (BASIRA_STANDARDS_v3) مقفول كـgoverning_file لكن مفيش بند بوابة بيقرأ منه — enforced_by_gate=false."
+ ],
+ "playlists": {
+  "أسرار اختفت": {
+   "horizontal": [
+    "h01",
+    "h02"
+   ],
+   "vertical": [
+    "v01",
+    "v02"
+   ]
+  },
+  "العلوم والكون": {
+   "horizontal": [
+    "h03",
+    "h04"
+   ],
+   "vertical": [
+    "v03",
+    "v04"
+   ]
+  },
+  "مين بيحرك العالم": {
+   "horizontal": [
+    "h05",
+    "h06"
+   ],
+   "vertical": [
+    "v05",
+    "v06"
+   ]
+  },
+  "كائنات وأماكن": {
+   "horizontal": [
+    "h07",
+    "h08"
+   ],
+   "vertical": [
+    "v07",
+    "v08"
+   ]
+  },
+  "حكايات من التاريخ": {
+   "horizontal": [
+    "h09",
+    "h10"
+   ],
+   "vertical": [
+    "v09",
+    "v10"
+   ]
+  }
+ },
+ "usage_rules": {
+  "closer.horizontal": {
+   "orientation": "1920x1080",
+   "target_duration_s": 3.0,
+   "fps": "30/1",
+   "frames": 90,
+   "where": "آخر الفيلم الطويل فقط، بعد آخر سطر، وبعد الأوترو",
+   "never": [
+    "ممنوع في الريلز",
+    "ممنوع في بداية الفيديو",
+    "ممنوع قصها أو تحريكها",
+    "ممنوع تغيير مدتها"
+   ],
+   "audio": "صوتها الأصلي (الجرس) جزء منها — ممنوع إضافة gain أو تطبيع، والموسيقى بتقف قبلها",
+   "selection": "حسب موضوع الحلقة من الـPlaylist، قفلتين لكل Playlist"
+  },
+  "closer.vertical": {
+   "orientation": "1080x1920",
+   "target_duration_s": 2.0,
+   "where": "آخر الريل فقط، بعد آخر سطر منطوق، من غير أي جملة ختامية",
+   "never": [
+    "ممنوع في الفيديو الطويل",
+    "ممنوع معها زر اشتراك",
+    "ممنوع قصها أو تغيير مدتها"
+   ],
+   "audio": "صوتها الأصلي — ممنوع التعديل",
+   "selection": "حسب موضوع الريل من الـPlaylist، قفلتين لكل Playlist"
+  },
+  "rules": [
+   "الهوية بالبصمة والحجم والمواصفات، مش بالاسم",
+   "أي نسخة ببصمة مختلفة تُعامل كأصل مختلف وتُرفض",
+   "ممنوع حذف أو استبدال أو تعديل أي أصل معتمد"
+  ]
+ },
+ "supersedes": {
+  "version": "2.8",
+  "sha256": "3b3e95316ea84d8ec18d24a30b62685f78d5b45a318898adedd269907fc7c3d9"
+ },
+ "added_in_2_9": [
+  "plate.b01",
+  "plate.b02",
+  "plate.b03",
+  "plate.b04",
+  "plate.b05",
+  "plate.b06",
+  "plate.b07",
+  "plate.b08",
+  "plate.b09",
+  "plate.b10",
+  "plate.b11",
+  "plate.b12",
+  "plate.b13",
+  "plate.b14",
+  "plate.b15",
+  "plate.b16",
+  "plate.b17",
+  "plate.b18",
+  "plate.b19",
+  "plate.b20",
+  "plate.b21",
+  "plate.b22",
+  "plate.b23",
+  "plate.b24",
+  "plate.b25",
+  "plate.b26",
+  "plate.b27",
+  "plate.b28",
+  "plate.b29",
+  "plate.b30",
+  "plate.b31",
+  "font.amiri",
+  "font.cairo",
+  "font.lemonada"
+ ]
+}

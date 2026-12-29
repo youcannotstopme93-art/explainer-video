@@ -1,0 +1,30 @@
+{
+ "release": "basira-1.0.0",
+ "date": "2026-12-29",
+ "contains": {
+  "engine": "engine/",
+  "gate": "bin/constitution_v2.mjs",
+  "runner": "bin/basira_v2.mjs",
+  "tools": [
+   "bin/edit_copy.mjs",
+   "bin/film_evidence.mjs",
+   "bin/titlecheck.mjs",
+   "bin/verify_assets.py"
+  ],
+  "constitution": "config/constitution.json",
+  "registry": "registry/ASSET_REGISTRY.json"
+ },
+ "versions": {
+  "constitution": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
+  "constitution_v2": "ddda596b5c62b76dd1df18f6f142764dc06980d1624b2ea80ca102687cc95c95",
+  "basira_v2": "d378797ccfc4131b7a865c29fed295b0c8a2a7add8cc2948b82dad8d9f8b2100",
+  "edit_copy": "b2e53e1ea57715cc761112cdd895c402663adab3a8e4aa97176d108cc0ac6cdd",
+  "film_evidence": "1830f546fda549baf98b0d139daf51542c7fb0977b115797382b8b5a938715a1",
+  "verify_assets_v2_2": "6ec3ab6b28dac44573a80ae24a22396a0f6df5001eeb5033077ed6f85dc01b0b",
+  "verify_assets": "d8c786c07b5d6cb62d20a19328435fcf25ec7ab53af3177adece8b02acbe0341",
+  "asset_chain": "009b4aa0edd3995ad818f468d2db4220ed24a7a2e63b5a8e58b7619f5c172b82",
+  "settings_v2": "5f6a3a3d26d68b6e6d9258d1788425a74f2989e714ef9cf33ca72c9dd4b6ad5b",
+  "registry": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
+  "registry_v2_8": "3b3e95316ea84d8ec18d24a30b62685f78d5b45a318898adedd269907fc7c3d9"
+ }
+}

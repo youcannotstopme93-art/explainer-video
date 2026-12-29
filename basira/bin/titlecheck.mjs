@@ -1,0 +1,199 @@
+// Titles, measured from the film itself.
+//
+// For every title the engine can draw the expected layer: the same page, the
+// same stylesheet, the same fonts, seeked to the title's own moment. The film
+// gives the same band at the same moment. Comparing the two catches a title
+// that was never drawn, a title whose text is wrong, a wrong font, empty glyph
+// boxes, and a wrong size — none of which a JSON manifest can catch.
+//
+// The comparison is per pixel on a 520 px band: the expected layer says which
+// pixels must carry ink; the film is compared against a frame from the same band
+// with no title, so the plate underneath cancels out.
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+const BAND = { y: 560, h: 520, w: 1920 };
+const INK = 140;        // luminance above which a pixel counts as title ink (block)
+const WHITE_INK = 230;  // the white title line alone: #fff 255 vs the lightest gold 210
+const DELTA = 45;       // how much brighter than the empty frame a drawn pixel is
+
+const raw = (args) => new Promise((res, rej) => {
+  const p = spawn("ffmpeg", args, { stdio: ["ignore", "pipe", "pipe"] });
+  const chunks = []; let e = "";
+  p.stdout.on("data", (d) => chunks.push(d));
+  p.stderr.on("data", (d) => (e += d));
+  p.on("close", (c) => (c === 0 ? res(Buffer.concat(chunks)) : rej(new Error(e.slice(-300)))));
+  p.on("error", rej);
+});
+
+async function grayFromPng(png) {
+  return raw(["-v", "error", "-i", png, "-vf", `crop=${BAND.w}:${BAND.h}:0:${BAND.y}`, "-f", "rawvideo", "-pix_fmt", "gray", "-"]);
+}
+
+async function grayFromFilm(film, t) {
+  return raw(["-v", "error", "-ss", String(Math.max(0, t)), "-i", film, "-frames:v", "1",
+    "-vf", `crop=${BAND.w}:${BAND.h}:0:${BAND.y}`, "-f", "rawvideo", "-pix_fmt", "gray", "-"]);
+}
+
+function compare(expected, filmNow, filmGap) {
+  let ink = 0, hit = 0, clean = 0, falseInk = 0;
+  const n = Math.min(expected.length, filmNow.length, filmGap.length);
+  for (let i = 0; i < n; i++) {
+    const d = filmNow[i] - filmGap[i];
+    if (expected[i] > INK) { ink++; if (d > DELTA) hit++; }
+    else { clean++; if (d > DELTA) falseInk++; }
+  }
+  return { ink, coverage: ink ? hit / ink : 0, extra: clean ? falseInk / clean : 0 };
+}
+
+/**
+ * @returns {{result:"PASS"|"FAIL", detail:string, titles:Array}}
+ */
+export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, tmpDir, thresholds = {}, onlyBlocks = null }) {
+  const MIN_COVERAGE = Number(thresholds.min_coverage ?? 0.55);
+  const MAX_STRAY = Number(thresholds.max_stray_ink ?? 0.35);
+  const out = [];
+  // Every measured moment is journalled as it lands and skipped on the next run.
+  // A title check over a 15-minute film does not fit one run window; without this
+  // the film could never be judged at all.
+  const journalPath = path.join(tmpDir, "titlecheck.jsonl");
+  const done = new Map();
+  try {
+    if (fs.existsSync(journalPath)) for (const line of fs.readFileSync(journalPath, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      try { const r = JSON.parse(line); done.set(r.block + "|" + r.text + "|" + r.moment + "|" + r.at, r); } catch {}
+    }
+  } catch {}
+  let page = null;
+  try {
+    page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+    const byBlock = new Map();
+    for (const b of ep.blocks || []) {
+      if (onlyBlocks && !onlyBlocks.includes(b.id)) continue;
+      if ((b.titles || []).length) byBlock.set(b.id, b.titles);
+    }
+    if (!byBlock.size) return { result: "FAIL", detail: "the episode declares no titles — nothing to find on the film", titles: [] };
+
+    for (const [blockId, titles] of byBlock) {
+      await page.goto(`http://127.0.0.1:${port}/engine/block.html?block=${blockId}`, { waitUntil: "load" });
+      await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
+      const blockSeconds = (ep.blocks.find((b) => b.id === blockId) || {}).seconds || 0;
+
+      // a moment in this block with no title on screen, used as the empty band
+      const edges = titles.map((t) => [t.in, t.out]);
+      const blockOffset = (ep.blocks.slice(0, ep.blocks.findIndex((b) => b.id === blockId))).reduce((a, b) => a + (b.seconds || 0), 0);
+      let gap = 0.05;
+      const lastOut = Math.max(...edges.map((e) => e[1]));
+      if (lastOut + 0.4 < blockSeconds) gap = lastOut + 0.4;
+      else {
+        const firstIn = Math.min(...edges.map((e) => e[0]));
+        gap = firstIn > 0.5 ? firstIn - 0.3 : 0.02;
+      }
+
+      const gapGrayAt = async (t, tag) => {
+        await page.evaluate((time) => {
+          window.seekTo(time);
+          document.getElementById("c").style.visibility = "hidden";
+          document.getElementById("stage").style.visibility = "hidden";
+          document.body.style.background = "#000";
+        }, t);
+        const g = path.join(tmpDir, `gap_${blockId}_${tag}.png`);
+        await page.screenshot({ path: g, clip: { x: 0, y: BAND.y, width: BAND.w, height: BAND.h } });
+        return grayFromPng(g);
+      };
+
+      for (const [ti, t] of titles.entries()) {
+        // sampling: the first five titles of a block get three moments, the rest
+        // two (25% and 75%), and a title shorter than half a second gets one —
+        // two moments still catch a title cut in the middle or a fade that ends
+        // early, and the cost stays inside a few minutes for a full episode
+        const len = t.out - t.in;
+        const moments = ti < 5
+          ? [{ name: "entry", at: t.in + Math.min(0.5, len * 0.35) },
+             { name: "middle", at: (t.in + t.out) / 2 },
+             { name: "late", at: t.out - Math.min(0.35, len * 0.25) }]
+          : len < 0.5
+            ? [{ name: "middle", at: (t.in + t.out) / 2 }]
+            : [{ name: "quarter", at: t.in + len * 0.25 }, { name: "three_quarters", at: t.in + len * 0.75 }];
+        for (const m of moments) {
+          if (m.at <= 0 || m.at >= blockSeconds) continue;
+          const abs0 = +(blockOffset + m.at).toFixed(2);
+          const key = blockId + "|" + t.text + "|" + m.name + "|" + abs0;
+          if (done.has(key)) { out.push(done.get(key)); continue; }
+          await page.evaluate((time) => {
+            window.seekTo(time);
+            document.getElementById("c").style.visibility = "hidden";
+            document.getElementById("stage").style.visibility = "hidden";
+            document.body.style.background = "#000";
+          }, m.at);
+          const expPng = path.join(tmpDir, `exp_${blockId}_${Math.round(m.at * 1000)}.png`);
+          await page.screenshot({ path: expPng, clip: { x: 0, y: BAND.y, width: BAND.w, height: BAND.h } });
+          const expGray = await grayFromPng(expPng);
+          // the film's own absolute time
+          const abs = blockOffset + m.at;
+          const nowGray = await grayFromFilm(film, abs);
+          // the empty band comes from just outside this title's own window, so the
+          // plate under it is the same plate, a fraction of a second earlier
+          const gapAt = t.in > 0.35 ? t.in - 0.3 : Math.min(blockSeconds - 0.1, t.out + 0.3);
+          const gapAbs = blockOffset + gapAt;
+          const gapGray = await grayFromFilm(film, gapAbs);
+          const c = compare(expGray, nowGray, gapGray);
+          // the height of the letters as drawn, from the expected layer's ink
+          // rule 43 is about the VISIBLE GLYPH, so the height is the white line's
+          // own ink box. The band also carries the gold rule and the gold line and
+          // the rule's luminance (159) is above the ink threshold, so a whole-block
+          // measurement reported 150px for an 84px white glyph. White #fff is 255,
+          // the lightest gold in the gradient (#f0d47a) is 210, so 230 keeps the
+          // white line alone. The block height is recorded for information only and
+          // never decides anything.
+          let top = -1, bottom = -1, bTop = -1, bBottom = -1;
+          for (let y = 0; y < BAND.h; y++) {
+            let anyInk = false, anyWhite = false;
+            for (let x = 0; x < BAND.w; x += 2) {
+              const g = expGray[y * BAND.w + x];
+              if (g > INK) anyInk = true;
+              if (g >= WHITE_INK) anyWhite = true;
+              if (anyInk && anyWhite) break;
+            }
+            if (anyInk) { if (bTop < 0) bTop = y; bBottom = y; }
+            if (anyWhite) { if (top < 0) top = y; bottom = y; }
+          }
+          const inkHeight = top >= 0 ? bottom - top + 1 : null;
+          const blockHeight = bTop >= 0 ? bBottom - bTop + 1 : null;
+          const row = { block: blockId, text: t.text, gold: t.gold || null, moment: m.name, at: +abs.toFixed(2),
+            expected_ink_px: c.ink, coverage: c.ink ? +c.coverage.toFixed(3) : null, extra: +c.extra.toFixed(3),
+            ink_height_px: inkHeight, block_height_px: blockHeight };
+          out.push(row);
+          try { fs.appendFileSync(journalPath, JSON.stringify(row) + "\n"); } catch {}
+        }
+      }
+    }
+  } catch (e) {
+    return { result: "FAIL", detail: `the title check could not run: ${e.message.slice(0, 160)}`, titles: out };
+  } finally {
+    try { if (page) await page.close(); } catch {}
+  }
+
+  // a moment where the engine itself draws nothing cannot score; a title that
+  // never draws ink at any of its three moments is the defect
+  const scored = out.filter((o) => o.coverage != null);
+  const empty = out.filter((o) => o.coverage == null);
+  if (!scored.length)
+    return { result: "FAIL", titles: out, detail: `the engine draws no title at any measured moment (${empty.length} empty layers) — nothing to compare` };
+  const worst = scored.reduce((a, b) => (b.coverage < a.coverage ? b : a), scored[0]);
+  const dirtiest = scored.reduce((a, b) => (b.extra > a.extra ? b : a), scored[0]);
+  const missing = scored.filter((o) => o.coverage < MIN_COVERAGE);
+  if (!out.length) return { result: "FAIL", detail: "no title moment could be measured", titles: [] };
+  const emptyNote = empty.length ? ` · ${empty.length} moment(s) where the expected layer itself is empty (fade edges)` : "";
+  if (missing.length)
+    return { result: "FAIL", titles: out,
+      detail: `${missing.length} of ${out.length} title moments are not on the film: ` +
+        missing.slice(0, 3).map((o) => `"${o.text}" at ${o.at}s (${o.moment}) coverage ${o.coverage} < ${MIN_COVERAGE}`).join("; ") +
+        ` · worst ${worst.coverage} (${worst.text} @ ${worst.at}s) · most stray ink ${dirtiest.extra}` };
+  if (dirtiest.extra > MAX_STRAY)
+    return { result: "FAIL", titles: out,
+      detail: `ink appears where no title is expected: ${dirtiest.extra} of the band at ${dirtiest.at}s ("${dirtiest.text}") — the film does not match the expected layer` };
+  return { result: "PASS", titles: out,
+    detail: `${scored.length} scored title moments of ${out.length} across ${new Set(out.map((o) => o.block)).size} block(s) · worst coverage ${worst.coverage} ("${worst.text}" @ ${worst.at}s) · most stray ink ${dirtiest.extra}${emptyNote}` };
+}
