@@ -5,7 +5,7 @@
  "repo": {
   "remote": "git@github.com:youcannotstopme93-art/explainer-video.git",
   "branch": "basira-system",
-  "last_pushed_commit": "cd3a18aa53941a3d82a0a29aba23b3106a3357b8"
+  "last_pushed_commit": "e8d7d4f85ca3edd46fb0d596f78001443a4a05c0"
  },
  "decisions": [
   {
@@ -13,18 +13,18 @@
    "decision": "A title block is: gold rule on top, white line above, gold word below. The owner approved the shape from the six b01 frames below, and their measured values are the reference: rule 2 px thick at y 812-813, rule width 262-288 px, white ink 71-95 px tall, gold ink 24-34 px tall, white-to-gold gap 28-36 px, block bottom fixed at y 975.",
    "source": "owner via main, 2026-12-29 07:05 (frame approval) + the six frames listed in reference_frames",
    "date": "2026-12-29",
-   "governs": "engine/block.html",
-   "sha256": "0256328f1164ecd045ddd38c966f2727a9158ea790b03e40b36d5e49565656f1",
+   "governs": "engine/block.html (the live file)",
+   "sha256": "3af187d10c64c72ccfb11267faf5a3f5969e1b0959e935af0d0ef5ffb459e1e4",
    "state": "approved",
-   "note": "engine/block.html.9d0b783d.approved is recorded as approved but draws gold above white; it is marked mis-recorded and is never used as a reference. It stays on disk."
+   "note": "engine/block.html.9d0b783d.approved is recorded as approved but draws gold above white; it is marked mis-recorded, kept on disk, never used as a reference. engine/block.html.0256328f.prev is the previous live file, kept for the record."
   },
   {
    "id": "D02_SFX_LEVELS",
    "decision": "Five sound levels, taken by kind and never typed by hand: impact -10, opening_hit -14, riser -18, whoosh -22, ui -24 dB. No cue above -10 dB. The sixth level, ambience -26 dB, is excluded and must not come back.",
    "source": "owner via main, 2026-12-29 07:00",
    "date": "2026-12-29",
-   "governs": "bin/mix.mjs (LEVELS)",
-   "sha256": "9c84df9a1eea44e231a30ab1bf55998c3e9e880011149f7047d48a259a9028b1",
+   "governs": "bin/mix.mjs (levels read from config/constitution.json at run time)",
+   "sha256": "dbb385fe54c5fd118c898e5a5ec28caf56e1736acf87ab6db89da3747cf1271b",
    "state": "approved"
   },
   {
@@ -61,7 +61,8 @@
    "date": "2026-12-26",
    "governs": "the narration",
    "sha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
-   "state": "approved"
+   "state": "approved",
+   "note": "D04 and D06 carry the same hash on purpose: one recording is both the narration and the music bed. D04 says the music-minus-narrator rule cannot be measured on it; D06 says the voice is locked to it."
   },
   {
    "id": "D07_MASTER_LOCKED",
@@ -105,7 +106,16 @@
    "source": "owner via main, 2026-12-29",
    "date": "2026-12-29",
    "governs": "the git remote",
-   "sha256": "cd3a18aa53941a3d82a0a29aba23b3106a3357b8",
+   "sha256": "e8d7d4f85ca3edd46fb0d596f78001443a4a05c0",
+   "state": "approved"
+  },
+  {
+   "id": "D12_SFX_CUESHEET_APPROVED",
+   "decision": "The approved cue sheet is docs/SFX_CUES_APPROVED.json. The gate compares the episode sheet to it byte for byte; a different sheet is a FAIL.",
+   "source": "owner via main, 2026-12-29 08:18",
+   "date": "2026-12-29",
+   "governs": "docs/SFX_CUES_APPROVED.json and every episode sfx-cues.json",
+   "sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
    "state": "approved"
   }
  ],
@@ -141,14 +151,5 @@
    "bytes": 1068638
   }
  ],
- "superseded": [
-  {
-   "file": "sfx-cues.superseded.json",
-   "sha256": "c5126cb92eff0b3660b778c67673c1279c5f1d7cc760af703815e3ed4ec0b59d",
-   "replaced_by": "sfx-cues.json",
-   "replaced_by_sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
-   "why": "levels were typed by hand (28 of 29 off the approved five) and 10 cues sat up to 10.4 s from their word",
-   "state": "superseded"
-  }
- ]
+ "superseded": []
 }
