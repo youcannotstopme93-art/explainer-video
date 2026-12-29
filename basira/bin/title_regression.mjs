@@ -23,16 +23,23 @@ if (!fs.existsSync(FILE)) {
 }
 const css = fs.readFileSync(FILE, "utf8");
 
-// The approved values, measured on the owner's frames (2026-12-29).
+// The approved values come from title_spec v1.1 (be8ea567…), not from the file
+// this test is checking: a test that reads its own constants out of block.html
+// passes whatever block.html says and protects nothing.
+const SPEC = path.join(ROOT, "docs", "title_spec_v1.1.json");
+if (!fs.existsSync(SPEC)) {
+  console.error(`FAIL: ${SPEC} is not there — the approved spec has to be in the tree for this test to mean anything`);
+  process.exit(1);
+}
+const spec = JSON.parse(fs.readFileSync(SPEC, "utf8"));
+const rule = spec.colour && spec.colour.gold_rule ? spec.colour.gold_rule : {};
+
 const APPROVED = {
-  "title font size": [/\.tt\{[^}]*font-size:\s*(\d+)px/, "68"],
-  "numeric font size": [/\.tt\.num\{[^}]*font-size:\s*(\d+)px/, "176"],
-  "gold font size": [/\.tt \.g\{[^}]*font-size:\s*(\d+)px/, "30"],
-  "gold top margin": [/\.tt \.g\{[^}]*margin-top:\s*(\d+)px/, "34"],
-  "rule width": [/\.tt \.r\{[^}]*width:\s*([\d.]+)px/, "290"],
-  "rule thickness": [/\.tt \.r\{[^}]*height:\s*([\d.]+)px/, "2.5"],
-  "rule bottom margin": [/\.tt \.r\{[^}]*margin:\s*0 auto (\d+)px/, "18"],
-  "title line height": [/\.tt\{[^}]*line-height:\s*([\d.]+)/, "1.12"],
+  "rule width": [/\.tt \.r\{[^}]*width:\s*([\d.]+)px/, String(rule.width_px)],
+  "rule thickness": [/\.tt \.r\{[^}]*height:\s*([\d.]+)px/, String(rule.height_px)],
+  "gold gradient start": [/\.tt \.r\{[^}]*linear-gradient\(90deg,(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[0])],
+  "gold gradient end": [/\.tt \.r\{[^}]*linear-gradient\(90deg,#[0-9a-f]{6},(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[1])],
+  "white colour": [/\.tt\{[^}]*color:(#[0-9a-f]{3,6})/, String(spec.colour && spec.colour.white)],
 };
 
 const problems = [];

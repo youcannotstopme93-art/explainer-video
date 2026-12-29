@@ -152,5 +152,15 @@
    "bytes": 1068638
   }
  ],
- "superseded": []
+ "superseded": [
+  {
+   "file": "sfx-cues.superseded.json",
+   "sha256": "c5126cb92eff0b3660b778c67673c1279c5f1d7cc760af703815e3ed4ec0b59d",
+   "location": "not in the repository — it lives with the project at ROANOKE_PROJECT/sfx-cues.superseded.json",
+   "replaced_by": "sfx-cues.json",
+   "replaced_by_sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
+   "why": "levels were typed by hand (28 of 29 off the approved five) and 10 cues sat up to 10.4 s from their word",
+   "state": "superseded"
+  }
+ ]
 }
