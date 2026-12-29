@@ -57,23 +57,32 @@ const dur = Number(probe.format && probe.format.duration);
 const hasAudio = (probe.streams || []).some((q) => q.codec_type === "audio");
 for (const t of at) if (t + sec > dur + 0.05) fail(`an appearance at ${t}s runs past the film's ${dur.toFixed(2)}s`);
 
-// one overlay per appearance, each shifted so the clip's frame 0 lands on t
+// One input per appearance, each offset at the demuxer (-itsoffset), because a
+// filter-level setpts delay leaves the secondary stream unconsumed and the
+// overlay then paints nothing — three runs produced byte-identical films that
+// way. The offset is the input's own, so the clip's frame 0 lands on t.
+const inputs = [];
 const chains = [];
 let cur = "0:v";
 at.forEach((t, i) => {
-  const lab = `b${i}`, nxt = `v${i}`;
-  chains.push(`[1:v]setpts=PTS-STARTPTS+${t}/TB[${lab}]`);
-  chains.push(`[${cur}][${lab}]overlay=x=${x}:y=${y}:eof_action=pass:enable='between(t,${t},${(t + sec).toFixed(3)})'[${nxt}]`);
+  const nxt = `v${i}`;
+  inputs.push("-itsoffset", String(t), "-framerate", String(fps), "-start_number", String(startNumber),
+    "-i", path.join(keyDir, "f_%04d.png"));
+  // the keyed frames are FULL-FRAME: the button already sits at bbox.x,bbox.y
+  // inside them, so the overlay goes at 0,0. Offsetting it by the bbox puts the
+  // button off the picture entirely, which is what produced byte-identical
+  // films three times: nothing was ever painted.
+  chains.push(`[${cur}][${i + 1}:v]overlay=x=0:y=0:eof_action=pass:enable='between(t,${t},${(t + sec).toFixed(3)})'[${nxt}]`);
   cur = nxt;
 });
 const filter = chains.join(";");
 const finalLabel = cur;   // the last overlay's output is what gets mapped
 
 console.log(`[overlay] film ${film} (${dur.toFixed(3)}s)`);
-console.log(`[overlay] appearances ${at.join(", ")}s · clip ${sec}s at ${fps} fps · bbox ${w}x${h} at ${x},${y}`);
+console.log(`[overlay] appearances ${at.join(", ")}s · clip ${sec}s at ${fps} fps · full-frame layer, button ${w}x${h} at ${x},${y} inside it`);
 console.log(`[overlay] output ${out}`);
 
-const p = spawn("ffmpeg", ["-v", "error", "-y", "-i", film, "-framerate", String(fps), "-start_number", String(startNumber), "-i", path.join(keyDir, "f_%04d.png"),
+const p = spawn("ffmpeg", ["-v", "error", "-y", "-i", film, ...inputs,
   "-filter_complex", filter, "-map", `[${finalLabel}]`, ...(hasAudio ? ["-map", "0:a"] : []),
   "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
   ...(hasAudio ? ["-c:a", "copy"] : []), "-movflags", "+faststart", out], { stdio: ["ignore", "inherit", "inherit"] });
