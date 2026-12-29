@@ -1540,10 +1540,15 @@ const CHECKS = {
     });
     let keyedRaw;
     try {
+      // rgba, not rgb24: the alpha is the button's own mask, and it is what the
+      // comparison needs. With rgb24 the transparent area becomes black, the
+      // background of the scene dominates the correlation, and a button that is
+      // really there scores low — that is the 7-of-88 reading this replaces.
       keyedRaw = await readRaw(["-v", "error", "-framerate", String(key.fps), "-i", path.join(keyedDir, "f_%04d.png"),
-        "-vf", `crop=${w}:${h}:${x}:${y}`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]);
+        "-vf", `crop=${w}:${h}:${x}:${y}`, "-f", "rawvideo", "-pix_fmt", "rgba", "-"]);
     } catch (e) { return { result: "UNVERIFIED", detail: `the keyed frames could not be read: ${e.message}` }; }
-    const kn = Math.floor(keyedRaw.length / kf);
+    const kf4 = w * h * 4;
+    const kn = Math.floor(keyedRaw.length / kf4);
     if (!kn) return { result: "UNVERIFIED", detail: "the keyed frames are empty" };
     const appearances = [];
     for (const t of times) {
@@ -1565,15 +1570,23 @@ const CHECKS = {
           // normalised cross-correlation on luminance, not a pixel difference:
           // the film is encoded, the plate's grade may sit under the button, and
           // a brightness shift must not read as a missing button
-          const a0 = i * kf, b0 = ki * kf;
-          let sa = 0, sb = 0;
-          for (let k = 0; k < kf; k += 3) sa += 0.299 * filmRaw[a0 + k] + 0.587 * filmRaw[a0 + k + 1] + 0.114 * filmRaw[a0 + k + 2];
-          for (let k = 0; k < kf; k += 3) sb += 0.299 * keyedRaw[b0 + k] + 0.587 * keyedRaw[b0 + k + 1] + 0.114 * keyedRaw[b0 + k + 2];
-          const np = w * h, ma = sa / np, mb = sb / np;
+          // compare the button's own pixels only: the mask comes from the keyed
+          // frame's alpha, so the scene behind the button cannot vote
+          const a0 = i * kf, b0 = ki * kf4;
+          let sa = 0, sb = 0, np = 0;
+          for (let k = 0; k < w * h; k++) {
+            if (keyedRaw[b0 + k * 4 + 3] < 200) continue;
+            sa += 0.299 * filmRaw[a0 + k * 3] + 0.587 * filmRaw[a0 + k * 3 + 1] + 0.114 * filmRaw[a0 + k * 3 + 2];
+            sb += 0.299 * keyedRaw[b0 + k * 4] + 0.587 * keyedRaw[b0 + k * 4 + 1] + 0.114 * keyedRaw[b0 + k * 4 + 2];
+            np++;
+          }
+          if (np < 500) continue;
+          const ma = sa / np, mb = sb / np;
           let num = 0, da = 0, db = 0;
-          for (let k = 0; k < kf; k += 3) {
-            const la = 0.299 * filmRaw[a0 + k] + 0.587 * filmRaw[a0 + k + 1] + 0.114 * filmRaw[a0 + k + 2] - ma;
-            const lb = 0.299 * keyedRaw[b0 + k] + 0.587 * keyedRaw[b0 + k + 1] + 0.114 * keyedRaw[b0 + k + 2] - mb;
+          for (let k = 0; k < w * h; k++) {
+            if (keyedRaw[b0 + k * 4 + 3] < 200) continue;
+            const la = 0.299 * filmRaw[a0 + k * 3] + 0.587 * filmRaw[a0 + k * 3 + 1] + 0.114 * filmRaw[a0 + k * 3 + 2] - ma;
+            const lb = 0.299 * keyedRaw[b0 + k * 4] + 0.587 * keyedRaw[b0 + k * 4 + 1] + 0.114 * keyedRaw[b0 + k * 4 + 2] - mb;
             num += la * lb; da += la * la; db += lb * lb;
           }
           const score = da > 0 && db > 0 ? num / Math.sqrt(da * db) : 0;

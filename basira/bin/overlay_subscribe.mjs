@@ -61,18 +61,28 @@ for (const t of at) if (t + sec > dur + 0.05) fail(`an appearance at ${t}s runs 
 // filter-level setpts delay leaves the secondary stream unconsumed and the
 // overlay then paints nothing — three runs produced byte-identical films that
 // way. The offset is the input's own, so the clip's frame 0 lands on t.
+// The keyed frames go in as ONE video with real timestamps, not as a PNG
+// sequence: an image2 sequence fed to overlay froze after about eight frames —
+// the button sat still for the rest of the window — and the gate measured
+// exactly that (7 of 88 frames matching). A qtrle clip carries the alpha and its
+// own frame timing, so the overlay plays the whole clip.
+const clip = path.join(keyDir, "keyed.mov");
+if (!fs.existsSync(clip)) {
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-framerate", String(fps), "-start_number", String(startNumber),
+    "-i", path.join(keyDir, "f_%04d.png"), "-c:v", "qtrle", "-pix_fmt", "argb", clip], { encoding: "utf8" });
+  if (r.status !== 0) fail(`the keyed clip could not be written: ${String(r.stderr).slice(-200)}`);
+}
 const inputs = [];
 const chains = [];
 let cur = "0:v";
 at.forEach((t, i) => {
   const nxt = `v${i}`;
-  inputs.push("-itsoffset", String(t), "-framerate", String(fps), "-start_number", String(startNumber),
-    "-i", path.join(keyDir, "f_%04d.png"));
+  inputs.push("-itsoffset", String(t), "-i", clip);
   // the keyed frames are FULL-FRAME: the button already sits at bbox.x,bbox.y
   // inside them, so the overlay goes at 0,0. Offsetting it by the bbox puts the
   // button off the picture entirely, which is what produced byte-identical
   // films three times: nothing was ever painted.
-  chains.push(`[${cur}][${i + 1}:v]overlay=x=0:y=0:eof_action=pass:enable='between(t,${t},${(t + sec).toFixed(3)})'[${nxt}]`);
+  chains.push(`[${cur}][${i + 1}:v]overlay=x=0:y=0:eof_action=pass:repeatlast=0:enable='between(t,${t},${(t + sec).toFixed(3)})'[${nxt}]`);
   cur = nxt;
 });
 const filter = chains.join(";");
