@@ -1,6 +1,6 @@
 {
  "file": "DECISIONS_LOCKED.json",
- "generated_at": "2026-12-29T05:06:17.600158Z",
+ "generated_at": "2026-12-29T09:37:00Z",
  "rule": "this file is the record of what is approved. A decision here is not re-argued; a new decision needs a newer entry with its own source.",
  "repo": {
   "remote": "git@github.com:youcannotstopme93-art/explainer-video.git",
@@ -16,7 +16,12 @@
    "governs": "engine/block.html (the live file)",
    "sha256": "3af187d10c64c72ccfb11267faf5a3f5969e1b0959e935af0d0ef5ffb459e1e4",
    "state": "approved",
-   "note": "engine/block.html.9d0b783d.approved is recorded as approved but draws gold above white; it is marked mis-recorded, kept on disk, never used as a reference. engine/block.html.0256328f.prev is the previous live file, kept for the record."
+   "note": "engine/block.html.9d0b783d.approved is recorded as approved but draws gold above white; it is marked mis-recorded, kept on disk, never used as a reference. engine/block.html.0256328f.prev is the previous live file, kept for the record.",
+   "scope": [
+    "roanoke_episode"
+   ],
+   "approved_at": "2026-12-29",
+   "scope_note": "approved from the six b01 Roanoke frames; another episode's title block needs its own frame approval"
   },
   {
    "id": "D02_SFX_LEVELS",
@@ -25,7 +30,11 @@
    "date": "2026-12-29",
    "governs": "bin/mix.mjs (levels read from config/constitution.json at run time)",
    "sha256": "dbb385fe54c5fd118c898e5a5ec28caf56e1736acf87ab6db89da3747cf1271b",
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29"
   },
   {
    "id": "D03_LOUDNESS",
@@ -34,7 +43,11 @@
    "date": "2026-12-26",
    "governs": "config/constitution.json",
    "sha256": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-26"
   },
   {
    "id": "D04_MUSIC_MINUS_19DB_NOT_APPLICABLE",
@@ -43,7 +56,12 @@
    "date": "2026-12-29",
    "governs": "the delivery report for roanoke_episode",
    "sha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
-   "state": "not_applicable"
+   "state": "not_applicable",
+   "scope": [
+    "roanoke_episode"
+   ],
+   "approved_at": "2026-12-29",
+   "scope_note": "owner: NOT_APPLICABLE for this episode only — never migrates to an episode that has a separate music stem"
   },
   {
    "id": "D05_SFX_LIBRARY",
@@ -52,7 +70,11 @@
    "date": "2026-12-26",
    "governs": "assets/sfx/",
    "sha256": "60ae52b4788f47bed3a8678451ea82f98eb9682f56c38e4052150ca6d32da7a1",
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-26"
   },
   {
    "id": "D06_VOICE",
@@ -62,7 +84,12 @@
    "governs": "the narration",
    "sha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
    "state": "approved",
-   "note": "D04 and D06 carry the same hash on purpose: one recording is both the narration and the music bed. D04 says the music-minus-narrator rule cannot be measured on it; D06 says the voice is locked to it."
+   "note": "D04 and D06 carry the same hash on purpose: one recording is both the narration and the music bed. D04 says the music-minus-narrator rule cannot be measured on it; D06 says the voice is locked to it.",
+   "scope": [
+    "roanoke_episode"
+   ],
+   "approved_at": "2026-12-26",
+   "scope_note": "the owner's decision names this episode's narration"
   },
   {
    "id": "D07_MASTER_LOCKED",
@@ -71,7 +98,11 @@
    "date": "2026-12-26",
    "governs": "out/episode.mp4, episode.json",
    "sha256": "3b9789afa75ddda4c8364c97c9704523c7c6090a29cb693bdeeecdf9e6624cdb",
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-26"
   },
   {
    "id": "D08_GATE_NEVER_WEAKENED",
@@ -80,7 +111,11 @@
    "date": "2026-12-26",
    "governs": "bin/constitution_v2.mjs, config/constitution.json",
    "sha256": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-26"
   },
   {
    "id": "D09_IDENTITY_IS_THE_HASH",
@@ -89,7 +124,11 @@
    "date": "2026-12-29",
    "governs": "every file in the project",
    "sha256": null,
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29"
   },
   {
    "id": "D10_PER_LINE_SPLIT",
@@ -98,7 +137,12 @@
    "date": "2026-12-29",
    "governs": "engine/block.html.perline_758a6a53.pending",
    "sha256": "758a6a530d664312e71684ea63b5208b5c04d1c73eedc53933710f4ccc73b8a2",
-   "state": "rejected"
+   "state": "rejected",
+   "scope": [
+    "roanoke_episode"
+   ],
+   "approved_at": "2026-12-29",
+   "scope_note": "rejected for this episode; the candidate file is pending and is never rendered"
   },
   {
    "id": "D11_DELIVERY_ROUTE",
@@ -107,7 +151,11 @@
    "date": "2026-12-29",
    "governs": "the git remote",
    "sha256": "e8d7d4f85ca3edd46fb0d596f78001443a4a05c0",
-   "state": "approved"
+   "state": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29"
   },
   {
    "id": "D12_SFX_CUESHEET_APPROVED",
@@ -117,7 +165,23 @@
    "governs": "docs/SFX_CUES_APPROVED.json and every episode sfx-cues.json",
    "sha256": "26d737aee46f7dc90fac857bdd9e94328b7db0110f5e560ce28ae89384ff629c",
    "state": "approved",
-   "superseded_sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf"
+   "superseded_sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29"
+  },
+  {
+   "id": "D13_SPEC_SCOPE_GUARD",
+   "decision": "Every spec and every decision in the tree carries scope, approved_at and source. The gate runs rule SPEC_SCOPE: it fails the build when an entry's scope does not cover the episode being built (naming the file and the entry), and it fails when an old episode's spec text appears inside the current episode's own text. A spec without a scope is not a pass.",
+   "source": "owner via main (telegram 2026-12-29 09:32:13 EET), after a spoken like-and-subscribe line from an older episode's script was treated as a condition for Roanoke's subscribe button",
+   "date": "2026-12-29",
+   "approved_at": "2026-12-29T09:32:13+02:00",
+   "scope": [
+    "*"
+   ],
+   "governs": "config/constitution.json, docs/DECISIONS_LOCKED.json, docs/OLD_EPISODE_SPECS.json, bin/constitution_v2.mjs",
+   "state": "approved"
   }
  ],
  "reference_frames": [

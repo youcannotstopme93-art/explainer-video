@@ -1,0 +1,38 @@
+{
+ "file": "OLD_EPISODE_SPECS.json",
+ "note": "Specs that belong to an older episode and must never migrate into the current build. A spec here is not a rule for Roanoke. The gate reads this file: an entry's text appearing inside the current episode's own text is a FAIL, and an entry whose scope does not cover the episode being built is a FAIL.",
+ "specs": [
+  {
+   "id": "OLD01_LIKE_SUBSCRIBE_LINE",
+   "spec": "a spoken call to like and subscribe inside the narration",
+   "scope": [
+    "episode_before_roanoke"
+   ],
+   "scope_note": "the owner identifies this line as belonging to an episode from about 20 days before 2026-12-29; the episode's own id is not recorded anywhere in this tree, so it is named by position and the gap is stated rather than filled",
+   "approved_at": "unknown",
+   "approved_at_note": "the line's approval date is not recorded in this tree; the owner's dating of it is what exists",
+   "source": "owner via main (telegram 2026-12-29 09:32:06 EET): the line belongs to an older episode's script and is not part of Roanoke's",
+   "forbidden_in": [
+    "ثواني كده اعمل لايك وسبسكرايب"
+   ],
+   "must_not": [
+    "be a condition for the subscribe button appearing in any episode",
+    "be spliced into Roanoke's recording or script",
+    "be cited as the source of the 05:00 / 10:00 button times"
+   ]
+  },
+  {
+   "id": "OLD02_BUTTON_TIMES_ARE_NOT_FROM_THE_OLD_SCRIPT",
+   "spec": "the 05:00 and 10:00 subscribe-button times are the owner's own constitution rule (SUBSCRIBE_BUTTON), not a line of any episode's script",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29T09:34:39+02:00",
+   "source": "owner via main (telegram 2026-12-29 09:34:39 EET)",
+   "forbidden_in": [],
+   "must_not": [
+    "be treated as an old-episode spec"
+   ]
+  }
+ ]
+}

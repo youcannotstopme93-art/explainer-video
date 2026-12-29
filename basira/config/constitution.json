@@ -1,6 +1,6 @@
 {
  "constitution": "دستور إنتاج بصيرة",
- "version": "2.8",
+ "version": "2.9",
  "source_file": "BASIRA_CONSTITUTION_v3-3eed0072.txt",
  "source_sha256": "9a619218b9a8deeb3712f132a3a94c5bb85c996fbcf036374aeb7e786db6892b",
  "note": "هذا الملف هو المصدر الحاكم لقائمة فحوص البوابة. البوابة تبني فحوصها من هنا ولا تعرف أي قاعدة مكتوبة في الكود. | غياب الميتاداتا من ملف مش دليل على إن مفيش رخصة: الحالة الصحيحة للمجهول هي EXEMPT_OWNER_APPROVED أو UNVERIFIED، مش FAIL ولا اتهام. الاستثناء EXEMPT_OWNER_APPROVED محدود بحلقة رونوك والمواد القديمة ومينفعش يتورّث لحلقة تانية. — v2.8: SFX_BALANCE (measured cue levels, ducking in speech, clipping, audio report)",
@@ -31,7 +31,13 @@
    "check": "check_assets_sha",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "VOICE_SOURCE_UNTOUCHED",
@@ -42,7 +48,13 @@
    "check": "check_source_audio_sha",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NARRATOR_IN_MIX",
@@ -57,7 +69,13 @@
    "check": "check_narrator_in_mix",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة: تحقق من وجود الراوي بمطابقة الإشارة"
+   "origin_reason": "تعليم صاحب القناة: تحقق من وجود الراوي بمطابقة الإشارة",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MUSIC_SOURCE_UNTOUCHED",
@@ -68,7 +86,13 @@
    "check": "check_source_music_sha",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "LOGO_130",
@@ -79,7 +103,13 @@
    "check": "check_logo_asset",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "LOGO_IN_FILM",
@@ -93,7 +123,13 @@
    "check": "check_logo_in_film",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة: اللوجو يتفحص في الفريمات مش بصمة الـPNG"
+   "origin_reason": "تعليم صاحب القناة: اللوجو يتفحص في الفريمات مش بصمة الـPNG",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "LICENSE_EVERY_ASSET",
@@ -104,7 +140,13 @@
    "check": "check_licenses",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_SUCCESS_WITHOUT_PROOF",
@@ -115,7 +157,13 @@
    "check": "check_gate_rerun",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "YOUTUBE_READONLY",
@@ -126,7 +174,13 @@
    "check": "check_youtube_scope",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_MISSING_BEFORE_SOURCE",
@@ -137,7 +191,13 @@
    "check": "check_missing_claims",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "DELIVERY_1080P",
@@ -151,7 +211,13 @@
    "check": "check_resolution",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_BLACK_FRAMES",
@@ -165,7 +231,13 @@
    "check": "check_no_black_frames",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة: فحص الفريمات السودا يتحول لقاعدة"
+   "origin_reason": "تعليم صاحب القناة: فحص الفريمات السودا يتحول لقاعدة",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "FILM_LENGTH_MATCHES_AUDIO",
@@ -176,7 +248,13 @@
    "check": "check_film_length",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة: طول الفيلم وعدد الفريمات يطابق الريكورد"
+   "origin_reason": "تعليم صاحب القناة: طول الفيلم وعدد الفريمات يطابق الريكورد",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MASTER_LUFS",
@@ -187,7 +265,13 @@
    "check": "check_lufs",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TRUE_PEAK",
@@ -198,7 +282,13 @@
    "check": "check_true_peak",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TITLE_SYNC",
@@ -209,7 +299,13 @@
    "check": "check_title_sync",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TITLE_IN_BLOCK",
@@ -220,7 +316,13 @@
    "check": "check_title_in_block",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TITLE_IN_FILM",
@@ -237,7 +339,13 @@
    "check": "check_title_in_film",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة: العناوين تتقاس من بكسلات الفيلم بمقارنة الطبقة المتوقعة"
+   "origin_reason": "تعليم صاحب القناة: العناوين تتقاس من بكسلات الفيلم بمقارنة الطبقة المتوقعة",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "DIGITS_LATIN",
@@ -248,7 +356,13 @@
    "check": "check_digits",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "ARABIC_RTL",
@@ -259,7 +373,13 @@
    "check": "check_rtl",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "ARABIC_SHAPING",
@@ -270,7 +390,13 @@
    "check": "check_arabic_shaping",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "ENDCARDS",
@@ -281,7 +407,13 @@
    "check": "check_endcards",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "SUBSCRIBE_BUTTON",
@@ -292,7 +424,25 @@
    "check": "check_subscribe",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29T09:34:39+02:00",
+   "source": "owner via main (telegram 2026-12-29 09:34:39 EET) clarifying the constitution text; original rule from the owner's governing file",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented",
+   "clarification": {
+    "at": [
+     300
+    ],
+    "second_at": 600,
+    "second_required_when_duration_at_least": 600,
+    "short_episode": "a film shorter than 600s needs the 05:00 appearance only; the absence of a 600s appearance is not FAIL, not a block, and not a build refusal",
+    "never": "two appearances are never forced on every episode",
+    "approved_at": "2026-12-29T09:34:39+02:00",
+    "source": "owner via main (telegram) — «10 دقايق أو أكثر» includes exactly 600s, and a film under 10 minutes needs one appearance at 05:00",
+    "enforced_by": "bin/subscribe_rule.mjs, read by bin/constitution.mjs and bin/constitution_v2.mjs"
+   }
   },
   {
    "id": "BLOCK_BOUNDARIES",
@@ -303,7 +453,13 @@
    "check": "check_block_bounds",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "VIDEO_SHARE_60_40",
@@ -314,7 +470,13 @@
    "check": "check_video_share",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MOTION_PER_MINUTE",
@@ -325,7 +487,13 @@
    "check": "check_motion_per_minute",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MUSIC_MINUS_19DB",
@@ -336,7 +504,13 @@
    "check": "check_music_under_narrator",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TITLE_SIZE_NUMERIC",
@@ -350,7 +524,13 @@
    "check": "check_title_sizes",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TITLE_SIZE_TEXT",
@@ -364,7 +544,13 @@
    "check": "check_title_sizes",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TITLE_SIZE_GOLD",
@@ -378,7 +564,13 @@
    "check": "check_title_sizes",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_TEXT_BOX",
@@ -389,7 +581,13 @@
    "check": "check_no_text_box",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "VIDEO_MIN_1080P",
@@ -403,7 +601,13 @@
    "check": "check_source_resolution",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "ARCHIVE_FRAME",
@@ -414,7 +618,13 @@
    "check": "check_archive_frame",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "SHOT_LIST_APPROVED",
@@ -426,7 +636,12 @@
    "check": "check_shot_list",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": "قاعدة من ملف صاحب القناة: شيت مشاهد معتمد قبل الرندر"
+   "origin_reason": "قاعدة من ملف صاحب القناة: شيت مشاهد معتمد قبل الرندر",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_GENERATED_AS_DOCUMENT",
@@ -438,7 +653,12 @@
    "check": "check_generated_not_document",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": "قاعدة من ملف صاحب القناة: ممنوع تقديم مولّد كأنه وثيقة حقيقية"
+   "origin_reason": "قاعدة من ملف صاحب القناة: ممنوع تقديم مولّد كأنه وثيقة حقيقية",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_WEAK_VIDEO_FOR_RATIO",
@@ -450,7 +670,12 @@
    "check": "check_no_weak_video_for_ratio",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": "قاعدة من ملف صاحب القناة: ممنوع فيديو ضعيف عشان نسبة ٦٠/٤٠"
+   "origin_reason": "قاعدة من ملف صاحب القناة: ممنوع فيديو ضعيف عشان نسبة ٦٠/٤٠",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TEMPLATE_NOT_REPEATED",
@@ -464,7 +689,12 @@
    "check": "check_template_repetition",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": "قاعدة من ملف صاحب القناة: الموشن يخدم الحكاية بدون قالب مكرر"
+   "origin_reason": "قاعدة من ملف صاحب القناة: الموشن يخدم الحكاية بدون قالب مكرر",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "GATE_TESTED_ON_GOOD_AND_BAD",
@@ -475,7 +705,13 @@
    "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
    "text": "اختبار البوابة على ملف سليم وملف معطوب: لازم سجل اختبار فيه حالات فاشلة وحالات سليمة، وكلها متصرفة زي المتوقع",
    "threshold": null,
-   "check": "check_gate_selftest"
+   "check": "check_gate_selftest",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "BLOCK_TIMING_LOG",
@@ -486,7 +722,13 @@
    "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
    "text": "سجل توقيت لكل بلوك: كل بلوك لازم يكون معاه طوله المرندر وعدد الـchunks، وانحرافه عن المعلن أقل من ٠.٥ ثانية",
    "threshold": null,
-   "check": "check_block_timing_log"
+   "check": "check_block_timing_log",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "RUN_FILES_SEPARATE",
@@ -497,7 +739,13 @@
    "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
    "text": "ملفات التشغيل منفصلة عن الأصول المرجعية: ممنوع أي لوج أو تقرير أو مخرج جوه مجلد الأصول المرجعية",
    "threshold": null,
-   "check": "check_run_files_separate"
+   "check": "check_run_files_separate",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MAP_SELF_DRAWING",
@@ -508,7 +756,13 @@
    "origin_reason": "قاعدة من ملف صاحب القناة كانت ناقصة من الدستور",
    "text": "الخريطة بترسم نفسها وتشرح المسار: مسار متحرك + تسميات + تحكم في الكاميرا (zoom/pan)",
    "threshold": null,
-   "check": "check_map_self_drawing"
+   "check": "check_map_self_drawing",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "GRADE_IDENTITY",
@@ -519,7 +773,13 @@
    "origin_reason": "قاعدة من ملف صاحب القناة: هوية اللون والـgrade",
    "text": "هوية اللون: الحلقة تسمّي الـgrade اللي اتبنت بيه، والاسم يكون مسجل في config/grades.json، والرندر يطبّق ثوابته فعلاً",
    "threshold": null,
-   "check": "check_grade_identity"
+   "check": "check_grade_identity",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "VISIBLE_GLYPH_HEIGHT",
@@ -533,7 +793,13 @@
     "min_px": 70,
     "max_px": 96
    },
-   "check": "check_visible_glyph_height"
+   "check": "check_visible_glyph_height",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "NO_MODERN_ELEMENTS",
@@ -544,7 +810,13 @@
    "check": "check_no_modern_elements",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "TEMPLATE_AS_LAYER",
@@ -555,7 +827,13 @@
    "check": "check_template_as_layer",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MAP_NO_MODERN_BORDERS",
@@ -566,7 +844,13 @@
    "check": "check_map_no_modern_borders",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MAP_GOLD_OVERLAY",
@@ -577,7 +861,13 @@
    "check": "check_map_gold_overlay",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MOTION_VARIETY",
@@ -588,7 +878,13 @@
    "check": "check_motion_variety",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "SFX_SEPARATE_TRACKS",
@@ -599,7 +895,13 @@
    "check": "check_sfx_tracks",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MIX_IS_NEW_FILE",
@@ -610,7 +912,13 @@
    "check": "check_mix_is_new_file_audio",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "QUALITY_TITLE_SCALE_BY_DENSITY",
@@ -645,7 +953,13 @@
    "check": "check_title_scale_density",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "MATERIAL_SOURCE_BEFORE_BUILD",
@@ -656,7 +970,13 @@
    "check": "check_materials_before_build",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "SFX_SOURCED",
@@ -678,7 +998,13 @@
    "check": "check_sfx_sourced",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "SFX_BALANCE",
@@ -705,7 +1031,13 @@
    "check": "check_sfx_balance",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة على الميكس: مستوى كل مؤثر من قياس، ممنوع يعدّي الراوي، ducking مقاس، تقرير صوت"
+   "origin_reason": "تعليم صاحب القناة على الميكس: مستوى كل مؤثر من قياس، ممنوع يعدّي الراوي، ducking مقاس، تقرير صوت",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "RENDER_COMPLETE",
@@ -716,7 +1048,13 @@
    "check": "check_render_complete",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "BUILD_GATE_SETTINGS_MATCH",
@@ -727,7 +1065,13 @@
    "check": "check_build_settings_match",
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "FILM_MATCHES_BUILD",
@@ -738,7 +1082,13 @@
    "check": "check_film_matches_build",
    "origin": "owner_instruction",
    "origin_date": "2026-12-28",
-   "origin_reason": "تعليم صاحب القناة: ربط الفيلم بالبناء ومنع فحص ملف قديم أو مستبدل"
+   "origin_reason": "تعليم صاحب القناة: ربط الفيلم بالبناء ومنع فحص ملف قديم أو مستبدل",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_MOTION_BEAUTY",
@@ -749,7 +1099,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_COMPOSITION",
@@ -760,7 +1116,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_MAP_STORY",
@@ -771,7 +1133,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_MATERIAL_FIT",
@@ -782,7 +1150,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_ARABIC",
@@ -793,7 +1167,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_LEVEL_ABOVE_B01",
@@ -804,7 +1184,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "HUMAN_FILM_APPROVAL",
@@ -815,7 +1201,13 @@
    "check": null,
    "origin": "owner_file",
    "origin_date": "",
-   "origin_reason": ""
+   "origin_reason": "",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
   },
   {
    "id": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
@@ -829,7 +1221,29 @@
    "check": "check_film_matches_master_and_endcard_audio",
    "origin": "system_addition",
    "origin_date": "2026-12-28",
-   "origin_reason": "الفيلم اتقصّ عند طول الصوت بسبب -shortest، فالقفلة ضاعت. القاعدة تقيس الطول مقابل الماستر وتتأكد إن صوت القفلة موجود"
+   "origin_reason": "الفيلم اتقصّ عند طول الصوت بسبب -shortest، فالقفلة ضاعت. القاعدة تقيس الطول مقابل الماستر وتتأكد إن صوت القفلة موجود",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "unknown",
+   "source": "config/constitution.json ← BASIRA_CONSTITUTION_v3-3eed0072.txt (9a619218b9a8deeb…)",
+   "approved_at_note": "the owner's governing file carries no date for this rule; approved_at unknown is recorded rather than invented"
+  },
+  {
+   "id": "SPEC_SCOPE",
+   "type": "mandatory",
+   "section": "نطاق المواصفات والقرارات",
+   "text": "كل مواصفة وكل قرار بيحمل scope وapproved_at وsource، والبوابة تفشل أي مواصفة أو قرار نطاقه مش بيغطي الحلقة اللي بتتبني، وتسمّي الملف والمواصفة. ونص مواصفة حلقة قديمة ممنوع يظهر في نص الحلقة الحالية.",
+   "threshold": null,
+   "check": "check_spec_scope",
+   "origin": "owner_file",
+   "origin_date": "2026-12-29",
+   "origin_reason": "owner, after a spoken like-and-subscribe line from an older episode's script was treated as a condition for Roanoke's subscribe button",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-29T09:32:13+02:00",
+   "source": "owner via main (telegram 2026-12-29 09:32:13 EET) — the mixing of old-episode specs with the current episode must be prevented by the system, not by a promise"
   }
  ],
  "type_decisions": [
@@ -845,5 +1259,6 @@
    "decision": "keep as quality targets — not mandatory",
    "why": "the owner decided the classification is his choice, not an oversight; recorded so it cannot be mistaken for one"
   }
- ]
+ ],
+ "scope_note": "Every rule and every decision carries scope, approved_at and source. scope is a list of episode ids, or [\"*\"] for a rule that governs every episode. A spec whose scope does not cover the episode being built fails the build (rule SPEC_SCOPE)."
 }

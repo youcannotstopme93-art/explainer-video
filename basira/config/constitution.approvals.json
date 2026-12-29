@@ -5,6 +5,12 @@
    "at": "2026-12-28T09:53:00+02:00",
    "approved_by": "system (engine build) — owner approval pending",
    "reason": "added four rules the owner's file requires and the constitution lacked: SHOT_LIST_APPROVED, NO_GENERATED_AS_DOCUMENT, NO_WEAK_VIDEO_FOR_RATIO, TEMPLATE_NOT_REPEATED. Each is recorded as a system addition, not an owner decision."
+  },
+  {
+   "sha256": "93e945bddbc1e3fbf71843f1cfcad5ea4e1f72d3e79d63393321bc0c020401ff",
+   "at": "2026-12-29T09:37:00+02:00",
+   "approved_by": "owner via main (telegram 2026-12-29 09:32:13 and 09:34:39 EET)",
+   "reason": "v2.9: every rule carries scope/approved_at/source; SUBSCRIBE_BUTTON carries the owner's clarification (10:00 from 600s up, one appearance only below 600s); new mandatory rule SPEC_SCOPE with check_spec_scope."
   }
  ]
 }

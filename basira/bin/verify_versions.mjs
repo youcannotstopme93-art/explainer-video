@@ -44,6 +44,11 @@ const FILES = [
   "bin/title_regression.mjs",
   "bin/sfx_level_tests.mjs",
   "docs/SFX_CUES_APPROVED.json",
+  "bin/subscribe_rule.mjs",
+  "bin/subscribe_rule_tests.mjs",
+  "docs/OLD_EPISODE_SPECS.json",
+  "docs/OLD_EPISODE_SPECS.md",
+  "config/constitution.approvals.json",
 ];
 
 // Kept on disk, not used by the build, recorded so nothing goes unaccounted for.

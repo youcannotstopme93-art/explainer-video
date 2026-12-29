@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
+import { requiredSubscribeTimes, missingSubscribeTimes, shorterThanFirstAppearance } from "./subscribe_rule.mjs";
 
 export const sha256 = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const runOut = (cmd, a) => new Promise((res, rej) => {
@@ -26,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f", rules: 65, mandatory: 40, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "93e945bddbc1e3fbf71843f1cfcad5ea4e1f72d3e79d63393321bc0c020401ff", rules: 66, mandatory: 41, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO": "mandatory",
   "ASSETS_REFERENCE_SHA": "mandatory",
@@ -93,6 +94,7 @@ export const PINNED_TYPES = {
   "HUMAN_ARABIC": "human",
   "HUMAN_LEVEL_ABOVE_B01": "human",
   "HUMAN_FILM_APPROVAL": "human",
+  "SPEC_SCOPE": "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1421,6 +1423,72 @@ const CHECKS = {
   },
 
 
+  // A spec or a decision belongs to the episodes its source covers. Roanoke once
+  // inherited a spoken like-and-subscribe line from an older episode's script
+  // because nothing in the tree said which episode a spec belongs to. This rule
+  // makes the answer machine-readable: it refuses a build when an entry's scope
+  // does not cover the episode being built (naming the file and the entry), and
+  // it refuses the one thing that actually happened — an old episode's wording
+  // turning up inside the current episode's own text.
+  async check_spec_scope(ctx) {
+    const sys = ctx.systemDir || path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+    const epId = ctx.ep && ctx.ep.id ? String(ctx.ep.id) : null;
+    const problems = [];
+    const load = (rel) => {
+      const f = path.join(sys, rel);
+      if (!fs.existsSync(f)) { problems.push(`${rel} is missing — the scope of every spec cannot be read`); return null; }
+      try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { problems.push(`${rel} unreadable: ${e.message}`); return null; }
+    };
+    const entries = [];
+    const cons = load("config/constitution.json");
+    if (cons) for (const r of cons.rules || [])
+      entries.push({ file: "config/constitution.json", id: r.id, scope: r.scope, approved_at: r.approved_at, source: r.source });
+    const dec = load("docs/DECISIONS_LOCKED.json");
+    if (dec) for (const d of dec.decisions || [])
+      entries.push({ file: "docs/DECISIONS_LOCKED.json", id: d.id, scope: d.scope, approved_at: d.approved_at, source: d.source });
+    const oldDoc = load("docs/OLD_EPISODE_SPECS.json");
+    const oldSpecs = (oldDoc && oldDoc.specs) || [];
+    // an old episode's spec is recorded so it is kept OUT of a build, so its
+    // scope never has to cover the episode being built: the coverage check skips
+    // it, and the wording check below is what holds it out
+    for (const o of oldSpecs)
+      entries.push({ file: "docs/OLD_EPISODE_SPECS.json", id: o.id, scope: o.scope, approved_at: o.approved_at, source: o.source, old: true });
+
+    for (const e of entries) {
+      if (!Array.isArray(e.scope) || !e.scope.length) problems.push(`${e.file} · ${e.id}: no scope recorded`);
+      if (!e.approved_at) problems.push(`${e.file} · ${e.id}: no approved_at recorded`);
+      if (!e.source) problems.push(`${e.file} · ${e.id}: no source recorded`);
+    }
+    if (!epId) problems.push("the episode declares no id, so no spec's scope can be matched against it");
+    else for (const e of entries) {
+      if (e.old) continue;
+      if (!Array.isArray(e.scope) || !e.scope.length) continue;
+      if (!e.scope.includes("*") && !e.scope.includes(epId))
+        problems.push(`${e.file} · ${e.id} is scoped to ${e.scope.join(", ")} — it does not cover ${epId}`);
+    }
+
+    // the wording of an old episode's spec must not be inside this episode
+    const files = [];
+    if (ctx.epDir && fs.existsSync(ctx.epDir))
+      for (const f of fs.readdirSync(ctx.epDir))
+        if (/^(episode\.json|words_aligned.*\.json|script.*\.(txt|md|json))$/i.test(f)) files.push(path.join(ctx.epDir, f));
+    if (!files.length) problems.push("no episode text file to scan for an old episode's wording (episode.json / words_aligned*.json / script*)");
+    const norm = (s) => String(s).replace(/[\s\u200e\u200f]+/g, " ").trim();
+    let scanned = 0;
+    for (const f of files) {
+      let text; try { text = norm(fs.readFileSync(f, "utf8")); } catch { continue; }
+      scanned++;
+      for (const o of oldSpecs) for (const ph of o.forbidden_in || []) {
+        if (!ph) continue;
+        if (text.includes(norm(ph)))
+          problems.push(`docs/OLD_EPISODE_SPECS.json · ${o.id}: its wording appears in ${path.basename(f)}, and it belongs to ${(o.scope || []).join(", ")}`);
+      }
+    }
+    if (problems.length)
+      return { result: "FAIL", detail: problems.slice(0, 4).join(" | ") + (problems.length > 4 ? ` (+${problems.length - 4})` : "") };
+    return { result: "PASS", detail: `${entries.length} specs and decisions each carry scope, approved_at and source; all cover ${epId}; ${oldSpecs.length} old-episode spec(s) absent from ${scanned} episode file(s)` };
+  },
+
   // The subscribe button has to be on the film's own pixels for the whole of
   // the approved clip, at every declared time. Declaring it in the data is not
   // evidence: a plate can carry the declaration and no button, which is exactly
@@ -1431,15 +1499,23 @@ const CHECKS = {
     const asset = path.resolve(ctx.epDir, s.file);
     if (!fs.existsSync(asset)) return { result: "FAIL", detail: `subscribe asset missing: ${s.file}` };
     if (s.sha256 && sha256(asset) !== s.sha256) return { result: "FAIL", detail: "subscribe asset sha differs from the approved file" };
-    // the rule itself says minute 5, and minute 10 when the film runs past ten
-    // minutes: one appearance is not the requirement, two are
+    // the schedule is read from bin/subscribe_rule.mjs, never re-derived here:
+    // 05:00 on every film, 10:00 from 600s up ("10 minutes or more" includes
+    // exactly 600s), and a shorter film is never failed for having one only
     const declared = s.at || [];
-    const required = [300].concat(ctx.duration > 600 ? [600] : []).filter((r) => r <= ctx.duration);
-    const missing = required.filter((r) => !declared.some((t) => Math.abs(t - r) <= 1));
+    const required = requiredSubscribeTimes(ctx.duration);
+    const missing = missingSubscribeTimes(ctx.duration, declared);
     if (missing.length)
       return { result: "FAIL", detail: `the button must appear at ${required.map((r) => `${r}s`).join(" and ")} — nothing is declared at ${missing.map((r) => `${r}s`).join(", ")}` };
     const times = declared.filter((t) => t <= ctx.duration);
-    if (!times.length) return { result: "FAIL", detail: "no subscribe time inside the film's duration" };
+    if (!times.length) {
+      // a film too short for the rule's first appearance, with nothing declared
+      // either, is a case the owner's rule does not reach: say so instead of
+      // failing it as a defect and instead of passing it
+      if (!required.length && shorterThanFirstAppearance(ctx.duration))
+        return { result: "UNVERIFIED", detail: `the film is ${Number(ctx.duration).toFixed(1)}s, shorter than 05:00 — the approved rule places no appearance inside it and no owner decision covers a film this short` };
+      return { result: "FAIL", detail: "no subscribe time inside the film's duration" };
+    }
     const keyedDir = path.join(ctx.outDir, "subscribe_button");
     const keyFile = path.join(keyedDir, "key.json");
     if (!fs.existsSync(keyFile)) return { result: "UNVERIFIED", detail: "the keyed subscribe layer was not built — out/subscribe_button/key.json is missing" };
@@ -1612,7 +1688,7 @@ export const EXPECTED_MANDATORY = [
   "CONSTITUTION_INTEGRITY", "TITLE_IN_FILM", "LOGO_IN_FILM", "NARRATOR_IN_MIX",
   "SHOT_LIST_APPROVED", "NO_GENERATED_AS_DOCUMENT", "NO_WEAK_VIDEO_FOR_RATIO", "TEMPLATE_NOT_REPEATED",
   "GATE_TESTED_ON_GOOD_AND_BAD", "BLOCK_TIMING_LOG", "RUN_FILES_SEPARATE", "MAP_SELF_DRAWING", "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
-  "GRADE_IDENTITY",
+  "GRADE_IDENTITY", "SPEC_SCOPE",
 ];
 
 // Anything a check returns that is not in this list is a defect, not a pass.

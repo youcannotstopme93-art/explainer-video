@@ -318,6 +318,46 @@ add("VISIBLE_GLYPH_HEIGHT", "no title measurement", { renderReport: { blocks: []
     { ep: { ...ep, subscribe: { file: "public/btn.mp4", at: [600] } }, duration: 923.8, outDir: "/tmp/empty_out" }, "FAIL", "nothing is declared at 300s");
 
 }
+// ---- spec scope: an old episode's spec must never reach this episode ------
+{
+  // the wording is read from the real registry, so this test never carries a
+  // copy of the old episode's line and cannot drift from what the gate reads
+  const realOld = JSON.parse(fs.readFileSync(path.join(SYSTEM, "docs", "OLD_EPISODE_SPECS.json"), "utf8"));
+  const PH = (realOld.specs.find((x) => (x.forbidden_in || []).length) || { forbidden_in: [] }).forbidden_in[0];
+  const scopeSys = (name, mutate) => {
+    const d = path.join(FIX, name);
+    fs.mkdirSync(path.join(d, "config"), { recursive: true });
+    fs.mkdirSync(path.join(d, "docs"), { recursive: true });
+    const cons = { rules: [{ id: "A_RULE", type: "mandatory", check: "check_spec_scope", scope: ["*"], approved_at: "2026-12-29", source: "fixture" }] };
+    const dec = { decisions: [{ id: "D_OK", scope: ["*"], approved_at: "2026-12-29", source: "fixture" }] };
+    const oldS = { specs: [{ id: "OLD_X", scope: ["old_episode"], approved_at: "unknown", source: "fixture", forbidden_in: PH ? [PH] : [] }] };
+    if (mutate) mutate({ cons, dec, oldS });
+    fs.writeFileSync(path.join(d, "config", "constitution.json"), JSON.stringify(cons));
+    fs.writeFileSync(path.join(d, "docs", "DECISIONS_LOCKED.json"), JSON.stringify(dec));
+    fs.writeFileSync(path.join(d, "docs", "OLD_EPISODE_SPECS.json"), JSON.stringify(oldS));
+    return d;
+  };
+  const scopeEp = (name, body) => {
+    const d = path.join(FIX, name);
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, "episode.json"), JSON.stringify(body));
+    return d;
+  };
+  const clean = scopeSys("scope_clean");
+  const cleanEp = scopeEp("scope_ep", { id: "roanoke_episode" });
+  add("SPEC_SCOPE", "every spec in scope, none of the old wording present",
+    { systemDir: clean, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "PASS");
+  const foreign = scopeSys("scope_foreign", ({ dec }) => { dec.decisions.push({ id: "D_FOREIGN", scope: ["another_episode"], approved_at: "2026-12-29", source: "fixture" }); });
+  add("SPEC_SCOPE", "a decision scoped to a different episode",
+    { systemDir: foreign, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "FAIL", "does not cover roanoke_episode");
+  const unscoped = scopeSys("scope_missing", ({ dec }) => { dec.decisions.push({ id: "D_NOSCOPE", approved_at: "2026-12-29", source: "fixture" }); });
+  add("SPEC_SCOPE", "a decision with no scope at all",
+    { systemDir: unscoped, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "FAIL", "no scope recorded");
+  const leaked = scopeEp("scope_leak", { id: "roanoke_episode", note: PH || "old wording" });
+  add("SPEC_SCOPE", "an old episode's wording inside this episode",
+    { systemDir: clean, epDir: leaked, ep: { ...ep, id: "roanoke_episode" } }, "FAIL", "its wording appears in");
+}
+
 {
   const shotDir = (name, record) => {
     const d = path.join(FIX, name);
