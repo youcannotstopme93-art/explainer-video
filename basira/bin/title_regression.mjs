@@ -26,7 +26,7 @@ const css = fs.readFileSync(FILE, "utf8");
 // The approved values come from title_spec v1.1 (be8ea567…), not from the file
 // this test is checking: a test that reads its own constants out of block.html
 // passes whatever block.html says and protects nothing.
-const SPEC = path.join(ROOT, "docs", "title_spec_v1.1.json");
+const SPEC = path.join(ROOT, "gov", "title_spec-f79bbef7.json");
 if (!fs.existsSync(SPEC)) {
   console.error(`FAIL: ${SPEC} is not there — the approved spec has to be in the tree for this test to mean anything`);
   process.exit(1);
@@ -40,6 +40,9 @@ const APPROVED = {
   "gold gradient start": [/\.tt \.r\{[^}]*linear-gradient\(90deg,(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[0])],
   "gold gradient end": [/\.tt \.r\{[^}]*linear-gradient\(90deg,#[0-9a-f]{6},(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[1])],
   "white colour": [/\.tt\{[^}]*color:(#[0-9a-f]{3,6})/, String(spec.colour && spec.colour.white)],
+  // The spec does not fix these. They are recorded here as unsupported by
+  // title_spec v1.1: they are the values the live file carries, and nothing in
+  // the approved spec says they must be these numbers. They are NOT locked.
 };
 
 const problems = [];
