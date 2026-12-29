@@ -13,12 +13,14 @@
   "reason": "opening_hit — title:18 أغسطس",
   "at": 0.28,
   "at_in_block": 0.28,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1,
   "word": "١٨",
   "word_start": 0.28,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b04",
@@ -34,12 +36,14 @@
   "reason": "opening_hit — title:عن أرض",
   "at": 91.64,
   "at_in_block": 1.64,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 206,
   "word": "الساحل،",
   "word_start": 91.64,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b04",
@@ -60,7 +64,9 @@
   "word_index": 240,
   "word": "١٥٨٥،",
   "word_start": 106.42,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b05",
@@ -76,12 +82,14 @@
   "reason": "opening_hit — title:وبعد ما",
   "at": 120.9,
   "at_in_block": 0.9,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 267,
   "word": "مع",
   "word_start": 120.9,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b05",
@@ -102,7 +110,9 @@
   "word_index": 292,
   "word": "الإنجليز",
   "word_start": 132.56,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b08",
@@ -118,12 +128,14 @@
   "reason": "opening_hit — title:القرية",
   "at": 211.22,
   "at_in_block": 1.22,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 449,
   "word": "بأيام،",
   "word_start": 211.22,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b08",
@@ -144,7 +156,9 @@
   "word_index": 491,
   "word": "من",
   "word_start": 227.1,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:whoosh",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b09",
@@ -160,12 +174,14 @@
   "reason": "opening_hit — title:ارجع",
   "at": 241.04,
   "at_in_block": 1.04,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 527,
   "word": "خسرت",
   "word_start": 241.04,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b10",
@@ -181,12 +197,14 @@
   "reason": "opening_hit — title:فكرة",
   "at": 270.86,
   "at_in_block": 0.86,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 600,
   "word": "فوق",
   "word_start": 270.86,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b11",
@@ -207,7 +225,9 @@
   "word_index": 669,
   "word": "جرّب",
   "word_start": 300.46,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b11",
@@ -228,7 +248,9 @@
   "word_index": 676,
   "word": "قراصنة",
   "word_start": 304.3,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b12",
@@ -244,12 +266,14 @@
   "reason": "opening_hit — title:افتكروا",
   "at": 331.18,
   "at_in_block": 1.18,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 735,
   "word": "مركب",
   "word_start": 331.18,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b15",
@@ -265,12 +289,14 @@
   "reason": "opening_hit — title:كتبه",
   "at": 421.18,
   "at_in_block": 1.18,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 937,
   "word": "والمراكب",
   "word_start": 421.18,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b16",
@@ -286,12 +312,14 @@
   "reason": "opening_hit — title:كرواتوان",
   "at": 451.74,
   "at_in_block": 1.74,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1011,
   "word": "عايشين",
   "word_start": 451.74,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b17",
@@ -312,7 +340,9 @@
   "word_index": 1079,
   "word": "جون",
   "word_start": 482.52,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b19",
@@ -328,12 +358,14 @@
   "reason": "opening_hit — title:لكن لسه",
   "at": 540.9,
   "at_in_block": 0.9,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1211,
   "word": "أدوات",
   "word_start": 540.9,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b19",
@@ -354,7 +386,9 @@
   "word_index": 1253,
   "word": "القطع",
   "word_start": 556.86,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b22",
@@ -370,12 +404,14 @@
   "reason": "opening_hit — title:ورشة العلم",
   "at": 630.54,
   "at_in_block": 0.54,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1428,
   "word": "٢٠٢١",
   "word_start": 630.54,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b22",
@@ -396,7 +432,9 @@
   "word_index": 1484,
   "word": "شكل",
   "word_start": 658.12,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b23",
@@ -412,12 +450,14 @@
   "reason": "opening_hit — title:مترين ونص",
   "at": 660.16,
   "at_in_block": 0.16,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1488,
   "word": "رجعوا",
   "word_start": 660.16,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b24",
@@ -438,7 +478,9 @@
   "word_index": 1578,
   "word": "وفيه",
   "word_start": 695.72,
-  "sync_ms": -3500
+  "sync_ms": -3500,
+  "level_basis": "event:riser",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b24",
@@ -459,7 +501,9 @@
   "word_index": 1590,
   "word": "رسمها",
   "word_start": 700.58,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b26",
@@ -475,12 +519,14 @@
   "reason": "opening_hit — title:ده ما يثبتش",
   "at": 751.18,
   "at_in_block": 1.18,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1716,
   "word": "١٢",
   "word_start": 751.18,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b26",
@@ -501,7 +547,9 @@
   "word_index": 1775,
   "word": "لما",
   "word_start": 775.58,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b27",
@@ -517,12 +565,14 @@
   "reason": "opening_hit — title:جون سميث",
   "at": 776.96,
   "at_in_block": -3.04,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1778,
   "word": "مستعمرة",
   "word_start": 776.96,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b27",
@@ -543,7 +593,9 @@
   "word_index": 1778,
   "word": "مستعمرة",
   "word_start": 776.96,
-  "sync_ms": -3500
+  "sync_ms": -3500,
+  "level_basis": "event:riser",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b27",
@@ -564,7 +616,9 @@
   "word_index": 1783,
   "word": "عن",
   "word_start": 808.64,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:impact",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b28",
@@ -580,12 +634,14 @@
   "reason": "opening_hit — title:ويليام",
   "at": 808.64,
   "at_in_block": -1.36,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1783,
   "word": "عن",
   "word_start": 808.64,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
   "block": "b29",
@@ -601,11 +657,13 @@
   "reason": "opening_hit — title:مفيش نظرية",
   "at": 840.0,
   "at_in_block": 0.0,
-  "level_db": -22,
+  "level_db": -14,
   "kind": "cinematic",
   "word_index": 1920,
   "word": "راحت",
   "word_start": 840.0,
-  "sync_ms": 0
+  "sync_ms": 0,
+  "level_basis": "event:opening_hit",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  }
 ]

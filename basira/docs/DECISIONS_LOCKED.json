@@ -111,12 +111,13 @@
   },
   {
    "id": "D12_SFX_CUESHEET_APPROVED",
-   "decision": "The approved cue sheet is docs/SFX_CUES_APPROVED.json. The gate compares the episode sheet to it byte for byte; a different sheet is a FAIL.",
-   "source": "owner via main, 2026-12-29 08:18",
+   "decision": "The approved cue sheet is docs/SFX_CUES_APPROVED.json (v2). 16 cues whose recorded event is opening_hit were corrected from -22 to the approved -14; docs/SFX_CUES_APPROVED_v1.json (ce795c9c) is kept as the superseded sheet with its own hash. The gate compares the episode sheet to the approved one byte for byte.",
+   "source": "owner via main, 2026-12-29 08:27 (level from the event, not the file kind)",
    "date": "2026-12-29",
    "governs": "docs/SFX_CUES_APPROVED.json and every episode sfx-cues.json",
-   "sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
-   "state": "approved"
+   "sha256": "26d737aee46f7dc90fac857bdd9e94328b7db0110f5e560ce28ae89384ff629c",
+   "state": "approved",
+   "superseded_sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf"
   }
  ],
  "reference_frames": [

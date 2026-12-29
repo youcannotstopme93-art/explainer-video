@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-/* The audio lock, pinned by two named cases.
+/* The audio lock, pinned by named cases.
  *
- * The approved levels live in the constitution. A cue kind that has no approved
- * level (click, cinematic, transition) is not allowed to borrow another kind's
- * number: it must be backed by a line in docs/SFX_CUES_APPROVED.json, and with
- * no line the cue sheet must fail loudly instead of taking −22 in silence.
+ * The owner's rule (R1–R5): a cue's level belongs to the EVENT on screen, not
+ * to the file's kind — opening_hit −14, impact −10, riser −18, whoosh −22,
+ * ui −24, all read from config/constitution.json at run time. A cue whose event
+ * is not one of those keys, and whose kind has no approved level, must fail
+ * loudly rather than borrow another kind's number in silence.
  *
  *   node bin/sfx_level_tests.mjs
  */
@@ -23,47 +24,52 @@ function makeSystem(sheet) {
   return dir;
 }
 
-// one element with svg "ui": the approved map sends ui to the click files, and
-// click has no approved level in the constitution
-const ep = { blocks: [{ id: "b01", seconds: 10, titles: [], elements: [{ svg: "ui", in: 1.0 }] }] };
+const one = (svg) => ({ blocks: [{ id: "b01", seconds: 10, titles: [], elements: [{ svg, in: 1.0 }] }] });
 
 const cases = [];
 
-// case 1 — a click cue with no approved sheet line must FAIL
+// 1 — an opening_hit cue takes −14 from the event, even though its file is cinematic
 {
-  const sys = makeSystem([]);
   let out;
   try {
-    generateCueSheet(ep, sys, null);
-    out = { ok: false, why: "the sheet was generated — an unbacked click cue took a level in silence" };
-  } catch (e) {
-    out = { ok: /no approved level and no approved sheet line/.test(e.message), why: e.message.slice(0, 160) };
-  }
-  cases.push({ name: "negative: a click cue with no approved sheet line", want: "FAIL", got: out.ok ? "FAIL" : "PASS", why: out.why });
+    const cues = generateCueSheet(one("opening_hit"), makeSystem([]), null);
+    const c = cues[0];
+    out = { ok: c.level_db === -14 && c.level_basis === "event:opening_hit", why: JSON.stringify({ level_db: c.level_db, basis: c.level_basis }) };
+  } catch (e) { out = { ok: false, why: e.message.slice(0, 140) }; }
+  cases.push({ name: "positive: an opening_hit cue takes −14 from the event", want: "PASS", got: out.ok ? "PASS" : "FAIL", why: out.why });
 }
 
-// case 2 — the same click cue, backed by a line in the approved sheet, must PASS
+// 2 — a ui cue takes −24 from the event, not −22 from its click file
 {
-  const sys = makeSystem([{ block: "b01", at: 1.0, file: "click_01.mp3", level_db: -24 }]);
   let out;
   try {
-    const cues = generateCueSheet(ep, sys, null);
+    const cues = generateCueSheet(one("ui"), makeSystem([]), null);
     const c = cues[0];
-    out = { ok: c && c.level_db === -24 && c.level_basis === "approved_sheet:b01@1", why: JSON.stringify({ level_db: c && c.level_db, basis: c && c.level_basis }) };
+    out = { ok: c.level_db === -24 && c.level_basis === "event:ui", why: JSON.stringify({ level_db: c.level_db, basis: c.level_basis }) };
+  } catch (e) { out = { ok: false, why: e.message.slice(0, 140) }; }
+  cases.push({ name: "positive: a ui cue takes −24 from the event, not −22 from its click file", want: "PASS", got: out.ok ? "PASS" : "FAIL", why: out.why });
+}
+
+// 3 — an event that is not an approved key, on a kind with no level, must FAIL
+{
+  let out;
+  try {
+    generateCueSheet(one("house"), makeSystem([]), null);
+    out = { ok: false, why: "the sheet was generated — an unbacked click cue took a level in silence" };
   } catch (e) {
-    out = { ok: false, why: e.message.slice(0, 160) };
+    out = { ok: /no approved level and no approved sheet line/.test(e.message), why: e.message.slice(0, 150) };
   }
-  cases.push({ name: "positive: the same click cue backed by an approved sheet line", want: "PASS", got: out.ok ? "PASS" : "FAIL", why: out.why });
+  cases.push({ name: "negative: a click cue whose event has no approved level", want: "FAIL", got: out.ok ? "FAIL" : "PASS", why: out.why });
 }
 
 let bad = 0;
 for (const c of cases) {
   const ok = c.got === c.want;
   if (!ok) bad++;
-  console.log(`${ok ? "ok  " : "BAD "} ${c.name.padEnd(58)} want ${c.want} got ${c.got} — ${c.why}`);
+  console.log(`${ok ? "ok  " : "BAD "} ${c.name.padEnd(66)} want ${c.want} got ${c.got} — ${c.why}`);
 }
 if (bad) {
   console.error(`\nSFX LEVEL TESTS FAILED: ${bad} of ${cases.length}`);
   process.exit(1);
 }
-console.log(`\nSFX LEVEL TESTS PASS: ${cases.length}/${cases.length} — an unbacked kind fails, a backed one takes the approved number`);
+console.log(`\nSFX LEVEL TESTS PASS: ${cases.length}/${cases.length} — the event sets the level, an unbacked cue fails`);

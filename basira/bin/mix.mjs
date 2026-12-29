@@ -135,7 +135,23 @@ export function generateCueSheet(ep, systemDir, wordsPath) {
   let at = 0;
   for (const b of ep.blocks || []) {
     const events = [];
-    for (const t of b.titles || []) events.push({ at: t.in, event: t.gold ? "reveal" : "transition", ref: `title:${t.text}` });
+    // The owner's R1–R5: the event decides the level, so the event is named here
+    // from what is on screen, not from the file that will play.
+    //   R1 opening_hit — the first title in a block that starts inside its first 2 s
+    //   R2 impact      — a title that carries a year or a number
+    //   R3 riser       — a title about a map
+    //   R4 whoosh      — a document or a message
+    //   R5 transition  — anything else
+    const titles = b.titles || [];
+    titles.forEach((t, ti) => {
+      let ev;
+      if (ti === 0 && Number(t.in) <= 2.0) ev = "opening_hit";
+      else if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(String(t.text) + " " + String(t.gold || ""))) ev = "impact";
+      else if (/خريط|خارط/.test(String(t.text) + " " + String(t.gold || ""))) ev = "riser";
+      else if (/وثيق|رسال|خطاب|ورق/.test(String(t.text) + " " + String(t.gold || ""))) ev = "whoosh";
+      else ev = "transition";
+      events.push({ at: t.in, event: ev, ref: `title:${t.text}` });
+    });
     for (const e of b.elements || []) events.push({ at: e.in, event: e.svg || "transition", ref: `element:${e.svg}` });
     events.sort((a, b2) => a.at - b2.at);
     events.forEach((e, i) => {
@@ -154,9 +170,12 @@ export function generateCueSheet(ep, systemDir, wordsPath) {
       // The level is the approved level for this cue's kind. A kind with no
       // approved level is not allowed to borrow another kind's number: the cue
       // must be backed by a line in the approved sheet, or the mix fails.
-      const approvedLevel = levels[kind];
+      // The level belongs to the EVENT, not to the file's kind (owner, R1–R5):
+      // opening_hit −14, impact −10, riser −18, whoosh −22. The kind is only a
+      // fallback for an event that is not itself one of the approved keys.
+      const approvedLevel = levels[e.event] != null ? levels[e.event] : levels[kind];
       let level = approvedLevel;
-      let levelBasis = approvedLevel != null ? `kind:${kind}` : null;
+      let levelBasis = approvedLevel != null ? (levels[e.event] != null ? `event:${e.event}` : `kind:${kind}`) : null;
       if (level == null) {
         const back = (approvedSheet || []).find((c) => c.block === b.id && c.file === file &&
           Math.abs(Number(c.at) - (w ? w.start : absEvent)) <= 0.25);
