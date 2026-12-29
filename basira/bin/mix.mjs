@@ -32,9 +32,27 @@ const runOut = (cmd, args) => new Promise((res, rej) => {
   p.on("close", (c) => (c === 0 ? res(o) : rej(new Error(`${cmd} ${c}: ${e.slice(-400)}`))));
 });
 
-// cue types as dB under the narrator. These are ceilings; the measured narrator
-// level can only lower them.
+// The approved levels live in the constitution (SFX_SOURCED →
+// threshold.levels_db_under_narrator). This literal is only the documented
+// fallback for a tree without a constitution, and the report says which one was
+// used. ambience stays here because D02 keeps it as a recorded level that no cue
+// kind is wired to — it is never a cue's level.
 export const LEVELS = { impact: -10, opening_hit: -14, riser: -18, whoosh: -22, ui: -24, ambience: -26 };
+
+export function loadLevels(systemDir) {
+  const f = path.join(systemDir || ".", "config", "constitution.json");
+  try {
+    const doc = JSON.parse(fs.readFileSync(f, "utf8"));
+    const rule = (doc.rules || []).find((r) => r.id === "SFX_SOURCED");
+    const t = rule && rule.threshold && rule.threshold.levels_db_under_narrator;
+    if (t && typeof t === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(t)) if (Number.isFinite(Number(v))) out[k] = Number(v);
+      if (Object.keys(out).length) return { levels: out, source: `config/constitution.json#SFX_SOURCED.levels_db_under_narrator`, file: f };
+    }
+  } catch { /* falls through to the documented constant, and says so */ }
+  return { levels: { ...LEVELS }, source: "bin/mix.mjs LEVELS (documented fallback — no constitution read)", file: null };
+}
 
 // Documented defaults, used only when neither the cue sheet nor the constitution
 // supplies a value. Every resolved value and where it came from is written into
@@ -72,6 +90,22 @@ function loadSfxMap(systemDir) {
   return _sfxMapCache.get(systemDir);
 }
 
+const _approvedSheetCache = new Map();
+// The sheet the owner approved, kept in the system so a cue whose kind has no
+// approved level can still be backed by a recorded line — and so nothing is
+// invented when there is no line.
+function loadApprovedSheet(systemDir) {
+  if (!_approvedSheetCache.has(systemDir)) {
+    const f = path.join(systemDir || ".", "docs", "SFX_CUES_APPROVED.json");
+    try {
+      const j = JSON.parse(fs.readFileSync(f, "utf8"));
+      const list = Array.isArray(j) ? j : (j.cues || []);
+      _approvedSheetCache.set(systemDir, list);
+    } catch { _approvedSheetCache.set(systemDir, []); }
+  }
+  return _approvedSheetCache.get(systemDir);
+}
+
 const _wordsCache = new Map();
 function nearestWord(wordsPath, t) {
   if (!_wordsCache.has(wordsPath)) {
@@ -93,6 +127,9 @@ function nearestWord(wordsPath, t) {
 
 export function generateCueSheet(ep, systemDir, wordsPath) {
   const { man } = loadLibrary(systemDir);
+  const { levels, source: levelsSource } = loadLevels(systemDir);
+  const approvedSheet = loadApprovedSheet(systemDir);
+  const unbacked = [];
   const byFile = new Map(man.items.map((i) => [i.file, i]));
   const cues = [];
   let at = 0;
@@ -114,14 +151,32 @@ export function generateCueSheet(ep, systemDir, wordsPath) {
       // The level is the approved map's level for this file's own kind: no hand
       // number and no adjustment, because a cue's level is a property of its kind.
       const kind = rec.kind;
-      const level = LEVELS[kind] != null ? LEVELS[kind] : LEVELS.whoosh;
+      // The level is the approved level for this cue's kind. A kind with no
+      // approved level is not allowed to borrow another kind's number: the cue
+      // must be backed by a line in the approved sheet, or the mix fails.
+      const approvedLevel = levels[kind];
+      let level = approvedLevel;
+      let levelBasis = approvedLevel != null ? `kind:${kind}` : null;
+      if (level == null) {
+        const back = (approvedSheet || []).find((c) => c.block === b.id && c.file === file &&
+          Math.abs(Number(c.at) - (w ? w.start : absEvent)) <= 0.25);
+        if (back && Number.isFinite(Number(back.level_db))) {
+          level = Number(back.level_db);
+          levelBasis = `approved_sheet:${back.block}@${back.at}`;
+        } else {
+          unbacked.push({ block: b.id, at: +(w ? w.start : absEvent).toFixed(3), file, kind,
+            why: `kind "${kind}" has no approved level and the cue is not in the approved sheet` });
+          level = null;
+          levelBasis = "UNBACKED";
+        }
+      }
       // The cue sits on its word. A riser is the exception the map implies: it
       // builds into the word, so it starts one of its own lengths earlier and ends
       // on the word.
       const start = w ? (kind === "riser" ? Math.max(0, +(w.start - (rec.seconds || 0)).toFixed(3)) : +w.start.toFixed(3)) : +absEvent.toFixed(3);
       const syncMs = w ? Math.round((start - w.start) * 1000) : null;
       cues.push({ block: b.id, at: start, at_in_block: +(start - at).toFixed(3), file, provenance,
-        level_db: level, kind, reason: `${e.event} — ${e.ref}`,
+        level_db: level, level_basis: levelBasis, kind, reason: `${e.event} — ${e.ref}`,
         word_index: w ? w.index : null, word: w ? w.word : null, word_start: w ? w.start : null,
         sync_ms: syncMs,
         title: /^title:/.test(String(e.ref)) ? String(e.ref).slice(6) : null,
@@ -129,6 +184,9 @@ export function generateCueSheet(ep, systemDir, wordsPath) {
     });
     at += b.seconds || 0;
   }
+  if (unbacked.length)
+    throw new Error(`sfx: ${unbacked.length} cue(s) have no approved level and no approved sheet line — ` +
+      unbacked.slice(0, 3).map((u) => `${u.block}@${u.at}s ${u.file} (${u.kind})`).join("; "));
   return cues.map((c) => ({ ...c, generated: true }));
 }
 

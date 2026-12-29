@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-29T06:15:34.498Z",
+  "written_at": "2026-12-29T06:19:36.615Z",
   "root": "/workspace/forkwork/basira",
   "files": {
     "config/constitution.json": {
@@ -7,16 +7,16 @@
       "bytes": 31984
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "0512a0af8408cc0cb8e9f43aca6163c33d9e83b3839f9518de8de68c01c9bc6c",
-      "bytes": 109239
+      "sha256": "f90c06bf9e568a61839fc4e3d30299fc6759b0169ed2bcc11be624ea52fdb1f3",
+      "bytes": 110174
     },
     "bin/basira_v2.mjs": {
       "sha256": "6120def6be48a1a193cc259c594c8677aa55b5988f8f9e0a4a6b97f37d4fdb9f",
       "bytes": 50436
     },
     "bin/mix.mjs": {
-      "sha256": "6dc20ac68fce12ed6ba55c521b06953e0a8539249ea37af4ad3994793546fe09",
-      "bytes": 34060
+      "sha256": "dbb385fe54c5fd118c898e5a5ec28caf56e1736acf87ab6db89da3747cf1271b",
+      "bytes": 37163
     },
     "bin/settings_v2.mjs": {
       "sha256": "5f6a3a3d26d68b6e6d9258d1788425a74f2989e714ef9cf33ca72c9dd4b6ad5b",
@@ -69,6 +69,14 @@
     "bin/title_regression.mjs": {
       "sha256": "d91647757ace5b273ca8677feb561d48f4068dbf312b64957d362b0ba9ec5164",
       "bytes": 2962
+    },
+    "bin/sfx_level_tests.mjs": {
+      "sha256": "3e7ed82c59745f2e4da6112f5d51450936c8aabb65b365ac339f7fedc3da9a8e",
+      "bytes": 2878
+    },
+    "docs/SFX_CUES_APPROVED.json": {
+      "sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
+      "bytes": 12457
     }
   },
   "superseded": {

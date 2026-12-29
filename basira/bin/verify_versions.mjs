@@ -42,6 +42,8 @@ const FILES = [
   "basira-gfx/mk_head.py",
   "bin/title_sync_tests.mjs",
   "bin/title_regression.mjs",
+  "bin/sfx_level_tests.mjs",
+  "docs/SFX_CUES_APPROVED.json",
 ];
 
 // Kept on disk, not used by the build, recorded so nothing goes unaccounted for.

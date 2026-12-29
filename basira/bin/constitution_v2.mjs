@@ -1118,6 +1118,21 @@ const CHECKS = {
   // the cue sheet is what actually reaches the mix: a library nobody plays is
   // not evidence. Missing or empty cue sheet is a FAIL, not a pass.
   async check_sfx_sourced(ctx) {
+
+    // The sheet itself is locked: the project's sfx-cues.json must be the one
+    // the owner approved, byte for byte. A regenerated sheet is a different
+    // document, and nothing else in the gate compares the two.
+    {
+      const approved = path.join(ctx.systemDir, "docs", "SFX_CUES_APPROVED.json");
+      const mine = path.join(ctx.epDir, "sfx-cues.json");
+      if (!fs.existsSync(approved))
+        return { result: "FAIL", detail: "no docs/SFX_CUES_APPROVED.json in the system — the approved sheet is not recorded" };
+      if (!fs.existsSync(mine))
+        return { result: "FAIL", detail: "the episode carries no sfx-cues.json — there is no sheet to compare with the approved one" };
+      const a = sha256(approved), b = sha256(mine);
+      if (a !== b)
+        return { result: "FAIL", detail: `the episode's cue sheet is not the approved sheet — episode ${b.slice(0, 16)}, approved ${a.slice(0, 16)}` };
+    }
     const { validateLibrary } = await import("./sfx.mjs");
     const v = validateLibrary(ctx.systemDir);
     if (!v.total) return { result: "FAIL", detail: "no sfx library in assets/sfx/manifest.json" };
