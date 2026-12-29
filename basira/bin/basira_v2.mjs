@@ -192,10 +192,26 @@ async function renderChunk(page, t0, t1, out0, logFile) {
 // attempt is recorded so build_log says exactly why a block failed.
 async function renderBlock(page, block, chunkSeconds, attempts = 3) {
   const todo = [];
+  const chunkDur = async (f) => new Promise((res) => {
+    const pr = spawn("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]);
+    let o = ""; pr.stdout.on("data", (d) => (o += d));
+    pr.on("close", () => res(parseFloat(o.trim()) || 0));
+    pr.on("error", () => res(0));
+  });
   for (let t = 0; t < block.seconds; t += chunkSeconds) {
     const t1 = Math.min(block.seconds, t + chunkSeconds);
     const f = path.join(CHUNKS, `${block.id}_${String(Math.round(t * 1000)).padStart(6, "0")}.mp4`);
-    if (!fs.existsSync(f)) todo.push([t, t1, f]);
+    // a chunk counts as done only when it is there AND its length is the length
+    // it should have: a killed run leaves nothing half-written under the final
+    // name, but a truncated file must not pass as a checkpoint either
+    if (!fs.existsSync(f)) { todo.push([t, t1, f]); continue; }
+    const want = t1 - t;
+    const got = await chunkDur(f);
+    if (Math.abs(got - want) > 0.2) {
+      log(`${block.id}: chunk ${path.basename(f)} is ${got.toFixed(2)}s, expected ${want.toFixed(2)}s — re-rendering it`);
+      fs.rmSync(f, { force: true });
+      todo.push([t, t1, f]);
+    }
   }
   const result = { id: block.id, status: "ok", chunks: todo.length, attempts: [], log: null };
   if (!todo.length) return result;
@@ -247,6 +263,11 @@ async function assembleBlocks(timing = {}, blocks = EP.blocks) {
       fs.writeFileSync(list, files.map((f) => `file '${path.join(CHUNKS, f)}'`).join("\n") + "\n");
       await run("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-an", bl]);
     }
+    const prog = path.join(OUT, "blocks_done.json");
+    let done = {};
+    try { done = JSON.parse(fs.readFileSync(prog, "utf8")); } catch { done = {}; }
+    done[b.id] = { at: new Date().toISOString(), chunks: files.length, bytes: fs.statSync(bl).size, sha256: sha256(bl) };
+    fs.writeFileSync(prog, JSON.stringify(done, null, 1));
     log(`${b.id}: block file ${path.basename(bl)} — ${files.length} chunk(s), video only`);
     made.push(bl);
   }
