@@ -109,7 +109,7 @@ const D = dists.length ? dists[Math.floor(dists.length / 2)] : 300;
 // encode smears any surviving magenta outward by a pixel or two, and a faint
 // violet rim on a dark plate is exactly what the owner rejected. Coverage below
 // 0.35 is treated as nothing, and the ramp is re-normalised above it.
-const LO = 0.35, HI = 0.94;
+const LO = 0.55, HI = 0.90;
 const DESPILL = 18; // blue may not sit more than this above green on a cut edge
 const frameBytes = DW * DH * 4;
 const webm = path.join(OUT, "keyed.webm");
@@ -167,6 +167,28 @@ function transform(raw) {
     outBuf[i * 4 + 2] = Math.round(Math.max(0, Math.min(255, cb)));
     outBuf[i * 4 + 3] = Math.round(a2 * 255);
     edgeTotal++;
+  }
+  // The magenta field spreads one pixel into the edge of the button, and that
+  // ring is the halo the owner rejected. Two passes, in this order:
+  //   1. erode the alpha by one pixel — the fringe lives on the outermost ring,
+  //      and the button is unchanged by 1 px of a 436x120 shape;
+  //   2. desaturate what is left of the edge towards its own green, which is the
+  //      channel the magenta field pushes down, so a purple rim cannot survive.
+  const A = new Uint8Array(DW * DH);
+  for (let i = 0; i < DW * DH; i++) A[i] = outBuf[i * 4 + 3];
+  for (let y = 0; y < DH; y++) {
+    for (let x = 0; x < DW; x++) {
+      const i = y * DW + x;
+      if (!A[i]) continue;
+      if (x === 0 || y === 0 || x === DW - 1 || y === DH - 1 ||
+          !A[i - 1] || !A[i + 1] || !A[i - DW] || !A[i + DW]) { outBuf[i * 4 + 3] = 0; continue; }
+      const al = outBuf[i * 4 + 3];
+      if (al < 255) {
+        const g = outBuf[i * 4 + 1];
+        if (outBuf[i * 4 + 2] > g + 10) outBuf[i * 4 + 2] = g + 10;
+        if (outBuf[i * 4] > g + 60) outBuf[i * 4] = g + 60;
+      }
+    }
   }
   return outBuf;
 }
