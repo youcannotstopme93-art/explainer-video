@@ -349,6 +349,44 @@
    "commercial_use": true,
    "monetized_youtube": true,
    "provenance": "documented_mixkit"
+  },
+  {
+   "file": "subscribe_button_own_audio.m4a",
+   "kind": "owner_asset",
+   "sha256": "9dffc3edda74c54caab1924e7eb7d072dbf25196264a13af0560baffe6d047d6",
+   "bytes": 19701,
+   "seconds": 2.987,
+   "provenance": "owner_asset",
+   "source_ref": {
+    "file": "public/subscribe_button_approved-66cb9768.mp4",
+    "sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
+    "stream": "0:1"
+   },
+   "approval_ref": {
+    "owner": "صاحب المشروع",
+    "date": "2026-12-29",
+    "message": "21:06 — صوت الزرار من ملف الزرار نفسه، بمستواه الطبيعي، بدون gain ولا normalization"
+   },
+   "extraction": "stream copy, no gain, no normalisation, level_db 0"
+  },
+  {
+   "file": "endcard_own_audio.m4a",
+   "kind": "owner_asset",
+   "sha256": "913a659cbd007b1b8e8484325cbd85f4c7782557f1a7ef61cfc01754e4d45a07",
+   "bytes": 122443,
+   "seconds": 3.008,
+   "provenance": "owner_asset",
+   "source_ref": {
+    "file": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+    "sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
+    "stream": "0:0"
+   },
+   "approval_ref": {
+    "owner": "صاحب المشروع",
+    "date": "2026-12-29",
+    "message": "22:19 — صوت القفلة من ملفها عند 920.800 بمستواه الطبيعي، صفر gain، زي الزرار"
+   },
+   "extraction": "stream copy, no gain, no normalisation, level_db 0"
   }
  ]
 }

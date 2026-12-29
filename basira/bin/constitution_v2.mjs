@@ -1180,10 +1180,14 @@ const CHECKS = {
       return !e || e.scope !== "roanoke_episode" || ctx.ep.id !== "roanoke_episode" || !e.approval_ref || !e.reason;
     });
     if (exBad.length) return { result: "FAIL", detail: `${exBad.length} exception cue(s) not bound to this episode by hash and approval` };
-    const docs = cues.length - ex.length;
+    const own = cues.filter((c) => ((byFile.get(c.file) || {}).provenance === "owner_asset"));
+    const docs = cues.length - ex.length - own.length;
+    const ownText = own.length
+      ? `${own.length} owner-supplied asset cues (${[...new Set(own.map((c) => c.file))].join(", ")}) — the owner's own audio, no third-party licence claimed`
+      : null;
     if (ex.length) return { result: "EXEMPT_OWNER_APPROVED",
-      detail: `${docs} documented Mixkit cues · ${ex.length} owner-approved legacy cues (${[...new Set(ex.map((c) => c.file))].join(", ")}, approval ${byFile.get(ex[0].file).exception.approval_ref})` };
-    return { result: "PASS", detail: `${docs} cues, all documented Mixkit files with page, licence, date and sha` };
+      detail: `${docs} documented Mixkit cues${ownText ? " · " + ownText : ""} · ${ex.length} owner-approved legacy cues (${[...new Set(ex.map((c) => c.file))].join(", ")}, approval ${byFile.get(ex[0].file).exception.approval_ref})` };
+    return { result: "PASS", detail: `${docs} cues, all documented Mixkit files with page, licence, date and sha${ownText ? " · " + ownText : ""}` };
   },
 
   // the cue levels are set by measurement in the mix stage and verified there.

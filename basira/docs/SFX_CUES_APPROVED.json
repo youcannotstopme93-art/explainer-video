@@ -208,6 +208,29 @@
  },
  {
   "block": "b11",
+  "file": "subscribe_button_own_audio.m4a",
+  "provenance": "the approved button asset its own audio",
+  "duck_db": 0,
+  "duck_ramp_ms": 0,
+  "envelope": {
+   "full_s": 3.0,
+   "late_db": 0,
+   "fade_from_s": 10.0
+  },
+  "reason": "button own sound — appearance at 05:00",
+  "at": 300.0,
+  "at_in_block": 0.0,
+  "level_db": 0,
+  "kind": "ui",
+  "word_index": 0,
+  "word": "",
+  "word_start": 300.0,
+  "sync_ms": 0,
+  "level_basis": "source:public/subscribe_button_approved-66cb9768.mp4#stream1 (no gain)",
+  "level_source": "asset itself — 0 dB, unity"
+ },
+ {
+  "block": "b11",
   "file": "new_impact_498.mp3",
   "provenance": "documented_mixkit",
   "duck_db": -6.0,
@@ -391,6 +414,29 @@
   "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
+  "block": "b20",
+  "file": "subscribe_button_own_audio.m4a",
+  "provenance": "the approved button asset its own audio",
+  "duck_db": 0,
+  "duck_ramp_ms": 0,
+  "envelope": {
+   "full_s": 3.0,
+   "late_db": 0,
+   "fade_from_s": 10.0
+  },
+  "reason": "button own sound — appearance at 10:00",
+  "at": 600.0,
+  "at_in_block": 0.0,
+  "level_db": 0,
+  "kind": "ui",
+  "word_index": 0,
+  "word": "",
+  "word_start": 600.0,
+  "sync_ms": 0,
+  "level_basis": "source:public/subscribe_button_approved-66cb9768.mp4#stream1 (no gain)",
+  "level_source": "asset itself — 0 dB, unity"
+ },
+ {
   "block": "b22",
   "file": "new_cinematic_488.mp3",
   "provenance": "documented_mixkit",
@@ -529,6 +575,29 @@
   "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
+  "block": "b27",
+  "file": "new_riser_2350.mp3",
+  "provenance": "documented_mixkit",
+  "duck_db": -6.0,
+  "duck_ramp_ms": 250,
+  "envelope": {
+   "full_s": 1.5,
+   "late_db": -6.0,
+   "fade_from_s": 3.0
+  },
+  "reason": "riser — title:على خريطة",
+  "at": 773.46,
+  "at_in_block": -6.54,
+  "level_db": -18,
+  "kind": "riser",
+  "word_index": 1778,
+  "word": "مستعمرة",
+  "word_start": 776.96,
+  "sync_ms": -3500,
+  "level_basis": "event:riser",
+  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
+ },
+ {
   "block": "b26",
   "file": "new_impact_2782.mp3",
   "provenance": "documented_mixkit",
@@ -572,29 +641,6 @@
   "word_start": 776.96,
   "sync_ms": 0,
   "level_basis": "event:opening_hit",
-  "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
- },
- {
-  "block": "b27",
-  "file": "new_riser_2350.mp3",
-  "provenance": "documented_mixkit",
-  "duck_db": -6.0,
-  "duck_ramp_ms": 250,
-  "envelope": {
-   "full_s": 1.5,
-   "late_db": -6.0,
-   "fade_from_s": 3.0
-  },
-  "reason": "riser — title:على خريطة",
-  "at": 773.46,
-  "at_in_block": -6.54,
-  "level_db": -18,
-  "kind": "riser",
-  "word_index": 1778,
-  "word": "مستعمرة",
-  "word_start": 776.96,
-  "sync_ms": -3500,
-  "level_basis": "event:riser",
   "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
  },
  {
@@ -665,5 +711,28 @@
   "sync_ms": 0,
   "level_basis": "event:opening_hit",
   "level_source": "config/constitution.json#SFX_SOURCED.levels_db_under_narrator"
+ },
+ {
+  "block": "b31",
+  "file": "endcard_own_audio.m4a",
+  "provenance": "the approved end card asset its own audio",
+  "duck_db": 0,
+  "duck_ramp_ms": 0,
+  "envelope": {
+   "full_s": 3.0,
+   "late_db": 0,
+   "fade_from_s": 10.0
+  },
+  "reason": "end card own sound — closing card at 920.800",
+  "at": 920.8,
+  "at_in_block": 20.8,
+  "level_db": 0,
+  "kind": "ui",
+  "word_index": 0,
+  "word": "",
+  "word_start": 920.8,
+  "sync_ms": 0,
+  "level_basis": "source:public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4#stream0 (no gain)",
+  "level_source": "asset itself — 0 dB, unity"
  }
 ]

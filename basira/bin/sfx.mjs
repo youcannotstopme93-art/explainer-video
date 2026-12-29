@@ -20,6 +20,22 @@ export function validateLibrary(systemDir) {
     const p = path.join(dir, it.file);
     if (!fs.existsSync(p)) { problems.push(`${it.file}: missing`); continue; }
     if (sha256(p) !== it.sha256) problems.push(`${it.file}: sha mismatch`);
+    // An asset the owner supplied himself — the button's own audio, the end
+    // card's own audio — carries no third-party licence to show, and inventing
+    // Mixkit fields for it would be a false licence record. It is held to its
+    // own record instead: the sha of the file, the source asset it was taken
+    // from and that asset's sha, the owner's approval reference, and how it was
+    // extracted. A record missing any of them is rejected like any other
+    // incomplete asset — the owner path is narrower than the library path, not
+    // wider.
+    if (it.provenance === "owner_asset") {
+      for (const k of ["sha256", "extraction"]) if (!it[k]) problems.push(`${it.file}: owner asset without ${k}`);
+      if (!it.source_ref || !it.source_ref.file || !it.source_ref.sha256)
+        problems.push(`${it.file}: owner asset without a source asset and its sha`);
+      if (!it.approval_ref || !it.approval_ref.owner || !it.approval_ref.date || !it.approval_ref.message)
+        problems.push(`${it.file}: owner asset without the owner's approval reference`);
+      continue;
+    }
     for (const k of ["source", "license", "license_url", "license_file", "downloaded_at"]) {
       if (!it[k]) problems.push(`${it.file}: ${k} missing`);
     }
