@@ -58,7 +58,40 @@ export function levelFor(event, seconds) {
   return base;
 }
 
-export function generateCueSheet(ep, systemDir) {
+// Each cue is bound to the word it lands on: the index and the start of that word
+// in the real alignment, the title it belongs to and the shot. The binding is
+// data — it does not move a cue, change a level or pick a different file.
+
+
+const _sfxMapCache = new Map();
+function loadSfxMap(systemDir) {
+  if (!_sfxMapCache.has(systemDir)) {
+    try { _sfxMapCache.set(systemDir, JSON.parse(fs.readFileSync(path.join(systemDir, "engine", "sfx-map.json"), "utf8"))); }
+    catch { _sfxMapCache.set(systemDir, { events: {} }); }
+  }
+  return _sfxMapCache.get(systemDir);
+}
+
+const _wordsCache = new Map();
+function nearestWord(wordsPath, t) {
+  if (!_wordsCache.has(wordsPath)) {
+    try {
+      const j = JSON.parse(fs.readFileSync(wordsPath, "utf8"));
+      const list = (j.words || []).filter((w) => w.start != null).map((w, i) => ({ index: w.i != null ? w.i : i, word: w.word, start: w.start }));
+      _wordsCache.set(wordsPath, list.sort((a, b) => a.start - b.start));
+    } catch { _wordsCache.set(wordsPath, []); }
+  }
+  const list = _wordsCache.get(wordsPath);
+  let lo = 0, hi = list.length - 1, best = null;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1, d = Math.abs(list[m].start - t);
+    if (!best || d < best.d) best = { d, w: list[m] };
+    if (list[m].start < t) lo = m + 1; else hi = m - 1;
+  }
+  return best ? best.w : null;
+}
+
+export function generateCueSheet(ep, systemDir, wordsPath) {
   const { man } = loadLibrary(systemDir);
   const byFile = new Map(man.items.map((i) => [i.file, i]));
   const cues = [];
@@ -69,19 +102,30 @@ export function generateCueSheet(ep, systemDir) {
     for (const e of b.elements || []) events.push({ at: e.in, event: e.svg || "transition", ref: `element:${e.svg}` });
     events.sort((a, b2) => a.at - b2.at);
     events.forEach((e, i) => {
-      const pool = { reveal: ["new_cinematic_1492.mp3", "new_cinematic_488.mp3"], document: ["new_whoosh_1714.mp3", "whoosh_01.mp3"],
-        transition: ["new_whoosh_1714.mp3", "whoosh_01.mp3", "whoosh_02.mp3"],
-        hit: ["new_impact_498.mp3", "new_impact_2782.mp3", "new_impact_2182.mp3"],
-        map_draw: ["new_riser_2350.mp3", "riser_01.mp3"], ui: ["new_click_275.mp3", "click_01.mp3"],
-        counter: ["new_click_275.mp3", "click_02.mp3"], callout: ["new_click_275.mp3", "click_01.mp3"] }[e.event] || ["new_whoosh_1714.mp3", "whoosh_02.mp3"];
+      const map = loadSfxMap(systemDir);
+      const evMap = (map.events && map.events[e.event]) || (map.events && map.events.transition) || { files: ["whoosh_01.mp3"] };
+      const pool = evMap.files && evMap.files.length ? evMap.files : ["whoosh_01.mp3"];
       const file = pool[i % pool.length];
       const rec = byFile.get(file);
       if (!rec) throw new Error(`cue references ${file} which is not in the sourced library`);
       const provenance = rec.provenance || (rec.exemption ? "exception_old_file" : "documented_mixkit");
-      if (provenance === "exception_old_file" && ep.id !== "roanoke_episode")
-        throw new Error(`cue ${file} is an owner-approved exception bound to roanoke_episode; ${ep.id} may not use it`);
-      cues.push({ block: b.id, at: +(at + e.at).toFixed(3), at_in_block: +e.at.toFixed(3), file, provenance,
-        level_db: levelFor(e.event, rec.seconds), reason: `${e.event} — ${e.ref}` });
+      const absEvent = at + e.at;
+      const w = wordsPath ? nearestWord(wordsPath, absEvent) : null;
+      // The level is the approved map's level for this file's own kind: no hand
+      // number and no adjustment, because a cue's level is a property of its kind.
+      const kind = rec.kind;
+      const level = LEVELS[kind] != null ? LEVELS[kind] : LEVELS.whoosh;
+      // The cue sits on its word. A riser is the exception the map implies: it
+      // builds into the word, so it starts one of its own lengths earlier and ends
+      // on the word.
+      const start = w ? (kind === "riser" ? Math.max(0, +(w.start - (rec.seconds || 0)).toFixed(3)) : +w.start.toFixed(3)) : +absEvent.toFixed(3);
+      const syncMs = w ? Math.round((start - w.start) * 1000) : null;
+      cues.push({ block: b.id, at: start, at_in_block: +(start - at).toFixed(3), file, provenance,
+        level_db: level, kind, reason: `${e.event} — ${e.ref}`,
+        word_index: w ? w.index : null, word: w ? w.word : null, word_start: w ? w.start : null,
+        sync_ms: syncMs,
+        title: /^title:/.test(String(e.ref)) ? String(e.ref).slice(6) : null,
+        shot: /^element:/.test(String(e.ref)) ? String(e.ref).slice(8) : null });
     });
     at += b.seconds || 0;
   }

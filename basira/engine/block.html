@@ -176,8 +176,10 @@ window.seekTo=(t)=>{
     el.style.transform=`translateY(${(1-clamp((t-tt.in)/0.2))*22}px)`;
   }
   for(const el of subEls) drawSubEl(el,t);
-  const e=clamp((t-(DUR-0.5))/0.5);
-  if(e>0){ctx.globalAlpha=e;ctx.fillStyle='#050b12';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+  // No fade to black at the end of a block. The fade darkened the last 0.5 s of
+  // every block, so every block join in the assembled film was a sudden black
+  // cut — the gate rejects that, and a block boundary is a cut, not a fade.
+  // The end of the episode is the end card, which carries its own ending.
 };
 await document.fonts.load('700 96px AmiriX');await document.fonts.load('800 78px CairoX');await document.fonts.ready;
 await Promise.all((B.elements||[]).filter(e=>e.svg&&e.svg!=="map").map(loadOne));

@@ -828,11 +828,41 @@ const CHECKS = {
 
   // the music must sit under the narrator, measured from the two stems — not
   // from a difference of two integrated loudness numbers on unrelated files
+  // A recorded owner decision can mark a rule NOT_APPLICABLE for one episode.
+  // The decision must name the file it covers by sha256 and give its reason;
+  // the state is its own state: never PASS, and it never stands in for a
+  // measurement on an episode that does carry a separate music stem.
+  readDecision(ctx, ruleId, subjectSha) {
+    const files = [path.join(ctx.systemDir, "docs", "DECISIONS_LOCKED.json"),
+                   path.join(ctx.epDir, "docs", "DECISIONS_LOCKED.json"),
+                   path.join(ctx.outDir, "decisions.json")];
+    for (const f of files) {
+      if (!fs.existsSync(f)) continue;
+      let doc; try { doc = JSON.parse(fs.readFileSync(f, "utf8")); } catch { continue; }
+      for (const d of (doc.decisions || [])) {
+        if (String(d.id || "").indexOf(ruleId) < 0) continue;
+        if (String(d.state) !== "not_applicable") continue;
+        if (d.sha256 !== subjectSha) continue;
+        return { file: path.relative(ctx.systemDir, f), id: d.id, reason: d.decision || d.reason || "" };
+      }
+    }
+    return null;
+  },
+
   async check_music_under_narrator(ctx) {
     const rf = path.join(ctx.outDir, "audio_report.json");
     if (!fs.existsSync(rf)) return { result: "FAIL", detail: "no out/audio_report.json — nothing measured the mix" };
     let r; try { r = JSON.parse(fs.readFileSync(rf, "utf8")); } catch (e) { return { result: "FAIL", detail: `audio report unreadable: ${e.message}` }; }
-    if (!r.stems || !r.stems.music) return { result: "FAIL", detail: "the mix produced no music stem — the music/narrator balance cannot be measured" };
+    if (!r.stems || !r.stems.music) {
+      // no separate music stem: only an owner decision naming this exact
+      // recording by sha256 can turn this into NOT_APPLICABLE
+      const rec = ctx.ep.approvedAudio ? path.resolve(ctx.epDir, ctx.ep.approvedAudio) : null;
+      const recSha = rec && fs.existsSync(rec) ? sha256(rec) : null;
+      const dec = recSha ? CHECKS.readDecision(ctx, "MUSIC_MINUS_19DB", recSha) : null;
+      if (dec) return { result: "NOT_APPLICABLE",
+        detail: `no separate music stem (recording ${recSha.slice(0, 12)}) — ${dec.id} in ${dec.file}: ${dec.reason.slice(0, 140)}` };
+      return { result: "FAIL", detail: "the mix produced no music stem — the music/narrator balance cannot be measured" };
+    }
     // the threshold is stored as -19.0; the comparison is on magnitudes, which is
     // what "19 dB under" means — the old code compared against -19 and failed a
     // perfectly correct -19.0
@@ -919,30 +949,6 @@ const CHECKS = {
   },
 
   /* ---------- quality targets: measured, never invented ---------- */
-
-  async check_music_minus_19db(ctx) {
-    const music = ctx.ep.musicFile || ctx.ep.music || ctx.ep.approvedAudio;
-    if (!music) return { result: "UNVERIFIED", detail: "episode declares no music file" };
-    const mp = path.resolve(ctx.epDir, music);
-    if (!fs.existsSync(mp)) return { result: "UNVERIFIED", detail: `music file not found: ${music}` };
-    const measure = (f) => new Promise((res) => {
-      const p2 = spawn("ffmpeg", ["-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"]);
-      let err = "";
-      p2.stderr.on("data", (d) => (err += d));
-      p2.on("close", () => {
-        const m = [...err.matchAll(/I:\s*(-?\d+(?:\.\d+)?)\s*LUFS/g)].pop();
-        res(m ? Number(m[1]) : null);
-      });
-      p2.on("error", () => res(null));
-    });
-    const mi = await measure(mp);
-    const film = await ctx.loudness();
-    if (mi == null || film.integrated == null) return { result: "UNVERIFIED", detail: "loudness measurement unavailable for music or film" };
-    const under = film.integrated - mi;
-    const target = Number(ctx.rule.threshold ?? 19);
-    const ok = Math.abs(under - target) <= 3;
-    return { result: "MEASURED", detail: `music ${mi} LUFS · film ${film.integrated} LUFS · music sits ${under.toFixed(1)} dB under the mix (target ${target} ±3)${ok ? "" : " — outside target"}` };
-  },
 
   async check_no_text_box(ctx) {
     const f = path.join(ctx.systemDir, "engine", "block.html");
@@ -1529,6 +1535,7 @@ export function summarize(items) {
       mandatory_unverified: tally("mandatory", "UNVERIFIED"),
       mandatory_exempt: tally("mandatory", "EXEMPT_OWNER_APPROVED"),
       quality: items.filter((i) => i.type === "quality").length,
+      quality_not_applicable: tally("quality", "NOT_APPLICABLE"),
       human: items.filter((i) => i.type === "human").length,
     },
   };
@@ -1553,7 +1560,9 @@ export const EXPECTED_MANDATORY = [
 // Anything a check returns that is not in this list is a defect, not a pass.
 const ALLOWED = {
   mandatory: ["PASS", "FAIL", "UNVERIFIED", "EXEMPT_OWNER_APPROVED", "OWNER_ASSET", "GENERATED"],
-  quality: ["MEASURED", "UNVERIFIED", "FAIL"],
+  // NOT_APPLICABLE is a recorded owner decision for one episode, never a pass:
+  // it is counted on its own and it never turns a quality rule green.
+  quality: ["MEASURED", "UNVERIFIED", "FAIL", "NOT_APPLICABLE"],
   human: ["PENDING_REVIEW"],
 };
 

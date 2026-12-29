@@ -310,7 +310,8 @@ async function assembleMix(timing = {}) {
     fs.copyFileSync(approvedCue, cueSheet);
     log(`sfx: approved cue sheet used — ${JSON.parse(fs.readFileSync(cueSheet, "utf8")).length} cue(s)`);
   } else if (autoCues) {
-    const gen = generateCueSheet({ ...EP, blocks: EP.blocks.map((b) => ({ ...b, elements: scheduledElements.get(b.id) || b.elements || [] })) }, SYSTEM);
+    const wordsForCues = [path.join(epDir, "words_aligned_real_20261229.json"), path.join(epDir, "words_aligned.json")].find((q) => fs.existsSync(q)) || null;
+    const gen = generateCueSheet({ ...EP, blocks: EP.blocks.map((b) => ({ ...b, elements: scheduledElements.get(b.id) || b.elements || [] })) }, SYSTEM, wordsForCues);
     fs.writeFileSync(generatedCue, JSON.stringify(gen, null, 1));
     log(`sfx: --auto-cues wrote ${gen.length} generated cue(s) to ${path.basename(generatedCue)} — NON-COMPLIANT, the gate will reject it`);
   } else {
@@ -381,14 +382,27 @@ async function assembleEncode() {
     const ec = cleanStage({ outDir: OUT, stage: "encode", filmName, forceClean: args.includes("--force-clean"), sourceTime: srcTime });
     for (const f of ec.removed) log(`stale artefact removed: ${path.join(path.basename(OUT), f)}`);
     if (ec.kept_fresh.length) log(`kept (newer than the master and the mix): ${ec.kept_fresh.join(", ")}`);
-    // pass 1 is a checkpoint: skip it only when its log is newer than the master
-    if (fs.existsSync(p1) && mtime(p1) >= mtime(master)) {
-      log(`encode: pass 1 skipped — ${path.basename(p1)} is newer than ${path.basename(master)}`);
+    // pass 1 is a checkpoint only when it finished: a killed run leaves a
+    // newer but incomplete stats file, and pass 2 then dies inside libx264.
+    // The marker is written after ffmpeg exits clean, and it names the master
+    // it was built from, so a different master invalidates it.
+    const p1done = path.join(OUT, "x264pass-1.done");
+    let p1ok = false;
+    if (fs.existsSync(p1done)) {
+      try {
+        const m = JSON.parse(fs.readFileSync(p1done, "utf8"));
+        p1ok = m.master_sha256 === sha256(master) && fs.existsSync(p1);
+      } catch { p1ok = false; }
+    }
+    if (p1ok) {
+      log(`encode: pass 1 skipped — ${path.basename(p1done)} records a finished pass on this master`);
     } else {
       log("encode: pass 1 (analysis) starting");
+      fs.rmSync(p1done, { force: true });
       const t0 = Date.now();
       await run("ffmpeg", ["-v", "error", "-y", "-i", master, "-c:v", "libx264", "-preset", "medium",
         "-b:v", `${k}k`, "-pass", "1", "-passlogfile", plog, "-an", "-f", "null", "-"]);
+      fs.writeFileSync(p1done, JSON.stringify({ at: new Date().toISOString(), master_sha256: sha256(master) }, null, 1));
       log(`encode: pass 1 done in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     }
     log("encode: pass 2 (the film) starting");
@@ -742,6 +756,12 @@ async function gate(film) {
 }
 
 /* ---- main ---------------------------------------------------------------- */
+// A killed build must not crash the encoder: a SIGTERM from a supervising
+// window closes the browser first, and the frame writer then writes into a
+// stream that has already ended. Exit quietly; the chunk that was in flight is
+// simply not there, and the next run renders it.
+for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => process.exit(130));
+
 const FAST = args.includes("--gate-fast");   // development mode: half the blocks, never a delivery verdict
 const only = args.includes("--gate-only") ? "gate" : opt("only", "all");
 const onlyBlocks = opt("blocks", "");

@@ -21,22 +21,41 @@ const rootArg = (args.find((a) => a.startsWith("--root=")) || "").split("=")[1];
 const ROOT = path.resolve(rootArg || path.join(path.dirname(new URL(import.meta.url).pathname), ".."));
 const LOCK = path.join(ROOT, "VERSIONS.lock");
 
+// The files the build actually runs. bin/constitution.mjs and bin/basira.mjs are
+// the first generation of the same two programs; they are kept on disk and
+// recorded as superseded below, and they are not part of the live build.
 const FILES = [
   "config/constitution.json",
-  "bin/constitution.mjs",
-  "bin/basira.mjs",
+  "bin/constitution_v2.mjs",
+  "bin/basira_v2.mjs",
+  "bin/mix.mjs",
+  "bin/settings_v2.mjs",
+  "bin/film_evidence.mjs",
+  "bin/titlecheck.mjs",
+  "bin/asset_chain.mjs",
+  "bin/edit_copy.mjs",
   "bin/gate_selftest.mjs",
-  "engine/block.html",
   "bin/subbutton.mjs",
+  "engine/block.html",
+  "registry/ASSET_REGISTRY.json",
 ];
+
+// Kept on disk, not used by the build, recorded so nothing goes unaccounted for.
+const SUPERSEDED = ["bin/constitution.mjs", "bin/basira.mjs"];
 
 const sha = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 
 if (args.includes("--write-lock")) {
-  const out = { written_at: new Date().toISOString(), root: ROOT, files: {} };
+  const out = { written_at: new Date().toISOString(), root: ROOT, files: {}, superseded: {} };
   for (const f of FILES) {
     const p = path.join(ROOT, f);
     out.files[f] = fs.existsSync(p) ? { sha256: sha(p), bytes: fs.statSync(p).size } : null;
+  }
+  for (const f of SUPERSEDED) {
+    const p = path.join(ROOT, f);
+    out.superseded[f] = fs.existsSync(p)
+      ? { sha256: sha(p), bytes: fs.statSync(p).size, why: "first generation of the same program — kept on disk, not part of the live build" }
+      : null;
   }
   fs.writeFileSync(LOCK, JSON.stringify(out, null, 2));
   console.log(`VERSIONS.lock written with ${FILES.length} entries → ${LOCK}`);
@@ -78,5 +97,14 @@ for (const f of FILES) {
 if (bad) {
   console.error(`\nREFUSED: ${bad} of ${FILES.length} files do not match VERSIONS.lock — this build is not the reviewed build`);
   process.exit(1);
+}
+const sup = Object.entries(lock.superseded || {});
+if (sup.length) {
+  console.log("");
+  for (const [f, rec] of sup) {
+    const q = path.join(ROOT, f);
+    const got = fs.existsSync(q) ? sha(q) : null;
+    console.log(`${pad(f, 26)} ${pad(got && rec && got === rec.sha256 ? "SUPERSEDED" : got ? "SUPERSEDED?" : "GONE", 12)} ${pad(rec ? rec.sha256.slice(0, 16) : "—", 16)} ${pad(got ? got.slice(0, 16) : "—", 16)}`);
+  }
 }
 console.log(`\nACCEPTED: all ${FILES.length} files match VERSIONS.lock`);

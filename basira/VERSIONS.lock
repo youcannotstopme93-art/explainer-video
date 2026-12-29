@@ -1,43 +1,71 @@
 {
- "written_at": "2026-12-29T04:08:10.852645Z",
+ "written_at": "2026-12-29T05:10:31.585775Z",
  "root": ".",
- "note": "regenerated from the files in this commit; entries it replaced are kept under superseded",
+ "note": "the live build: the v2 programs, the mix, the evidence reader and the title journal. The first generation is recorded under superseded.",
  "files": {
   "config/constitution.json": {
    "sha256": "5f10e219477e81038e5a0210bb370a122600d65a31ba8571316912727fb5de3f",
    "bytes": 31984
   },
-  "bin/constitution.mjs": {
-   "sha256": "627d25db42e2cd8e670b4bf5ce7b7ddef3464cdec5648ca66f898edc439d9e6b",
-   "bytes": 104987
+  "bin/constitution_v2.mjs": {
+   "sha256": "9db398e818211c691b20a24740a055b02977d0d63b5a568507bdbc6501d904d8",
+   "bytes": 107260
   },
-  "bin/basira.mjs": {
-   "sha256": "825c5889db797e82306186862cea146ba55b04fb537aecfd9fbbd859be028243",
-   "bytes": 45930
+  "bin/basira_v2.mjs": {
+   "sha256": "7a2f3756a101a5f850e11c25a03a869ced1eb4990198bf3dc8c65871e47ee99e",
+   "bytes": 48816
+  },
+  "bin/mix.mjs": {
+   "sha256": "6dc20ac68fce12ed6ba55c521b06953e0a8539249ea37af4ad3994793546fe09",
+   "bytes": 34060
+  },
+  "bin/settings_v2.mjs": {
+   "sha256": "5f6a3a3d26d68b6e6d9258d1788425a74f2989e714ef9cf33ca72c9dd4b6ad5b",
+   "bytes": 10875
+  },
+  "bin/film_evidence.mjs": {
+   "sha256": "9ed4d8057220fd0a2e068e9150ea91ab37301046950bff5272164aa9dd602623",
+   "bytes": 6680
+  },
+  "bin/titlecheck.mjs": {
+   "sha256": "73d9f3685a7fdf1f5353842582f6acab483f219a64ebe55669c15516e082ecd2",
+   "bytes": 11031
+  },
+  "bin/asset_chain.mjs": {
+   "sha256": "009b4aa0edd3995ad818f468d2db4220ed24a7a2e63b5a8e58b7619f5c172b82",
+   "bytes": 3326
+  },
+  "bin/edit_copy.mjs": {
+   "sha256": "b2e53e1ea57715cc761112cdd895c402663adab3a8e4aa97176d108cc0ac6cdd",
+   "bytes": 4053
   },
   "bin/gate_selftest.mjs": {
    "sha256": "cdcf5062e219d50850e924e6f9f3cafc8990dcfc2b29cca2abb2a36898cd44fc",
    "bytes": 40442
   },
-  "engine/block.html": {
-   "sha256": "0256328f1164ecd045ddd38c966f2727a9158ea790b03e40b36d5e49565656f1",
-   "bytes": 10525
-  },
   "bin/subbutton.mjs": {
    "sha256": "a5692fa7200213b0291f618eadc3a757746261f3b48827ddfdfe7df0070555fd",
    "bytes": 11074
+  },
+  "engine/block.html": {
+   "sha256": "3af187d10c64c72ccfb11267faf5a3f5969e1b0959e935af0d0ef5ffb459e1e4",
+   "bytes": 10709
+  },
+  "registry/ASSET_REGISTRY.json": {
+   "sha256": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
+   "bytes": 56500
   }
  },
  "superseded": {
-  "bin/basira.mjs": {
-   "sha256": "c2f729564b31db9dc90af90e609dc976b84b007ae679c18eedbea40743128f80",
-   "bytes": 44793,
-   "why": "the lock recorded an older file than the one in this commit"
+  "bin/constitution.mjs": {
+   "sha256": "627d25db42e2cd8e670b4bf5ce7b7ddef3464cdec5648ca66f898edc439d9e6b",
+   "bytes": 104987,
+   "why": "first generation of the same program \u2014 kept on disk, not part of the live build"
   },
-  "engine/block.html": {
-   "sha256": "9d0b783dc87be340fd1495db9da3fb6b36041d2b9a8b487cbf8c927a0b39c5a1",
-   "bytes": 9945,
-   "why": "the lock recorded an older file than the one in this commit"
+  "bin/basira.mjs": {
+   "sha256": "825c5889db797e82306186862cea146ba55b04fb537aecfd9fbbd859be028243",
+   "bytes": 45930,
+   "why": "first generation of the same program \u2014 kept on disk, not part of the live build"
   }
  }
 }
