@@ -194,6 +194,13 @@ async function renderChunk(page, t0, t1, out0, logFile) {
       await enc.write(buf);
     }
     await enc.end();
+    // A chunk that encoded is not a chunk with a picture in it. One chunk of
+    // b12 encoded ten seconds of black at 61 kb/s while every other chunk in
+    // the build sat between 4,300 and 7,800 kb/s, the length check passed it,
+    // and the film went out with ten seconds of nothing. So the chunk is read
+    // back: if it carries no picture where its own plate does, it is not a
+    // chunk, it is a failed capture, and the retry path takes it.
+    await assertChunkHasPicture(out, t0, t1, blockPlateOf(out0, EP.blocks, epDir));
     fs.renameSync(out, out0);
   } finally { enc.closeLog(); }
 }
@@ -258,6 +265,7 @@ async function renderBlock(page, block, chunkSeconds, attempts = 3) {
 }
 
 import { cleanStage } from "./stage_clean.mjs";
+import { assertChunkHasPicture, blockPlateOf } from "./chunk_guard.mjs";
 
 /* ---- 3b. blocks only: concat each block's chunks, no audio, no master ----- */
 async function assembleBlocks(timing = {}, blocks = EP.blocks) {

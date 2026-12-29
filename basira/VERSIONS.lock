@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-29T12:31:56.901Z",
+  "written_at": "2026-12-29T13:28:30.530Z",
   "root": "/workspace/forkwork/basira",
   "files": {
     "config/constitution.json": {
@@ -11,8 +11,8 @@
       "bytes": 120905
     },
     "bin/basira_v2.mjs": {
-      "sha256": "dc1c4ec4df4d7297c1e7bcdf739bdfe7a04f8eb4964349e0f623ee36d17e96dc",
-      "bytes": 52285
+      "sha256": "ed88d54d170df11e3cc6619fdd62160d830a53f36d7edcc563a3446c2dd4cc7c",
+      "bytes": 52899
     },
     "bin/mix.mjs": {
       "sha256": "2a5dde35b6625c832aa014470cb776df57bb1c20bd129015d834382679a95bba",
