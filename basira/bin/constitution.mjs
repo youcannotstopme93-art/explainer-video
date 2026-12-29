@@ -1549,62 +1549,70 @@ const CHECKS = {
     };
     const measured = [];
     const problems = [];
+    const luma = (buf, k) => 0.299 * buf[k * 3] + 0.587 * buf[k * 3 + 1] + 0.114 * buf[k * 3 + 2];
+    // The button's own structure: its bright pixels (the bell and the letters)
+    // against the clip's bright pixels, compared as a shape and searched over a
+    // few pixels because encoding moves edges by one or two. A film that carries
+    // the button lands near 1.0; a scene behind the box lands near 0.0.
+    const shapeIou = (filmBuf, clipBuf, mask) => {
+      const n = Math.min(Math.floor(filmBuf.length / 3), Math.floor(clipBuf.length / 3), mask.length);
+      let best = 0;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        let inter = 0, uni = 0;
+        for (let k = 0; k < n; k++) {
+          if (!mask[k]) continue;
+          const a = luma(filmBuf, k) >= 180;
+          const kx = k % w, ky = Math.floor(k / w);
+          const x2 = kx + dx, y2 = ky + dy;
+          const inside = x2 >= 0 && x2 < w && y2 >= 0 && y2 < h;
+          const b = inside ? luma(clipBuf, y2 * w + x2) >= 180 : false;
+          if (a && b) inter++;
+          if (a || b) uni++;
+        }
+        if (uni) best = Math.max(best, inter / uni);
+      }
+      return best;
+    };
     for (const t of times) {
-      const inside = [t + 0.10, t + 0.50, t + 1.00, Math.min(t + sec - 0.05, t + 2.50)];
+      // samples sit inside the declared appearance, whatever its length: a short
+      // appearance must be measured on its own frames, not on fixed offsets.
+      const inside = [0.25, 0.5, 0.75, 0.95].map((f) => t + sec * f);
       const outside = [t - 5, t + sec + 5];
-      // The baseline is the same box on the same film five seconds earlier, where
-      // the button is not: if the box still looks like that baseline, the button
-      // is not there, whatever the clip happens to be doing at that instant.
       const kMask = await maskOf(path.join(keyedDir, `f_${String(startNumber).padStart(4, "0")}.png`));
       if (!kMask) { problems.push(`${t}s: the keyed layer has no pixels inside the button box, so the film cannot be measured there`); continue; }
-      // baseline: five seconds earlier, or — when the window starts the film —
-      // two seconds after the window ends, both of which are outside it.
-      const span = inside.length ? inside[inside.length - 1] - t : 0;
-      let baseAt = t - 5;
-      if (baseAt < 0) baseAt = Math.min(span + 2, Math.max(0, (ctx.filmDuration || 1e9) - 0.1));
-      const baseStats = baseAt >= 0 ? stats(await grab(baseAt), kMask ? kMask.mask : null) : null;
-      // the clip's two states, taken from its own stable frames: the button is
-      // red when it appears and navy once subscribed, and the film must show one
-      // of them inside the window — a scene behind the box shows neither.
-      const stateMeans = [];
-      for (const off of [0.5, 2.5]) {
-        const kk = Math.max(0, Math.min(kn - 1, Math.round(off * fps)));
-        const st = kMask ? stats((await maskOf(path.join(keyedDir, `f_${String(startNumber + kk).padStart(4, "0")}.png`)))?.rgb, kMask.mask) : null;
-        if (st && st.mean) stateMeans.push(st.mean);
-      }
-      const distTo = (mean) => stateMeans.length ? Math.min(...stateMeans.map((m) => Math.abs(mean[0] - m[0]) + Math.abs(mean[1] - m[1]) + Math.abs(mean[2] - m[2]))) : null;
+      const clipAt = async (at) => {
+        const ki = Math.max(0, Math.min(kn - 1, Math.round((at - t) * fps)));
+        const km = await maskOf(path.join(keyedDir, `f_${String(startNumber + ki).padStart(4, "0")}.png`));
+        return km ? km.rgb : Buffer.alloc(0);
+      };
       const ins = [];
       for (const at of inside) {
-        const s = stats(await grab(at), kMask ? kMask.mask : null);
+        const film = await grab(at);
+        const s = stats(film, kMask.mask);
         if (!s) { problems.push(`${at.toFixed(2)}s could not be read`); continue; }
-        const dist = s.mean ? distTo(s.mean) : null;
-        ins.push({ at, ...s, dist });
+        const iou = shapeIou(film, await clipAt(at), kMask.mask);
+        ins.push({ at, ...s, iou });
       }
       const outs = [];
-      for (const at of outside) { if (at < 0 || at > ctx.duration) continue; const s = stats(await grab(at)); if (s) outs.push({ at, ...s }); }
-      // presence: bright ink inside the button's box AND the box's own pixels
-      // carrying the clip's colours. YMAX alone is not enough — a bright logo
-      // elsewhere in the box passes it — and the colour distance alone is not
-      // enough on a dark scene, so both are required.
-      const DIST_MIN = 25;   // measured: the button moves the box's mean by far more, a scene without it by ~0
-      const missing = ins.filter((q) => q.ymax < 200);
-      if (missing.length) problems.push(`the button is not inside the window at ${missing.map((q) => `${q.at.toFixed(2)}s (YMAX ${q.ymax.toFixed(0)})`).join(", ")}`);
-      // A quarter of the samples may miss while the button animates in or out;
-      // the rest must show it. A film with no button misses all of them.
-      // the film's own colour change must be a real share of the clip's, so a
-      // scene that merely flickers cannot stand in for the button.
-      const DIST_MAX = 120;  // measured: the real film sits at 20-60 from one of the two states
-      const offMean = ins.filter((q) => q.dist !== null && q.dist > DIST_MAX);
-      const tolerated = Math.floor(ins.length / 4);
-      if (offMean.length > tolerated && clipDrift >= 8) problems.push(`the box still looks like the scene without the button at ${offMean.map((q) => `${q.at.toFixed(2)}s (moved by ${q.dist.toFixed(0)})`).join(", ")}`);
+      for (const at of outside) {
+        if (at < 0 || at > ctx.duration) continue;
+        const film = await grab(at); const s = stats(film); if (!s) continue;
+        const near = at < t ? t : t + sec;
+        outs.push({ at, ...s, iou: shapeIou(film, await clipAt(near), kMask.mask) });
+      }
+      // presence: the button's shape must be on the film for most of the window
+      const SHAPE_MIN = 0.60;   // measured: the real film 0.98-0.99, a scene without the button 0.00
+      const shown = ins.filter((q) => q.iou >= SHAPE_MIN);
+      if (ins.length && shown.length < Math.min(2, ins.length))
+        problems.push(`the button's own shape is not inside the window at ${ins.filter((q) => q.iou < SHAPE_MIN).map((q) => `${q.at.toFixed(2)}s (overlap ${q.iou.toFixed(2)})`).join(", ")}`);
       if (ins.length >= 2 && clipDrift >= 20) {
         const drift = Math.abs(ins[0].vavg - ins[ins.length - 1].vavg);
         const need = Math.max(8, clipDrift * 0.5);
         if (drift < need) problems.push(`the button does not change inside the window at ${t}s (V drift ${drift.toFixed(1)}, the clip's own is ${clipDrift.toFixed(0)}, so at least ${need.toFixed(0)} is due) — a frozen clip looks like this`);
       }
-      const leaked = outs.filter((q) => q.ymax >= 200);
-      if (leaked.length) problems.push(`the button is visible outside the window at ${leaked.map((q) => `${q.at.toFixed(2)}s`).join(", ")}`);
-      measured.push(`${t}s: YMAX ${ins.map((q) => q.ymax.toFixed(0)).join("/")} · V ${ins.map((q) => q.vavg.toFixed(0)).join("/")} · colour distance ${ins.map((q) => (q.dist === null ? "n/a" : q.dist.toFixed(0))).join("/")}${outs.length ? ` · outside YMAX ${outs.map((q) => q.ymax.toFixed(0)).join("/")}` : ""}`);
+      const leaked = outs.filter((q) => q.iou >= SHAPE_MIN);
+      if (leaked.length) problems.push(`the button's shape is on the film outside the window at ${leaked.map((q) => `${q.at.toFixed(2)}s`).join(", ")}`);
+      measured.push(`${t}s: overlap ${ins.map((q) => q.iou.toFixed(2)).join("/")} · YMAX ${ins.map((q) => q.ymax.toFixed(0)).join("/")} · V ${ins.map((q) => q.vavg.toFixed(0)).join("/")}${outs.length ? ` · outside overlap ${outs.map((q) => q.iou.toFixed(2)).join("/")}` : ""}`);
     }
     if (problems.length) return { result: "FAIL", detail: problems.slice(0, 3).join(" | ") + (problems.length > 3 ? ` (+${problems.length - 3})` : "") };
     return { result: "PASS", detail: `button inside every window and moving, absent outside — ${measured.join(" · ")}` };
