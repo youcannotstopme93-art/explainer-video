@@ -844,13 +844,16 @@ if (only === "all" || only === "render") {
   // frames so peak disk stays at one block, not the whole episode.
   // the seed follows the block's own position in the episode, so a partial
   // render can reproduce one block exactly instead of re-scheduling it from 0.
-  let seed = Number(opt("seed", "0")) || 0;
+  const seedBase = Number(opt("seed", "0")) || 0;
   const kept = new Map();
   for (const b of EP.blocks) {
     if (!sel.includes(b)) continue;
     await frames(b);
     kept.set(b.id, b.elements);
-    b.elements = schedule(b, seed++);        // seed follows full episode order
+    // the seed is the block's own index, not a counter over the selected
+    // blocks: a partial render (--blocks=b07,b09) must reproduce the same
+    // element schedule those blocks get in a full run, or the elements move
+    b.elements = schedule(b, seedBase + EP.blocks.indexOf(b));
     scheduledElements.set(b.id, b.elements);
     const entry = { id: b.id, seconds: b.seconds, titles: (b.titles || []).length, elements: b.elements.length };
     report.blocks.push(entry);
