@@ -20,11 +20,15 @@ const ymaxAt = (file, at) => new Promise((res) => {
 
 export async function assertChunkHasPicture(chunk, t0, t1, plate) {
   if (!plate || !fs.existsSync(plate)) return { checked: false, reason: "no plate" };
-  const at = [t0 + 0.5, (t0 + t1) / 2, t1 - 0.5];
+  // the chunk starts at zero and the plate does not: the same instants are
+  // read at the chunk's own offsets and at the block's absolute times.
+  const span = t1 - t0;
+  const rel = [span * 0.1, span / 2, span * 0.9];
+  const at = rel.map((x) => t0 + x);
   const got = [];
-  for (const t of at) got.push(await ymaxAt(chunk, t));
+  for (const x of rel) got.push(await ymaxAt(chunk, x));
   const want = [];
-  for (const t of at) want.push(await ymaxAt(plate, t));
+  for (const x of rel) want.push(await ymaxAt(plate, t0 + x));
   const gotMax = Math.max(...got.filter((v) => v != null), -1);
   const wantMax = Math.max(...want.filter((v) => v != null), -1);
   // the plate is the reference: a bright plate demands a bright chunk. A dark

@@ -842,7 +842,9 @@ if (only === "all" || only === "render") {
   page.on("pageerror", (e) => console.error("PAGEERROR:", e.message));
   // one block at a time: decode its plate, render it, then drop the decoded
   // frames so peak disk stays at one block, not the whole episode.
-  let seed = 0;
+  // the seed follows the block's own position in the episode, so a partial
+  // render can reproduce one block exactly instead of re-scheduling it from 0.
+  let seed = Number(opt("seed", "0")) || 0;
   const kept = new Map();
   for (const b of EP.blocks) {
     if (!sel.includes(b)) continue;
