@@ -26,6 +26,13 @@ const spoken = line([
 
 const ctx = (titles, words = spoken) => ({ titles, words, rule });
 
+// The prefix rule must not open a false acceptance: a spoken word that merely
+// starts with the title's word is not the title's word.
+const spoken2 = line([
+  ["ملقاش", 5.0], ["سوريا", 8.0], ["أرضهم", 11.0], ["الأرض", 14.0], ["الحاكم", 17.0], ["وملقاش", 20.0],
+]);
+const ctx2 = (titles) => ({ titles, words: spoken2, rule });
+
 const cases = [
   { name: "positive: keywords in order inside the window", titles: [{ text: "جون وايت", blockStart: 0, in: 5.0 }], want: "PASS" },
   { name: "positive: keywords need not be contiguous", titles: [{ text: "جون حاكم", blockStart: 0, in: 5.2 }], want: "PASS" },
@@ -35,11 +42,17 @@ const cases = [
   { name: "negative: a repeated word, the far occurrence only", titles: [{ text: "جون تاني", blockStart: 0, in: 5.0 }], want: "FAIL" },
   { name: "positive: a repeated word, the near occurrence", titles: [{ text: "جون تاني", blockStart: 0, in: 20.0 }], want: "PASS" },
   { name: "negative: one keyword outside the window", titles: [{ text: "جون حاكم المستعمرة", blockStart: 0, in: 5.0 }], want: "FAIL" },
+  { name: "prefix: «وملقاش» matches «ملقاش»", titles: [{ text: "ملقاش", blockStart: 0, in: 20.0 }], want: "PASS", ctx: ctx2 },
+  { name: "false acceptance: «لقى» must not match «ملقاش»", titles: [{ text: "لقى", blockStart: 0, in: 5.0 }], want: "FAIL", ctx: ctx2 },
+  { name: "false acceptance: «سور» must not match «سوريا»", titles: [{ text: "سور", blockStart: 0, in: 8.0 }], want: "FAIL", ctx: ctx2 },
+  { name: "false acceptance: «أرض» must not match «أرضهم»", titles: [{ text: "أرض", blockStart: 0, in: 11.0 }], want: "FAIL", ctx: ctx2 },
+  { name: "false acceptance: «أرض» must not match «الأرض»", titles: [{ text: "أرض", blockStart: 0, in: 14.0 }], want: "FAIL", ctx: ctx2 },
+  { name: "false acceptance: «حاكم» must not match «الحاكم»", titles: [{ text: "حاكم", blockStart: 0, in: 17.0 }], want: "FAIL", ctx: ctx2 },
 ];
 
 let bad = 0;
 for (const c of cases) {
-  const out = await CHECKS.check_title_sync(ctx(c.titles));
+  const out = await CHECKS.check_title_sync((c.ctx || ctx)(c.titles));
   const ok = out.result === c.want;
   if (!ok) bad++;
   console.log(`${ok ? "ok  " : "BAD "} ${c.name.padEnd(52)} want ${c.want} got ${out.result} — ${String(out.detail).slice(0, 90)}`);

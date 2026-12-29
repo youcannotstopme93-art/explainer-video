@@ -559,7 +559,11 @@ async function gate(film) {
   }
 
   let words = null;
-  const wFile = path.join(epDir, "words_aligned.json");
+  // The real alignment is the acoustic source: the cue sheet and the alignment
+  // review both read it. The gate read the older words_aligned.json, so it
+  // timed titles against a different set of word times than the sheet did.
+  const wFile = [path.join(epDir, "words_aligned_real_20261229.json"), path.join(epDir, "words_aligned.json")]
+    .find((q) => fs.existsSync(q)) || path.join(epDir, "words_aligned.json");
   if (fs.existsSync(wFile)) {
     try {
       const w = JSON.parse(fs.readFileSync(wFile, "utf8"));

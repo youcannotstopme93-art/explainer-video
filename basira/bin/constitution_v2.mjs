@@ -360,9 +360,21 @@ const CHECKS = {
     const window_s = Number(ctx.rule.window_s ?? 3);
     const tol = window_s;
     const starts = withText.map((y) => Number(y.start));
+    // A spoken word may carry one attached prefix — و ف ب ل ك — as in «وملقاش»
+    // for the title's «ملقاش». The comparison is whole-token: the remainder must
+    // equal the title's word exactly, so «لقى» never matches «ملقاش», «سور»
+    // never matches «سوريا», and «حاكم» never matches «الحاكم» (stripping one
+    // letter from «الحاكم» leaves «احاكم», not «حاكم»). Pinned by
+    // bin/title_sync_tests.mjs.
+    const PREFIXES = ["و", "ف", "ب", "ل", "ك"];
+    const sameWord = (spoken, want) => {
+      if (spoken === want) return true;
+      if (!want || spoken.length !== want.length + 1) return false;
+      return PREFIXES.includes(spoken[0]) && spoken.slice(1) === want;
+    };
     const occurrences = (word) => {
       const out = [];
-      for (let i = 0; i < toks.length; i++) if (toks[i].join(" ") === word) out.push(i);
+      for (let i = 0; i < toks.length; i++) if (toks[i].length === 1 && sameWord(toks[i][0], word)) out.push(i);
       return out;
     };
     const bad = [];
