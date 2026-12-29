@@ -38,6 +38,10 @@ const FILES = [
   "bin/subbutton.mjs",
   "engine/block.html",
   "registry/ASSET_REGISTRY.json",
+  "basira-gfx/mk.py",
+  "basira-gfx/mk_head.py",
+  "bin/title_sync_tests.mjs",
+  "bin/title_regression.mjs",
 ];
 
 // Kept on disk, not used by the build, recorded so nothing goes unaccounted for.

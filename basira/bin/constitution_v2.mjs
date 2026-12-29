@@ -350,39 +350,70 @@ const CHECKS = {
       .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
       .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
       .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-    const tol = Number(ctx.rule.threshold ?? 0.25);
+    // The owner's rule (2026-12-29, message 295392717): a title is a set of
+    // keywords, not a sentence. Every word of the title must be spoken, in the
+    // title's order, inside ±3 s of the moment the title appears. The words need
+    // not be contiguous. A missing word, a wrong order, or a word outside the
+    // window is a FAIL. The four negative cases are pinned by
+    // bin/title_sync_tests.mjs, so a later edit cannot quietly widen this.
     const toks = withText.map((y) => norm(y.text).split(" ").filter(Boolean));
-    // Two different defects, and they are not the same claim: a title whose text
-    // is not in the recording at all cannot be judged against the speech
-    // (UNVERIFIED), while a title whose words are spoken but placed elsewhere is
-    // a real timing defect (FAIL).
-    const bad = [], notSpoken = [];
+    const window_s = Number(ctx.rule.window_s ?? 3);
+    const tol = window_s;
+    const starts = withText.map((y) => Number(y.start));
+    const occurrences = (word) => {
+      const out = [];
+      for (let i = 0; i < toks.length; i++) if (toks[i].join(" ") === word) out.push(i);
+      return out;
+    };
+    const bad = [];
+    const evidence = [];
     let worst = 0;
     for (const x of t) {
       const want = norm(x.text).split(" ").filter(Boolean);
       const abs = Number(x.blockStart ?? x.block_start ?? 0) + Number(x.in ?? 0);
-      // every place the title's words occur, and the one nearest in time: the
-      // same phrase can be said in three blocks, and the title belongs to one
-      let hit = null, bestD = Infinity;
-      if (want.length) {
-        for (let i = 0; i < withText.length; i++) {
-          let k = 0;
-          while (k < want.length && i + k < toks.length && toks[i + k].join(" ") === want[k]) k++;
-          if (k !== want.length) continue;
-          const dd = Math.abs(Number(withText[i].start) - abs);
-          if (dd < bestD) { bestD = dd; hit = withText[i]; }
-        }
+      const row = { title: String(x.text), at: +abs.toFixed(2), words: [] };
+      evidence.push(row);
+      if (!want.length) { bad.push(`"${String(x.text).slice(0, 22)}" carries no words`); continue; }
+      const occ = want.map(occurrences);
+      const missing = want.filter((wd, k) => !occ[k].length);
+      if (missing.length) {
+        bad.push(`"${String(x.text).slice(0, 22)}" — not spoken: ${missing.join(", ")}`);
+        continue;
       }
-      if (!hit) { notSpoken.push(String(x.text).slice(0, 22)); continue; }
-      const d = Math.abs(Number(hit.start) - abs);
-      if (d > worst) worst = d;
-      if (d > tol) bad.push(`"${String(x.text).slice(0, 22)}" sits ${d.toFixed(2)}s from its word`);
+      // the best in-order selection: the one whose worst word sits closest to
+      // the title. Not the first match — a repeated word must not decide it.
+      let prev = occ[0].map((idx) => ({ cost: Math.abs(starts[idx] - abs), seq: [idx] }));
+      for (let k = 1; k < want.length; k++) {
+        const next = [];
+        for (const idx of occ[k]) {
+          let bestPrev = null;
+          for (const cand of prev) {
+            if (cand.seq[cand.seq.length - 1] >= idx) continue;      // order must hold
+            if (!bestPrev || cand.cost < bestPrev.cost) bestPrev = cand;
+          }
+          if (!bestPrev) continue;                                   // no in-order path
+          next.push({ cost: Math.max(bestPrev.cost, Math.abs(starts[idx] - abs)), seq: [...bestPrev.seq, idx] });
+        }
+        prev = next;
+        if (!prev.length) break;
+      }
+      if (!prev.length) {
+        bad.push(`"${String(x.text).slice(0, 22)}" — its words are spoken, but not in the title's order`);
+        continue;
+      }
+      prev.sort((a, b) => a.cost - b.cost);
+      const best = prev[0];
+      for (let k = 0; k < want.length; k++) {
+        const idx = best.seq[k];
+        row.words.push({ w: want[k], i: idx, t: +starts[idx].toFixed(2), d: +(starts[idx] - abs).toFixed(2) });
+      }
+      if (best.cost > worst) worst = best.cost;
+      if (best.cost > tol) bad.push(`"${String(x.text).slice(0, 22)}" sits ${best.cost.toFixed(2)}s from its word (window ±${tol}s)`);
     }
+    ctx.titleSyncEvidence = evidence;
     if (bad.length) return { result: "FAIL",
-      detail: `${bad.length} of ${t.length} titles carry words that are spoken elsewhere (tol ${tol}s) — worst ${worst.toFixed(2)}s — ${bad.slice(0, 3).join("; ")}${notSpoken.length ? ` · and ${notSpoken.length} more whose text is not in the recording at all` : ""}` };
-    if (notSpoken.length) return { result: "UNVERIFIED",
-      detail: `${notSpoken.length} of ${t.length} titles carry text that is not in the recording — they cannot be judged against the speech (${notSpoken.slice(0, 3).join(", ")}); the other ${t.length - notSpoken.length} sit on their words` };
-    return { result: "PASS", detail: `all ${t.length} titles sit on their own words within ${tol}s — worst ${worst.toFixed(2)}s` };
+      detail: `${bad.length} of ${t.length} titles fail the ±${tol}s keyword rule — worst ${worst.toFixed(2)}s — ${bad.slice(0, 3).join("; ")}` };
+    return { result: "PASS", detail: `all ${t.length} titles: every keyword spoken in order within ±${tol}s — worst ${worst.toFixed(2)}s` };
   },
 
   async check_digits(ctx) {
