@@ -24,6 +24,8 @@
 | `bin/build_manifest.mjs` | 2913 | `8d7e46151ccf5640f4078f9aeff99856027c5741de6d201e49822955c4ebee41` | `8d7e46151ccf5640f4078f9aeff99856027c5741de6d201e49822955c4ebee41` | new: hashes every input when the build starts and records outputs as they are made | نعم |
 | `bin/verify_build_manifest.mjs` | 2469 | `50f06b3c9d0fdc014d4f7bcbaa6e2c4ae9eaf770980b75795505578d0623bc5c` | `50f06b3c9d0fdc014d4f7bcbaa6e2c4ae9eaf770980b75795505578d0623bc5c` | new: re-hashes every entry and reports what changed during the build | مش من مدخلات البناء |
 | `docs/MANIFEST_DELIVERY.json` | 17676 | `50e28377fa62477a8b2a11e33a262a1d91391094f6e150ea4ba34bf16e3b7b1f` | `50e28377fa62477a8b2a11e33a262a1d91391094f6e150ea4ba34bf16e3b7b1f` | rebuilt: every file in the delivered tree with its path, size and sha256 | مش من مدخلات البناء |
+| `/tmp/roanoke_new/out/episode.mp4` | 435759343 | `30dde0d34438b91d6e9d05d8bb963542d995cfb40a7295f8ed736c8751566440` | `غير مسجل` | الرندر الكامل بعد الميكس (923.818 ث · 27,714 فريم) قبل تطبيق طبقة الزرار | ناتج البناء — مش مدخل |
+| `/tmp/roanoke_final/out/episode_subscribe.mp4` | 552259935 | `92068c334776ab3af76113ccf94940b2b71a8ad3fdbc1bc2503b6881ae6ea460` | `30dde0d34438b91d6e9d05d8bb963542d995cfb40a7295f8ed736c8751566440` | الفيلم النهائي: نفس الرندر + طبقة الزرار المفصولة عند 300 و600 ث (71 فريم · 2.958 ث) | ناتج البناء — مش مدخل |
 
 ## تعارضات مسجّلة
 

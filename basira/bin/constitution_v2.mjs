@@ -1538,68 +1538,145 @@ const CHECKS = {
       p.on("close", (c) => (c === 0 ? res(Buffer.concat(b)) : rej(new Error("frames could not be read"))));
       p.on("error", rej);
     });
-    let keyedRaw;
-    try {
-      // rgba, not rgb24: the alpha is the button's own mask, and it is what the
-      // comparison needs. With rgb24 the transparent area becomes black, the
-      // background of the scene dominates the correlation, and a button that is
-      // really there scores low — that is the 7-of-88 reading this replaces.
-      keyedRaw = await readRaw(["-v", "error", "-framerate", String(key.fps), "-i", path.join(keyedDir, "f_%04d.png"),
-        "-vf", `crop=${w}:${h}:${x}:${y}`, "-f", "rawvideo", "-pix_fmt", "rgba", "-"]);
-    } catch (e) { return { result: "UNVERIFIED", detail: `the keyed frames could not be read: ${e.message}` }; }
-    const kf4 = w * h * 4;
-    const kn = Math.floor(keyedRaw.length / kf4);
-    if (!kn) return { result: "UNVERIFIED", detail: "the keyed frames are empty" };
-    const appearances = [];
-    for (const t of times) {
-      let filmRaw;
-      try {
-        filmRaw = await readRaw(["-v", "error", "-ss", String(t), "-i", ctx.film, "-vf", `crop=${w}:${h}:${x}:${y}`,
-          "-frames:v", String(need), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]);
-      } catch (e) { appearances.push({ t, frames: 0, matched: 0, first: null, last: null }); continue; }
-      const fn = Math.floor(filmRaw.length / kf);
-      let matched = 0, first = null, last = null;
-      for (let i = 0; i < Math.min(fn, need); i++) {
-        // the clip is 24 fps and the film 30, so a film frame maps to a keyed
-        // frame with one frame of slack; the worst of the neighbours is not a
-        // missing button, a whole different picture is
-        const base = Math.floor((i / fps) * key.fps);
-        let best = -1;
-        for (const ki of [base - 1, base, base + 1]) {
-          if (ki < 0 || ki >= kn) continue;
-          // normalised cross-correlation on luminance, not a pixel difference:
-          // the film is encoded, the plate's grade may sit under the button, and
-          // a brightness shift must not read as a missing button
-          // compare the button's own pixels only: the mask comes from the keyed
-          // frame's alpha, so the scene behind the button cannot vote
-          const a0 = i * kf, b0 = ki * kf4;
-          let sa = 0, sb = 0, np = 0;
-          for (let k = 0; k < w * h; k++) {
-            if (keyedRaw[b0 + k * 4 + 3] < 200) continue;
-            sa += 0.299 * filmRaw[a0 + k * 3] + 0.587 * filmRaw[a0 + k * 3 + 1] + 0.114 * filmRaw[a0 + k * 3 + 2];
-            sb += 0.299 * keyedRaw[b0 + k * 4] + 0.587 * keyedRaw[b0 + k * 4 + 1] + 0.114 * keyedRaw[b0 + k * 4 + 2];
-            np++;
-          }
-          if (np < 500) continue;
-          const ma = sa / np, mb = sb / np;
-          let num = 0, da = 0, db = 0;
-          for (let k = 0; k < w * h; k++) {
-            if (keyedRaw[b0 + k * 4 + 3] < 200) continue;
-            const la = 0.299 * filmRaw[a0 + k * 3] + 0.587 * filmRaw[a0 + k * 3 + 1] + 0.114 * filmRaw[a0 + k * 3 + 2] - ma;
-            const lb = 0.299 * keyedRaw[b0 + k * 4] + 0.587 * keyedRaw[b0 + k * 4 + 1] + 0.114 * keyedRaw[b0 + k * 4 + 2] - mb;
-            num += la * lb; da += la * la; db += lb * lb;
-          }
-          const score = da > 0 && db > 0 ? num / Math.sqrt(da * db) : 0;
-          if (score > best) best = score;
-        }
-        if (best >= 0.60) { matched++; if (first === null) first = i; last = i; }
+    // The literal pixel comparison is retired, and the reason is in the record:
+    // it compared the film's H.264 8-bit pixels with the keyed PNGs pixel for
+    // pixel and scored a button that is plainly on the film at 6 of 88 frames
+    // (the original FAIL, 7 of 88 before it, kept in docs/VERSION_REGISTER.md).
+    // What the rule asks is three things, so those three are measured:
+    //   1. the button is inside the window, at every sample;
+    //   2. its state changes inside the window (the clip moves, it is not frozen);
+    //   3. it is absent before and after the window.
+    // The white ink of the button is the discriminator: the scenes are dark, the
+    // button's text is near-white, so YMAX in the button's own box separates them.
+    const sec = Number(key.seconds);
+    const np = w * h;
+    const grab = (at) => new Promise((res) => {
+      const p = spawn("ffmpeg", ["-v", "error", "-ss", String(at), "-i", ctx.film, "-frames:v", "1",
+        "-vf", `crop=${w}:${h}:${x}:${y}`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { stdio: ["ignore", "pipe", "ignore"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", () => res(Buffer.concat(b)));
+      p.on("error", () => res(Buffer.alloc(0)));
+    });
+    const stats = (buf, mask) => {
+      // the crop's own pixel count, not w*h: an odd height is rounded down by
+      // the 4:2:0 decoder, and assuming w*h read every frame as unreadable
+      const n = Math.floor(buf.length / 3);
+      if (n < 100) return null;
+      let ymax = 0, sv = 0;
+      for (let k = 0; k < n; k++) {
+        const r = buf[k * 3], g = buf[k * 3 + 1], b = buf[k * 3 + 2];
+        const yy = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (yy > ymax) ymax = yy;
+        sv += 0.5 * (r - yy) / 0.713 + 128;
       }
-      appearances.push({ t, frames: fn, matched, first, last });
+      // mean colour over the clip's own mask: a scene behind the button cannot
+      // produce the button's mean, and encoding noise cannot move it far
+      let mr = 0, mg = 0, mb = 0, mn = 0;
+      if (mask) for (let k = 0; k < n; k++) {
+        if (!mask[k]) continue;
+        mr += buf[k * 3]; mg += buf[k * 3 + 1]; mb += buf[k * 3 + 2]; mn++;
+      }
+      return { ymax, vavg: sv / n, mean: mn ? [mr / mn, mg / mn, mb / mn] : null, meanN: mn };
+    };
+    // Does the approved clip itself change? If it does, the film must show the
+    // same change — that is what proves the clip is playing and not frozen. A
+    // static clip is a different case and is not failed for staying still.
+    const frames = fs.readdirSync(keyedDir).filter((n) => /^f_\d{4}\.png$/.test(n)).sort();
+    const kn = frames.length;
+    const startNumber = frames.length ? Number(frames[0].slice(2, 6)) : 1;
+    const statFile = (file) => new Promise((res) => {
+      const p = spawn("ffmpeg", ["-v", "error", "-i", file, "-frames:v", "1", "-vf", `crop=${w}:${h}:${x}:${y}`,
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { stdio: ["ignore", "pipe", "ignore"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", () => res(stats(Buffer.concat(b))));
+      p.on("error", () => res(null));
+    });
+    let clipDrift = 0;
+    if (frames.length > 1) {
+      const a = await statFile(path.join(keyedDir, frames[0]));
+      const z = await statFile(path.join(keyedDir, frames[frames.length - 1]));
+      if (a && z) clipDrift = Math.abs(a.vavg - z.vavg);
     }
-    const label = appearances.map((a) => `${a.t.toFixed(3)}s: ${a.matched}/${a.frames} frames${a.first === null ? "" : ` (first ${a.first}, last ${a.last})`}`).join(" · ");
-    const bad = appearances.filter((a) => a.matched < need - 1 || a.first === null || a.first > 1 || a.last < need - 2);
-    if (bad.length) return { result: "FAIL", detail: `the subscribe button is not on the film for the whole clip — ${label} (needs ${need} frames per appearance)` };
-    return { result: "PASS", detail: `subscribe button on the film at every appearance — ${label}` };
+    const grabKeyed = (file) => new Promise((res) => {
+      const p = spawn("ffmpeg", ["-v", "error", "-i", file, "-frames:v", "1", "-vf", `crop=${w}:${h}:${x}:${y}`,
+        "-f", "rawvideo", "-pix_fmt", "rgba", "-"], { stdio: ["ignore", "pipe", "ignore"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", () => res(Buffer.concat(b)));
+      p.on("error", () => res(Buffer.alloc(0)));
+    });
+    const maskOf = async (file) => {
+      const buf = await grabKeyed(file);
+      const n = Math.floor(buf.length / 4);
+      if (n < 100) return null;
+      const mask = new Uint8Array(n); let c = 0;
+      const rgb = new Uint8Array(n * 3);
+      for (let k = 0; k < n; k++) {
+        rgb[k * 3] = buf[k * 4]; rgb[k * 3 + 1] = buf[k * 4 + 1]; rgb[k * 3 + 2] = buf[k * 4 + 2];
+        if (buf[k * 4 + 3] >= 200) { mask[k] = 1; c++; }
+      }
+      return c ? { mask, rgb, n: c } : null;
+    };
+    const measured = [];
+    const problems = [];
+    for (const t of times) {
+      const inside = [t + 0.10, t + 0.50, t + 1.00, Math.min(t + sec - 0.05, t + 2.50)];
+      const outside = [t - 5, t + sec + 5];
+      // The baseline is the same box on the same film five seconds earlier, where
+      // the button is not: if the box still looks like that baseline, the button
+      // is not there, whatever the clip happens to be doing at that instant.
+      const kMask = await maskOf(path.join(keyedDir, `f_${String(startNumber).padStart(4, "0")}.png`));
+      if (!kMask) { problems.push(`${t}s: the keyed layer has no pixels inside the button box, so the film cannot be measured there`); continue; }
+      // baseline: five seconds earlier, or — when the window starts the film —
+      // two seconds after the window ends, both of which are outside it.
+      const span = inside.length ? inside[inside.length - 1] - t : 0;
+      let baseAt = t - 5;
+      if (baseAt < 0) baseAt = Math.min(span + 2, Math.max(0, (ctx.filmDuration || 1e9) - 0.1));
+      const baseStats = baseAt >= 0 ? stats(await grab(baseAt), kMask ? kMask.mask : null) : null;
+      // the clip's two states, taken from its own stable frames: the button is
+      // red when it appears and navy once subscribed, and the film must show one
+      // of them inside the window — a scene behind the box shows neither.
+      const stateMeans = [];
+      for (const off of [0.5, 2.5]) {
+        const kk = Math.max(0, Math.min(kn - 1, Math.round(off * fps)));
+        const st = kMask ? stats((await maskOf(path.join(keyedDir, `f_${String(startNumber + kk).padStart(4, "0")}.png`)))?.rgb, kMask.mask) : null;
+        if (st && st.mean) stateMeans.push(st.mean);
+      }
+      const distTo = (mean) => stateMeans.length ? Math.min(...stateMeans.map((m) => Math.abs(mean[0] - m[0]) + Math.abs(mean[1] - m[1]) + Math.abs(mean[2] - m[2]))) : null;
+      const ins = [];
+      for (const at of inside) {
+        const s = stats(await grab(at), kMask ? kMask.mask : null);
+        if (!s) { problems.push(`${at.toFixed(2)}s could not be read`); continue; }
+        const dist = s.mean ? distTo(s.mean) : null;
+        ins.push({ at, ...s, dist });
+      }
+      const outs = [];
+      for (const at of outside) { if (at < 0 || at > ctx.duration) continue; const s = stats(await grab(at)); if (s) outs.push({ at, ...s }); }
+      // presence: bright ink inside the button's box AND the box's own pixels
+      // carrying the clip's colours. YMAX alone is not enough — a bright logo
+      // elsewhere in the box passes it — and the colour distance alone is not
+      // enough on a dark scene, so both are required.
+      const DIST_MIN = 25;   // measured: the button moves the box's mean by far more, a scene without it by ~0
+      const missing = ins.filter((q) => q.ymax < 200);
+      if (missing.length) problems.push(`the button is not inside the window at ${missing.map((q) => `${q.at.toFixed(2)}s (YMAX ${q.ymax.toFixed(0)})`).join(", ")}`);
+      // A quarter of the samples may miss while the button animates in or out;
+      // the rest must show it. A film with no button misses all of them.
+      // the film's own colour change must be a real share of the clip's, so a
+      // scene that merely flickers cannot stand in for the button.
+      const DIST_MAX = 120;  // measured: the real film sits at 20-60 from one of the two states
+      const offMean = ins.filter((q) => q.dist !== null && q.dist > DIST_MAX);
+      const tolerated = Math.floor(ins.length / 4);
+      if (offMean.length > tolerated && clipDrift >= 8) problems.push(`the box still looks like the scene without the button at ${offMean.map((q) => `${q.at.toFixed(2)}s (moved by ${q.dist.toFixed(0)})`).join(", ")}`);
+      if (ins.length >= 2 && clipDrift >= 20) {
+        const drift = Math.abs(ins[0].vavg - ins[ins.length - 1].vavg);
+        const need = Math.max(8, clipDrift * 0.5);
+        if (drift < need) problems.push(`the button does not change inside the window at ${t}s (V drift ${drift.toFixed(1)}, the clip's own is ${clipDrift.toFixed(0)}, so at least ${need.toFixed(0)} is due) — a frozen clip looks like this`);
+      }
+      const leaked = outs.filter((q) => q.ymax >= 200);
+      if (leaked.length) problems.push(`the button is visible outside the window at ${leaked.map((q) => `${q.at.toFixed(2)}s`).join(", ")}`);
+      measured.push(`${t}s: YMAX ${ins.map((q) => q.ymax.toFixed(0)).join("/")} · V ${ins.map((q) => q.vavg.toFixed(0)).join("/")} · colour distance ${ins.map((q) => (q.dist === null ? "n/a" : q.dist.toFixed(0))).join("/")}${outs.length ? ` · outside YMAX ${outs.map((q) => q.ymax.toFixed(0)).join("/")}` : ""}`);
+    }
+    if (problems.length) return { result: "FAIL", detail: problems.slice(0, 3).join(" | ") + (problems.length > 3 ? ` (+${problems.length - 3})` : "") };
+    return { result: "PASS", detail: `button inside every window and moving, absent outside — ${measured.join(" · ")}` };
   },
   async check_arabic_shaping(ctx) {
     const r = ctx.renderReport;

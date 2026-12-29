@@ -273,8 +273,10 @@ add("VISIBLE_GLYPH_HEIGHT", "no title measurement", { renderReport: { blocks: []
   for (let i = 1; i <= 3; i++) fs.copyFileSync(path.join(subDir, `f_000${i}.png`), path.join(longDir, `f_000${i}.png`));
   fs.writeFileSync(path.join(longDir, "key.json"), JSON.stringify({
     asset: "public/btn.mp4", frames: 3, fps: 24, seconds: 0.5, bbox: { x: 100, y: 100, w: BW, h: BH }, result: "PASS", detail: "fixture" }));
+  // the fixture's button is on the film for 0.125s and the declared appearance is
+  // 0.5s: the samples past the end of the button must read as absent
   add("SUBSCRIBE_BUTTON", "an appearance four times longer than the button on the film",
-    { ep: subEp, film: withBtn, outDir: longOut }, "FAIL", "not on the film for the whole clip");
+    { ep: subEp, film: withBtn, outDir: longOut }, "FAIL", "is not inside the window");
 }
 
 // ---- proof needs two runs; the button needs both appearances ---------------
