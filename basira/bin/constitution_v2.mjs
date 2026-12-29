@@ -380,6 +380,7 @@ const CHECKS = {
       return out;
     };
     const bad = [];
+    const unproven = [];
     const evidence = [];
     let worst = 0;
     for (const x of t) {
@@ -417,6 +418,14 @@ const CHECKS = {
       }
       prev.sort((a, b) => a.cost - b.cost);
       const best = prev[0];
+      // A word with no measured time cannot prove a title in sync. Number(null)
+      // is 0 and the cost becomes NaN, and NaN > tol is false, so these titles
+      // used to be counted as passes: the rule was silently not applied to them.
+      if (best.seq.some((i) => !Number.isFinite(starts[i]))) {
+        row.unproven = true;
+        unproven.push(String(x.text).slice(0, 22));
+        continue;
+      }
       for (let k = 0; k < want.length; k++) {
         const idx = best.seq[k];
         row.words.push({ w: want[k], i: idx, t: +starts[idx].toFixed(2), d: +(starts[idx] - abs).toFixed(2) });
@@ -426,7 +435,9 @@ const CHECKS = {
     }
     ctx.titleSyncEvidence = evidence;
     if (bad.length) return { result: "FAIL",
-      detail: `${bad.length} of ${t.length} titles fail the ±${tol}s keyword rule — worst ${worst.toFixed(2)}s — ${bad.slice(0, 3).join("; ")}` };
+      detail: `${bad.length} of ${t.length} titles fail the ±${tol}s keyword rule — worst ${worst.toFixed(2)}s — ${bad.slice(0, 3).join("; ")}${unproven.length ? ` · and ${unproven.length} more anchored on a word with no measured time (unproven, not counted as passes)` : ""}` };
+    if (unproven.length) return { result: "UNVERIFIED",
+      detail: `${unproven.length} of ${t.length} titles are anchored on a word with no measured time and cannot be proven in sync (${unproven.slice(0, 4).join(", ")}); the other ${t.length - unproven.length} sit on their words within ${tol}s — worst ${worst.toFixed(2)}s` };
     return { result: "PASS", detail: `all ${t.length} titles: every keyword spoken in order within ±${tol}s — worst ${worst.toFixed(2)}s` };
   },
 
