@@ -182,6 +182,23 @@
    ],
    "governs": "config/constitution.json, docs/DECISIONS_LOCKED.json, docs/OLD_EPISODE_SPECS.json, bin/constitution_v2.mjs",
    "state": "approved"
+  },
+  {
+   "id": "D14_SUBSCRIBE_BUTTON_RULE",
+   "decision": "The subscribe button is a closed, approved rule and it is time-based only: one appearance at 05:00 in every episode; a second at 10:00 when the episode runs 10 minutes or more (600s exactly included); a film shorter than 10 minutes needs the 05:00 appearance only and the absence of a 10:00 appearance is not a failure, not a block and not a build refusal; two appearances are never forced on every episode. The button is the approved file public/subscribe_button_approved-66cb9768.mp4 (75,924 bytes, sha256 0cb9a5ee…), bottom-right. No spoken line, and no like or subscribe word in the recording, is a condition for it. An episode that declares the button and whose film does not carry it is a FAIL, never UNVERIFIED.",
+   "source": "owner via main (telegram 2026-12-29 09:34:39 and 09:38:22 EET)",
+   "date": "2026-12-29",
+   "approved_at": "2026-12-29T09:38:22+02:00",
+   "scope": [
+    "*"
+   ],
+   "asset": {
+    "path": "public/subscribe_button_approved-66cb9768.mp4",
+    "bytes": 75924,
+    "sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9"
+   },
+   "governs": "config/constitution.json SUBSCRIBE_BUTTON · bin/subscribe_rule.mjs · bin/constitution_v2.mjs check_subscribe",
+   "state": "approved"
   }
  ],
  "reference_frames": [

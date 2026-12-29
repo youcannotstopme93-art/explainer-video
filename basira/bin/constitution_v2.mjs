@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "93e945bddbc1e3fbf71843f1cfcad5ea4e1f72d3e79d63393321bc0c020401ff", rules: 66, mandatory: 41, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7", rules: 66, mandatory: 41, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO": "mandatory",
   "ASSETS_REFERENCE_SHA": "mandatory",
@@ -1495,7 +1495,10 @@ const CHECKS = {
   // what the Roanoke film did before the element existed.
   async check_subscribe(ctx) {
     const s = ctx.ep.subscribe;
-    if (!s || !s.file) return { result: "UNVERIFIED", detail: "episode.json declares no subscribe asset" };
+    // the rule is mandatory for every episode: an episode that declares nothing
+    // has not met it, and saying UNVERIFIED would read as "not checked" when the
+    // element is simply absent
+    if (!s || !s.file) return { result: "FAIL", detail: "episode.json declares no subscribe asset — the rule requires the button at 05:00 on every episode" };
     const asset = path.resolve(ctx.epDir, s.file);
     if (!fs.existsSync(asset)) return { result: "FAIL", detail: `subscribe asset missing: ${s.file}` };
     if (s.sha256 && sha256(asset) !== s.sha256) return { result: "FAIL", detail: "subscribe asset sha differs from the approved file" };
@@ -1518,7 +1521,8 @@ const CHECKS = {
     }
     const keyedDir = path.join(ctx.outDir, "subscribe_button");
     const keyFile = path.join(keyedDir, "key.json");
-    if (!fs.existsSync(keyFile)) return { result: "UNVERIFIED", detail: "the keyed subscribe layer was not built — out/subscribe_button/key.json is missing" };
+    // declared and not on the film is a defect, not an unmeasured thing
+    if (!fs.existsSync(keyFile)) return { result: "FAIL", detail: "the episode declares the subscribe button and no keyed layer was built — out/subscribe_button/key.json is missing" };
     let key; try { key = JSON.parse(fs.readFileSync(keyFile, "utf8")); } catch (e) { return { result: "FAIL", detail: `key.json unreadable: ${e.message}` }; }
     if (key.result !== "PASS") return { result: "FAIL", detail: `the keyed layer failed its own check: ${key.detail}` };
     if (path.basename(key.asset || "") !== path.basename(s.file))

@@ -11,6 +11,12 @@
    "at": "2026-12-29T09:37:00+02:00",
    "approved_by": "owner via main (telegram 2026-12-29 09:32:13 and 09:34:39 EET)",
    "reason": "v2.9: every rule carries scope/approved_at/source; SUBSCRIBE_BUTTON carries the owner's clarification (10:00 from 600s up, one appearance only below 600s); new mandatory rule SPEC_SCOPE with check_spec_scope."
+  },
+  {
+   "sha256": "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7",
+   "at": "2026-12-29T09:39:00+02:00",
+   "approved_by": "owner via main (telegram 2026-12-29 09:38:22 EET)",
+   "reason": "v2.10: SUBSCRIBE_BUTTON carries the approved asset and its sha256 (0cb9a5ee…), the rule is recorded as time-based with no spoken condition, and a declared button missing from the film is a FAIL. D14 records the same decision."
   }
  ]
 }

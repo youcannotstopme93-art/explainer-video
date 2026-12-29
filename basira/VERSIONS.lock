@@ -1,14 +1,14 @@
 {
-  "written_at": "2026-12-29T07:38:01.252Z",
+  "written_at": "2026-12-29T07:40:10.069Z",
   "root": "/workspace/forkwork/basira",
   "files": {
     "config/constitution.json": {
-      "sha256": "93e945bddbc1e3fbf71843f1cfcad5ea4e1f72d3e79d63393321bc0c020401ff",
-      "bytes": 52867
+      "sha256": "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7",
+      "bytes": 53453
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "0a69f8f69b33b0972d94618a5734862f7926e4b9452be5d91a71c1dbff17e41c",
-      "bytes": 115095
+      "sha256": "07af10480612f9c912d3dee8ec1efcc05b0009122de94fd9aa0bc5c59f809afb",
+      "bytes": 115441
     },
     "bin/basira_v2.mjs": {
       "sha256": "dc1c4ec4df4d7297c1e7bcdf739bdfe7a04f8eb4964349e0f623ee36d17e96dc",
@@ -39,8 +39,8 @@
       "bytes": 4053
     },
     "bin/gate_selftest.mjs": {
-      "sha256": "410e5f057b45add179d9d81728fe3d09a217ad06a434c09dceff9d9ec4670477",
-      "bytes": 43285
+      "sha256": "7daba81383253b1bf690515a850f47821512111e624de78030a48d67db8d0cca",
+      "bytes": 43546
     },
     "bin/subbutton.mjs": {
       "sha256": "a5692fa7200213b0291f618eadc3a757746261f3b48827ddfdfe7df0070555fd",
@@ -83,8 +83,8 @@
       "bytes": 1844
     },
     "bin/subscribe_rule_tests.mjs": {
-      "sha256": "a47553cd7738a91592559f7d4bec8d0e4f9dcc7d578cd6b78acce942dc87a8b8",
-      "bytes": 5082
+      "sha256": "618f26e6e3c549f0633aadb3082a250522c3958393e4d3345e8dd3503bb819c6",
+      "bytes": 5445
     },
     "docs/OLD_EPISODE_SPECS.json": {
       "sha256": "9b47854c56480f0a57033877f8c5bb0f842945dc59c6f5ea94132074c2404c38",
@@ -95,14 +95,14 @@
       "bytes": 2292
     },
     "config/constitution.approvals.json": {
-      "sha256": "b43e894aae8888490c3a3cbedd87249b7cece253c09fa9e41ad7720c90247002",
-      "bytes": 898
+      "sha256": "d8b65043897167ff396cc1f82abb80aabf323e07270111e26866c13f9eeff8c9",
+      "bytes": 1340
     }
   },
   "superseded": {
     "bin/constitution.mjs": {
-      "sha256": "a9a55fe25164b609f383089937d956fdfeff1a592cd8ff76c7a65bde697a004f",
-      "bytes": 109908,
+      "sha256": "d6a0ccb7b6e2736c344fca7658b7dd2fd0c74da3dce7654841e567ec11135913",
+      "bytes": 110254,
       "why": "first generation of the same program — kept on disk, not part of the live build"
     },
     "bin/basira.mjs": {

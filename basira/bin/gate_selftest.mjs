@@ -146,7 +146,7 @@ add("TITLE_IN_BLOCK", "a title with a negative duration", { titles: [{ in: 6, ou
 add("ARABIC_SHAPING", "a glyph report that says nothing about connection", { renderReport: { titles: [{ text: "مرحبا" }] } }, "UNVERIFIED");
 add("ARABIC_RTL", "the renderer declares no direction", { rtlDeclared: null }, "UNVERIFIED");
 add("ARABIC_SHAPING", "no glyph report", { renderReport: { blocks: [] } }, "NOT_PASS");
-add("SUBSCRIBE_BUTTON", "no subscribe asset declared", { ep: { ...ep, subscribe: null } }, "UNVERIFIED");
+add("SUBSCRIBE_BUTTON", "no subscribe asset declared", { ep: { ...ep, subscribe: null } }, "FAIL", "declares no subscribe asset");
 add("MATERIAL_SOURCE_BEFORE_BUILD", "no materials list", { ep: { ...ep, materials: [] } }, "FAIL");
 add("RENDER_COMPLETE", "a block with no status", { renderReport: { blocks: [{ id: ep.blocks[0].id, chunks: 3 }] } }, "NOT_PASS");
 add("BUILD_GATE_SETTINGS_MATCH", "no build settings at all", { outDir: "/tmp/empty_out" }, "UNVERIFIED");
@@ -258,7 +258,9 @@ add("VISIBLE_GLYPH_HEIGHT", "no title measurement", { renderReport: { blocks: []
     if (r.status !== 0) console.error("button fixture film failed:", String(r.stderr).slice(-200));
   }
   const subEp = { ...ep, subscribe: { file: "public/btn.mp4", sha256: btnSha, at: [1.0], liftPx: 30 } };
-  add("SUBSCRIBE_BUTTON", "declared, but no keyed layer was built", { ep: subEp, outDir: "/tmp/empty_out" }, "UNVERIFIED");
+  // declared and not built is a FAIL: an element that is simply absent is not an
+  // unmeasured thing, and UNVERIFIED would read as "not checked"
+  add("SUBSCRIBE_BUTTON", "declared, but no keyed layer was built", { ep: subEp, outDir: "/tmp/empty_out" }, "FAIL", "no keyed layer was built");
   add("SUBSCRIBE_BUTTON", "a keyed layer, but the film has no button", { ep: subEp }, "FAIL");
   add("SUBSCRIBE_BUTTON", "the button really on the film", { ep: subEp, film: withBtn }, "PASS");
   add("SUBSCRIBE_BUTTON", "a subscribe asset whose bytes changed", { ep: { ...subEp, subscribe: { ...subEp.subscribe, sha256: "0".repeat(64) } } }, "FAIL");
@@ -307,13 +309,13 @@ add("VISIBLE_GLYPH_HEIGHT", "no title measurement", { renderReport: { blocks: []
 {
   const longEp = { ...ep, subscribe: { file: "public/btn.mp4", at: [300], liftPx: 30 } };
   add("SUBSCRIBE_BUTTON", "a 15-minute film with one appearance at 5:00", { ep: longEp, duration: 920 }, "FAIL", "nothing is declared at 600s");
-  add("SUBSCRIBE_BUTTON", "a 15-minute film with both appearances", { ep: { ...longEp, subscribe: { ...longEp.subscribe, at: [300, 600] } }, duration: 920, outDir: "/tmp/empty_out" }, "UNVERIFIED");
+  add("SUBSCRIBE_BUTTON", "a 15-minute film with both appearances", { ep: { ...longEp, subscribe: { ...longEp.subscribe, at: [300, 600] } }, duration: 920, outDir: "/tmp/empty_out" }, "FAIL", "no keyed layer was built");
   // a film of ten minutes or less needs the button once, at 5:00
   add("SUBSCRIBE_BUTTON", "a 8.3-minute film with one appearance at 5:00",
-    { ep: { ...ep, subscribe: { file: "public/btn.mp4", at: [300] } }, duration: 500, outDir: "/tmp/empty_out" }, "UNVERIFIED");
+    { ep: { ...ep, subscribe: { file: "public/btn.mp4", at: [300] } }, duration: 500, outDir: "/tmp/empty_out" }, "FAIL", "no keyed layer was built");
   // and a film past ten minutes needs it twice: 5:00 and 10:00, no more no less
   add("SUBSCRIBE_BUTTON", "a 15.4-minute film with the button at 5:00 and 10:00",
-    { ep: { ...ep, subscribe: { file: "public/btn.mp4", at: [300, 600] } }, duration: 923.8, outDir: "/tmp/empty_out" }, "UNVERIFIED");
+    { ep: { ...ep, subscribe: { file: "public/btn.mp4", at: [300, 600] } }, duration: 923.8, outDir: "/tmp/empty_out" }, "FAIL", "no keyed layer was built");
   add("SUBSCRIBE_BUTTON", "a 15.4-minute film with the button only at 10:00",
     { ep: { ...ep, subscribe: { file: "public/btn.mp4", at: [600] } }, duration: 923.8, outDir: "/tmp/empty_out" }, "FAIL", "nothing is declared at 300s");
 
