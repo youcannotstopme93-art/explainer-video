@@ -47,7 +47,23 @@ const probe = JSON.parse(spawnSync("ffprobe", ["-v", "error", "-show_entries",
   { encoding: "utf8" }).stdout);
 const v = (probe.streams || []).find((s) => s.codec_type === "video") || {};
 const a = (probe.streams || []).find((s) => s.codec_type === "audio") || {};
+// The container can advertise a size the decoder does not produce: this asset
+// carries a second stream, and trusting the first stream's width/height keyed
+// the wrong pixels and put the bbox in a space the film never uses. The decoded
+// frame is the only authority, so one frame is decoded and measured.
 const W = v.width, H = v.height;
+let DW = W, DH = H;
+{
+  const one = path.join(OUT, "..", "subscribe_button_probe.png");
+  fs.mkdirSync(path.dirname(one), { recursive: true });
+  spawnSync("ffmpeg", ["-v", "error", "-y", "-i", ASSET, "-frames:v", "1", one]);
+  if (fs.existsSync(one)) {
+    const b = fs.readFileSync(one);
+    DW = b.readUInt32BE(16); DH = b.readUInt32BE(20);
+    fs.rmSync(one, { force: true });
+    if (DW !== W || DH !== H) console.log(`[subbutton] decoded frame is ${DW}x${DH}, container said ${W}x${H} — using the decoded frame`);
+  }
+}
 const [fr, fd] = String(v.r_frame_rate || "24/1").split("/").map(Number);
 const FPS = fd ? fr / fd : 24;
 const clipFrames = Number(v.nb_frames) || Math.round(Number(probe.format.duration) * FPS);
@@ -56,12 +72,12 @@ const clipSeconds = Number(probe.format.duration);
 /* ---- what colour is the field, measured, not assumed -------------------- */
 function frameRGBA(seek) {
   const r = spawnSync("ffmpeg", ["-v", "error", "-ss", String(seek), "-i", ASSET, "-frames:v", "1",
-    "-f", "rawvideo", "-pix_fmt", "rgba", "-"], { maxBuffer: W * H * 4 + 1024 });
+    "-f", "rawvideo", "-pix_fmt", "rgba", "-"], { maxBuffer: DW * DH * 4 + 1024 });
   return r.stdout;
 }
 const sample = frameRGBA(clipSeconds * 0.5);
 const px = (buf, x, y) => { const i = (y * W + x) * 4; return [buf[i], buf[i + 1], buf[i + 2]]; };
-const corners = [px(sample, 2, 2), px(sample, W - 3, 2), px(sample, 2, H - 3), px(sample, W - 3, H - 3)];
+const corners = [px(sample, 2, 2), px(sample, DW - 3, 2), px(sample, 2, DH - 3), px(sample, DW - 3, DH - 3)];
 const M = [0, 1, 2].map((k) => Math.round(corners.reduce((s, c) => s + c[k], 0) / corners.length));
 if (!(M[0] > 120 && M[2] > 120 && M[1] < 90)) {
   console.error(`the field is not magenta: corner colour ${M.join(",")} — refusing to key`);
@@ -95,25 +111,43 @@ const D = dists.length ? dists[Math.floor(dists.length / 2)] : 300;
 // 0.35 is treated as nothing, and the ramp is re-normalised above it.
 const LO = 0.35, HI = 0.94;
 const DESPILL = 18; // blue may not sit more than this above green on a cut edge
-const frameBytes = W * H * 4;
+const frameBytes = DW * DH * 4;
 const webm = path.join(OUT, "keyed.webm");
 const decoder = spawn("ffmpeg", ["-v", "error", "-i", ASSET, "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
   { stdio: ["ignore", "pipe", "pipe"] });
 const pngOut = spawn("ffmpeg", ["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba",
-  "-s", `${W}x${H}`, "-i", "-", path.join(OUT, "f_%04d.png")], { stdio: ["pipe", "ignore", "pipe"] });
+  "-s", `${DW}x${DH}`, "-i", "-", "-pix_fmt", "rgba", path.join(OUT, "f_%04d.png")], { stdio: ["pipe", "ignore", "pipe"] });
+// -pix_fmt rgba is load-bearing: without it the PNG encoder drops the alpha
+// channel, the keyed frames come out opaque, and an overlay paints a box
+// instead of a button.
 const webmOut = spawn("ffmpeg", ["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba",
-  "-s", `${W}x${H}`, "-r", String(FPS), "-i", "-", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p",
+  "-s", `${DW}x${DH}`, "-r", String(FPS), "-i", "-", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p",
   "-b:v", "0", "-crf", "28", "-auto-alt-ref", "0", webm], { stdio: ["pipe", "ignore", "pipe"] });
 
+// A child that dies must say so instead of taking the process down with EPIPE:
+// the PNG sequence is what the overlay uses, so a dead PNG writer is fatal and
+// a dead webm writer (an inspection artefact) is recorded and the run continues.
+const childErrors = [];
+const guard = (child, label, fatal) => {
+  child.stderr.on("data", (d) => childErrors.push(`${label}: ${String(d).trim()}`));
+  child.stdin.on("error", (e) => {
+    childErrors.push(`${label} stdin: ${e.code}`);
+    if (fatal) { console.error(`[subbutton] ${label} died — ${childErrors.slice(-3).join(" | ")}`); process.exit(1); }
+  });
+  child.on("close", (c) => { if (c !== 0) childErrors.push(`${label} exited ${c}`); });
+};
+guard(pngOut, "png", true);
+guard(webmOut, "webm", false);
+
 let opaqueTotal = 0, edgeTotal = 0, frameCount = 0;
-const box = { x0: W, y0: H, x1: -1, y1: -1 };
+const box = { x0: DW, y0: DH, x1: -1, y1: -1 };
 let pending = Buffer.alloc(0);
 let lastFrame = null;
 let lowestAlpha = null;
 
 function transform(raw) {
   const outBuf = Buffer.alloc(frameBytes);
-  for (let i = 0; i < W * H; i++) {
+  for (let i = 0; i < DW * DH; i++) {
     const r = raw[i * 4], g = raw[i * 4 + 1], b = raw[i * 4 + 2];
     const alpha = Math.hypot(r - M[0], g - M[1], b - M[2]) / D;
     if (alpha <= LO) continue;
@@ -149,7 +183,7 @@ const done = new Promise((resolve, reject) => {
       lastFrame = keyed;
       // the button's own extent over every frame: the pointer moves, so the box
       // is the union, and the gate compares exactly this region
-      for (let y = 0; y < H; y++) {
+      for (let y = 0; y < DH; y++) {
         const row = y * W;
         for (let x = 0; x < W; x++) {
           if (keyed[(row + x) * 4 + 3] > 16) {
@@ -176,12 +210,12 @@ if (!frameCount) { console.error("no frames decoded"); process.exit(4); }
 function residue(seekFrame, bg) {
   const tmp = path.join(OUT, `_test_${bg.replace("#", "")}.png`);
   const f = path.join(OUT, `f_${String(seekFrame).padStart(4, "0")}.png`);
-  spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `color=c=${bg}:s=${W}x${H}`,
+  spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `color=c=${bg}:s=${DW}x${DH}`,
     "-i", f, "-filter_complex", "[0:v][1:v]overlay=0:0", "-frames:v", "1", tmp]);
   const raw = spawnSync("ffmpeg", ["-v", "error", "-i", tmp, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
     { maxBuffer: W * H * 3 + 1024 }).stdout;
   let magenta = 0, purple = 0;
-  for (let i = 0; i < W * H; i++) {
+  for (let i = 0; i < DW * DH; i++) {
     const r = raw[i * 3], g = raw[i * 3 + 1], b = raw[i * 3 + 2];
     // a magenta spill shows as red and blue well above green
     if (r > 90 && b > 90 && g < 70 && Math.min(r, b) - g > 45) {
