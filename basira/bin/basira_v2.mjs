@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
 import { loadConstitution, runGate, summarize } from "./constitution_v2.mjs";
+import { startManifest, addOutput } from "./build_manifest.mjs";
 import { verifyReport } from "./report.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -267,6 +268,7 @@ async function assembleBlocks(timing = {}, blocks = EP.blocks) {
     let done = {};
     try { done = JSON.parse(fs.readFileSync(prog, "utf8")); } catch { done = {}; }
     done[b.id] = { at: new Date().toISOString(), chunks: files.length, bytes: fs.statSync(bl).size, sha256: sha256(bl) };
+    addOutput(MANIFEST, bl);
     fs.writeFileSync(prog, JSON.stringify(done, null, 1));
     log(`${b.id}: block file ${path.basename(bl)} — ${files.length} chunk(s), video only`);
     made.push(bl);
@@ -577,6 +579,14 @@ async function gate(film) {
     for (const t of (b.titles || []))
       titles.push({ text: t.text, in: t.in, out: t.out, blockSeconds: b.seconds, block: b.id, blockStart: start });
     blockOffset = start + Number(b.seconds || 0);
+  }
+
+  // The build manifest is opened before anything is rendered: every input is
+  // hashed at the moment the build starts to use it, not remembered afterwards.
+  const MANIFEST = path.join(OUT, "BUILD_MANIFEST.json");
+  if (!fs.existsSync(MANIFEST)) {
+    const m = startManifest({ systemDir: SYSTEM, episodeDir: epDir, outDir: OUT, filmName: EP.fileName || "episode.mp4" });
+    log(`build manifest opened: ${path.basename(m.file)} — ${Object.keys(m.doc.inputs).length} system inputs, ${Object.keys(m.doc.episode_inputs).length} episode inputs`);
   }
 
   let words = null;
