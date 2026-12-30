@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<!-- three smoke curves (Block.tsx Smoke) -->
+<path d="M 980 520 C 960 429.0, 1020 377.0, 990 260" fill="none" stroke="#e2c072" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 1006 520 C 990 442.0, 1050 364.0, 1026 280.79999999999995" fill="none" stroke="#e2c072" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 956 520 C 936 442.0, 970 358.8, 950 299.0" fill="none" stroke="#e2c072" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

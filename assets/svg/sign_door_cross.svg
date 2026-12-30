@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<!-- carved door sign + cross above it (Block.tsx Sign) -->
+<g transform="translate(960,690) scale(1)" filter="drop-shadow(0 0 1.5px #000)"><path d="M -170 0 L -170 -420 L 170 -420 L 170 0" fill="none" stroke="#f2dda0" stroke-width="6" stroke-linecap="round"/><path d="M -60 -420 L -60 0 M 60 -420 L 60 0" fill="none" stroke="#c9a35c" stroke-width="5" stroke-linecap="round" opacity="0.85"/><path d="M -140 -250 L 140 -250 M -140 -186 L 140 -186" fill="none" stroke="#f2dda0" stroke-width="6" stroke-linecap="round"/><path d="M -74 -230 L 6 -230 M -74 -206 L 34 -206 M 62 -230 L 96 -230" fill="none" stroke="#f2dda0" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="-96" r="13" fill="none" stroke="#f2dda0" stroke-width="5"/><path d="M 0 -470 L 0 -620" fill="none" stroke="#f2dda0" stroke-width="7" stroke-linecap="round"/><path d="M -62 -560 L 62 -560" fill="none" stroke="#f2dda0" stroke-width="7" stroke-linecap="round"/></g>
+</svg>

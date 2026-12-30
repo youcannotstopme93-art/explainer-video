@@ -1,0 +1,23 @@
+{
+ "what": "recorded decision — the shape of a title block",
+ "recorded_at": "2026-12-29T05:01:37.725867Z",
+ "decided_by": "owner (relayed by main 2026-12-29)",
+ "decision": "A title block is white text above, the gold word below, with the gold rule above both. This is the approved shape.",
+ "evidence": {
+  "kind": "frames from the b01 render sent to the owner",
+  "frames_dir": "the agent's downloads folder",
+  "note": "the owner confirmed this shape after seeing the frames"
+ },
+ "file_marked_mis_recorded": {
+  "file": "engine/block.html.9d0b783d.approved",
+  "sha256": "9d0b783dc87be340fd1495db9da3fb6b36041d2b9a8b487cbf8c927a0b39c5a1",
+  "why": "recorded as the approved file but draws gold above white, the reverse of the approved shape",
+  "action": "kept on disk, never used as the reference, never deleted"
+ },
+ "current_file_conforms": {
+  "file": "engine/block.html",
+  "sha256": "0256328f1164ecd045ddd38c966f2727a9158ea790b03e40b36d5e49565656f1",
+  "markup_order": "span.r then div.w (white) then div.g (gold)",
+  "matches_approved_shape": true
+ }
+}

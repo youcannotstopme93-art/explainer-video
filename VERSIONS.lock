@@ -1,0 +1,174 @@
+{
+  "written_at": "2026-12-30T18:44:09.454Z",
+  "root": "/workspace/forkwork/basira_full/basira",
+  "files": {
+    "config/constitution.json": {
+      "sha256": "268fa503237dfefa0a0cbbcbc17d7cb4d545a5562fbeb4d2579fdfaa6414c936",
+      "bytes": 70287
+    },
+    "bin/constitution_v2.mjs": {
+      "sha256": "3c8efe0956222dc87007b927ca534a15ab465b55a2575ae4bf28e685a2d82b60",
+      "bytes": 147410
+    },
+    "bin/basira_v2.mjs": {
+      "sha256": "03782607d118c2de2b3b7e25b9f986075c076bae262367db7acbea6235164a4e",
+      "bytes": 55229
+    },
+    "bin/mix.mjs": {
+      "sha256": "e6eb44a733ac92f9fd9844cc7a12f30e175d5a407d92ca5e508fc926206c3c28",
+      "bytes": 39060
+    },
+    "bin/settings_v2.mjs": {
+      "sha256": "80fd0e3c8eb8877e202d5d4c542487a1346442e9ae9c93c64e0df72d4eefb4be",
+      "bytes": 11092
+    },
+    "bin/film_evidence.mjs": {
+      "sha256": "9ed4d8057220fd0a2e068e9150ea91ab37301046950bff5272164aa9dd602623",
+      "bytes": 6680
+    },
+    "bin/titlecheck.mjs": {
+      "sha256": "40239c5d0db1c777cfebfa25a75d88da468cc563631023bf6e612c4f196aa5ab",
+      "bytes": 14221
+    },
+    "bin/asset_chain.mjs": {
+      "sha256": "009b4aa0edd3995ad818f468d2db4220ed24a7a2e63b5a8e58b7619f5c172b82",
+      "bytes": 3326
+    },
+    "bin/edit_copy.mjs": {
+      "sha256": "b2e53e1ea57715cc761112cdd895c402663adab3a8e4aa97176d108cc0ac6cdd",
+      "bytes": 4053
+    },
+    "bin/gate_selftest.mjs": {
+      "sha256": "39d5866b11f0c7c52dcd40e22f8a33be828e74f8ecce8810b5faa46368317578",
+      "bytes": 46709
+    },
+    "bin/subbutton.mjs": {
+      "sha256": "35d1b6ca0e196efab925c6b9498bfb76524d137119d70a64c474a845cfe3220a",
+      "bytes": 14085
+    },
+    "engine/block.html": {
+      "sha256": "3af187d10c64c72ccfb11267faf5a3f5969e1b0959e935af0d0ef5ffb459e1e4",
+      "bytes": 10709
+    },
+    "registry/ASSET_REGISTRY.json": {
+      "sha256": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
+      "bytes": 56500
+    },
+    "basira-gfx/mk.py": {
+      "sha256": "4d9a0b0b7740a36778d03ecd1885e0fc8e31d470c9b5c482802a24cde6ca4bf5",
+      "bytes": 10953
+    },
+    "basira-gfx/mk_head.py": {
+      "sha256": "cd7134c8240367b733a3920a0e32edc06dfcaa3bc6628bb88ad814f5fb4354d1",
+      "bytes": 10180
+    },
+    "bin/title_sync_tests.mjs": {
+      "sha256": "3fdd031d218255ecc54fe74dff06b138b93beceebb35262d955f3ef3e65fdf63",
+      "bytes": 4168
+    },
+    "bin/title_regression.mjs": {
+      "sha256": "325e5e1c275dd6b2901d202bb906a093abf6e557730ce45121c8b060cd1c3d40",
+      "bytes": 3694
+    },
+    "bin/sfx_level_tests.mjs": {
+      "sha256": "db6a163a3b52ca24809994b47edbb00c1c05153ac797dbf154cd1ea81b8cb235",
+      "bytes": 3293
+    },
+    "docs/SFX_CUES_APPROVED.json": {
+      "sha256": "fa2570f5cb29e9c857502afca46fbdb62a67ff46a38d6568acadd4db8d60d18d",
+      "bytes": 17654
+    },
+    "bin/subscribe_rule.mjs": {
+      "sha256": "141ea2f5f0556c8fe9d5767308f0d27858c2efdc3db8d9349a0aa597e41a92b5",
+      "bytes": 1844
+    },
+    "bin/subscribe_rule_tests.mjs": {
+      "sha256": "618f26e6e3c549f0633aadb3082a250522c3958393e4d3345e8dd3503bb819c6",
+      "bytes": 5445
+    },
+    "bin/audio_bus.mjs": {
+      "sha256": "699db5054f8fed8eecb61fac1597ed01dd968bc0a480ca6baa7ac5eb820ce193",
+      "bytes": 20627
+    },
+    "bin/dup_selftest.mjs": {
+      "sha256": "a6a35e4a8379095b0682f99353d5b9208c98eab4d3a6b3c931ab461d5065c0c6",
+      "bytes": 3206
+    },
+    "bin/dupscan.mjs": {
+      "sha256": "01d951bda1826f667e3544d14c9124bfeeb7d2f8b3897022603746c6a162f8d6",
+      "bytes": 3699
+    },
+    "bin/mix_gate_tests.mjs": {
+      "sha256": "d7ce9a764a5140abcd5e78766025aa0390bd10344f7f438ea3504293cae75d97",
+      "bytes": 3722
+    },
+    "bin/mix_gate.mjs": {
+      "sha256": "dec3c92355a3cc16072f46e94b953c5ae1062a50adc27ad9d72f4668009b0f71",
+      "bytes": 11561
+    },
+    "real_test.sh": {
+      "sha256": "a7283b618d3a4f222fc39bf92416220321f5a9421012c37da2000813950d14f1",
+      "bytes": 6020
+    },
+    "bin/make_episode.mjs": {
+      "sha256": "2190ed7ce2bfd56662cf16d642eaeafe2bb44eaef3f56bc808c622b90ababe5e",
+      "bytes": 3364
+    },
+    "bin/make_episode_tests.mjs": {
+      "sha256": "705123bc2cae9a521621f0c02a11dfb5448005975386d961d23ba6fd14146d52",
+      "bytes": 2447
+    },
+    "bin/quality_rules_tests.mjs": {
+      "sha256": "634a0e73cfbe9dcb8d7abb1a2246811dbd5f7795da3100b0a57bd6e6b58119e6",
+      "bytes": 9685
+    },
+    "bin/audio_bus_tests.mjs": {
+      "sha256": "70d5cadf1cbca1a31595c8f7468523d48e524bd1e65db9331aaa85f221d549aa",
+      "bytes": 10926
+    },
+    "bin/check_button_only.mjs": {
+      "sha256": "48854d6aff4c349965813eb4409266e9774cd063b16b3d0d91ec6b16c803f06f",
+      "bytes": 2162
+    },
+    "engine/browser.mjs": {
+      "sha256": "f438fa4e6ac73ac20b6b5bb7cbf2a5d3c6887e184359a6cc06357f409c258a9f",
+      "bytes": 1088
+    },
+    "docs/OLD_EPISODE_SPECS.json": {
+      "sha256": "9b47854c56480f0a57033877f8c5bb0f842945dc59c6f5ea94132074c2404c38",
+      "bytes": 1809
+    },
+    "docs/OLD_EPISODE_SPECS.md": {
+      "sha256": "3951329aa3a8e8c5c55aa9fb1e3e051e1e4cb4fc456c38c937ea1c33d1e9c209",
+      "bytes": 2292
+    },
+    "config/constitution.approvals.json": {
+      "sha256": "90f4ceec1f0f2442c3678bea78a4b0a65a54792c5bf470222f2770ca42b73a73",
+      "bytes": 5673
+    },
+    "config/map_zoom.json": {
+      "sha256": "7f061ec8673b6d8488ab05cec130b38a1955e877dfc3e5802326aa239b56b3d6",
+      "bytes": 564
+    },
+    "gov/reference_standards.json": {
+      "sha256": "6c8ef8fed782d3dd5f8dcb8d1e68e37176d0fd4deb38c2e8de9534258e03c641",
+      "bytes": 4206
+    },
+    "bin/rule_parity.mjs": {
+      "sha256": "b8a8bc4d61eb7a6f7b26ff0217720998efa1abeaff7d262931c8ba4492b766d3",
+      "bytes": 2821
+    }
+  },
+  "superseded": {
+    "bin/constitution.mjs": {
+      "sha256": "580262712c32b601e2258d4e67cd11b88ac6a8f892fb0af072666f8936008076",
+      "bytes": 113394,
+      "why": "first generation of the same program — kept on disk, not part of the live build"
+    },
+    "bin/basira.mjs": {
+      "sha256": "825c5889db797e82306186862cea146ba55b04fb537aecfd9fbbd859be028243",
+      "bytes": 45930,
+      "why": "first generation of the same program — kept on disk, not part of the live build"
+    }
+  }
+}

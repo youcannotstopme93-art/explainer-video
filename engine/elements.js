@@ -1,0 +1,718 @@
+/* Basira — the six element types.
+ *
+ * One module owns the vocabulary: what each type is, what data it needs, what
+ * it draws, and what box it occupies. The engine imports it in the browser and
+ * the gate imports it in node, so the thing that renders and the thing that
+ * checks can never drift apart.
+ *
+ * Rules this file exists to enforce:
+ *   1. Every string on screen comes from the element's own `data`. Nothing is
+ *      read from a shared svg asset, and no type has a hard-coded label.
+ *   2. Every type draws only from `data` + its own timing. Given the same data
+ *      at the same t it draws the same frame.
+ *   3. Western digits only. Arabic-Indic digits are a reject, not a warning.
+ *   4. One design voice: the title layer's font, weight and gold, and the
+ *      element sits where the titles sit (lower third) unless it is a map or a
+ *      table, which own the frame while they are up.
+ */
+
+export const TYPES = ["map", "table", "comparison", "timeline", "counter", "illustration"];
+
+/* ---- the channel's one voice -------------------------------------------- */
+export const FONT = "LemonadaX";
+export const GOLD_LIGHT = "#f0d47a";
+export const GOLD_DARK = "#c9a227";
+export const INK_WHITE = "#ffffff";
+export const INK_SHADOW = "rgba(0,0,0,0.92)";
+export const FADE_IN = 0.12;   // v44 decision: a word is visible while it is said
+export const FADE_OUT = 0.20;
+
+const AR_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/;
+const DIACRITICS = /[\u064B-\u0652\u0670\u0640]/g;
+
+/* the comparison form used for "is this word in the script" — never for display */
+export function normaliseArabic(s) {
+  return String(s || "")
+    .replace(DIACRITICS, "")
+    .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/[\u060C\u061B\u061F.,:;!?()\[\]{}«»"'`\u0640]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/* ---- what each type needs ------------------------------------------------ */
+/* Each contract lists its required fields and how to pull the strings that end
+ * up on screen. The gate uses `strings` to prove every word came from the
+ * script; the engine uses `draw` to put it there. */
+export const CONTRACTS = {
+  counter: {
+    what: "one number that the narration names, with its caption",
+    needs: ["value"],
+    optional: ["label", "unit", "countUp", "pos", "size"],
+    strings: (d) => [String(d.value), d.label, d.unit].filter(Boolean),
+  },
+  comparison: {
+    what: "two quantities the narration compares, on one scale",
+    needs: ["left.value", "right.value"],
+    optional: ["left.label", "right.label", "axis", "mode", "pos"],
+    strings: (d) => [
+      String(d.left?.value ?? ""), d.left?.label,
+      String(d.right?.value ?? ""), d.right?.label,
+      d.axis?.unit,
+    ].filter(Boolean),
+  },
+  timeline: {
+    what: "an ordered set of dates or stages the narration walks through",
+    needs: ["events"],
+    optional: ["direction", "pos"],
+    strings: (d) => (d.events || []).flatMap((e) => [String(e.at), e.label]).filter(Boolean),
+  },
+  table: {
+    what: "a small table: columns, rows, one highlighted row",
+    needs: ["columns", "rows"],
+    optional: ["highlightRow", "pos", "colWidths"],
+    strings: (d) => (d.columns || []).concat((d.rows || []).flat()).map(String),
+  },
+  map: {
+    what: "a real map raster with a camera, markers and an optional route",
+    needs: ["imagery.file", "imagery.bounds"],
+    optional: ["camera", "markers", "route", "labels", "panel"],
+    strings: (d) => (d.markers || []).map((m) => m.label)
+      .concat((d.labels || []).map((l) => l.text)).filter(Boolean),
+  },
+  illustration: {
+    what: "a schematic drawn from listed shapes, with its own labels",
+    needs: ["shapes"],
+    optional: ["viewBox", "pos", "caption"],
+    strings: (d) => (d.shapes || []).filter((s) => s.kind === "text").map((s) => s.text)
+      .concat([d.caption]).filter(Boolean),
+  },
+};
+
+/* is this on-screen string in the script line it claims to come from?
+ * Token by token, with the Arabic article tolerated on either side: «الصليب»
+ * and «صليب» are the same word, and a gate that calls them different words is
+ * a gate that fails correct work. */
+export function stringInSource(text, source) {
+  const a = normaliseArabic(text).split(" ").filter(Boolean);
+  const b = normaliseArabic(source).split(" ").filter(Boolean);
+  const bare = (t) => {
+    let x = t;
+    if (x.length > 3 && x.startsWith("\u0648")) x = x.slice(1);        // و prefix
+    if (x.length > 3 && x.startsWith("\u0628")) x = x.slice(1);        // ب prefix
+    if (x.length > 3 && x.startsWith("\u0627\u0644")) x = x.slice(2);  // ال
+    return x;
+  };
+  const set = new Set(b.map(bare));
+  if (!a.length) return true;
+  if (set.size && a.every((t) => set.has(bare(t)))) return true;
+  // a short phrase may also appear as a run inside the line
+  const bs = b.map(bare);
+  for (let i = 0; i + a.length <= bs.length; i++) {
+    if (a.every((t, k) => bs[i + k] === bare(t))) return true;
+  }
+  return false;
+}
+
+/* every string this element will put on screen */
+export function stringsOf(el) {
+  const c = CONTRACTS[el && el.type];
+  if (!c) return [];
+  try { return c.strings(el.data || {}).map(String).filter((s) => s && s.length); } catch { return []; }
+}
+
+/* ---- validation: pure, shared by the gate and the engine ----------------- */
+export function validateElement(el, where = "") {
+  const bad = [];
+  const push = (why) => bad.push({ where, id: el && el.id, why });
+  if (!el || typeof el !== "object") { push("element is not an object"); return bad; }
+  if (!el.type) { push("no type — every element declares one of " + TYPES.join("/")); return bad; }
+  const c = CONTRACTS[el.type];
+  if (!c) { push(`unknown type: ${el.type}`); return bad; }
+  const d = el.data;
+  if (!d || typeof d !== "object") { push(`${el.type} with no data block`); return bad; }
+
+  for (const k of c.needs) {
+    const v = k.split(".").reduce((o, p) => (o == null ? o : o[p]), d);
+    const empty = v == null || (Array.isArray(v) && !v.length) || v === "";
+    if (empty) push(`${el.type} missing required data.${k}`);
+  }
+  if (!el.source || !el.source.text) push("no source.text — an element with no script line has no value to show");
+  if (!el.anchor || !el.anchor.word) push("no anchor.word — an element that is not on a word has no entry");
+
+  // per-type shape checks that a "needs" list cannot express
+  if (el.type === "counter" && d.value != null && !/^[0-9][0-9,.:%٪\s-]*$/.test(String(d.value).trim()))
+    push(`counter value is not a Western-digit number: ${d.value}`);
+  if (el.type === "comparison") {
+    const l = d.left || {}, r = d.right || {};
+    if (!/^[0-9][0-9,.:%٪\s-]*$/.test(String(l.value ?? "").trim())) push(`comparison left value is not a number: ${l.value}`);
+    if (!/^[0-9][0-9,.:%٪\s-]*$/.test(String(r.value ?? "").trim())) push(`comparison right value is not a number: ${r.value}`);
+  }
+  if (el.type === "timeline") {
+    const ev = d.events || [];
+    if (ev.length < 2) push(`timeline needs at least 2 events, has ${ev.length}`);
+    ev.forEach((e, i) => { if (!e || !e.at || !e.label) push(`timeline event ${i} needs at/at+label`); });
+  }
+  if (el.type === "table") {
+    const cols = d.columns || [], rows = d.rows || [];
+    rows.forEach((r, i) => { if (r.length !== cols.length) push(`table row ${i} has ${r.length} cells, columns say ${cols.length}`); });
+    if (d.highlightRow != null && (d.highlightRow < 0 || d.highlightRow >= rows.length)) push(`table highlightRow ${d.highlightRow} is outside 0..${rows.length - 1}`);
+  }
+  if (el.type === "map") {
+    const im = d.imagery || {};
+    if (!im.source) push("map imagery.source missing — a map without its source cannot be licensed");
+    if (im.license == null) push("map imagery.license missing");
+    if (im.file && !im.bounds) push("map imagery.bounds missing — markers cannot be placed on a raster without its window");
+    for (const m of d.markers || []) if (typeof m.lon !== "number" || typeof m.lat !== "number") push(`marker ${m.label || "?"} has no numeric lon/lat`);
+    if (!(d.markers || []).length && !(d.route || []).length && !d.camera) push("map says nothing: no markers, no route, no camera");
+  }
+  if (el.type === "illustration") {
+    const ok = ["rect", "circle", "line", "poly", "arrow", "text", "path"];
+    (d.shapes || []).forEach((s, i) => { if (!ok.includes(s.kind)) push(`illustration shape ${i} has unknown kind: ${s.kind}`); });
+  }
+
+  // digits: the display rule, checked on every string the element will show
+  for (const s of stringsOf(el)) {
+    if (AR_DIGITS.test(s)) push(`Arabic-Indic digits on screen (reject, Western digits only): ${s}`);
+  }
+  return bad;
+}
+
+/* ---- screen box: what the overlap gate measures -------------------------- */
+export function elementBox(el) {
+  if (!el) return null;
+  if (el.box) return { x: el.box[0], y: el.box[1], w: el.box[2], h: el.box[3] };
+  const d = el.data || {};
+  const pos = d.pos || {};
+  if (el.type === "map") {
+    const P = d.panel || { cx: 960, cy: 470, w: 1440, h: 660 };
+    return { x: P.cx - P.w / 2, y: P.cy - P.h / 2, w: P.w, h: P.h };
+  }
+  if (el.type === "counter") {
+    const cx = pos.x ?? 960, cy = pos.y ?? 560, size = d.size ?? 288;
+    const w = Math.max(size * 0.9, String(d.value).length * size * 0.62);
+    return { x: cx - w / 2, y: cy - size, w, h: size + 110 };
+  }
+  if (el.type === "comparison") {
+    const cx = pos.x ?? 960, cy = pos.y ?? 500, w = d.width ?? 1200, h = d.height ?? 300;
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
+  if (el.type === "timeline") {
+    const cx = pos.x ?? 960, cy = pos.y ?? 560, w = d.width ?? 1400, h = d.height ?? 220;
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
+  if (el.type === "table") {
+    const cx = pos.x ?? 960, cy = pos.y ?? 520;
+    const cols = (d.columns || []).length || 1, rows = (d.rows || []).length;
+    const w = d.width ?? 1200, rh = d.rowHeight ?? 86;
+    return { x: cx - w / 2, y: cy - ((rows + 1) * rh) / 2, w, h: (rows + 1) * rh };
+  }
+  if (el.type === "illustration") {
+    const cx = pos.x ?? 960, cy = pos.y ?? 520, w = d.width ?? 1200, h = d.height ?? 640;
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
+  return null;
+}
+
+/* ---- drawing helpers: one voice, one set of measurements ---------------- */
+function fadeAt(el, t) {
+  const a = Math.min(1, (t - el.in) / FADE_IN) * Math.min(1, (el.out - t) / FADE_OUT);
+  return Math.max(0, Math.min(1, a));
+}
+function rule(ctx, cx, y, w, alpha = 1) {
+  if (w <= 0) return;
+  const g = ctx.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
+  g.addColorStop(0, GOLD_DARK); g.addColorStop(1, GOLD_LIGHT);
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.strokeStyle = g; ctx.lineWidth = 2.5; ctx.lineCap = "butt";
+  ctx.beginPath(); ctx.moveTo(cx - w / 2, y); ctx.lineTo(cx + w / 2, y); ctx.stroke();
+  ctx.restore();
+}
+function inkText(ctx, s, x, y, o = {}) {
+  const size = o.size || 64;
+  ctx.save();
+  ctx.font = `${o.weight || 700} ${size}px ${o.font || FONT}, serif`;
+  ctx.textAlign = o.align || "center";
+  ctx.textBaseline = "alphabetic";
+  if (o.alpha != null) ctx.globalAlpha *= o.alpha;
+  ctx.lineWidth = o.stroke || Math.max(8, size * 0.075);
+  ctx.strokeStyle = INK_SHADOW;
+  ctx.strokeText(s, x, y);
+  ctx.fillStyle = o.color || INK_WHITE;
+  ctx.fillText(s, x, y);
+  ctx.restore();
+  return ctx.measureText ? 0 : 0;
+}
+function goldText(ctx, s, x, y, o = {}) {
+  const size = o.size || 44;
+  ctx.save();
+  ctx.font = `${o.weight || 700} ${size}px ${o.font || FONT}, serif`;
+  ctx.textAlign = o.align || "center";
+  ctx.textBaseline = "alphabetic";
+  if (o.alpha != null) ctx.globalAlpha *= o.alpha;
+  const g = ctx.createLinearGradient(x - 200, y, x + 200, y);
+  g.addColorStop(0, GOLD_DARK); g.addColorStop(1, GOLD_LIGHT);
+  ctx.lineWidth = Math.max(6, size * 0.06);
+  ctx.strokeStyle = INK_SHADOW; ctx.strokeText(s, x, y);
+  ctx.fillStyle = g; ctx.fillText(s, x, y);
+  ctx.restore();
+}
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const easeOut = (v) => 1 - Math.pow(1 - clamp01(v), 3);
+const num = (v) => {
+  const n = parseFloat(String(v).replace(/[^\d.-]/g, ""));
+  return Number.isFinite(n) ? n : null;
+};
+const fmt = (v) => {
+  const n = num(v);
+  if (n == null) return String(v);
+  const dec = (String(v).split(/[.,]/)[1] || "").length;
+  return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+};
+
+/* ---- the six drawers ---------------------------------------------------- */
+function drawCounter(ctx, el, t, p) {
+  const d = el.data, W = 1920;
+  const pos = d.pos || {};
+  const size = d.size || 288;
+  const cx = pos.x ?? W / 2;
+  const cy = pos.y ?? 560;
+  // the whole string is measured and drawn every frame. A count-up that scales
+  // a number through intermediate values is how a digit stream ends up wider
+  // than the frame; the number matters more than the animation.
+  const shown = fmt(d.value);
+  const label = d.label || "";
+  const unit = d.unit ? ` ${d.unit}` : "";
+  const body = `${shown}${unit}`;
+  ctx.save();
+  ctx.font = `700 ${size}px ${FONT}, serif`;
+  const w = ctx.measureText(body).width;
+  ctx.restore();
+  rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
+  inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+  if (label) goldText(ctx, label, cx, cy + (d.labelGap ?? 94), { size: d.labelSize ?? 72 });
+}
+
+function drawComparison(ctx, el, t, p) {
+  const d = el.data;
+  const pos = d.pos || {};
+  const cx = pos.x ?? 960, cy = pos.y ?? 500;
+  const w = d.width ?? 1200;
+  const barH = d.barHeight ?? 64;
+  const gap = d.gap ?? 118;
+  const l = d.left || {}, r = d.right || {};
+  const lv = num(l.value) ?? 0, rv = num(r.value) ?? 0;
+  const max = (d.axis && num(d.axis.max)) || Math.max(lv, rv, 1);
+  const grow = easeOut((t - el.in) / 0.55);
+  // Arabic reads right to left: the number sits on the right edge, its bar runs
+  // leftwards from it, and the caption starts at the bar's right end
+  const valueW = 300;
+  const right = cx + w / 2;
+  const barRight = right - valueW;
+  const barLeft = cx - w / 2;
+  const barMax = barRight - barLeft;
+  const rows = [ { side: r, v: rv, y: cy }, { side: l, v: lv, y: cy + gap } ];
+  for (const row of rows) {
+    const label = row.side.label || "";
+    inkText(ctx, fmt(row.side.value), right - 20, row.y + barH * 0.42, { size: d.valueSize ?? 88, align: "right" });
+    if (label) goldText(ctx, label, barRight, row.y - 22, { size: d.labelSize ?? 40, align: "right" });
+    const len = (row.v / max) * barMax * grow;
+    const g = ctx.createLinearGradient(barLeft, 0, barRight, 0);
+    g.addColorStop(0, GOLD_DARK); g.addColorStop(1, GOLD_LIGHT);
+    ctx.save();
+    ctx.fillStyle = g;
+    ctx.globalAlpha *= 0.92;
+    ctx.fillRect(barRight - Math.max(0, len), row.y, Math.max(0, len), barH * 0.42);
+    ctx.restore();
+  }
+  if (d.axis && d.axis.label) goldText(ctx, d.axis.label, cx, cy + gap + barH + 40, { size: 34 });
+}
+
+function drawTimeline(ctx, el, t, p) {
+  const d = el.data;
+  const pos = d.pos || {};
+  const cx = pos.x ?? 960, cy = pos.y ?? 560;
+  const w = d.width ?? 1400;
+  const ev = d.events || [];
+  const n = Math.max(1, ev.length - 1);
+  const x0 = cx - w / 2, x1 = cx + w / 2;
+  const draw = easeOut((t - el.in) / 0.6);
+  // Arabic reads right to left: the first event sits on the right
+  const X = (i) => x1 - ((x1 - x0) * i) / n;
+  ctx.save();
+  ctx.strokeStyle = GOLD_LIGHT; ctx.lineWidth = 2.5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x1 - (x1 - x0) * draw, cy); ctx.stroke();
+  ctx.restore();
+  ev.forEach((e, i) => {
+    const x = X(i);
+    if (x < x1 - (x1 - x0) * draw - 1) return;
+    ctx.save();
+    ctx.fillStyle = GOLD_LIGHT;
+    ctx.beginPath(); ctx.arc(x, cy, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    inkText(ctx, String(e.at), x, cy + 58, { size: d.dateSize ?? 46, color: GOLD_LIGHT });
+    if (e.label) inkText(ctx, e.label, x, cy - 34, { size: d.labelSize ?? 40, align: "center" });
+  });
+}
+
+/* where the gold rule goes under a line of type: below the deepest descender
+ * the line actually has, never through it. A fixed fraction of the row height
+ * crosses the words as soon as the type or the row height changes. */
+function inkRuleY(ctx, texts, baseline, size) {
+  ctx.save();
+  ctx.font = `700 ${size}px ${FONT}, serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  let d = 0;
+  for (const s of texts) {
+    const m = ctx.measureText(String(s));
+    d = Math.max(d, m.actualBoundingBoxDescent || size * 0.3);
+  }
+  ctx.restore();
+  return baseline + d + Math.max(12, size * 0.26);
+}
+
+function drawTable(ctx, el, t, p) {
+  const d = el.data;
+  const pos = d.pos || {};
+  const cx = pos.x ?? 960, cy = pos.y ?? 520;
+  const w = d.width ?? 1200;
+  const rh = d.rowHeight ?? 74;
+  const cols = d.columns || [], rows = d.rows || [];
+  const nRows = rows.length + 1;
+  const top = cy - (nRows * rh) / 2;
+  const cw = w / Math.max(1, cols.length);
+  const reveal = easeOut((t - el.in) / 0.5);
+  const X = (i) => cx + w / 2 - cw * (i + 0.5);   // right-to-left column order
+  cols.forEach((cname, i) => goldText(ctx, cname, X(i), top + rh * 0.62, { size: d.headSize ?? 40, alpha: reveal }));
+  rule(ctx, cx, inkRuleY(ctx, cols.map(String), top + rh * 0.62, d.headSize ?? 40), w * reveal, 1);
+  rows.forEach((row, ri) => {
+    const y = top + rh * (ri + 1);
+    const hi = d.highlightRow === ri;
+    const a = easeOut((t - el.in) / 0.5 - ri * 0.12);
+    if (a <= 0) return;
+    if (hi) {
+      ctx.save();
+      ctx.globalAlpha *= 0.14 * a;
+      const g = ctx.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
+      g.addColorStop(0, GOLD_DARK); g.addColorStop(1, GOLD_LIGHT);
+      ctx.fillStyle = g; ctx.fillRect(cx - w / 2, y + rh * 0.08, w, rh * 0.78);
+      ctx.restore();
+    }
+    row.forEach((cell, ci) => {
+      const txt = String(cell);
+      if (ci === 0) inkText(ctx, txt, X(ci), y + rh * 0.66, { size: d.cellSize ?? 42, alpha: a });
+      else inkText(ctx, txt, X(ci), y + rh * 0.66, { size: d.cellSize ?? 42, alpha: a, color: hi ? GOLD_LIGHT : INK_WHITE });
+    });
+    rule(ctx, cx, inkRuleY(ctx, row.map(String), y + rh * 0.66, d.cellSize ?? 42), w * 0.96, 0.25 * a);
+  });
+}
+
+/* ---- the map: a real Sentinel-2 raster, projected, never a drawn line ---- */
+const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const invMerc = (y) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * (180 / Math.PI);
+
+function drawRasterMap(ctx, el, t, env) {
+  const d = el.data || {};
+  const im = d.imagery || {};
+  const get = env && env.getImage;
+  const img = get ? get(`/project/${im.file}`) : null;
+  if (!img || !img.complete || !img.naturalWidth) return false;
+  const b = im.bounds;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const W0 = merc(b.north), S0 = merc(b.south);
+  const px = (lon) => ((lon - b.west) / (b.east - b.west)) * iw;
+  const py = (lat) => ((W0 - merc(lat)) / (W0 - S0)) * ih;
+
+  /* the chart is full-bleed: the raster covers 1920x1080 and the names sit on
+   * top of it. No panel, no border, no strip of black around the map. */
+  const base = { cx: 960, cy: 540, w: 1920, h: 1080, radius: 0, pad: (d.panel && d.panel.pad) ?? 1.35 };
+  const marks = d.markers || [];
+  const cam = d.camera || {};
+
+  /* the frame is solved before anything is drawn: the window has to hold every
+   * place the element names, and the panel takes the window's own aspect. A
+   * wide panel on a square window is what leaves a strip of map in a black
+   * rectangle, so the panel is sized to the map instead. */
+  const pad = base.pad ?? 1.35;
+  let cLon, cLat, winLon, winMerc;
+  if (cam.from) {
+    cLon = cam.from.lon; cLat = cam.from.lat;
+    const sc = cam.from.scale;
+    winLon = base.w / sc; winMerc = (base.h / (sc * 57.2958));
+  } else if (marks.length) {
+    const lats = marks.map((m) => m.lat), lons = marks.map((m) => m.lon);
+    const lo = Math.min(...lats), hi = Math.max(...lats);
+    cLat = (lo + hi) / 2;
+    cLon = (Math.min(...lons) + Math.max(...lons)) / 2;
+    winLon = Math.max(0.02, Math.max(...lons) - Math.min(...lons)) * pad;
+    winMerc = Math.max(1e-4, merc(hi) - merc(lo)) * pad;
+  } else {
+    cLon = (b.west + b.east) / 2; cLat = (b.north + b.south) / 2;
+    winLon = b.east - b.west; winMerc = W0 - S0;
+  }
+  // a map that names two places a degree apart must still read as a map, not as
+  // a column: below the panel's minimum aspect the window widens along the
+  // longitude (more coast on both sides), never along the latitude, so nothing
+  // that was in frame falls out of it.
+  /* the window takes the frame's own 16:9 shape and is widened on whichever
+   * axis needs it: a window that does not match the frame leaves a band of
+   * plate where the map should be, which is the black frame around the chart. */
+  const FRAME_ASPECT = base.w / base.h;
+  const aspect = winLon / (winMerc * 57.2958);
+  if (aspect < FRAME_ASPECT) winLon = winMerc * 57.2958 * FRAME_ASPECT;
+  else winMerc = winLon / (57.2958 * FRAME_ASPECT);
+  const P = { cx: base.cx, cy: base.cy, w: base.w, h: base.h, radius: 0 };
+  const fitScale = P.w / Math.max(1e-6, winLon);
+  /* how far the raster can be stretched before it is a smear: the image holds
+   * iw pixels across its east-west span, so any scale beyond that is
+   * interpolation with nothing behind it. The camera is capped there, which
+   * turns a point zoom into a wider shot instead of a blur. */
+  const native = iw / Math.max(1e-6, b.east - b.west);
+  const SCALE_CAP = native * 1.35;
+  const from = { lon: cLon, lat: cLat, scale: Math.min(fitScale, SCALE_CAP) };
+  const to = cam.to
+    ? { lon: cam.to.lon ?? cLon, lat: cam.to.lat ?? cLat, scale: Math.min(cam.to.scale ?? fitScale * 1.08, SCALE_CAP) }
+    : { lon: cLon, lat: cLat, scale: Math.min(fitScale * 1.08, SCALE_CAP) };
+  const D = Math.max(0.001, el.out - el.in);
+  const p = Math.max(0, Math.min(1, (t - el.in) / D));
+  const e = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+  const cp = e(Math.max(0, Math.min(1, (p - 0.15) / 0.7)));
+  const clon = from.lon + (to.lon - from.lon) * cp;
+  const clat = from.lat + (to.lat - from.lat) * cp;
+  const scale = from.scale + (to.scale - from.scale) * cp;      // screen px per degree of longitude
+  const kRad = (scale * 180) / Math.PI;                          // screen px per radian
+
+  const halfLon = P.w / 2 / scale;
+  const mTop = merc(clat) + P.h / 2 / kRad, mBot = merc(clat) - P.h / 2 / kRad;
+  const lonL = clon - halfLon, lonR = clon + halfLon;
+  const sx0 = Math.max(0, px(lonL)), sx1 = Math.min(iw, px(lonR));
+  const sy0 = Math.max(0, py(invMerc(mTop))), sy1 = Math.min(ih, py(invMerc(mBot)));
+  const fade = Math.max(0, Math.min(1, (t - el.in) / 0.4, (el.out - t) / 0.4));
+  if (fade <= 0.01) return true;
+
+  ctx.save();
+  ctx.beginPath();
+  const r = P.radius ?? 28;
+  const x0 = P.cx - P.w / 2, y0 = P.cy - P.h / 2;
+  ctx.moveTo(x0 + r, y0);
+  ctx.arcTo(x0 + P.w, y0, x0 + P.w, y0 + P.h, r);
+  ctx.arcTo(x0 + P.w, y0 + P.h, x0, y0 + P.h, r);
+  ctx.arcTo(x0, y0 + P.h, x0, y0, r);
+  ctx.arcTo(x0, y0, x0 + P.w, y0, r);
+  ctx.closePath();
+  ctx.globalAlpha *= fade;
+  ctx.save();
+  ctx.clip();
+  // the raster, cropped to what the camera sees, drawn into the panel
+  const dx = x0 + ((sx0 - px(lonL)) / Math.max(1e-6, px(lonR) - px(lonL))) * P.w;
+  const dy = y0 + ((sy0 - py(invMerc(mTop))) / Math.max(1e-6, py(invMerc(mBot)) - py(invMerc(mTop)))) * P.h;
+  const dw = ((sx1 - sx0) / Math.max(1e-6, px(lonR) - px(lonL))) * P.w;
+  const dh = ((sy1 - sy0) / Math.max(1e-6, py(invMerc(mBot)) - py(invMerc(mTop)))) * P.h;
+  ctx.imageSmoothingQuality = "high";
+  const inside = sx0 > 0 && sy0 > 0 && sx1 < iw && sy1 < ih;
+  if (inside) {
+    ctx.drawImage(img, sx0, sy0, sx1 - sx0, sy1 - sy0, dx, dy, dw, dh);
+  } else {
+    /* the window is wider than the picture: the whole raster goes over the
+     * frame, cropped to the frame's shape, so no band of plate is left where
+     * the map should be */
+    const ir = iw / ih, pr = P.w / P.h;
+    const cw = ir > pr ? ih * pr : iw, ch = ir > pr ? ih : iw / pr;
+    ctx.drawImage(img, (iw - cw) / 2, (ih - ch) / 2, cw, ch, x0, y0, P.w, P.h);
+  }
+  // the sea/land read: a soft scrim so the gold type sits on quiet ground
+  const g = ctx.createRadialGradient(P.cx, P.cy, Math.min(P.w, P.h) * 0.25, P.cx, P.cy, Math.max(P.w, P.h) * 0.62);
+  g.addColorStop(0, "rgba(4,10,17,0.06)");
+  g.addColorStop(1, "rgba(4,10,17,0.38)");
+  ctx.fillStyle = g;
+  ctx.fillRect(x0, y0, P.w, P.h);
+  ctx.restore();
+
+  const at = (lon, lat) => [P.cx + (lon - clon) * scale, P.cy - (merc(lat) - merc(clat)) * kRad];
+
+  /* the voyage draws itself over the ground: a gold line that grows from its
+   * first point to its last, with a lit head, so the map is a motion and not a
+   * still with a finished line on it */
+  if ((d.route || []).length > 1) {
+    const pts = d.route.map(([lo, la]) => at(lo, la));
+    const prog = Math.max(0, Math.min(1, (p - 0.12) / 0.62));
+    let total = 0;
+    const seg = [];
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); total += l; }
+    const head = total * prog;
+    ctx.save();
+    ctx.globalAlpha *= fade;
+    ctx.strokeStyle = "rgba(240,212,122,0.98)";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(232,198,90,0.55)";
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    let acc = 0;
+    for (let i = 1; i < pts.length; i++) {
+      if (acc + seg[i - 1] <= head) { ctx.lineTo(pts[i][0], pts[i][1]); acc += seg[i - 1]; }
+      else { const k = (head - acc) / Math.max(1e-6, seg[i - 1]); ctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k); break; }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (const m of d.markers || []) {
+    const [mx, my] = at(m.lon, m.lat);
+    if (mx < x0 + 12 || mx > x0 + P.w - 12 || my < y0 + 12 || my > y0 + P.h - 12) continue;
+    const a = Math.max(0, Math.min(1, (p - (m.at ?? 0.35)) / 0.1));
+    if (a <= 0.01) continue;
+    ctx.save();
+    ctx.globalAlpha *= a;
+    ctx.strokeStyle = GOLD_LIGHT;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(mx, my, 11, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = GOLD_LIGHT;
+    ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI * 2); ctx.fill();
+    if (m.label) {
+      const lx = Math.max(x0 + 90, Math.min(x0 + P.w - 90, mx + (m.dx ?? -18)));
+      const ly = Math.max(y0 + 40, Math.min(y0 + P.h - 16, my + (m.dy ?? -34)));
+      inkText(ctx, m.label, lx, ly, { size: 34, color: GOLD_LIGHT, align: "center", stroke: 7 });
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  return true;
+}
+
+function drawMapType(ctx, el, t, env) {
+  const d0 = el.data || {};
+  if (d0.imagery && d0.imagery.file) return drawRasterMap(ctx, el, t, env);
+  const d = el.data || {};
+  const drawMap = env && env.drawMap;
+  if (!drawMap) return;
+  drawMap(ctx, t - el.in, {
+    duration: el.out - el.in,
+    geo: env.mapGeo, coast: env.mapCoast,
+    camera: d.camera || { from: { lon: -76, lat: 36.4, scale: 8 }, to: { lon: -75.6, lat: 35.9, scale: 10 } },
+    route: d.route || [],
+    markers: d.markers || [],
+    river: d.river || [],
+    coastLow: env.mapCoast110, coastMid: env.mapCoast50,
+    // a marker's own label is part of the contract: it goes on screen with the
+    // pin, so it is fed to the map as a label at the same coordinates
+    labels: d.labels || (d.markers || []).filter((m) => m.label)
+      .map((m) => ({ lon: m.lon, lat: m.lat, text: m.label, at: m.at != null ? m.at : 0.35, dx: m.dx != null ? m.dx : -18, dy: m.dy != null ? m.dy : -34 })),
+    panel: d.panel || env.mapPanel,
+  });
+}
+
+function drawIllustration(ctx, el, t, p) {
+  const d = el.data;
+  const pos = d.pos || {};
+  const cx = pos.x ?? 960, cy = pos.y ?? 520;
+  const w = d.width ?? 900, h = d.height ?? 560;
+  const vb = d.viewBox || [1000, 600];
+  const sx = w / vb[0], sy = h / vb[1];
+  const s = Math.min(sx, sy);
+  const ox = cx - (vb[0] * s) / 2, oy = cy - (vb[1] * s) / 2;
+  const T = (x, y) => [ox + x * s, oy + y * s];
+  const shapes = d.shapes || [];
+  const per = 1 / Math.max(1, shapes.length);
+  // a rule above a word is placed from the word's own ink, never from a typed
+  // coordinate: the glyph height changes with the font size, so any fixed y
+  // ends up drawn through the letters
+  const textShapes = shapes.filter((x) => x.kind === "text");
+  const textScale = d.textScale || 1.9;
+  const ruleYFor = (i) => {
+    const tx = textShapes[i];
+    if (!tx) return null;
+    const fontV = (tx.size || 56) * textScale;      // in viewBox units
+    return tx.y - (1.62 * fontV);
+  };
+  let lineNo = -1;
+  ctx.save();
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  shapes.forEach((sh, i) => {
+    const a = clamp01(((t - el.in) / 0.7 - i * per * 0.6) / 0.4);
+    if (a <= 0) return;
+    ctx.globalAlpha *= 1;
+    ctx.strokeStyle = sh.color || GOLD_LIGHT;
+    ctx.fillStyle = sh.fill || "transparent";
+    ctx.lineWidth = (sh.width || 3) * (d.lineScale || 1.7);
+    if (sh.kind === "rect") {
+      const [x, y] = T(sh.x, sh.y);
+      ctx.globalAlpha *= a;
+      ctx.beginPath(); ctx.rect(x, y, sh.w * s, sh.h * s); sh.fill ? ctx.fill() : ctx.stroke();
+    } else if (sh.kind === "circle") {
+      const [x, y] = T(sh.x, sh.y);
+      ctx.globalAlpha *= a;
+      ctx.beginPath(); ctx.arc(x, y, sh.r * s, 0, Math.PI * 2); sh.fill ? ctx.fill() : ctx.stroke();
+    } else if (sh.kind === "line") {
+      // a decorative rule that can touch a letter is not worth keeping: when the
+      // illustration carries words, the words stand alone
+      if (textShapes.length) return;
+      lineNo++;
+      const ry = ruleYFor(lineNo);
+      const yv = ry == null ? sh.y1 : ry;
+      const [x1, y1] = T(sh.x1, yv), [x2, y2] = T(sh.x2, yv);
+      ctx.globalAlpha *= a;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a); ctx.stroke();
+    } else if (sh.kind === "arrow") {
+      const [x1, y1] = T(sh.x1, sh.y1), [x2, y2] = T(sh.x2, sh.y2);
+      ctx.globalAlpha *= a;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const ang = Math.atan2(y2 - y1, x2 - x1), L = 16;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - L * Math.cos(ang - 0.4), y2 - L * Math.sin(ang - 0.4));
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - L * Math.cos(ang + 0.4), y2 - L * Math.sin(ang + 0.4));
+      ctx.stroke();
+    } else if (sh.kind === "poly") {
+      ctx.globalAlpha *= a;
+      ctx.beginPath();
+      (sh.points || []).forEach(([px, py], k) => { const [x, y] = T(px, py); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      if (sh.close !== false) ctx.closePath();
+      sh.fill ? ctx.fill() : ctx.stroke();
+    } else if (sh.kind === "path") {
+      ctx.globalAlpha *= a;
+      const pts = sh.points || [];
+      if (pts.length > 1) {
+        ctx.beginPath();
+        pts.forEach(([px, py], k) => { const [x, y] = T(px, py); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+      }
+    } else if (sh.kind === "text") {
+      const [x, y] = T(sh.x, sh.y);
+      inkText(ctx, sh.text, x, y, { size: (sh.size || 56) * s * (d.textScale || 1.9), align: sh.align || "center", color: sh.color || INK_WHITE, alpha: a });
+    }
+  });
+  if (d.caption) goldText(ctx, d.caption, cx, cy + h / 2 + 54, { size: 62, alpha: clamp01((t - el.in) / 0.5) });
+  ctx.restore();
+}
+
+/* ---- the one entry point the engine calls ------------------------------- */
+export function drawElement(ctx, el, t, env = {}) {
+  if (!el || !el.type || !CONTRACTS[el.type]) return false;
+  if (t < el.in || t > el.out) return false;
+  const a = fadeAt(el, t);
+  if (a <= 0.01) return false;
+  const p = clamp01((t - el.in) / Math.max(0.001, el.out - el.in));
+  ctx.save();
+  ctx.globalAlpha = a;
+  try {
+    if (el.type === "counter") drawCounter(ctx, el, t, p);
+    else if (el.type === "comparison") drawComparison(ctx, el, t, p);
+    else if (el.type === "timeline") drawTimeline(ctx, el, t, p);
+    else if (el.type === "table") drawTable(ctx, el, t, p);
+    else if (el.type === "map") drawMapType(ctx, el, t, env);
+    else if (el.type === "illustration") drawIllustration(ctx, el, t, p);
+  } finally {
+    ctx.restore();
+  }
+  return true;
+}

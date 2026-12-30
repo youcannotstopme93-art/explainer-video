@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 397" width="640" height="397">
+<!-- gold-framed window for an archival map/engraving, to sit OVER moving footage (Block.tsx Inset) -->
+<rect x="1" y="1" width="638" height="395" fill="none" stroke="#c9a227" stroke-width="2"/><rect x="4" y="4" width="632" height="389" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="3"/>
+</svg>

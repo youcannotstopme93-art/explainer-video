@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>map test</title>
+<style>
+@font-face{font-family:AmiriX;src:url('/assets/fonts/amiri.ttf') format('truetype');}
+html,body{margin:0;background:#0a1420;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { drawMap, MAP_PANEL } from "/engine/map.js";
+const geo = await (await fetch("/assets/map/ne_110m_land.geojson")).json();
+const coast = await (await fetch("/assets/map/ne_110m_coastline.geojson")).json();
+await document.fonts.load("700 30px AmiriX"); await document.fonts.ready;
+const c = document.getElementById("c"), ctx = c.getContext("2d");
+// a Roanoke-shaped test: the Atlantic crossing to the Outer Banks
+const spec = {
+  duration: 5,
+  panel: MAP_PANEL,
+  geo, coast,
+  camera: { from: { lon: -38, lat: 34, scale: 10 }, to: { auto: true } },
+  // the 1587 voyage: Plymouth → the Canaries → the Caribbean → Roanoke
+  route: [[-4.14, 50.37], [-9.0, 43.0], [-15.6, 28.1], [-40.0, 22.0], [-61.0, 17.5], [-71.0, 27.0], [-75.6, 35.9]],
+  labels: [
+    { lon: -4.6, lat: 51.2, text: "إنجلترا", at: 0.26, dx: -120, dy: -48 },
+    { lon: -15.6, lat: 27.2, text: "جزر الكناري", at: 0.42, dx: -70, dy: 26 },
+    { lon: -63.0, lat: 16.6, text: "الكاريبي", at: 0.62, dx: 0, dy: 46 },
+    { lon: -75.9, lat: 36.4, text: "روانوك", at: 0.84, dx: -60, dy: -20 },
+  ],
+};
+const qq = new URLSearchParams(location.search);
+if (qq.get("duration")) spec.duration = Number(qq.get("duration"));
+if (qq.has("nolabels")) spec.labels = [];
+window.DURATION = spec.duration;
+window.__spec = spec;
+const q = new URLSearchParams(location.search);
+const plateSrc = q.get("plate");
+let plate = null;
+if (plateSrc) {
+  if (/\.(png|jpe?g)$/i.test(plateSrc)) {
+    plate = new Image();
+    plate.src = plateSrc;
+    await new Promise((r) => { plate.onload = r; plate.onerror = r; });
+  } else {
+    plate = document.createElement("video");
+    plate.src = plateSrc; plate.muted = true; plate.playsInline = true;
+    plate.loop = true;
+    await plate.play().catch(() => {});
+    await new Promise((r) => { plate.onloadeddata = r; setTimeout(r, 1500); });
+  }
+}
+window.drawAt = (t) => {
+  ctx.clearRect(0, 0, 1920, 1080);
+  if (plate) {
+    // the real plate underneath: whatever the map does not paint stays visible
+    const iw = plate.videoWidth || plate.naturalWidth || 1920, ih = plate.videoHeight || plate.naturalHeight || 1080;
+    const k = Math.max(1920 / iw, 1080 / ih);
+    ctx.drawImage(plate, (1920 - iw * k) / 2, (1080 - ih * k) / 2, iw * k, ih * k);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, 1080);
+    g.addColorStop(0, "#0d2233"); g.addColorStop(1, "#071019");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080);
+  }
+  drawMap(ctx, t, spec);
+};
+window.READY = true;
+</script></body></html>

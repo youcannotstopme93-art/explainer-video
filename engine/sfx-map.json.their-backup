@@ -1,0 +1,21 @@
+{
+ "note": "اختيار المؤثر لكل حدث على الشاشة. الملفات من assets/sfx/manifest.json وكلها موثقة بمصدر ورابط ورخصة.",
+ "events": {
+  "reveal":       {"files": ["riser_01.mp3", "impact_01.mp3"], "why": "كشف معلومة أو اسم: تصعيد قصير ثم ضربة"},
+  "document":     {"files": ["transition_01.mp3", "whoosh_02.mp3"], "why": "ظهور وثيقة أو خريطة ورقية: وشوشة قصيرة"},
+  "transition":   {"files": ["whoosh_01.mp3", "whoosh_02.mp3"], "why": "انتقال بين مشهدين"},
+  "hit":          {"files": ["impact_01.mp3", "impact_02.mp3"], "why": "تأكيد حدث أو ضربة معلومة"},
+  "map_draw":     {"files": ["riser_02.mp3", "whoosh_01.mp3"], "why": "رسم مسار أو خريطة على الشاشة"},
+  "ui":           {"files": ["click_01.mp3", "click_02.mp3"], "why": "عنصر واجهة أو نقطة تظهر"},
+  "counter":      {"files": ["click_02.mp3"], "why": "عدّاد أو رقم يتغير"},
+  "callout":      {"files": ["click_01.mp3", "transition_01.mp3"], "why": "كول أوت أو لافتة صغيرة"},
+  "smoke_plume":  {"files": ["impact_02.mp3"], "why": "دخان أو انفجار صامت بصري"},
+  "island":       {"files": ["transition_02.mp3"], "why": "ظهور يابسة/جزيرة"},
+  "house":        {"files": ["click_02.mp3"], "why": "بيت أو مبنى يظهر"},
+  "fence_palisade":{"files": ["click_01.mp3"], "why": "سور خشب يُبنى"},
+  "rigging":      {"files": ["transition_01.mp3"], "why": "حبال وأعمدة"},
+  "coins":        {"files": ["click_01.mp3", "click_02.mp3"], "why": "عملات أو قطع"},
+  "sign_door_cross":{"files": ["click_02.mp3"], "why": "علامة أو صليب على باب"},
+  "village":      {"files": ["whoosh_02.mp3"], "why": "قرية تظهر"}
+ }
+}

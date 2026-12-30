@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Basira scene</title>
+<style>
+@font-face{font-family:AmiriX;src:url('/assets/fonts/amiri.ttf') format('truetype');}
+@font-face{font-family:CairoX;src:url('/assets/fonts/cairo.ttf') format('truetype');}
+html,body{margin:0;background:#050b12;overflow:hidden}
+#c{position:absolute;left:0;top:0}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#stage svg{position:absolute;left:0;top:0;overflow:visible}
+#title{position:absolute;left:0;right:0;bottom:104px;text-align:center;font-family:AmiriX;font-weight:700;
+ font-size:96px;letter-spacing:.5px;color:#f5f1e6;opacity:0;
+ -webkit-text-stroke:1.6px #f5f1e6;
+ text-shadow:0 4px 10px rgba(0,0,0,.95),0 10px 42px rgba(0,0,0,.85),0 0 90px rgba(0,0,0,.6)}
+#titleRule{position:absolute;left:50%;bottom:238px;width:210px;height:3px;margin-left:-105px;background:#c9a227;opacity:0;
+ box-shadow:0 0 18px rgba(201,162,39,.55)}
+#logo{position:absolute;left:56px;top:44px;width:130px;height:130px}
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="stage"></div>
+<div id="titleRule"></div>
+<div id="title"></div>
+<img id="logo" src="/assets/logo130.png">
+<script type="module">
+import { Easing, clamp } from "/engine/motion.js";
+const W=1920,H=1080;
+const P=await (await fetch('/project/project.json')).json();
+const FPS=P.fps||30, DUR=P.dur||30;
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+const stage=document.getElementById('stage');
+const titleEl=document.getElementById('title'), ruleEl=document.getElementById('titleRule');
+const pad=n=>String(n).padStart(4,'0');
+const PL=P.plate||{dir:'',f0:1,rate:1,ext:'jpg'};
+const frameOf=t=>Math.min(PL.maxFrame||9999,Math.max(PL.f0,PL.f0+Math.round(t*24*(PL.rate||1))));
+const img=s=>{const i=new Image();i.decoding='sync';i.src=s;return i;};
+const mapImg=P.inset&&P.inset.img?img(P.inset.img):null;
+
+window.prepare=t=>new Promise(r=>{
+  const i=img(`/project/${PL.dir}/f_${pad(frameOf(t))}.${PL.ext||'jpg'}`);
+  if(i.complete) return r(true); i.onload=()=>r(true); i.onerror=()=>r(false);
+});
+
+const NODES={};
+async function loadOne(spec){
+  const txt=await (await fetch(`/assets/svg/${spec.svg}.svg`)).text();
+  const holder=document.createElement('div'); holder.innerHTML=txt;
+  const svg=holder.querySelector('svg');
+  svg.style.transform=`translate(${spec.x||0}px,${spec.y||0}px) scale(${spec.s||1})`;
+  svg.style.opacity='0';
+  stage.appendChild(svg);
+  const geoms=[...svg.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect')];
+  for(const g of geoms){const sw=parseFloat(getComputedStyle(g).strokeWidth||'0');
+    if(sw>0) g.style.strokeWidth=(sw*1.75).toFixed(2);}
+  const strokes=[],fills=[];
+  for(const g of geoms){
+    const st=getComputedStyle(g).stroke, fl=getComputedStyle(g).fill;
+    if(st&&st!=='none'){ try{ const L=g.getTotalLength(); g.style.strokeDasharray=L; g.style.strokeDashoffset=L; strokes.push(g);}catch(e){} }
+    else if(fl&&fl!=='none'){ g.style.opacity='0'; fills.push(g); }
+  }
+  const texts=[...svg.querySelectorAll('text')]; texts.forEach(t=>t.style.opacity='0');
+  NODES[spec.svg+'_'+spec.in]={svg,strokes,fills,texts,spec};
+}
+function drawOne(node,t){
+  const {spec,svg,strokes,fills,texts}=node;
+  if(t<spec.in||t>spec.out){svg.style.opacity='0';return;}
+  const p=clamp((t-spec.in)/Math.max(0.6,(spec.out-spec.in)*0.55));
+  svg.style.opacity=String(Math.min(1,(t-spec.in)/0.5)*Math.min(1,(spec.out-t)/0.4));
+  const n=Math.max(1,strokes.length);
+  strokes.forEach((g,i)=>{const q=clamp(p*n*0.85-i);g.style.strokeDashoffset=String((1-q)*g.getTotalLength());});
+  fills.forEach(g=>{g.style.opacity=String(Easing.easeOutCubic(clamp(p*2-0.4)));});
+  texts.forEach(g=>{g.style.opacity=String(Easing.easeOutCubic(clamp(p*2-0.8)));});
+}
+function cover(im,scale,ox,oy){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw)return;
+ const ir=iw/ih,cr=W/H;let dw,dh;if(ir>cr){dh=H;dw=H*ir;}else{dw=W;dh=W/ir;}dw*=scale;dh*=scale;
+ ctx.drawImage(im,(W-dw)/2+ox,(H-dh)/2+oy,dw,dh);}
+
+window.seekTo=(t)=>{
+  const im=img(`/project/${PL.dir}/f_${pad(frameOf(t))}.${PL.ext||'jpg'}`);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle='#071019';ctx.fillRect(0,0,W,H);
+  if(PL.dir) cover(im,1.04+0.06*(t/DUR),-28*(t/DUR),-12*(t/DUR));
+  if(P.grade!==false){ctx.save();ctx.globalCompositeOperation='multiply';ctx.globalAlpha=P.navy??0.30;ctx.fillStyle='#123a63';ctx.fillRect(0,0,W,H);ctx.restore();}
+  if(P.inset&&mapImg){
+    const I=P.inset, a=Easing.easeOutCubic(clamp((t-(I.in??11))/1.2))*clamp((I.out??18)-t);
+    if(a>0.01){
+      const iw=I.w||760, ih=I.h||520, x=I.x??1040, y=I.y??230;
+      const off=document.createElement('canvas');off.width=iw;off.height=ih;
+      const o=off.getContext('2d');o.drawImage(mapImg,0,0,iw,ih);
+      o.globalCompositeOperation='destination-in';
+      const m=o.createRadialGradient(iw/2,ih/2,Math.min(iw,ih)*0.30,iw/2,ih/2,Math.max(iw,ih)*0.62);
+      m.addColorStop(0,'rgba(0,0,0,0.95)');m.addColorStop(0.62,'rgba(0,0,0,0.75)');m.addColorStop(1,'rgba(0,0,0,0)');
+      o.fillStyle=m;o.fillRect(0,0,iw,ih);
+      ctx.save();ctx.globalAlpha=a*0.80;ctx.drawImage(off,x,y,iw*a,ih*a);ctx.restore();
+    }
+  }
+  const g=ctx.createRadialGradient(W/2,H/2,H*0.32,W/2,H/2,H*1.02);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,6,10,0.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const s=ctx.createLinearGradient(0,H*0.62,0,H);
+  s.addColorStop(0,'rgba(4,9,15,0)');s.addColorStop(0.45,'rgba(4,9,15,0.28)');
+  s.addColorStop(0.78,'rgba(4,9,15,0.52)');s.addColorStop(1,'rgba(4,9,15,0.62)');
+  ctx.fillStyle=s;ctx.fillRect(0,H*0.62,W,H*0.38);
+  for(const k in NODES) drawOne(NODES[k],t);
+  const ta=Easing.easeOutCubic(clamp((t-(P.titleAt??1.2))/0.55));
+  titleEl.style.opacity=String(ta); ruleEl.style.opacity=String(ta);
+  const e=clamp((t-(DUR-0.6))/0.6);
+  if(e>0){ctx.globalAlpha=e;ctx.fillStyle='#050b12';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+};
+titleEl.textContent=P.title||'';
+await document.fonts.load('700 96px AmiriX');await document.fonts.ready;
+await Promise.all((P.elements||[]).map(loadOne));
+window.DUR=DUR;window.READY=true;
+</script></body></html>

@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+/**
+ * elements_gate — the four rejects, before a frame is spent.
+ *
+ *   node bin/elements_gate.mjs <episodeDir> [--alignment=file.json]
+ *                              [--max-gap=3.0] [--json]
+ *
+ * Rejects:
+ *   1 NO_VALUE   an element with no script line, or a type whose required data
+ *                is missing or is not the kind of value it claims to be
+ *   2 OFF_WORD   an element whose entry is not the start of its anchor word in
+ *                the alignment the build uses (tolerance: one frame at 30 fps)
+ *   3 GAP        more than --max-gap seconds of a block with no graphic on
+ *                screen. Titles do not count: a title is not a graphic
+ *   4 AR_DIGITS  Arabic-Indic digits anywhere that reaches the screen
+ *
+ * Every reject prints the element, the rule, the measured number and the limit
+ * it broke, so a diagnosis here is reproducible instead of a claim.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES } from "../engine/elements.js";
+import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
+
+const args = process.argv.slice(2);
+const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
+const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
+const MAX_GAP = parseFloat(opt("max-gap", "20.0"));   // the owner's rule: never more than 20 s without a graphic
+const TOL = 1 / 30 + 1e-6;   // one frame: an element enters on the word, not near it
+
+function pickAlignment(dir, explicit) {
+  if (explicit) return path.resolve(explicit);
+  for (const f of ["words_aligned_forced_seq2.json"]) {
+    const p = path.join(dir, f);
+    if (fs.existsSync(p)) return p;
+  }
+  const pick = (re) => fs.readdirSync(dir).filter((f) => re.test(f))
+    .map((f) => ({ f: path.join(dir, f), m: fs.statSync(path.join(dir, f)).mtimeMs }))
+    .sort((a, b) => b.m - a.m)[0];
+  const f = pick(/^words_aligned_forced.*\.json$/) || pick(/^words_aligned_real.*\.json$/);
+  return f ? f.f : null;
+}
+
+const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"));
+const KEEP = loadKeep(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
+const MIN_GAP = Number(KEEP.min_gap_s || 8);
+const alignFile = pickAlignment(epDir, opt("alignment", null));
+const align = alignFile && fs.existsSync(alignFile) ? JSON.parse(fs.readFileSync(alignFile, "utf8")) : null;
+const tokens = align ? (align.tokens || []).filter((t) => typeof t.start === "number") : [];
+
+const norm = (s) => String(s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+  .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A")
+  .replace(/\u0629/g, "\u0647").replace(/\s+/g, " ").trim();
+
+const failures = [];
+const warnings = [];
+const fail = (rule, block, id, detail, measured) => failures.push({ rule, block, id, detail, measured });
+
+const types = Object.fromEntries(TYPES.map((t) => [t, 0]));
+let elements = 0;
+
+for (const b of EP.blocks || []) {
+  const els = (b.elements || []).filter((e) => e.type);   // typed elements only
+  elements += els.length;
+
+  /* ---- 1 · value from the script ---- */
+  for (const el of els) {
+    types[el.type] = (types[el.type] || 0) + 1;
+    const problems = validateElement(el, b.id);
+    for (const p of problems) fail("NO_VALUE", b.id, el.id || "?", p.why);
+    // every displayed string must exist in the script line the element serves
+    const src = el.source && el.source.text;
+    if (src) {
+      for (const s of stringsOf(el)) {
+        if (!String(s).trim()) continue;
+        if (!stringInSource(s, src)) fail("NO_VALUE", b.id, el.id || "?", `on screen "${s}" is not in its script line: "${src}"`, s);
+      }
+    }
+  }
+
+  /* ---- 2 · on the word ---- */
+  for (const el of els) {
+    if (!el.anchor || !el.anchor.word) continue;             // rule 1 already failed it
+    const w = norm(el.anchor.word);
+    const win = tokens.filter((t) => t.start >= b.audioStart - 0.6 && t.start <= b.audioEnd + 0.6);
+    const matches = win.filter((t) => {
+      const n = norm(t.text);
+      return n === w || (w.length >= 3 && (n.includes(w) || w.includes(n)));
+    });
+    if (!matches.length) { fail("OFF_WORD", b.id, el.id || "?", `anchor "${el.anchor.word}" is not in the alignment for ${b.audioStart}-${b.audioEnd}`, null); continue; }
+    // a word can repeat inside one block: the anchor's absolute time is what
+    // says which occurrence this element serves, so it has to be a real boundary
+    let hit = null;
+    if (el.anchor.at != null) {
+      hit = matches.find((t) => Math.abs(t.start - el.anchor.at) <= 0.05) || null;
+      if (!hit) {
+        const near = matches.map((t) => t.start).join(", ");
+        fail("OFF_WORD", b.id, el.id || "?", `anchor.at ${el.anchor.at} is not a word boundary for "${el.anchor.word}" (boundaries: ${near})`, null);
+        continue;
+      }
+    } else {
+      hit = matches.sort((x, y) => Math.abs(x.start - (el.in + b.audioStart)) - Math.abs(y.start - (el.in + b.audioStart)))[0];
+    }
+    const want = +(hit.start - b.audioStart).toFixed(2);
+    const delta = +(((el.in ?? -99) - want)).toFixed(3);
+    if (Math.abs(delta) > TOL) fail("OFF_WORD", b.id, el.id || "?", `enters at ${el.in}, its word "${el.anchor.word}" starts at ${want} (delta ${delta}s)`, delta);
+  }
+
+  /* ---- 3 · no long empty stretch ---- */
+  const spans = els.map((e) => [e.in, e.out]).sort((a, c) => a[0] - c[0]);
+  let cursor = 0;
+  const gaps = [];
+  for (const [i0, i1] of spans) {
+    if (i0 - cursor > 0.001) gaps.push([cursor, i0]);
+    cursor = Math.max(cursor, i1);
+  }
+  if (b.seconds - cursor > 0.001) gaps.push([cursor, b.seconds]);
+  for (const [g0, g1] of gaps) {
+    const len = +(g1 - g0).toFixed(2);
+    if (len > MAX_GAP) fail("GAP", b.id, "-", `${len}s with no graphic (${g0.toFixed(2)}-${g1.toFixed(2)}), limit ${MAX_GAP}s`, len);
+  }
+
+  /* ---- 4 · titles: only a title whose words are not in the recording is a
+   * reject. A short title is the point, not the fault. Out-of-block is a
+   * warning for the parent, never a silent removal. */
+  for (const tt of b.titles || []) {
+    const w = normTitle(tt.text);
+    if (!w) continue;
+    // the only reject: the words are nowhere in the recording. A title whose
+    // words are spoken in another block is a warning, and it stays on screen
+    // until the owner says otherwise.
+    const any = tokens.filter((t) => normTitle(t.text) === w.split(" ")[0]);
+    if (!any.length) { fail("TITLE_NOT_IN_SCRIPT", b.id, "title", `"${tt.text}" — its words are not in the recording`, null); continue; }
+    const hits = any.filter((t) => t.start >= b.audioStart - 0.6 && t.start <= b.audioEnd + 0.6);
+    if (!hits.length) { warnings.push({ block: b.id, title: tt.text, why: "its words are spoken in another block", at: any.map((t) => +t.start.toFixed(2)) }); continue; }
+    const abs = b.audioStart + Number(tt.in);
+    if (!hits.some((h) => Math.abs(h.start - abs) <= 0.35)) warnings.push({ block: b.id, title: tt.text, at: +abs.toFixed(2), words_at: hits.map((h) => +h.start.toFixed(2)) });
+  }
+
+  /* ---- 5 · Arabic-Indic digits ---- */
+  const ar = /[\u0660-\u0669\u06F0-\u06F9]/;
+  for (const tt of b.titles || []) {
+    const s = `${tt.text || ""} ${tt.gold || ""}`;
+    if (ar.test(s)) fail("AR_DIGITS", b.id, "title", `Arabic-Indic digits: ${s}`, s);
+  }
+  for (const el of els) for (const s of stringsOf(el)) if (ar.test(s)) fail("AR_DIGITS", b.id, el.id || "?", `Arabic-Indic digits: ${s}`, s);
+}
+
+const report = {
+  episode: EP.id || path.basename(epDir),
+  alignment: alignFile ? { file: path.relative(epDir, alignFile) || alignFile, tokens: tokens.length } : null,
+  blocks: (EP.blocks || []).length,
+  typed_elements: elements,
+  by_type: types,
+  max_gap: MAX_GAP,
+  failures: failures.length,
+  warnings: warnings.length,
+  by_rule: failures.reduce((m, f) => (m[f.rule] = (m[f.rule] || 0) + 1, m), {}),
+};
+
+if (args.includes("--json")) console.log(JSON.stringify({ report, failures, warnings }, null, 1));
+else {
+  for (const f of failures) console.log(`RED  ${f.rule.padEnd(9)} ${f.block} ${String(f.id).padEnd(8)} ${f.detail}`);
+  console.log(JSON.stringify(report));
+}
+process.exit(failures.length ? 1 : 0);

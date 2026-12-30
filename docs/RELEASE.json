@@ -1,0 +1,48 @@
+{
+ "release": "basira-1.5.1",
+ "date": "2026-12-30",
+ "contains": {
+  "engine": "engine/",
+  "gate": "bin/constitution_v2.mjs",
+  "runner": "bin/basira_v2.mjs",
+  "tools": [
+   "bin/edit_copy.mjs",
+   "bin/film_evidence.mjs",
+   "bin/titlecheck.mjs",
+   "bin/verify_assets.py",
+   "bin/audio_bus.mjs"
+  ],
+  "constitution": "config/constitution.json",
+  "registry": "registry/ASSET_REGISTRY.json"
+ },
+ "versions": {
+  "constitution": "31c5e5ca2dabae2f40129432e5ccfe868ac1eff58326a07fff9fe5549b008c17",
+  "constitution_v2": "ff30a75d73f5984a60c485e4ca56d7a75e9de8a3106265790471b568bc96065f",
+  "basira_v2": "03782607d118c2de2b3b7e25b9f986075c076bae262367db7acbea6235164a4e",
+  "edit_copy": "b2e53e1ea57715cc761112cdd895c402663adab3a8e4aa97176d108cc0ac6cdd",
+  "film_evidence": "9ed4d8057220fd0a2e068e9150ea91ab37301046950bff5272164aa9dd602623",
+  "verify_assets_v2_2": "6ec3ab6b28dac44573a80ae24a22396a0f6df5001eeb5033077ed6f85dc01b0b",
+  "verify_assets": "d8c786c07b5d6cb62d20a19328435fcf25ec7ab53af3177adece8b02acbe0341",
+  "asset_chain": "009b4aa0edd3995ad818f468d2db4220ed24a7a2e63b5a8e58b7619f5c172b82",
+  "settings_v2": "80fd0e3c8eb8877e202d5d4c542487a1346442e9ae9c93c64e0df72d4eefb4be",
+  "registry": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
+  "registry_v2_8": "3b3e95316ea84d8ec18d24a30b62685f78d5b45a318898adedd269907fc7c3d9",
+  "basira": "825c5889db797e82306186862cea146ba55b04fb537aecfd9fbbd859be028243",
+  "titlecheck": "40239c5d0db1c777cfebfa25a75d88da468cc563631023bf6e612c4f196aa5ab",
+  "engine_block": "3af187d10c64c72ccfb11267faf5a3f5969e1b0959e935af0d0ef5ffb459e1e4",
+  "real_test": "a7283b618d3a4f222fc39bf92416220321f5a9421012c37da2000813950d14f1",
+  "audio_bus": "699db5054f8fed8eecb61fac1597ed01dd968bc0a480ca6baa7ac5eb820ce193",
+  "audio_bus_tests": "70d5cadf1cbca1a31595c8f7468523d48e524bd1e65db9331aaa85f221d549aa",
+  "gate_selftest": "39d5866b11f0c7c52dcd40e22f8a33be828e74f8ecce8810b5faa46368317578",
+  "subscribe_rule": "141ea2f5f0556c8fe9d5767308f0d27858c2efdc3db8d9349a0aa597e41a92b5",
+  "versions_lock": "4731a2dbfe1beadeba94be73da7f2677c941b067810a487c6cfd9094ef338f79",
+  "mix": "e6eb44a733ac92f9fd9844cc7a12f30e175d5a407d92ca5e508fc926206c3c28",
+  "make_episode": "2190ed7ce2bfd56662cf16d642eaeafe2bb44eaef3f56bc808c622b90ababe5e",
+  "quality_rules_tests": "634a0e73cfbe9dcb8d7abb1a2246811dbd5f7795da3100b0a57bd6e6b58119e6",
+  "make_episode_tests": "705123bc2cae9a521621f0c02a11dfb5448005975386d961d23ba6fd14146d52",
+  "mix_gate": "dec3c92355a3cc16072f46e94b953c5ae1062a50adc27ad9d72f4668009b0f71",
+  "dupscan": "01d951bda1826f667e3544d14c9124bfeeb7d2f8b3897022603746c6a162f8d6"
+ },
+ "generated_from": "the files of this commit",
+ "note": "regenerated from the files of this commit on 2026-12-30; the earlier release block carried hashes of files that had since changed (constitution, gate, runner, titlecheck, block.html)"
+}

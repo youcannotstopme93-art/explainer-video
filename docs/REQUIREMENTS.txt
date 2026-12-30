@@ -1,0 +1,4 @@
+node >= 22
+ffmpeg (libx264) and ffprobe on PATH
+playwright chromium (render and title layer only)
+python3 >= 3.8 (verify_assets.py only; standard library only)

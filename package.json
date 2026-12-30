@@ -1,0 +1,8 @@
+{
+  "name": "basira-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "basira": "./bin/basira.mjs" },
+  "engines": { "node": ">=18" }
+}

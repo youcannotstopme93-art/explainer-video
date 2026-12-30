@@ -1,0 +1,11 @@
+{
+ "grades": [
+  {
+   "id": "basira_navy",
+   "description": "the channel's colour identity: a multiply pass of #123a63 at 0.24 over every plate, plus the vignette and the bottom scrim the renderer draws",
+   "applied_by": "engine/block.html seekTo()",
+   "constants": { "multiply": "#123a63", "alpha": 0.24, "vignette": "radial 0.32→1.02 at 0.5 alpha", "scrim": "#04090f 0.28→0.62 from 0.62H" }
+  }
+ ],
+ "note": "one grade, declared here so an episode can name it and the gate can check the name against what the renderer applies"
+}

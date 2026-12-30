@@ -1,0 +1,95 @@
+{
+ "locked_at": "2026-12-27T20:03:13+02:00",
+ "source_manifest": {
+  "file": "locks_v2.json",
+  "sha256": "80bd8ef537789fd82c84149624f56a8c0df433301b1feded35c2c9c3a3ac9f78"
+ },
+ "note": "Eleven LOCK ENTRIES, not eleven reference assets. Four of them are reference assets (the v23 identity film and three locked frames); the other seven are rules, lists and modules. gate_items_mirror is the same bytes as gate_items_v3.json, so the eleven entries cover ten distinct files.",
+ "entries": [
+  {
+   "name": "NEHJ_BASIRA_v3.md",
+   "path": "/downloads/basira_channel_assets/NEHJ_BASIRA_v3.md",
+   "sha256": "963bab7dfa535ed44b3ea92e439ddec7079e783958f95a13cc270e1c9419ac42",
+   "bytes": 16636,
+   "role": "governing_file"
+  },
+  {
+   "name": "gate_items_v3.json",
+   "path": "/workspace/roanoke_ep/gate_items_v3.json",
+   "sha256": "1148988e7ec043c71289cdff3bd71de98fbe0c377cd87bd76fa8f0e63c631778",
+   "bytes": 36063,
+   "role": "governing_file"
+  },
+  {
+   "name": "thresholds_v3.json",
+   "path": "/workspace/roanoke_ep/thresholds_v3.json",
+   "sha256": "9e67baa4678cadb604a687737789b25e9cca81210b76533b9fa548ed34122907",
+   "bytes": 7135,
+   "role": "governing_file"
+  },
+  {
+   "name": "reference_v23",
+   "path": "/downloads/roanoke_hook_FULL_v23_1080-87c593b3.mp4",
+   "sha256": "09d095c3eb55e1a36a67f6c8815a91da74ed47eec140b6b217f7e1fbe25a1a4b",
+   "bytes": 13745436,
+   "role": "reference_asset"
+  },
+  {
+   "name": "reference_v23_frame_village",
+   "path": "/workspace/roanoke_ep/locks_ref_frames/village_250.png",
+   "sha256": "11e3960322954233ea15a42118e552ab15fdf3c2d82e290ce07bad6f6c1a69ff",
+   "bytes": 1065767,
+   "role": "reference_asset"
+  },
+  {
+   "name": "reference_v23_frame_fence",
+   "path": "/workspace/roanoke_ep/locks_ref_frames/fence_350.png",
+   "sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
+   "bytes": 1646418,
+   "role": "reference_asset"
+  },
+  {
+   "name": "reference_v23_frame_map",
+   "path": "/workspace/roanoke_ep/locks_ref_frames/map_1150.png",
+   "sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
+   "bytes": 2511097,
+   "role": "reference_asset"
+  },
+  {
+   "name": "gate_items_mirror",
+   "path": "/workspace/roanoke_ep/gate_items_v3.json",
+   "sha256": "1148988e7ec043c71289cdff3bd71de98fbe0c377cd87bd76fa8f0e63c631778",
+   "bytes": 36063,
+   "role": "governing_file",
+   "duplicate_of": "gate_items_v3.json"
+  },
+  {
+   "name": "title_rules_v3.py",
+   "path": "/workspace/roanoke_ep/title_rules_v3.py",
+   "sha256": "d3763642f38fe8a1cf2b32be0ff0fd862a6e02397c114b2a696ad4bda45a1db7",
+   "bytes": "12469",
+   "role": "governing_file"
+  },
+  {
+   "name": "BASIRA_ITEM_CORPUS_v3.json",
+   "path": "/workspace/roanoke_ep/BASIRA_ITEM_CORPUS_v3.json",
+   "sha256": "7dfca02284298ebb57854451ea5bf93d86104702d008d51fb81f92a00569d94d",
+   "bytes": 50002,
+   "role": "governing_file"
+  },
+  {
+   "name": "BASIRA_STANDARDS_v3.json",
+   "path": "/workspace/roanoke_ep/BASIRA_STANDARDS_v3.json",
+   "sha256": "c58ba3a809792733c6e6d3ebf0a7fee0a2b8f829716a8c80832d72f3d2b3993a",
+   "bytes": 43984,
+   "role": "governing_file"
+  }
+ ],
+ "counts": {
+  "entries": 11,
+  "distinct_files": 10,
+  "reference_assets": 4,
+  "governing_files": 7
+ },
+ "_note": "historical record of the Roanoke episode's locked inputs (2026-12-27). The gate no longer reads this file: an episode carries its own lock (assets/reference/LOCK_INPUTS.json or lock_inputs.json inside the episode directory). Kept for the record, not part of the live build."
+}

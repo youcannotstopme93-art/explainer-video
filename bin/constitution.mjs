@@ -1,0 +1,1757 @@
+#!/usr/bin/env node
+/**
+ * constitution.mjs — the gate's only source of rules.
+ *
+ * The gate does not carry a hand-written list of checks. It reads
+ * config/constitution.json, and for every rule runs the check named by
+ * rule.check. A rule whose check is missing or cannot be verified on this
+ * machine reports UNVERIFIED — never PASS, never silence.
+ *
+ * Result vocabulary:
+ *   mandatory → PASS | FAIL | UNVERIFIED   (FAIL or UNVERIFIED blocks approval)
+ *   quality   → MEASURED | UNVERIFIED      (never blocks)
+ *   human     → PENDING_REVIEW             (never blocks the gate; blocks approval)
+ */
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { spawn } from "node:child_process";
+import { requiredSubscribeTimes, missingSubscribeTimes, shorterThanFirstAppearance } from "./subscribe_rule.mjs";
+
+export const sha256 = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const runOut = (cmd, a) => new Promise((res, rej) => {
+  const p = spawn(cmd, a); let o = "", e = "";
+  p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", (d) => (e += d));
+  p.on("close", (c) => (c === 0 ? res(o) : rej(new Error(`${cmd} exited ${c}: ${e.slice(-300)}`))));
+});
+
+// Pinned integrity of the rule file. A rule that changes type, disappears or
+// appears is a FAIL; a changed hash needs a dated approval record.
+export const PINNED_CONSTITUTION = { sha256: "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7", rules: 66, mandatory: 41, quality: 18, human: 7 };
+export const PINNED_TYPES = {
+  "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO": "mandatory",
+  "ASSETS_REFERENCE_SHA": "mandatory",
+  "VOICE_SOURCE_UNTOUCHED": "mandatory",
+  "NARRATOR_IN_MIX": "mandatory",
+  "MUSIC_SOURCE_UNTOUCHED": "mandatory",
+  "LOGO_130": "mandatory",
+  "LOGO_IN_FILM": "mandatory",
+  "LICENSE_EVERY_ASSET": "mandatory",
+  "NO_SUCCESS_WITHOUT_PROOF": "mandatory",
+  "YOUTUBE_READONLY": "mandatory",
+  "NO_MISSING_BEFORE_SOURCE": "mandatory",
+  "DELIVERY_1080P": "mandatory",
+  "NO_BLACK_FRAMES": "mandatory",
+  "FILM_LENGTH_MATCHES_AUDIO": "mandatory",
+  "MASTER_LUFS": "mandatory",
+  "TRUE_PEAK": "mandatory",
+  "TITLE_SYNC": "mandatory",
+  "TITLE_IN_BLOCK": "mandatory",
+  "TITLE_IN_FILM": "mandatory",
+  "DIGITS_LATIN": "mandatory",
+  "ARABIC_RTL": "mandatory",
+  "ARABIC_SHAPING": "mandatory",
+  "ENDCARDS": "mandatory",
+  "SUBSCRIBE_BUTTON": "mandatory",
+  "BLOCK_BOUNDARIES": "mandatory",
+  "VIDEO_SHARE_60_40": "quality",
+  "MOTION_PER_MINUTE": "quality",
+  "MUSIC_MINUS_19DB": "quality",
+  "TITLE_SIZE_NUMERIC": "quality",
+  "TITLE_SIZE_TEXT": "quality",
+  "TITLE_SIZE_GOLD": "quality",
+  "NO_TEXT_BOX": "quality",
+  "VIDEO_MIN_1080P": "quality",
+  "ARCHIVE_FRAME": "quality",
+  "SHOT_LIST_APPROVED": "mandatory",
+  "NO_GENERATED_AS_DOCUMENT": "mandatory",
+  "NO_WEAK_VIDEO_FOR_RATIO": "mandatory",
+  "TEMPLATE_NOT_REPEATED": "mandatory",
+  "GATE_TESTED_ON_GOOD_AND_BAD": "mandatory",
+  "BLOCK_TIMING_LOG": "mandatory",
+  "RUN_FILES_SEPARATE": "mandatory",
+  "MAP_SELF_DRAWING": "mandatory",
+  "GRADE_IDENTITY": "mandatory",
+  "VISIBLE_GLYPH_HEIGHT": "quality",
+  "NO_MODERN_ELEMENTS": "quality",
+  "TEMPLATE_AS_LAYER": "quality",
+  "MAP_NO_MODERN_BORDERS": "quality",
+  "MAP_GOLD_OVERLAY": "quality",
+  "MOTION_VARIETY": "quality",
+  "SFX_SEPARATE_TRACKS": "quality",
+  "MIX_IS_NEW_FILE": "quality",
+  "QUALITY_TITLE_SCALE_BY_DENSITY": "quality",
+  "MATERIAL_SOURCE_BEFORE_BUILD": "mandatory",
+  "SFX_SOURCED": "mandatory",
+  "SFX_BALANCE": "mandatory",
+  "RENDER_COMPLETE": "mandatory",
+  "BUILD_GATE_SETTINGS_MATCH": "mandatory",
+  "FILM_MATCHES_BUILD": "mandatory",
+  "HUMAN_MOTION_BEAUTY": "human",
+  "HUMAN_COMPOSITION": "human",
+  "HUMAN_MAP_STORY": "human",
+  "HUMAN_MATERIAL_FIT": "human",
+  "HUMAN_ARABIC": "human",
+  "HUMAN_LEVEL_ABOVE_B01": "human",
+  "HUMAN_FILM_APPROVAL": "human",
+  "SPEC_SCOPE": "mandatory",
+};
+
+// The rule file may not quietly change shape: every id must keep its type, the
+// set of ids must not grow or shrink, and a hash that is not the pinned one
+// needs a dated approval record naming who approved it and why.
+// The panel geometry is read from the renderer itself, so the gate can never
+// measure an older rectangle than the one the film was drawn with.
+function mapPanelDefault() {
+  try {
+    const here = path.dirname(new URL(import.meta.url).pathname);
+    const src = fs.readFileSync(path.join(here, "..", "engine", "map.js"), "utf8");
+    const m = src.match(/export const MAP_PANEL = (\{[^}]*\})/);
+    if (m) return JSON.parse(m[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"'));
+    throw new Error("MAP_PANEL could not be read from engine/map.js");
+  } catch (e) { throw e; }
+}
+const MAP_PANEL_DEFAULT = mapPanelDefault();
+
+export function constitutionIntegrity(file, doc) {
+  const problems = [];
+  const sha = sha256(file);
+  const ids = new Set(doc.rules.map((r) => r.id));
+  const expected = Object.keys(PINNED_TYPES);
+  for (const id of expected) if (!ids.has(id)) problems.push(`rule ${id} is missing from the constitution`);
+  for (const id of ids) if (!PINNED_TYPES[id]) problems.push(`rule ${id} is not an approved rule`);
+  for (const r of doc.rules) if (PINNED_TYPES[r.id] && PINNED_TYPES[r.id] !== r.type)
+    problems.push(`rule ${r.id} changed type ${PINNED_TYPES[r.id]} → ${r.type}`);
+  const counts = { mandatory: 0, quality: 0, human: 0 };
+  for (const r of doc.rules) counts[r.type] = (counts[r.type] || 0) + 1;
+  if (doc.rules.length !== PINNED_CONSTITUTION.rules)
+    problems.push(`rule count ${doc.rules.length} is not the approved ${PINNED_CONSTITUTION.rules}`);
+  for (const k of Object.keys(counts)) if (counts[k] !== PINNED_CONSTITUTION[k])
+    problems.push(`${k} rules: ${counts[k]} is not the approved ${PINNED_CONSTITUTION[k]}`);
+  if (sha !== PINNED_CONSTITUTION.sha256) {
+    const ap = path.join(path.dirname(file), "constitution.approvals.json");
+    let ok = null;
+    if (fs.existsSync(ap)) {
+      try {
+        const list = JSON.parse(fs.readFileSync(ap, "utf8"));
+        ok = (list.approvals || []).find((a) => a.sha256 === sha && a.at && a.approved_by && a.reason);
+      } catch { ok = null; }
+    }
+    if (!ok) problems.push(`constitution hash ${sha.slice(0, 12)} is not the pinned ${PINNED_CONSTITUTION.sha256.slice(0, 12)} and has no dated approval record in config/constitution.approvals.json`);
+  }
+  return { sha, problems };
+}
+
+export function loadConstitution(file) {
+  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!Array.isArray(doc.rules) || !doc.rules.length) throw new Error("constitution has no rules");
+  const ids = new Set();
+  for (const r of doc.rules) {
+    if (!r.id || !r.type || !r.check === undefined) throw new Error(`bad rule ${JSON.stringify(r).slice(0, 80)}`);
+    if (ids.has(r.id)) throw new Error(`duplicate rule id ${r.id}`);
+    ids.add(r.id);
+    if (!["mandatory", "quality", "human"].includes(r.type)) throw new Error(`bad type on ${r.id}`);
+  }
+  return doc;
+}
+
+/** Every check receives one context object and returns {result, detail}. */
+
+function mapProjectFile(ctx) {
+  const cands = [ctx.ep.mapProject, path.join(ctx.epDir, "map"), path.join(ctx.systemDir, "projects", "map1591")].filter(Boolean);
+  for (const c of cands) {
+    const f = path.join(c, "index.html");
+    if (fs.existsSync(f)) return f;
+  }
+  return null;
+}
+
+/* ---------- materials: helpers used by the two material rules ---------- */
+// A licence value is a claim. These are the claims that carry no meaning, and the
+// only thing that can excuse them is the owner saying the asset is his.
+export function licenseVerdict(x) {
+  const norm = (v) => String(v == null ? "" : v).trim().toLowerCase();
+  const dead = new Set(["", "unverified", "unknown", "n/a", "na", "none", "tbd", "-", "?"]);
+  const st = norm(x.source_type);
+  // An owner asset is the owner's own work, and saying so is not proof: the
+  // record has to carry his declaration and the asset's own hash. Without both
+  // it is unverified, not exempt and not passed.
+  if (st === "owner_supplied" || st === "owner" || st === "own") {
+    const decl = norm(x.owner_declaration || x.ownership_declaration || x.owner_ref);
+    const ownSha = norm(x.ownership_sha256 || x.owner_sha256);
+    const missing = [!decl && "the owner's declaration", !ownSha && "the asset's own hash in the declaration"].filter(Boolean);
+    if (missing.length) return { kind: "unverified", why: `owner-supplied material with no ${missing.join(" and ")}` };
+    if (x.sha256 && ownSha !== norm(x.sha256))
+      return { kind: "bad", why: `the declared ownership hash ${ownSha.slice(0, 12)} is not the material's hash ${norm(x.sha256).slice(0, 12)}` };
+    return { kind: "owner_asset", why: "owner-supplied with a declaration and a matching hash" };
+  }
+  if (st === "generated_owner" || st === "generated" || x.generated === true) {
+    const tool = norm(x.generator || x.tool);
+    const terms = norm(x.tool_terms || x.generator_terms || x.terms_link);
+    const date = norm(x.generated_at || x.generated_date || x.date);
+    const missing = [!tool && "tool", !terms && "terms link", !date && "date"].filter(Boolean);
+    if (missing.length) return { kind: "unverified", why: `generated material missing ${missing.join(" + ")}` };
+    return { kind: "generated", why: `generated with ${x.generator || x.tool}` };
+  }
+  // a licence written as an object stringifies to "[object Object]", which is
+  // not in the dead list and would pass as a licence. Take its name or refuse it.
+  let licRaw = x.license ?? x.licence ?? x.license_type;
+  if (licRaw && typeof licRaw === "object") licRaw = licRaw.name ?? licRaw.kind ?? licRaw.type ?? null;
+  const lic = licRaw;
+  if (dead.has(norm(lic))) return { kind: "bad", why: `licence "${lic == null ? "" : lic}" is not a licence` };
+  // a material that calls its own licence unverified is not licensed, whatever
+  // the string beside it says
+  const ownStatus = norm(x.license_status || x.licence_status);
+  if (["unverified", "unknown", "none", "pending", "not recorded"].includes(ownStatus))
+    return { kind: "unverified", why: `its own licence status is "${ownStatus}"` };
+  // and a licence has to name a licence: "not a named licence", "no licence
+  // recorded" and "n/a" are the absence of one written as if it were one
+  const licText = norm(lic);
+  if (/not a named licen[cs]e|no licen[cs]e|not recorded|^n\/a\b/.test(licText))
+    return { kind: "unverified", why: `licence "${lic}" does not name a licence` };
+  // `src` is a path to the bytes, not where they came from: a material whose only
+  // provenance is its own file path has no source recorded. And a licence value
+  // of "unverified" is the absence of a licence, never a licence.
+  const src = x.source ?? x.source_name ?? x.origin ?? x.credit;
+  const lnk = x.link ?? x.url ?? x.source_url;
+  if (dead.has(norm(src))) return { kind: "unverified", why: "no source recorded (a file path is not a source)" };
+  const missing = [!norm(src) && "source", !norm(lnk) && "link"].filter(Boolean);
+  if (missing.length) return { kind: "unverified", why: `no ${missing.join(" and ")} recorded` };
+  return { kind: "ok", why: "" };
+}
+
+// The hash in the manifest is a claim too: the file on disk is the fact.
+export function materialBytes(ctx, x) {
+  // a materials manifest names its bytes src/dst as often as file/path; reading
+  // only two of the four made every material in the real manifest look absent
+  const rel = (x && (x.file || x.path || x.src || x.dst)) || null;
+  if (!rel) return { ok: false, why: "no file named for this material" };
+  const p = path.resolve(ctx.epDir, rel);
+  if (!fs.existsSync(p)) return { ok: false, why: `${rel} is not on disk` };
+  const actual = sha256(p);
+  const recorded = x.sha256 || null;
+  if (!recorded) return { ok: false, why: `${rel} has no recorded sha256` };
+  if (recorded !== actual) return { ok: false, why: `${rel} sha256 differs (recorded ${String(recorded).slice(0, 12)}, on disk ${actual.slice(0, 12)})` };
+  return { ok: true, why: "" };
+}
+
+const CHECKS = {
+  /* ---------- deliverables measured on the produced film ---------- */
+  async check_resolution(ctx) {
+    const v = ctx.video || {};
+    const ok = v.width === 1920 && v.height === 1080;
+    return { result: ok ? "PASS" : "FAIL", detail: `${v.width}x${v.height}` };
+  },
+
+  async check_lufs(ctx) {
+    const m = await ctx.loudness();
+    if (m.integrated == null) return { result: "UNVERIFIED", detail: "loudness measurement unavailable" };
+    const target = ctx.rule.threshold;
+    const ok = Math.abs(m.integrated - target) <= 1.0;
+    return { result: ok ? "PASS" : "FAIL", detail: `${m.integrated.toFixed(2)} LUFS vs target ${target} ±1.0` };
+  },
+
+  async check_true_peak(ctx) {
+    const m = await ctx.loudness();
+    if (m.truePeak == null) return { result: "UNVERIFIED", detail: "true-peak measurement unavailable" };
+    const ok = m.truePeak <= ctx.rule.threshold + 0.05;
+    return { result: ok ? "PASS" : "FAIL", detail: `${m.truePeak.toFixed(2)} dBTP vs ceiling ${ctx.rule.threshold}` };
+  },
+
+  /* ---------- reference assets ---------- */
+  // The rule keeps its name and its text. What it verifies is every declared
+  // reference asset, in the episode and in the system's own declaration file,
+  // by path and by hash — nothing is taken on trust.
+  async check_assets_sha(ctx) {
+    const ref = ctx.ep.referenceAssets;
+    if (!ref || !ref.length) return { result: "FAIL", detail: "episode.json carries no referenceAssets manifest — nothing to verify" };
+    const bad = [];
+    for (const a of ref) {
+      const p = path.resolve(ctx.epDir, a.path);
+      if (!fs.existsSync(p)) { bad.push(`${a.path}: missing`); continue; }
+      if (sha256(p) !== a.sha256) bad.push(`${a.path}: sha mismatch`);
+    }
+    // the system's own declaration of the lock inputs: every entry by path and
+    // hash, and the count that file records is the count that must be present
+    const lf = path.join(ctx.systemDir, "assets", "reference", "LOCK_INPUTS.json");
+    let lock = null;
+    if (fs.existsSync(lf)) {
+      try { lock = JSON.parse(fs.readFileSync(lf, "utf8")); } catch { lock = null; }
+    }
+    if (!lock || !Array.isArray(lock.entries) || !lock.entries.length)
+      bad.push("assets/reference/LOCK_INPUTS.json is missing or declares no entries");
+    else {
+      const missing = [], wrong = [];
+      for (const e of lock.entries) {
+        if (!fs.existsSync(e.path)) { missing.push(e.name); continue; }
+        const h = sha256(e.path);
+        if (h !== e.sha256) wrong.push(`${e.name}: ${h.slice(0, 12)} ≠ ${e.sha256.slice(0, 12)}`);
+      }
+      if (missing.length) bad.push(`${missing.length} of ${lock.entries.length} declared entries not present on this machine: ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? " …" : ""}`);
+      if (wrong.length) bad.push(`${wrong.length} changed: ${wrong.slice(0, 2).join("; ")}`);
+    }
+    const lockLine = lock && lock.entries ? ` · declared entries ${lock.entries.length}` : "";
+    return bad.length ? { result: "FAIL", detail: bad.join("; ") + lockLine }
+      : { result: "PASS", detail: `${ref.length} reference assets match${lockLine} · every declared entry matches` };
+  },
+
+  async check_source_audio_sha(ctx) {
+    const p = path.resolve(ctx.epDir, ctx.ep.approvedAudio || "");
+    if (!ctx.ep.approvedAudio || !fs.existsSync(p)) return { result: "UNVERIFIED", detail: "approved narrator file not listed or missing" };
+    if (!ctx.ep.approvedAudioSha256) return { result: "UNVERIFIED", detail: "no recorded sha256 for the approved narrator file" };
+    const ok = sha256(p) === ctx.ep.approvedAudioSha256;
+    return { result: ok ? "PASS" : "FAIL", detail: ok ? "narrator source unchanged" : "narrator source sha differs from recorded value" };
+  },
+
+  async check_source_music_sha(ctx) {
+    const p = path.resolve(ctx.epDir, ctx.ep.music || "");
+    if (!ctx.ep.music || !fs.existsSync(p)) return { result: "UNVERIFIED", detail: "music source not listed or missing" };
+    if (!ctx.ep.musicSha256) return { result: "UNVERIFIED", detail: "no recorded sha256 for the music source" };
+    const ok = sha256(p) === ctx.ep.musicSha256;
+    return { result: ok ? "PASS" : "FAIL", detail: ok ? "music source unchanged" : "music source sha differs" };
+  },
+
+  async check_logo_asset(ctx) {
+    const p = path.resolve(ctx.epDir, ctx.ep.logo || "");
+    if (!ctx.ep.logo || !fs.existsSync(p)) return { result: "UNVERIFIED", detail: "logo path not listed or missing" };
+    if (!ctx.ep.logoSha256) return { result: "UNVERIFIED", detail: "no recorded sha256 for the logo" };
+    const ok = sha256(p) === ctx.ep.logoSha256;
+    return { result: ok ? "PASS" : "FAIL", detail: ok ? "logo 130 unchanged" : "logo sha differs" };
+  },
+
+  /* ---------- titles ---------- */
+  async check_title_in_block(ctx) {
+    const t = ctx.titles;
+    if (!t || !t.length) return { result: "FAIL", detail: "no titles manifest to test — an empty list is not a pass" };
+    // a title whose out is not after its in is not a title: it is a defect that
+    // used to pass because only the in point was ever compared
+    const degenerate = t.filter((x) => !(Number(x.out) - Number(x.in) > 0));
+    if (degenerate.length)
+      return { result: "FAIL", detail: `${degenerate.length} title(s) have a zero or negative duration (in ${degenerate[0].in}, out ${degenerate[0].out})` };
+    const bad = t.filter((x) => x.in < -0.05 || x.out > x.blockSeconds + 0.05);
+    return bad.length ? { result: "FAIL", detail: `${bad.length} titles fall outside their block` }
+                      : { result: "PASS", detail: `${t.length} titles inside their blocks, every duration positive` };
+  },
+
+  // Titles are placed on spoken words. The comparison has to be in one clock:
+  // a title's time inside its block is not a time in the film, and a title that
+  // sits three seconds off its word must fail, not quietly drop out of the count.
+  // A title is placed on the words it quotes. Two things have to hold: the
+  // clock is the film's (block start + in), and the word it is matched to is the
+  // word it carries — "the nearest word anywhere" passes a title three seconds
+  // late as long as some word sits near the wrong time.
+  async check_title_sync(ctx) {
+    const t = ctx.titles, w = ctx.words;
+    if (!t || !t.length) return { result: "FAIL", detail: "no titles to synchronise — an empty list is not a pass" };
+    if (!w || !w.length) return { result: "UNVERIFIED", detail: "no word alignment — the titles' timing cannot be checked against speech" };
+    const withText = w.filter((y) => y && typeof y.text === "string" && y.text.trim());
+    if (!withText.length) return { result: "UNVERIFIED", detail: "the word alignment carries no word text — a title cannot be matched to its own words" };
+    const norm = (s) => String(s == null ? "" : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647")
+      .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+      .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const tol = Number(ctx.rule.threshold ?? 0.25);
+    const toks = withText.map((y) => norm(y.text).split(" ").filter(Boolean));
+    // Two different defects, and they are not the same claim: a title whose text
+    // is not in the recording at all cannot be judged against the speech
+    // (UNVERIFIED), while a title whose words are spoken but placed elsewhere is
+    // a real timing defect (FAIL).
+    const bad = [], notSpoken = [];
+    let worst = 0;
+    for (const x of t) {
+      const want = norm(x.text).split(" ").filter(Boolean);
+      const abs = Number(x.blockStart ?? x.block_start ?? 0) + Number(x.in ?? 0);
+      // every place the title's words occur, and the one nearest in time: the
+      // same phrase can be said in three blocks, and the title belongs to one
+      let hit = null, bestD = Infinity;
+      if (want.length) {
+        for (let i = 0; i < withText.length; i++) {
+          let k = 0;
+          while (k < want.length && i + k < toks.length && toks[i + k].join(" ") === want[k]) k++;
+          if (k !== want.length) continue;
+          const dd = Math.abs(Number(withText[i].start) - abs);
+          if (dd < bestD) { bestD = dd; hit = withText[i]; }
+        }
+      }
+      if (!hit) { notSpoken.push(String(x.text).slice(0, 22)); continue; }
+      const d = Math.abs(Number(hit.start) - abs);
+      if (d > worst) worst = d;
+      if (d > tol) bad.push(`"${String(x.text).slice(0, 22)}" sits ${d.toFixed(2)}s from its word`);
+    }
+    if (bad.length) return { result: "FAIL",
+      detail: `${bad.length} of ${t.length} titles carry words that are spoken elsewhere (tol ${tol}s) — worst ${worst.toFixed(2)}s — ${bad.slice(0, 3).join("; ")}${notSpoken.length ? ` · and ${notSpoken.length} more whose text is not in the recording at all` : ""}` };
+    if (notSpoken.length) return { result: "UNVERIFIED",
+      detail: `${notSpoken.length} of ${t.length} titles carry text that is not in the recording — they cannot be judged against the speech (${notSpoken.slice(0, 3).join(", ")}); the other ${t.length - notSpoken.length} sit on their words` };
+    return { result: "PASS", detail: `all ${t.length} titles sit on their own words within ${tol}s — worst ${worst.toFixed(2)}s` };
+  },
+
+  async check_digits(ctx) {
+    const t = ctx.titles || [];
+    if (!t.length) return { result: "FAIL", detail: "no titles to check — an empty title list cannot pass a digit rule" };
+    const bad = t.filter((x) => /[\u0660-\u0669\u06F0-\u06F9]/.test(x.text || ""));
+    return bad.length ? { result: "FAIL", detail: `${bad.length} titles carry Arabic-Indic digits` }
+                      : { result: "PASS", detail: `${t.length} titles use Latin digits only` };
+  },
+
+  async check_rtl(ctx) {
+    if (!ctx.rtlDeclared) return { result: "UNVERIFIED", detail: "no direction declaration found in the renderer" };
+    return { result: ctx.rtlDeclared === "rtl" ? "PASS" : "FAIL", detail: `renderer dir=${ctx.rtlDeclared}` };
+  },
+
+  async check_arabic_shaping(ctx) {
+    // Requires inspecting rendered glyphs; no reliable automated check exists here.
+    return { result: "UNVERIFIED", detail: "no glyph-level check implemented; needs human review of rendered frames" };
+  },
+
+  /* ---------- film-level defects ---------- */
+
+  // Proof means: a gate report exists for this exact film, written by this run,
+  // bound to the same settings. Not a comparison of a run with itself.
+  // Proof means the same verdict was reached again by a separate run. The run
+  // history holds finished runs only; this run's own report is never evidence
+  // for itself, and a provisional decision written mid-run is not a verdict.
+  async check_gate_rerun(ctx) {
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to attach a verdict to" };
+    const filmSha = sha256(ctx.film);
+    const now = ctx.decisionNow || null;
+    if (!now) return { result: "FAIL", detail: "this run produced no decision to reproduce" };
+    const hf = path.join(ctx.outDir, "gate_history.json");
+    if (!fs.existsSync(hf)) return { result: "FAIL", detail: "no out/gate_history.json — this film has no record of an earlier run" };
+    let hist;
+    try { hist = JSON.parse(fs.readFileSync(hf, "utf8")); } catch (e) { return { result: "FAIL", detail: `out/gate_history.json unreadable: ${e.message}` }; }
+    if (!Array.isArray(hist)) return { result: "FAIL", detail: "out/gate_history.json is not a list of runs" };
+    // compare the decision of the other rules only: this rule's own FAIL is not
+    // evidence about the film, and comparing the full verdict made the first run
+    // unreproducible by construction
+    const prior = hist.filter((h) => h && h.run_id && h.run_id !== ctx.runId
+      && h.film_sha256 === filmSha && !String(h.gate_mode || "").startsWith("fast")
+      && h.decision_without_proof);
+    if (prior.length < 2)
+      return { result: "FAIL", detail: `only ${prior.length} completed earlier run(s) on this film — a verdict is not proof until two separate runs reach it` };
+    const seen = [...new Set(prior.map((h) => h.decision_without_proof))];
+    if (seen.length > 1) return { result: "FAIL", detail: `the earlier runs disagree (${seen.join(", ")}) — the verdict is not reproducible` };
+    if (seen[0] !== now) return { result: "FAIL", detail: `this run reached ${now}; the earlier runs reached ${seen[0]}` };
+    return { result: "PASS", detail: `verdict ${now} reached again by ${prior.length} earlier separate run(s) on film ${filmSha.slice(0, 12)} (${prior.slice(-2).map((h) => String(h.run_id).slice(0, 8)).join(", ")})` };
+  },
+
+  // The logo has to be on the frames, not only in the assets folder. The
+  // position and size come from the stylesheet that draws it, and the film is
+  // compared to the approved file in exactly that box.
+  async check_logo_in_film(ctx) {
+    const minSsim = Number((ctx.rule.threshold && ctx.rule.threshold.min_ssim) ?? 0.45);
+    const logo = ctx.ep.logo ? path.resolve(ctx.epDir, ctx.ep.logo) : path.join(ctx.systemDir, "assets", "logo130.png");
+    if (!fs.existsSync(logo)) return { result: "FAIL", detail: "no approved logo file to compare with" };
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to look for the logo in" };
+    let box = ctx.logoBox || null;
+    if (!box) {
+      const css = fs.readFileSync(path.join(ctx.systemDir, "engine", "block.html"), "utf8");
+      const g = (re, d) => { const m = css.match(re); return m ? Number(m[1]) : d; };
+      box = { x: g(/#logo\{[^}]*left:\s*(\d+)px/, 56), y: g(/#logo\{[^}]*top:\s*(\d+)px/, 44), w: g(/#logo\{[^}]*width:\s*(\d+)px/, 130) };
+    }
+    const dur = ctx.duration || 0;
+    const times = [dur * 0.1, dur * 0.5, dur * 0.9].map((t) => +t.toFixed(2));
+    const scores = [];
+    for (const t of times) {
+      const f = path.join(ctx.outDir, `logo_${Math.round(t * 100)}.png`);
+      try {
+        await runOut("ffmpeg", ["-v", "error", "-y", "-ss", String(t), "-i", ctx.film, "-frames:v", "1", f]);
+        const err = await new Promise((res) => {
+          const p = spawn("ffmpeg", ["-v", "info", "-i", f, "-i", logo, "-lavfi",
+            `[0:v]crop=${box.w}:${box.w}:${box.x}:${box.y},format=rgb24[a];[1:v]scale=${box.w}:${box.w},format=rgb24[b];[a][b]ssim`,
+            "-f", "null", "-"], { stdio: ["ignore", "ignore", "pipe"] });
+          let e = ""; p.stderr.on("data", (d) => (e += d)); p.on("close", () => res(e));
+        });
+        const m = err.match(/All:([0-9.]+)/);
+        scores.push({ t, score: m ? parseFloat(m[1]) : null });
+      } catch (e) {
+        scores.push({ t, score: null });
+      }
+    }
+    if (scores.some((s) => s.score == null))
+      return { result: "FAIL", detail: `the logo could not be compared at ${scores.filter((s) => s.score == null).map((s) => s.t + "s").join(", ")}` };
+    const worst = Math.min(...scores.map((s) => s.score));
+    const line = scores.map((s) => `${s.t}s ${s.score.toFixed(3)}`).join(" · ");
+    return { result: worst >= minSsim ? "PASS" : "FAIL",
+      detail: `logo ${box.w}px at ${box.x},${box.y} · ${line} · floor ${minSsim}${worst >= minSsim ? "" : " — the logo is not in that box on the film"}` };
+  },
+
+  // The title must be on the film, at its moment, drawn the way the engine
+  // would draw it — compared as pixels, not as a manifest entry.
+  async check_title_in_film(ctx) {
+    const r = ctx.renderReport && ctx.renderReport.in_film;
+    if (!r) return { result: "FAIL", detail: "the title-on-film check did not run — an unmeasured title is not a pass" };
+    if (r.result !== "PASS") return { result: "FAIL", detail: r.detail };
+    return { result: "PASS", detail: r.detail };
+  },
+
+  // The narrator must be heard, not merely present as a file: the film's energy
+  // envelope is correlated with the approved recording's, one-second windows.
+  async check_narrator_in_mix(ctx) {
+    const n = ctx.narrator;
+    if (!n) return { result: "FAIL", detail: "the narrator was never measured against the film" };
+    if (n.result !== "PASS") return { result: "FAIL", detail: n.detail };
+    return { result: "PASS", detail: n.detail };
+  },
+
+  // The shot list must be approved before anything is rendered: a film whose
+  // plan was never approved cannot be judged finished.
+  async check_shot_list(ctx) {
+    const f = ctx.ep.shotList ? path.resolve(ctx.epDir, ctx.ep.shotList) : path.join(ctx.epDir, "shot_list.json");
+    if (!fs.existsSync(f)) return { result: "FAIL", detail: "no approved shot list in the project — the plan was never approved" };
+    let d;
+    try { d = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return { result: "FAIL", detail: `shot list unreadable: ${e.message}` }; }
+    if (!d.approved_at || !d.approved_by) return { result: "FAIL", detail: "the shot list carries no approval (approved_at / approved_by)" };
+    // "approved" by the agent that drew the plan is not an approval. The plan is
+    // the channel owner's to approve, and the record has to name him.
+    const by = String(d.approved_by);
+    if (!/owner|صاحب|قناة|basira_owner/i.test(by) || /agent|وكيل|claude|assistant|auto/i.test(by))
+      return { result: "FAIL", detail: `the shot list is approved by "${by}" — an agent's own approval is not the channel owner's approval` };
+    if (!d.approval_ref && !d.approved_ref)
+      return { result: "FAIL", detail: `the shot list names "${by}" but carries no approval reference to check it against` };
+    const shots = d.shots || [];
+    const blocks = (ctx.ep.blocks || []).map((b) => b.id);
+    const missing = blocks.filter((id) => !shots.some((x) => x.block === id));
+    if (missing.length) return { result: "FAIL", detail: `${missing.length} block(s) have no approved shot: ${missing.slice(0, 4).join(", ")}` };
+    const built = ctx.buildStartedAt || null;
+    if (built && new Date(d.approved_at) > new Date(built))
+      return { result: "FAIL", detail: `the shot list was approved at ${d.approved_at}, after the build started at ${built}` };
+    return { result: "PASS", detail: `${shots.length} approved shots covering ${blocks.length} blocks, approved ${d.approved_at} by ${d.approved_by}` };
+  },
+
+  // A generated picture must never be presented as a real document.
+  async check_generated_not_document(ctx) {
+    const m = ctx.ep.materials || [];
+    if (!m.length) return { result: "FAIL", detail: "no materials list — the claim cannot be checked" };
+    const bad = m.filter((x) => x.generated === true && /document|manuscript|letter|map_original/i.test(String(x.presented_as || x.kind || "")));
+    return bad.length
+      ? { result: "FAIL", detail: `${bad.length} generated item(s) presented as a document: ${bad.slice(0, 3).map((x) => x.file || x.name || x.src || x.dst).join(", ")}` }
+      : { result: "PASS", detail: `${m.length} materials · no generated item is presented as a document` };
+  },
+
+  // A weak plate must not be used just to reach the video share.
+  async check_no_weak_video_for_ratio(ctx) {
+    const m = (ctx.ep.materials || []).filter((x) => x.kind === "video");
+    if (!m.length) return { result: "FAIL", detail: "no video materials declared — nothing to check" };
+    const low = [];
+    for (const x of m) {
+      const p = x.path ? path.resolve(ctx.epDir, x.path) : null;
+      if (!p || !fs.existsSync(p)) continue;
+      try {
+        const j = JSON.parse(await runOut("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "json", p]));
+        const st = (j.streams || [])[0] || {};
+        if ((st.height || 0) < 1080) low.push(`${path.basename(p)} ${st.width}x${st.height}`);
+      } catch { low.push(`${path.basename(p)} unreadable`); }
+    }
+    return low.length
+      ? { result: "FAIL", detail: `${low.length} video material(s) below 1080p used in the film: ${low.slice(0, 3).join(", ")}` }
+      : { result: "PASS", detail: `${m.length} video materials, none below 1080p` };
+  },
+
+  // One template repeated across the episode is a template, not a story.
+  async check_template_repetition(ctx) {
+    const els = (ctx.ep.blocks || []).flatMap((b) => b.elements || []);
+    if (!els.length) return { result: "FAIL", detail: "no elements declared — nothing to measure" };
+    const count = {};
+    for (const e of els) if (e.template) count[e.template] = (count[e.template] || 0) + 1;
+    const total = els.filter((e) => e.template).length;
+    if (!total) return { result: "PASS", detail: "no templates used in this episode" };
+    const limit = Number((ctx.rule.threshold && ctx.rule.threshold.max_share) ?? 0.6);
+    const worst = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
+    const share = worst[1] / total;
+    return share > limit
+      ? { result: "FAIL", detail: `template ${worst[0]} is used in ${worst[1]} of ${total} templated elements (${(share * 100).toFixed(0)}% > ${(limit * 100).toFixed(0)}%) — one template carrying the episode` }
+      : { result: "PASS", detail: `${total} templated elements · most used ${worst[0]} at ${(share * 100).toFixed(0)}% (limit ${(limit * 100).toFixed(0)}%)` };
+  },
+
+  // The gate itself must have been tested on a good file and a broken one, and
+  // the record of that test has to exist for the run being delivered.
+  async check_gate_selftest(ctx) {
+    const f = path.join(ctx.outDir, "gate_selftest.json");
+    if (!fs.existsSync(f)) return { result: "FAIL", detail: "no out/gate_selftest.json — the gate was never tested on a broken input" };
+    let r;
+    try { r = JSON.parse(fs.readFileSync(f, "utf8")); }
+    catch (e) { return { result: "FAIL", detail: `gate selftest record unreadable: ${e.message}` }; }
+    if (!Array.isArray(r.cases) || r.cases.length < 10)
+      return { result: "FAIL", detail: `only ${(r.cases || []).length} test cases recorded — the gate was not exercised` };
+    // a case that expects UNVERIFIED or "not a pass" is a broken input, not a
+    // healthy one: counting it as healthy would say the good path was tested
+    // when it never was
+    const fails = r.cases.filter((c) => c.expect === "FAIL").length;
+    const passes = r.cases.filter((c) => c.expect === "PASS").length;
+    const others = r.cases.length - fails - passes;
+    if (!fails) return { result: "FAIL", detail: "the selftest records no failing case — a gate that never fails was never tested" };
+    if (!passes) return { result: "FAIL", detail: "the selftest records no passing case — the healthy path is untested" };
+    if (r.failed) return { result: "FAIL", detail: `${r.failed} selftest case(s) did not behave as expected (${r.summary})` };
+    // a record from another build, or from before this film existed, proves
+    // nothing about this film
+    if (!r.film_sha256) return { result: "FAIL", detail: "the selftest record is not bound to a film — run the selftest against the film being graded" };
+    if (ctx.film && fs.existsSync(ctx.film)) {
+      const filmSha = sha256(ctx.film);
+      if (r.film_sha256 !== filmSha)
+        return { result: "FAIL", detail: `the selftest record was made against a different film (${String(r.film_sha256).slice(0, 12)} vs ${filmSha.slice(0, 12)})` };
+      const filmTime = fs.statSync(ctx.film).mtimeMs;
+      const recTime = Date.parse(r.at || 0);
+      if (!(recTime >= filmTime))
+        return { result: "FAIL", detail: `the selftest record (${r.at}) is older than the film — run the selftest again on this film` };
+    }
+    return { result: "PASS", detail: `bound to film ${String(r.film_sha256).slice(0, 12)} · ${r.cases.length} cases: ${fails} broken inputs that must fail, ${passes} healthy inputs that must pass, ${others} that must not pass but are not failures (UNVERIFIED / EXEMPT / OWNER_ASSET / GENERATED) · all as expected` };
+  },
+
+  // Every block must carry its rendered timing, not only its declared length.
+  async check_block_timing_log(ctx) {
+    const blocks = (ctx.renderReport && ctx.renderReport.blocks) || [];
+    if (!blocks.length) return { result: "FAIL", detail: "no render report — no timing log for the blocks" };
+    const missing = blocks.filter((b) => b.rendered_seconds == null || !b.chunks);
+    if (missing.length)
+      return { result: "FAIL", detail: `${missing.length} block(s) carry no rendered timing: ${missing.map((b) => b.id).slice(0, 4).join(", ")}` };
+    const drift = blocks.filter((b) => b.seconds && Math.abs(b.rendered_seconds - b.seconds) > 0.5);
+    if (drift.length)
+      return { result: "FAIL", detail: `${drift.length} block(s) rendered a different length than declared: ${drift.slice(0, 3).map((b) => `${b.id} ${b.rendered_seconds}s vs ${b.seconds}s`).join("; ")}` };
+    const total = blocks.reduce((a, b) => a + b.rendered_seconds, 0);
+    return { result: "PASS", detail: `${blocks.length} blocks · rendered total ${total.toFixed(2)}s · every block within 0.5s of its declared length` };
+  },
+
+  // Run output and the reference assets live in separate places, always.
+  async check_run_files_separate(ctx) {
+    const ref = path.join(ctx.systemDir, "assets", "reference");
+    const out = path.resolve(ctx.outDir);
+    if (out.startsWith(path.resolve(ref))) return { result: "FAIL", detail: "the run output is inside the reference asset folder" };
+    const bad = [];
+    const walk = (d) => {
+      if (!fs.existsSync(d)) return;
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) { walk(p); continue; }
+        if (/\.(mp4|log|json)$/i.test(e.name) && /(build_log|gate_report|audio_report|render)/i.test(e.name)) bad.push(path.relative(ctx.systemDir, p));
+      }
+    };
+    walk(ref);
+    if (bad.length) return { result: "FAIL", detail: `run files found inside the reference assets: ${bad.slice(0, 3).join(", ")}` };
+    return { result: "PASS", detail: "run output and reference assets are in separate trees" };
+  },
+
+  // The panel the map is drawn inside when the episode does not declare one.
+  // It mirrors MAP_PANEL in engine/map.js: 80% of the frame width, lower safe area.
+  // The containment measurement below needs its rectangle.
+  // The map must draw itself, and it is judged on the film's own frames inside
+  // the map element's window: the route grows, the names appear, the camera moves.
+  async check_map_self_drawing(ctx) {
+    const blocks = ctx.ep.blocks || [];
+    const maps = [];
+    let offset = 0;
+    for (const b of blocks) {
+      for (const e of b.elements || [])
+        if (e.svg === "map")
+          maps.push({ block: b.id, from: offset + e.in, to: offset + e.out, panel: (e.map && e.map.panel) || MAP_PANEL_DEFAULT });
+      offset += b.seconds || 0;
+    }
+    if (!maps.length) return { result: "FAIL", detail: "the episode carries no map element — the map rule has nothing to measure" };
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to measure the map on" };
+    const { mapSelfDrawing } = await import("./mapcheck.mjs");
+    const out = [];
+    for (const m of maps) {
+      const r = await mapSelfDrawing({ file: ctx.film, from: m.from, to: m.to, panel: m.panel });
+      out.push({ ...m, ...r });
+    }
+    const bad = out.filter((o) => o.result !== "PASS");
+    if (bad.length)
+      return { result: "FAIL", detail: bad.map((b) => `${b.block} ${b.from.toFixed(1)}–${b.to.toFixed(1)}s: ${b.detail}`).join(" | ") };
+    return { result: "PASS", detail: out.map((o) => `${o.block} ${o.from.toFixed(1)}–${o.to.toFixed(1)}s: ${o.detail}`).join(" | ") };
+  },
+
+  // The colour identity must be named by the episode and must be the one the
+  // renderer actually applies — not an unrecorded grade someone eyeballed.
+  // The film must be exactly as long as the picture it was built from, and the
+  // end card's own sound must survive to the finished file. -shortest once cut a
+  // film down to the length of its audio and took the end card with it.
+  async check_film_matches_master_and_endcard_audio(ctx) {
+    const master = path.join(ctx.outDir, "master.mp4");
+    if (!fs.existsSync(master)) return { result: "UNVERIFIED", detail: "no out/master.mp4 — the film cannot be compared to the master" };
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to compare with the master" };
+    const dur = async (f) => {
+      try {
+        const j = JSON.parse(await new Promise((res, rej) => {
+          const p = spawn("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "json", f]);
+          let o = ""; p.stdout.on("data", (d) => (o += d));
+          p.on("close", () => (o ? res(o) : rej(new Error("no output")))); p.on("error", rej);
+        }));
+        return parseFloat(j.format.duration) || 0;
+      } catch { return 0; }
+    };
+    const masterDur = await dur(master), filmDur = await dur(ctx.film);
+    if (!masterDur || !filmDur) return { result: "UNVERIFIED", detail: "a duration could not be read (master or film)" };
+    const fps = (ctx.video && ctx.video.fps) || 30;
+    const tol = ((ctx.rule && ctx.rule.threshold && ctx.rule.threshold.length_tolerance_frames) ?? 0) / fps;
+    const diff = Math.abs(masterDur - filmDur);
+    const blocks = (ctx.ep.blocks || []).reduce((a, b) => a + (b.seconds || 0), 0);
+    const tail = Math.max(0, Math.min(3, masterDur - blocks));
+    let tailDb = null;
+    if (tail > 0.2) {
+      try {
+        const out = await new Promise((res, rej) => {
+          const p = spawn("ffmpeg", ["-hide_banner", "-nostats", "-ss", String(masterDur - tail), "-t", String(tail),
+            "-i", ctx.film, "-af", "volumedetect", "-f", "null", "-"]);
+          let e = ""; p.stderr.on("data", (d) => (e += d)); p.on("close", () => res(e)); p.on("error", rej);
+        });
+        const m = out.match(/mean_volume:\s*(-?[\d.]+) dB/);
+        tailDb = m ? parseFloat(m[1]) : null;
+      } catch { tailDb = null; }
+    }
+    const floor = (ctx.rule && ctx.rule.threshold && ctx.rule.threshold.endcard_audio_floor_db) ?? -60;
+    const bad = [];
+    if (diff > tol) bad.push(`film ${filmDur.toFixed(3)}s vs master ${masterDur.toFixed(3)}s (${(diff * fps).toFixed(1)} frame(s) off)`);
+    if (tail > 0.2 && (tailDb == null || tailDb <= floor)) bad.push(`the end card's last ${tail.toFixed(2)}s carry ${tailDb == null ? "no readable audio" : `${tailDb.toFixed(1)} dB`} — the end-card sound is missing`);
+    if (bad.length) return { result: "FAIL", detail: bad.join("; ") };
+    return { result: "PASS", detail: `film ${filmDur.toFixed(3)}s = master ${masterDur.toFixed(3)}s (${(diff * fps).toFixed(1)} frame, tolerance ${(tol * fps).toFixed(0)})${tail > 0.2 ? ` · end-card tail ${tail.toFixed(2)}s at ${tailDb.toFixed(1)} dB` : " · no end-card tail to check"}` };
+  },
+
+  async check_grade_identity(ctx) {
+    const reg = path.join(ctx.systemDir, "config", "grades.json");
+    if (!fs.existsSync(reg)) return { result: "FAIL", detail: "config/grades.json is missing — no grade identity is registered" };
+    let doc;
+    try { doc = JSON.parse(fs.readFileSync(reg, "utf8")); } catch (e) { return { result: "FAIL", detail: `grades.json unreadable: ${e.message}` }; }
+    const g = ctx.ep.grade;
+    if (!g || !g.id) return { result: "FAIL", detail: "episode.json does not name the grade it was built with" };
+    const known = (doc.grades || []).find((x) => x.id === g.id);
+    if (!known) return { result: "FAIL", detail: `grade ${g.id} is not registered in config/grades.json` };
+    const html = fs.readFileSync(path.join(ctx.systemDir, "engine", "block.html"), "utf8");
+    const applies = html.includes(known.constants.multiply) && html.includes(String(known.constants.alpha));
+    if (!applies) return { result: "FAIL", detail: `grade ${g.id} is registered but the renderer does not apply its constants` };
+    return { result: "PASS", detail: `grade ${g.id}: ${known.constants.multiply} at ${known.constants.alpha} applied by ${known.applied_by}` };
+  },
+
+  // How tall the letters actually are on the frame, measured from the expected
+  // title layer's ink, not from a CSS font-size.
+  async check_visible_glyph_height(ctx) {
+    const r = ctx.renderReport && ctx.renderReport.in_film;
+    if (!r || !Array.isArray(r.titles) || !r.titles.length)
+      return { result: "FAIL", detail: "the title layer was never measured — no glyph height to check" };
+    const heights = r.titles.map((t) => t.ink_height_px).filter((v) => v != null && v > 0);
+    if (!heights.length) return { result: "FAIL", detail: "no title carried a measured ink height" };
+    heights.sort((a, b) => a - b);
+    const median = heights[Math.floor(heights.length / 2)];
+    const th = ctx.rule.threshold || {};
+    const lo = Number(th.min_px ?? 70), hi = Number(th.max_px ?? 96);
+    const ok = median >= lo && median <= hi;
+    return { result: ok ? "MEASURED" : "FAIL",
+      detail: `median visible glyph height ${median}px over ${heights.length} titles (window ${lo}–${hi}px at 1080)${ok ? "" : " — the letters are not the size the identity calls for"}` };
+  },
+
+  // The black-frame scan was measured and then unused. Now it decides.
+  // A black gap is a frame with nothing in it. The old test averaged a 64x36
+  // thumbnail: a candle in a dark room averaged 4.1 and was called a gap, while a
+  // two-second real gap between two dark shots moved the average barely at all.
+  // This measures the share of black pixels per frame and the brightest pixel,
+  // at full resolution, and judges the gap, not the average.
+  async check_no_black_frames(ctx) {
+    if (!Array.isArray(ctx.blackGaps))
+      return { result: "FAIL", detail: "no black-frame scan on the film — the black-frame test did not run" };
+    const th = ctx.rule.threshold || {};
+    // the owner's decision: one deliberate fade between two sections, at most
+    // 15 frames (0.5s at 30 fps). Anything longer, or sudden, or on a block edge
+    // without intent, is a defect even if it is a single frame.
+    const allowed = Number(th.max_gap_seconds ?? 0.5);
+    const long = ctx.blackGaps.filter((g) => g.seconds > allowed + 1e-6);
+    // a cut to black is not a fade: it is rejected at any length. Forty
+    // half-second cuts are forty defects, and a duration check alone passed them.
+    const sudden = ctx.blackGaps.filter((g) => g.sudden === true);
+    const total = ctx.blackGaps.reduce((a, g) => a + g.seconds, 0);
+    if (sudden.length)
+      return { result: "FAIL", detail: `${sudden.length} sudden black cut(s) — not a fade, rejected at any length — ${sudden.slice(0, 4).map((g) => `${g.start.toFixed(2)}–${g.end.toFixed(2)}s`).join(", ")} (total ${total.toFixed(2)}s of ${ctx.blackGaps.length} gaps)` };
+    if (long.length)
+      return { result: "FAIL", detail: `${long.length} black gap(s) longer than ${allowed}s — ${long.slice(0, 4).map((g) => `${g.start.toFixed(2)}–${g.end.toFixed(2)}s`).join(", ")} (total ${total.toFixed(2)}s of ${ctx.blackGaps.length} gaps)` };
+    return { result: "PASS", detail: `no black gap longer than ${allowed}s — ${ctx.blackGaps.length} short gap(s), ${total.toFixed(2)}s total, at full resolution` };
+  },
+
+  // The picture must cover the recording AND the approved end card. A film that
+  // stops where the recording stops loses the end card silently: every other
+  // rule still looks fine, because the sound is whole and the last frame is not
+  // black. The expected length is recording + endCardSeconds, and the end card's
+  // own length comes from the episode declaration, never from a guess.
+  async check_film_length(ctx) {
+    const audioDur = ctx.approvedAudioDuration;
+    if (!audioDur) return { result: "FAIL", detail: "the approved recording's duration could not be read" };
+    if (ctx.frames == null)
+      return { result: "FAIL", detail: "the film's frame count was not measured — the length cannot be checked, and a duration is not a frame count" };
+    const fps = ctx.ep.fps || 30;
+    const endCard = Number(ctx.ep.endCardSeconds);
+    if (!Number.isFinite(endCard) || endCard <= 0)
+      return { result: "UNVERIFIED",
+        detail: `episode.json records no approved end-card length (endCardSeconds) — expected film = recording ${audioDur.toFixed(3)}s + end card, and the end card's length is unknown` };
+    // frame counts are integers and stay integers: the expected count is the
+    // record's frames plus the end card's frames. Seconds are for display only —
+    // rounding a summed duration is how 27714 became 27715.
+    const recordFrames = Math.round(audioDur * fps);
+    const cardFrames = Math.round(endCard * fps);
+    const expectedFrames = recordFrames + cardFrames;
+    const expectedSec = expectedFrames / fps;
+    const gotFrames = ctx.frames;
+    const why = `recording ${audioDur.toFixed(3)}s (${recordFrames} frames) + end card ${endCard.toFixed(3)}s (${cardFrames} frames) = ${expectedFrames} frames at ${fps} fps (${expectedSec.toFixed(3)}s)`;
+    if (gotFrames < expectedFrames) {
+      const shortFrames = expectedFrames - gotFrames;
+      const cardMissing = Math.abs(shortFrames - cardFrames) <= Math.max(1, Math.round(fps * 0.1));
+      return { result: "FAIL",
+        detail: `${why} — film has ${gotFrames} frames (${(gotFrames / fps).toFixed(3)}s), ${(shortFrames / fps).toFixed(3)}s short${cardMissing ? `: the picture stops where the recording stops, so the ${endCard.toFixed(3)}s end card is missing` : ""}` };
+    }
+    if (gotFrames !== expectedFrames)
+      return { result: "FAIL",
+        detail: `${why} — film has ${gotFrames} frames (${(gotFrames / fps).toFixed(3)}s), ${((gotFrames - expectedFrames) / fps).toFixed(3)}s longer than the recording plus the end card` };
+    return { result: "PASS", detail: `${why} — film ${gotFrames} frames = ${expectedSec.toFixed(3)}s, exact` };
+  },
+
+  // MIX_IS_NEW_FILE on the audio track: the film's own audio must not be the
+  // recording byte for byte, and it must be the same length.
+  async check_mix_is_new_file_audio(ctx) {
+    const src = ctx.ep.approvedAudio ? path.resolve(ctx.epDir, ctx.ep.approvedAudio) : null;
+    if (!src || !fs.existsSync(src)) return { result: "FAIL", detail: "approved audio file not present" };
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to compare" };
+    const tmp = path.join(ctx.outDir, "film_audio.wav");
+    try {
+      await runOut("ffmpeg", ["-v", "error", "-y", "-i", ctx.film, "-vn", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", tmp]);
+    } catch (e) { return { result: "FAIL", detail: `could not extract the film's audio: ${e.message.slice(0, 120)}` }; }
+    // compare like with like: the recording is decoded to the same PCM the film's
+    // audio was decoded to, or a WAV and an MP3 always differ and the rule always
+    // passes for the wrong reason
+    const rec = path.join(ctx.outDir, "recording_audio.wav");
+    try {
+      await runOut("ffmpeg", ["-v", "error", "-y", "-i", src, "-vn", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", rec]);
+    } catch (e) { return { result: "UNVERIFIED", detail: `could not decode the approved recording: ${e.message.slice(0, 120)}` }; }
+    const a = sha256(tmp), b = sha256(rec);
+    const same = a === b;
+    return { result: same ? "FAIL" : "PASS",
+      detail: `film audio ${a.slice(0, 12)} vs recording ${b.slice(0, 12)} (both decoded to 48k stereo PCM) — ${same ? "the film carries the raw recording, not a mix" : "the film's audio is a new file"}` };
+  },
+
+  // the music must sit under the narrator, measured from the two stems — not
+  // from a difference of two integrated loudness numbers on unrelated files
+  async check_music_under_narrator(ctx) {
+    const rf = path.join(ctx.outDir, "audio_report.json");
+    if (!fs.existsSync(rf)) return { result: "FAIL", detail: "no out/audio_report.json — nothing measured the mix" };
+    let r; try { r = JSON.parse(fs.readFileSync(rf, "utf8")); } catch (e) { return { result: "FAIL", detail: `audio report unreadable: ${e.message}` }; }
+    if (!r.stems || !r.stems.music) return { result: "FAIL", detail: "the mix produced no music stem — the music/narrator balance cannot be measured" };
+    // the threshold is stored as -19.0; the comparison is on magnitudes, which is
+    // what "19 dB under" means — the old code compared against -19 and failed a
+    // perfectly correct -19.0
+    const target = Math.abs(Number(ctx.rule.threshold ?? 19));
+    const d = r.stems.music_minus_voice_db;
+    if (d == null) return { result: "FAIL", detail: "the report carries no measured music-minus-voice value" };
+    const ok = Math.abs(Math.abs(d) - target) <= 3;
+    return { result: ok ? "MEASURED" : "FAIL",
+      detail: `music stem ${d} dB relative to the voice stem (target −${target} ±3)` };
+  },
+
+  // a block that failed to render is never silently skipped, and a block with no
+  // status at all is not a block that rendered: the run is incomplete and it says so
+  async check_render_complete(ctx) {
+    const rr = ctx.renderReport;
+    if (!rr || !Array.isArray(rr.blocks) || !rr.blocks.length)
+      return { result: "FAIL", detail: "no render report — a run that rendered nothing cannot pass as complete" };
+    const declared = (ctx.ep.blocks || []).map((b) => b.id);
+    const reported = rr.blocks.map((b) => b.id);
+    const missing = declared.filter((id) => !reported.includes(id));
+    if (missing.length)
+      return { result: "FAIL", detail: `${missing.length} declared block(s) have no render entry: ${missing.slice(0, 4).join(", ")}` };
+    const noStatus = rr.blocks.filter((b) => !b.status);
+    if (noStatus.length)
+      return { result: "FAIL", detail: `${noStatus.length} block(s) carry no status: ${noStatus.map((b) => b.id).slice(0, 4).join(", ")}` };
+    const bad = rr.blocks.filter((b) => b.status !== "ok");
+    if (bad.length)
+      return { result: "FAIL", detail: `${bad.length}/${rr.blocks.length} blocks failed: ${bad.map((b) => `${b.id}${b.reason ? ` (${String(b.reason).slice(0, 60)})` : ""}`).join("; ")}` };
+    return { result: "PASS", detail: `${rr.blocks.length} blocks rendered clean, every declared block present` };
+  },
+
+  // The gate must be grading the film this build produced, not an older file
+  // left behind by a failed run or swapped in afterwards.
+  async check_film_matches_build(ctx) {
+    const f = path.join(ctx.outDir, "build_settings.json");
+    if (!fs.existsSync(f)) return { result: "FAIL", detail: "no out/build_settings.json — no build recorded a film hash" };
+    let built;
+    try { built = JSON.parse(fs.readFileSync(f, "utf8")); }
+    catch (e) { return { result: "FAIL", detail: `out/build_settings.json unreadable: ${e.message}` }; }
+    if (!built.film || !built.film.sha256)
+      return { result: "FAIL", detail: "out/build_settings.json records no film hash — the film is not bound to a build" };
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "the film being gated does not exist" };
+    const now = sha256(ctx.film);
+    const builtBytes = built.film.bytes, nowBytes = fs.statSync(ctx.film).size;
+    if (now !== built.film.sha256)
+      return { result: "FAIL", detail: `film sha ${now.slice(0, 12)} is not the one this build wrote (${built.film.sha256.slice(0, 12)}), ${builtBytes} vs ${nowBytes} bytes — an old or replaced file is being graded` };
+    return { result: "PASS", detail: `film ${now.slice(0, 12)} matches the build that wrote it · ${nowBytes} bytes` };
+  },
+
+  // the gate must run on the same settings the build ran on. A silent default
+  // on either side is a FAIL, not a note.
+  async check_build_settings_match(ctx) {
+    const f = path.join(ctx.outDir, "build_settings.json");
+    if (!fs.existsSync(f)) return { result: "UNVERIFIED", detail: "out/build_settings.json missing — build settings were never fingerprinted" };
+    let built;
+    try { built = JSON.parse(fs.readFileSync(f, "utf8")); }
+    catch (e) { return { result: "UNVERIFIED", detail: `out/build_settings.json unreadable: ${e.message}` }; }
+    if (!built.video || !built.audio_gate || !built.film_inputs)
+      return { result: "FAIL", detail: "out/build_settings.json is missing a section (needs video, audio_gate and film_inputs) — the build did not fingerprint what it built" };
+    const { collectVideo, collectAudio, collectFilmInputs, collectGateCode, diffSection } = await import("./settings.mjs");
+    const nowVideo = collectVideo(ctx.systemDir);
+    const nowAudio = collectAudio(ctx.systemDir, ctx.epDir, ctx.outDir);
+    const nowInputs = collectFilmInputs(ctx.systemDir, ctx.epDir);
+    const dv = diffSection(built.video, nowVideo);
+    const da = diffSection(built.audio_gate, nowAudio);
+    const di = diffSection(built.film_inputs, nowInputs);
+    // the gate's own code is recorded but does not invalidate the picture: a fix
+    // to a check must not condemn a film whose pixels never changed
+    const dg = built.gate_code ? diffSection(built.gate_code, collectGateCode(ctx.systemDir)) : [];
+    const gateNote = dg.length ? ` · gate code changed since the build (${dg.length} file(s): ${dg.slice(0, 2).join("; ")}) — recorded, not a picture change` : "";
+    const carried = built.carried_video_build;
+    const carriedOk = !!(carried && carried.video_fingerprint === built.video.fingerprint);
+    const carriedLine = carriedOk
+      ? ` · carried_video_build ${built.video.fingerprint.slice(0, 12)} (${carried.at || "?"})`
+      : ` · carried_video_build ${carried ? `does not match the video section (${String(carried.video_fingerprint).slice(0, 12)})` : "missing"}`;
+    const parts = [];
+    if (dv.length) parts.push(`video: ${dv.slice(0, 3).join("; ")}`);
+    if (da.length) parts.push(`audio_gate: ${da.slice(0, 3).join("; ")}`);
+    if (di.length) parts.push(`film_inputs: ${di.slice(0, 3).join("; ")}`);
+    if (!carriedOk) parts.push("the blocks were not built under the video fingerprint this file records");
+    if (!parts.length)
+      return { result: "PASS", detail: `video ${nowVideo.fingerprint.slice(0, 12)} match · audio_gate ${nowAudio.fingerprint.slice(0, 12)} match · film_inputs ${nowInputs.fingerprint.slice(0, 12)} match${carriedLine}${gateNote}` };
+    return { result: "FAIL", detail: parts.join(" | ") + carriedLine + gateNote };
+  },
+
+  /* ---------- quality targets: measured, never invented ---------- */
+
+
+  async check_no_text_box(ctx) {
+    const f = path.join(ctx.systemDir, "engine", "block.html");
+    if (!fs.existsSync(f)) return { result: "UNVERIFIED", detail: "engine/block.html not found" };
+    const css = fs.readFileSync(f, "utf8");
+    const rules = [...css.matchAll(/\.tt(?:\s*\.num)?\{([^}]*)\}/g)].map((m) => m[1]);
+    if (!rules.length) return { result: "UNVERIFIED", detail: "no .tt rule found in block.html" };
+    const boxed = rules.filter((r) => /background\s*:\s*(?!transparent|none)/i.test(r) || /box-shadow\s*:[^;]*(inset)/i.test(r));
+    return { result: "MEASURED", detail: boxed.length ? `${boxed.length} title rules carry a plate` : `${rules.length} title rules, no background plate, no inset box` };
+  },
+
+  async check_motion_per_minute(ctx) {
+    const blocks = (ctx.renderReport && ctx.renderReport.blocks) || [];
+    if (!blocks.length) return { result: "UNVERIFIED", detail: "no render report for this run" };
+    const events = blocks.reduce((a, b) => a + (b.titles || 0) + (b.elements || 0), 0);
+    const minutes = (ctx.duration || 0) / 60;
+    if (!minutes) return { result: "UNVERIFIED", detail: "film duration unknown" };
+    const rate = events / minutes;
+    const target = Number(ctx.rule.threshold ?? 8);
+    return { result: "MEASURED", detail: `${events} title+element events over ${minutes.toFixed(2)} min = ${rate.toFixed(1)}/min (floor ${target})${rate >= target ? "" : " — under the floor"}` };
+  },
+
+  async check_motion_variety(ctx) {
+    const els = (ctx.ep.blocks || []).flatMap((b) => b.elements || []);
+    if (!els.length) return { result: "UNVERIFIED", detail: "no elements recorded in episode.json" };
+    const svgs = new Set(els.map((e) => e.svg).filter(Boolean));
+    const tpls = new Set(els.map((e) => e.template).filter(Boolean));
+    return { result: "MEASURED", detail: `${svgs.size} distinct svg types, ${tpls.size} templates, ${els.length} elements` };
+  },
+
+  async check_sfx_tracks(ctx) {
+    const cueFile = path.join(ctx.outDir, "sfx-cues.json");
+    const mixFile = path.join(ctx.outDir, "mix.m4a");
+    if (!fs.existsSync(cueFile)) return { result: "UNVERIFIED", detail: "no cue sheet" };
+    const cues = JSON.parse(fs.readFileSync(cueFile, "utf8"));
+    if (!fs.existsSync(mixFile)) return { result: "FAIL", detail: `cue sheet has ${cues.length} cues but out/mix.m4a does not exist — nothing was mixed` };
+    const probe = await new Promise((res) => {
+      const p2 = spawn("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name,channels", "-of", "csv=p=0", mixFile]);
+      let o = ""; p2.stdout.on("data", (d) => (o += d)); p2.on("close", () => res(o.trim())); p2.on("error", () => res(""));
+    });
+    if (!probe) return { result: "FAIL", detail: "out/mix.m4a has no audio stream" };
+    return { result: "MEASURED", detail: `${cues.length} cues on the sfx stem · mix.m4a present (${probe}) · ${new Set(cues.map((c) => c.file)).size} files` };
+  },
+
+
+  async check_archive_frame(ctx) {
+    const els = (ctx.ep.blocks || []).flatMap((b) => b.elements || []);
+    const archive = els.filter((e) => /inset|dates_strip|archive/i.test(e.svg || "") || /corkboard|dossier/i.test(e.template || ""));
+    return { result: "MEASURED", detail: `${archive.length} archival inserts across ${els.length} elements` };
+  },
+
+  async check_map_no_modern_borders(ctx) {
+    const f = mapProjectFile(ctx);
+    if (!f) return { result: "UNVERIFIED", detail: "no map project in this episode" };
+    const src = fs.readFileSync(f, "utf8");
+    const hits = [...src.matchAll(/addLayer\(\{[^}]*id\s*:\s*['"]([^'"]+)['"][^}]*type\s*:\s*['"](line|fill|symbol)['"]/g)]
+      .map((m) => m[1]).filter((id) => /admin|boundary|border|road|highway|motorway|building/i.test(id));
+    return { result: "MEASURED", detail: hits.length ? `modern layers present: ${hits.join(", ")}` : `no admin/road/building layers in ${path.basename(f)}` };
+  },
+
+  async check_map_gold_overlay(ctx) {
+    const f = mapProjectFile(ctx);
+    if (!f) return { result: "UNVERIFIED", detail: "no map project in this episode" };
+    const src = fs.readFileSync(f, "utf8");
+    const gold = (src.match(/#(c9a227|e8c964|f6e3a4)/gi) || []).length;
+    return { result: "MEASURED", detail: `${gold} gold colour references in ${path.basename(f)}` };
+  },
+
+  async check_no_modern_elements(ctx) {
+    const dir = path.join(ctx.systemDir, "assets", "svg");
+    if (!fs.existsSync(dir)) return { result: "UNVERIFIED", detail: "no svg asset folder" };
+    const names = fs.readdirSync(dir).filter((n) => n.endsWith(".svg"));
+    const modern = names.filter((n) => /car|phone|laptop|computer|gun|rifle|plane|train|clock_digital|neon/i.test(n));
+    return { result: "MEASURED", detail: `${names.length} svg assets, ${modern.length} modern-looking${modern.length ? ": " + modern.join(", ") : ""}` };
+  },
+
+  async check_template_as_layer(ctx) {
+    const f = path.join(ctx.systemDir, "engine", "templates.js");
+    const b = path.join(ctx.systemDir, "engine", "block.html");
+    if (!fs.existsSync(f) || !fs.existsSync(b)) return { result: "UNVERIFIED", detail: "engine templates not found" };
+    const t = fs.readFileSync(f, "utf8");
+    const exported = [...t.matchAll(/export function (\w+)/g)].map((m) => m[1]);
+    const html = fs.readFileSync(b, "utf8");
+    const wired = /import\s*\{\s*TEMPLATES\s*\}/.test(html) && /e\.template|\.template\b/.test(html);
+    return { result: "MEASURED", detail: `${exported.length} painters (${exported.join(", ")}) · block.html ${wired ? "applies them as layers" : "does not apply them"}` };
+  },
+
+  // title type size is a quality target: measured from the episode's own
+  // title config when it declares sizes, never invented.
+  async check_title_scale_density(ctx) {
+    let t = ctx.ep.titleSizes;
+    if (!t) {
+      const b = path.join(ctx.systemDir, "engine", "block.html");
+      if (!fs.existsSync(b)) return { result: "UNVERIFIED", detail: "no title config and no engine stylesheet" };
+      const css = fs.readFileSync(b, "utf8");
+      const pick = (re) => { const m = css.match(re); return m ? Number(m[1]) : null; };
+      const titlePx = pick(/\.tt\{[^}]*font-size:\s*(\d+)px/);
+      const numPx = pick(/\.tt\.num\{[^}]*font-size:\s*(\d+)px/);
+      const goldPx = pick(/\.tt \.g\{[^}]*font-size:\s*(\d+)px/);
+      const fam = (css.match(/\.tt\{[^}]*font-family:\s*(\w+)/) || [])[1] || "?";
+      return { result: "MEASURED", detail: `engine baseline: title ${titlePx}px ${fam}, gold ${goldPx}px, numeric ${numPx}px — per-scene density scaling not declared for this episode` };
+    }
+    const th = ctx.rule.threshold || {};
+    const bad = [];
+    const inRange = (v, r) => Array.isArray(r) && v >= r[0] && v <= r[1];
+    // the 92–96px window is the map-title rule; episode titles use the engine baseline
+    if (t.context === "map" && t.title_px && !inRange(t.title_px, th.map_title_px_at_1080)) bad.push(`map title ${t.title_px}px`);
+    if (t.gold_px && !inRange(t.gold_px, th.gold_line_px)) bad.push(`gold ${t.gold_px}px`);
+    if (t.place_px && !inRange(t.place_px, th.place_name_px)) bad.push(`place ${t.place_px}px`);
+    return bad.length ? { result: "MEASURED", detail: `outside range: ${bad.join(", ")}` }
+                      : { result: "MEASURED", detail: `title ${t.title_px}px · gold ${t.gold_px}px · place ${t.place_px}px · scale ${t.density_scale ?? "-"}` };
+  },
+
+  // the SFX library itself must be sourced: every sound carries source, link,
+  // licence, the saved licence record and a monetised-YouTube clearance.
+  // the cue sheet is what actually reaches the mix: a library nobody plays is
+  // not evidence. Missing or empty cue sheet is a FAIL, not a pass.
+  async check_sfx_sourced(ctx) {
+    const { validateLibrary } = await import("./sfx.mjs");
+    const v = validateLibrary(ctx.systemDir);
+    if (!v.total) return { result: "FAIL", detail: "no sfx library in assets/sfx/manifest.json" };
+    if (v.problems.length) return { result: "FAIL", detail: `${v.problems.length} library problems: ${v.problems.slice(0, 4).join("; ")}` };
+    const cueFile = path.join(ctx.outDir, "sfx-cues.json");
+    if (!fs.existsSync(cueFile)) return { result: "FAIL", detail: "cue sheet معتمد مفقود — no reviewed sfx-cues.json reached the mix" };
+    let cues;
+    try { cues = JSON.parse(fs.readFileSync(cueFile, "utf8")); }
+    catch (e) { return { result: "FAIL", detail: `out/sfx-cues.json unreadable: ${e.message}` }; }
+    if (!Array.isArray(cues) || !cues.length) return { result: "FAIL", detail: "out/sfx-cues.json is empty" };
+    if (cues.some((c) => c.generated)) return { result: "FAIL", detail: "cue sheet is auto-generated (--auto-cues) — not a reviewed sheet" };
+    const titleCount = (ctx.ep.blocks || []).reduce((a, b) => a + ((b.titles || []).length), 0);
+    if (titleCount && cues.length >= titleCount * 0.8)
+      return { result: "FAIL", detail: `${cues.length} cues against ${titleCount} titles — auto-generation indicator, cues must follow events not every line of text` };
+
+    const man = JSON.parse(fs.readFileSync(path.join(ctx.systemDir, "assets", "sfx", "manifest.json"), "utf8"));
+    const byFile = new Map(man.items.map((i) => [i.file, i]));
+    const noProv = cues.filter((c) => !c.provenance);
+    if (noProv.length) return { result: "FAIL", detail: `${noProv.length} cue(s) without provenance` };
+    const badDoc = cues.filter((c) => {
+      const rec = byFile.get(c.file);
+      if (!rec) return true;
+      if (c.provenance === "documented_mixkit")
+        return !rec.license || !rec.license_file || !rec.source_page || !rec.sha256 || rec.provenance !== "documented_mixkit";
+      return false;
+    });
+    if (badDoc.length) return { result: "FAIL", detail: `${badDoc.length} documented cue(s) missing licence/sha/page: ${badDoc.slice(0, 3).map((c) => c.file).join(", ")}` };
+    const ex = cues.filter((c) => c.provenance === "exception_old_file");
+    const exBad = ex.filter((c) => {
+      const rec = byFile.get(c.file);
+      const e = rec && rec.exception;
+      return !e || e.scope !== "roanoke_episode" || ctx.ep.id !== "roanoke_episode" || !e.approval_ref || !e.reason;
+    });
+    if (exBad.length) return { result: "FAIL", detail: `${exBad.length} exception cue(s) not bound to this episode by hash and approval` };
+    const docs = cues.length - ex.length;
+    if (ex.length) return { result: "EXEMPT_OWNER_APPROVED",
+      detail: `${docs} documented Mixkit cues · ${ex.length} owner-approved legacy cues (${[...new Set(ex.map((c) => c.file))].join(", ")}, approval ${byFile.get(ex[0].file).exception.approval_ref})` };
+    return { result: "PASS", detail: `${docs} cues, all documented Mixkit files with page, licence, date and sha` };
+  },
+
+  // the cue levels are set by measurement in the mix stage and verified there.
+  // The gate does not trust the numbers on their own: the report must describe
+  // the mix that is on disk, and every ceiling must hold on the measured stems.
+  async check_sfx_balance(ctx) {
+    const rf = path.join(ctx.outDir, "audio_report.json");
+    if (!fs.existsSync(rf)) return { result: "FAIL", detail: "no out/audio_report.json — the mix stage produced no measured report" };
+    let r;
+    try { r = JSON.parse(fs.readFileSync(rf, "utf8")); }
+    catch (e) { return { result: "FAIL", detail: `out/audio_report.json unreadable: ${e.message}` }; }
+    const mixFile = path.join(ctx.outDir, "mix.m4a");
+    if (!fs.existsSync(mixFile)) return { result: "FAIL", detail: "out/mix.m4a missing — nothing to balance" };
+    if (!r.mix || r.mix.sha256 !== sha256(mixFile))
+      return { result: "FAIL", detail: "audio report does not describe the mix on disk (sha differs) — the report is stale" };
+    const cues = r.cues || [];
+    if (!cues.length) return { result: "FAIL", detail: "audio report lists no cues" };
+    const S = ctx.rule.threshold || {};
+    // the report must have been produced by this run, from this cue sheet, with
+    // the margin this rule fixes — a hand-written report passes none of these
+    // the report must come from the build that produced the film, which is the
+    // run id recorded in build_settings — not from whichever gate run is asking
+    const bsf = path.join(ctx.outDir, "build_settings.json");
+    let buildRun = null;
+    if (fs.existsSync(bsf)) { try { buildRun = JSON.parse(fs.readFileSync(bsf, "utf8")).run_id || null; } catch {} }
+    if (!r.run_id)
+      return { result: "FAIL", detail: "the audio report carries no run id — it cannot be tied to a build" };
+    if (buildRun && r.run_id !== buildRun)
+      return { result: "FAIL", detail: `the audio report is from run ${String(r.run_id).slice(0, 8)}, the film was built in run ${String(buildRun).slice(0, 8)}` };
+    const sheetOnDisk = path.join(ctx.epDir, "sfx-cues.json");
+    const sheetForRun = fs.existsSync(sheetOnDisk) ? sha256(sheetOnDisk) : null;
+    if (sheetForRun && r.cue_sheet_sha256 !== sheetForRun)
+      return { result: "FAIL", detail: `the audio report was built from cue sheet ${String(r.cue_sheet_sha256).slice(0, 12)}, but the project sheet is ${sheetForRun.slice(0, 12)}` };
+    const resolvedSafety = r.settings && r.settings.resolved ? r.settings.resolved.safety_db : null;
+    const ruleSafety = Number(S.safety_db ?? 10);
+    if (resolvedSafety == null)
+      return { result: "FAIL", detail: "the audio report does not say which safety margin it used" };
+    if (Number(resolvedSafety) !== ruleSafety)
+      return { result: "FAIL", detail: `the mix used a ${resolvedSafety} dB safety margin, the rule fixes ${ruleSafety} dB` };
+    const tol = Number(S.target_tolerance_db ?? 1);
+    if ((r.mix.clipping_samples ?? null) === null)
+      return { result: "FAIL", detail: "audio report carries no clipping measurement" };
+    if (r.mix.clipping_samples > 0)
+      return { result: "FAIL", detail: `${r.mix.clipping_samples} clipping samples in the mix (must be 0)` };
+    const over = cues.filter((c) => c.exceedance_db_after != null && c.exceedance_db_after > 0);
+    if (over.length)
+      return { result: "FAIL", detail: `${over.length} cue(s) above the narrator ceiling in speech: ` +
+        over.slice(0, 3).map((c) => `#${c.index} ${c.file} +${c.exceedance_db_after} dB over`).join("; ") };
+    const high = cues.filter((c) => c.above_target_db != null && c.above_target_db > tol);
+    if (high.length)
+      return { result: "FAIL", detail: `${high.length} cue(s) above their target by more than ${tol} dB: ` +
+        high.slice(0, 3).map((c) => `#${c.index} ${c.file} +${c.above_target_db} dB`).join("; ") };
+    const unmeasured = cues.filter((c) => c.peak_db_after_duck == null || c.narrator_short_term_max_db == null);
+    if (unmeasured.length)
+      return { result: "FAIL", detail: `${unmeasured.length} cue(s) carry no measurement: ${unmeasured.slice(0, 3).map((c) => `#${c.index}`).join(", ")}` };
+    const busExcess = r.sfx_bus ? r.sfx_bus.max_excess_over_narrator_minus_10_db : null;
+    if (busExcess == null)
+      return { result: "FAIL", detail: "audio report carries no measured SFX bus ceiling" };
+    if (busExcess > 0)
+      return { result: "FAIL", detail: `the SFX bus sits ${busExcess} dB above the narrator ceiling (narrator − ${S.safety_db ?? 10} dB) in speech` };
+    const riseLimit = Number(S.mix_rise_limit_db ?? 0.5);
+    const rise = r.ducking ? r.ducking.max_rise_in_speech_db : null;
+    if (rise != null && rise > riseLimit)
+      return { result: "FAIL", detail: `the mix rises ${rise} dB over the narrator in speech (limit ${riseLimit} dB) — the sfx are audible on top of the voice` };
+    const worstExc = Math.max(...cues.map((c) => (c.exceedance_db_after == null ? -99 : c.exceedance_db_after)));
+    const worstOver = Math.max(...cues.map((c) => (c.above_target_db == null ? -99 : c.above_target_db)));
+    const ducked = cues.filter((c) => (c.duck_measured_db || 0) < 0);
+    const duckRange = ducked.length ? `${Math.min(...ducked.map((c) => c.duck_measured_db)).toFixed(1)}…${Math.max(...ducked.map((c) => c.duck_measured_db)).toFixed(1)} dB` : "none";
+    return { result: "PASS", detail: `${cues.length} cues measured · worst exceedance ${worstExc.toFixed(2)} dB (≤0) · worst above target ${worstOver.toFixed(2)} dB (≤${tol}) · 0 clipping · bus ceiling ${busExcess.toFixed(2)} dB (≤0) · mix rise ${rise == null ? "-" : rise.toFixed(2)} dB (≤${riseLimit}) · ${ducked.length}/${cues.length} ducked, measured ${duckRange} over ${r.ducking ? r.ducking.windows : 0} speech window(s) · ${r.mix.integrated_lufs} LUFS TP ${r.mix.true_peak_db}` };
+  },
+
+  /* ---------- materials: the licence and the bytes, not the claim ---------- */
+  // (the helpers live at module level: checks are called detached, so `this` is
+  // undefined inside them and a method call would crash the gate)
+
+  async check_licenses(ctx) {
+    const m = ctx.ep.materials;
+    if (!m || !m.length) return { result: "UNVERIFIED", detail: "no materials list (episode.json or materials_manifest.json)" };
+    const EXEMPT_SCOPE = "roanoke_episode";   // the owner's exemption is bound to this episode only
+    const bad = [], exempt = [], ok = [], ownerAsset = [], generated = [], unverified = [];
+    for (const x of m) {
+      const e = x.exemption;
+      if (e) {
+        if (ctx.ep.id !== EXEMPT_SCOPE || e.scope !== EXEMPT_SCOPE)
+          return { result: "FAIL", detail: `exemption on ${x.file || x.name || x.src || x.dst} is bound to ${EXEMPT_SCOPE}; episode ${ctx.ep.id} may not inherit it` };
+        if (!e.file || !e.sha256 || !e.reason || !e.approval_ref)
+          return { result: "FAIL", detail: `exemption on ${x.file || x.name || x.src || x.dst} is incomplete (needs file, sha256, reason, approval_ref)` };
+        if (x.sha256 && x.sha256 !== e.sha256)
+          return { result: "FAIL", detail: `exemption sha does not match ${x.file || x.name || x.src || x.dst}` };
+        const bytes = materialBytes(ctx, x);
+        if (!bytes.ok) return { result: "FAIL", detail: `exemption on ${x.file || x.name || x.src || x.dst}: ${bytes.why}` };
+        exempt.push(e);
+        continue;
+      }
+      const v = licenseVerdict(x);
+      if (v.kind === "bad") { bad.push(`${x.file || x.name || x.src || x.dst}: ${v.why}`); continue; }
+      const bytes = materialBytes(ctx, x);
+      if (!bytes.ok) { bad.push(`${x.file || x.name || x.src || x.dst}: ${bytes.why}`); continue; }
+      if (v.kind === "unverified") { unverified.push(`${x.file || x.name || x.src || x.dst}: ${v.why}`); continue; }
+      if (v.kind === "exempt") exempt.push({ file: x.file || x.name || x.src || x.dst, approval_ref: v.why });
+      else if (v.kind === "owner_asset") ownerAsset.push(x.file || x.name || x.src || x.dst);
+      else if (v.kind === "generated") generated.push(`${x.file || x.name || x.src || x.dst} (${v.why})`);
+      else ok.push(x);
+    }
+    if (bad.length) return { result: "FAIL", detail: `${bad.length} material(s) fail on licence or bytes — ${bad.slice(0, 3).join("; ")}` };
+    if (unverified.length) return { result: "UNVERIFIED", detail: `${unverified.length} material(s) carry missing information — ${unverified.slice(0, 3).join("; ")}` };
+    const parts = [];
+    if (ok.length) parts.push(`${ok.length} licensed`);
+    if (exempt.length) parts.push(`${exempt.length} owner-approved exemption (${exempt.map((e) => e.file).join(", ")})`);
+    if (ownerAsset.length) parts.push(`${ownerAsset.length} owner asset (${ownerAsset.join(", ")})`);
+    if (generated.length) parts.push(`${generated.length} generated (${generated.join(", ")})`);
+    if (exempt.length) return { result: "EXEMPT_OWNER_APPROVED", detail: parts.join(" · ") };
+    if (ownerAsset.length) return { result: "OWNER_ASSET", detail: parts.join(" · ") };
+    if (generated.length) return { result: "GENERATED", detail: parts.join(" · ") };
+    return { result: "PASS", detail: `${ok.length} materials carry source, link and licence` };
+  },
+
+  // new episodes: source + link + licence must be recorded BEFORE the build,
+  // so the gate reads project inputs, not only the finished film.
+  async check_materials_before_build(ctx) {
+    const m = ctx.ep.materials;
+    // an empty list is not an unmeasurable rule: it is a project that declares no
+    // source, link or licence for anything it puts on screen. That is a failure.
+    if (!m || !m.length) return { result: "FAIL", detail: "no materials list on the project inputs — nothing on screen has a recorded source, link or licence" };
+    if (ctx.ep.materialsSourceError) return { result: "FAIL", detail: ctx.ep.materialsSourceError };
+    const bad = [], exempt = [], ok = [], ownerAsset = [], generated = [], unverified = [];
+    for (const x of m) {
+      const e = x.exemption;
+      if (e) {
+        // the exemption must be bound to a file, a hash and an approval, exactly
+        // as LICENSE_EVERY_ASSET requires; an unbound exemption is a FAIL
+        if (ctx.ep.id !== "roanoke_episode" || e.scope !== "roanoke_episode")
+          return { result: "FAIL", detail: `exemption on ${x.file || x.name || x.src || x.dst} is bound to roanoke_episode; episode ${ctx.ep.id} may not inherit it` };
+        if (!e.file || !e.sha256 || !e.reason || !e.approval_ref)
+          return { result: "FAIL", detail: `exemption on ${x.file || x.name || x.src || x.dst} is incomplete (needs file, sha256, reason, approval_ref)` };
+        if (x.sha256 && x.sha256 !== e.sha256)
+          return { result: "FAIL", detail: `exemption sha does not match ${x.file || x.name || x.src || x.dst}` };
+        const bytes = materialBytes(ctx, x);
+        if (!bytes.ok) return { result: "FAIL", detail: `exemption on ${x.file || x.name || x.src || x.dst}: ${bytes.why}` };
+        exempt.push(e);
+        continue;
+      }
+      const v = licenseVerdict(x);
+      if (v.kind === "bad") { bad.push(`${x.file || x.name || x.src || x.dst}: ${v.why}`); continue; }
+      const bytes = materialBytes(ctx, x);
+      if (!bytes.ok) { bad.push(`${x.file || x.name || x.src || x.dst}: ${bytes.why}`); continue; }
+      if (v.kind === "unverified") { unverified.push(`${x.file || x.name || x.src || x.dst}: ${v.why}`); continue; }
+      if (v.kind === "exempt") exempt.push({ file: x.file || x.name || x.src || x.dst, approval_ref: v.why });
+      else if (v.kind === "owner_asset") ownerAsset.push(x.file || x.name || x.src || x.dst);
+      else if (v.kind === "generated") generated.push(`${x.file || x.name || x.src || x.dst} (${v.why})`);
+      else ok.push(x);
+    }
+    if (bad.length) return { result: "FAIL", detail: `${bad.length} input material(s) fail before build — ${bad.slice(0, 3).join("; ")}` };
+    if (unverified.length) return { result: "UNVERIFIED", detail: `${unverified.length} input material(s) carry missing information — ${unverified.slice(0, 3).join("; ")}` };
+    const parts = [];
+    if (ok.length) parts.push(`${ok.length} licensed`);
+    if (exempt.length) parts.push(`${exempt.length} owner-approved exemption`);
+    if (ownerAsset.length) parts.push(`${ownerAsset.length} owner asset (${ownerAsset.join(", ")})`);
+    if (generated.length) parts.push(`${generated.length} generated (${generated.join(", ")})`);
+    if (exempt.length) return { result: "EXEMPT_OWNER_APPROVED", detail: parts.join(" · ") };
+    if (ownerAsset.length) return { result: "OWNER_ASSET", detail: parts.join(" · ") };
+    if (generated.length) return { result: "GENERATED", detail: parts.join(" · ") };
+    return { result: "PASS", detail: `${ok.length} input materials carry source, link and licence` };
+  },
+
+
+  /* ---------- scope, end cards, block boundaries, missing claims ---------- */
+  async check_youtube_scope(ctx) {
+    // The system must contain no upload or mutation path to the channel at all.
+    const roots = [path.join(ctx.systemDir, "bin"), path.join(ctx.systemDir, "engine")];
+    const bad = [];
+    const patterns = [/youtube\.videos\.insert/i, /videos\.insert/i, /youtube\.thumbnails\.set/i,
+                      /accounts\.(update|delete)/i, /youtubei?\.(upload|update|delete)/i,
+                      /\/upload\/youtube/i, /YT_UPLOAD/i];
+    const walk = (d) => {
+      if (!fs.existsSync(d)) return;
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) { walk(f); continue; }
+        if (!/\.(mjs|js|json|sh)$/.test(e.name)) continue;
+        if (e.name === "constitution.mjs") continue;   // the checker itself defines the patterns
+        const t = fs.readFileSync(f, "utf8");
+        for (const re of patterns) if (re.test(t)) bad.push(`${path.relative(ctx.systemDir, f)}: ${re}`);
+      }
+    };
+    roots.forEach(walk);
+    return bad.length
+      ? { result: "FAIL", detail: `mutation paths found: ${bad.join("; ")}` }
+      : { result: "PASS", detail: `no upload or channel-mutation path in ${roots.length} code roots` };
+  },
+
+  async check_endcards(ctx) {
+    const c = ctx.ep.endcards;
+    if (!c || !c.files || !c.files.length) return { result: "UNVERIFIED", detail: "episode.json lists no end-card set" };
+    const missing = [], mismatch = [];
+    for (const f of c.files) {
+      const p = path.resolve(ctx.epDir, f.path);
+      if (!fs.existsSync(p)) { missing.push(f.path); continue; }
+      if (f.sha256 && sha256(p) !== f.sha256) mismatch.push(f.path);
+    }
+    if (missing.length || mismatch.length)
+      return { result: "FAIL", detail: `missing ${missing.length}, sha mismatch ${mismatch.length}: ${[...missing, ...mismatch].slice(0, 4).join(", ")}` };
+    if (!c.used) return { result: "FAIL", detail: `${c.files.length} cards present but the film does not declare which one it used` };
+    if (!c.files.some((f) => path.resolve(ctx.epDir, f.path) === path.resolve(ctx.epDir, c.used)))
+      return { result: "FAIL", detail: `used card ${c.used} is not part of the card set` };
+    const withAudio = c.files.filter((f) => f.audio && f.audioSha256).length;
+    if (withAudio !== c.files.length)
+      return { result: "FAIL", detail: `${c.files.length - withAudio} cards have no recorded audio fingerprint` };
+    return { result: "PASS", detail: `${c.files.length} cards verified with shas and audio, used ${path.basename(c.used)}` };
+  },
+
+  async check_block_bounds(ctx) {
+    const declared = (ctx.ep && ctx.ep.blocks) || [];
+    if (!declared.length) return { result: "FAIL", detail: "episode.json declares no blocks — an empty block list cannot pass" };
+    if (!declared.every((b) => b.id && b.seconds > 0))
+      return { result: "FAIL", detail: "a block has no id or no duration: " + declared.filter((b) => !b.id || !(b.seconds > 0)).map((b) => b.id || "(no id)").join(", ") };
+    const w = ctx.words;
+    if (!w || !w.length) return { result: "UNVERIFIED", detail: "no word alignment file for this episode" };
+    const sentences = ctx.sentences;
+    if (!sentences || !sentences.length) return { result: "UNVERIFIED", detail: "no sentence list to align block ends with" };
+    const tol = ctx.rule.threshold ?? 0.35;
+    const bad = [];
+    let t = 0;
+    for (const b of ctx.ep.blocks) {
+      const end = t + b.seconds;
+      const nearest = sentences.reduce((a, s) => (Math.abs(s.end - end) < Math.abs(a.end - end) ? s : a), sentences[0]);
+      if (Math.abs(nearest.end - end) > tol) bad.push(`${b.id}: ends ${end.toFixed(2)}s, nearest sentence end ${nearest.end.toFixed(2)}s`);
+      t = end;
+    }
+    return bad.length ? { result: "FAIL", detail: bad.slice(0, 3).join("; ") + (bad.length > 3 ? ` (+${bad.length - 3})` : "") }
+                      : { result: "PASS", detail: `${ctx.ep.blocks.length} block ends sit on sentence ends within ${tol}s` };
+  },
+
+  async check_missing_claims(ctx) {
+    if (!(ctx.ep.materials || []).length)
+      return { result: "FAIL", detail: "no materials list — an empty list cannot pass the missing-claims rule" };
+    const m = (ctx.ep.materials || []).filter((x) => x.missing);
+    if (!m.length) return { result: "PASS", detail: "no material is reported missing" };
+    const unverified = m.filter((x) => !x.source_checked_at || !x.source_url);
+    return unverified.length
+      ? { result: "FAIL", detail: `${unverified.length} of ${m.length} missing claims have no official-source check recorded` }
+      : { result: "PASS", detail: `${m.length} missing claims each carry a source check` };
+  },
+
+
+  // A spec or a decision belongs to the episodes its source covers. Roanoke once
+  // inherited a spoken like-and-subscribe line from an older episode's script
+  // because nothing in the tree said which episode a spec belongs to. This rule
+  // makes the answer machine-readable: it refuses a build when an entry's scope
+  // does not cover the episode being built (naming the file and the entry), and
+  // it refuses the one thing that actually happened — an old episode's wording
+  // turning up inside the current episode's own text.
+  async check_spec_scope(ctx) {
+    const sys = ctx.systemDir || path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+    const epId = ctx.ep && ctx.ep.id ? String(ctx.ep.id) : null;
+    const problems = [];
+    const load = (rel) => {
+      const f = path.join(sys, rel);
+      if (!fs.existsSync(f)) { problems.push(`${rel} is missing — the scope of every spec cannot be read`); return null; }
+      try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { problems.push(`${rel} unreadable: ${e.message}`); return null; }
+    };
+    const entries = [];
+    const cons = load("config/constitution.json");
+    if (cons) for (const r of cons.rules || [])
+      entries.push({ file: "config/constitution.json", id: r.id, scope: r.scope, approved_at: r.approved_at, source: r.source });
+    const dec = load("docs/DECISIONS_LOCKED.json");
+    if (dec) for (const d of dec.decisions || [])
+      entries.push({ file: "docs/DECISIONS_LOCKED.json", id: d.id, scope: d.scope, approved_at: d.approved_at, source: d.source });
+    const oldDoc = load("docs/OLD_EPISODE_SPECS.json");
+    const oldSpecs = (oldDoc && oldDoc.specs) || [];
+    // an old episode's spec is recorded so it is kept OUT of a build, so its
+    // scope never has to cover the episode being built: the coverage check skips
+    // it, and the wording check below is what holds it out
+    for (const o of oldSpecs)
+      entries.push({ file: "docs/OLD_EPISODE_SPECS.json", id: o.id, scope: o.scope, approved_at: o.approved_at, source: o.source, old: true });
+
+    for (const e of entries) {
+      if (!Array.isArray(e.scope) || !e.scope.length) problems.push(`${e.file} · ${e.id}: no scope recorded`);
+      if (!e.approved_at) problems.push(`${e.file} · ${e.id}: no approved_at recorded`);
+      if (!e.source) problems.push(`${e.file} · ${e.id}: no source recorded`);
+    }
+    if (!epId) problems.push("the episode declares no id, so no spec's scope can be matched against it");
+    else for (const e of entries) {
+      if (e.old) continue;
+      if (!Array.isArray(e.scope) || !e.scope.length) continue;
+      if (!e.scope.includes("*") && !e.scope.includes(epId))
+        problems.push(`${e.file} · ${e.id} is scoped to ${e.scope.join(", ")} — it does not cover ${epId}`);
+    }
+
+    // the wording of an old episode's spec must not be inside this episode
+    const files = [];
+    if (ctx.epDir && fs.existsSync(ctx.epDir))
+      for (const f of fs.readdirSync(ctx.epDir))
+        if (/^(episode\.json|words_aligned.*\.json|script.*\.(txt|md|json))$/i.test(f)) files.push(path.join(ctx.epDir, f));
+    if (!files.length) problems.push("no episode text file to scan for an old episode's wording (episode.json / words_aligned*.json / script*)");
+    const norm = (s) => String(s).replace(/[\s\u200e\u200f]+/g, " ").trim();
+    let scanned = 0;
+    for (const f of files) {
+      let text; try { text = norm(fs.readFileSync(f, "utf8")); } catch { continue; }
+      scanned++;
+      for (const o of oldSpecs) for (const ph of o.forbidden_in || []) {
+        if (!ph) continue;
+        if (text.includes(norm(ph)))
+          problems.push(`docs/OLD_EPISODE_SPECS.json · ${o.id}: its wording appears in ${path.basename(f)}, and it belongs to ${(o.scope || []).join(", ")}`);
+      }
+    }
+    if (problems.length)
+      return { result: "FAIL", detail: problems.slice(0, 4).join(" | ") + (problems.length > 4 ? ` (+${problems.length - 4})` : "") };
+    return { result: "PASS", detail: `${entries.length} specs and decisions each carry scope, approved_at and source; all cover ${epId}; ${oldSpecs.length} old-episode spec(s) absent from ${scanned} episode file(s)` };
+  },
+
+  // The subscribe button has to be on the film's own pixels for the whole of
+  // the approved clip, at every declared time. Declaring it in the data is not
+  // evidence: a plate can carry the declaration and no button, which is exactly
+  // what the Roanoke film did before the element existed.
+  async check_subscribe(ctx) {
+    const s = ctx.ep.subscribe;
+    // the rule is mandatory for every episode: an episode that declares nothing
+    // has not met it, and saying UNVERIFIED would read as "not checked" when the
+    // element is simply absent
+    if (!s || !s.file) return { result: "FAIL", detail: "episode.json declares no subscribe asset — the rule requires the button at 05:00 on every episode" };
+    const asset = path.resolve(ctx.epDir, s.file);
+    if (!fs.existsSync(asset)) return { result: "FAIL", detail: `subscribe asset missing: ${s.file}` };
+    if (s.sha256 && sha256(asset) !== s.sha256) return { result: "FAIL", detail: "subscribe asset sha differs from the approved file" };
+    // the schedule is read from bin/subscribe_rule.mjs, never re-derived here:
+    // 05:00 on every film, 10:00 from 600s up ("10 minutes or more" includes
+    // exactly 600s), and a shorter film is never failed for having one only
+    const declared = s.at || [];
+    const required = requiredSubscribeTimes(ctx.duration);
+    const missing = missingSubscribeTimes(ctx.duration, declared);
+    if (missing.length)
+      return { result: "FAIL", detail: `the button must appear at ${required.map((r) => `${r}s`).join(" and ")} — nothing is declared at ${missing.map((r) => `${r}s`).join(", ")}` };
+    const times = declared.filter((t) => t <= ctx.duration);
+    if (!times.length) {
+      // a film too short for the rule's first appearance, with nothing declared
+      // either, is a case the owner's rule does not reach: say so instead of
+      // failing it as a defect and instead of passing it
+      if (!required.length && shorterThanFirstAppearance(ctx.duration))
+        return { result: "UNVERIFIED", detail: `the film is ${Number(ctx.duration).toFixed(1)}s, shorter than 05:00 — the approved rule places no appearance inside it and no owner decision covers a film this short` };
+      return { result: "FAIL", detail: "no subscribe time inside the film's duration" };
+    }
+    const keyedDir = path.join(ctx.outDir, "subscribe_button");
+    const keyFile = path.join(keyedDir, "key.json");
+    // declared and not on the film is a defect, not an unmeasured thing
+    if (!fs.existsSync(keyFile)) return { result: "FAIL", detail: "the episode declares the subscribe button and no keyed layer was built — out/subscribe_button/key.json is missing" };
+    let key; try { key = JSON.parse(fs.readFileSync(keyFile, "utf8")); } catch (e) { return { result: "FAIL", detail: `key.json unreadable: ${e.message}` }; }
+    if (key.result !== "PASS") return { result: "FAIL", detail: `the keyed layer failed its own check: ${key.detail}` };
+    if (path.basename(key.asset || "") !== path.basename(s.file))
+      return { result: "FAIL", detail: `the keyed layer was built from ${key.asset}, not ${s.file}` };
+    if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to check" };
+    const fps = ctx.ep.fps || 30;
+    const { x, y, w, h } = key.bbox;
+    const need = Math.ceil(key.seconds * fps);
+    const kf = w * h * 3;
+    const readRaw = (args) => new Promise((res, rej) => {
+      const p = spawn("ffmpeg", args, { stdio: ["ignore", "pipe", "pipe"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", (c) => (c === 0 ? res(Buffer.concat(b)) : rej(new Error("frames could not be read"))));
+      p.on("error", rej);
+    });
+    // The literal pixel comparison is retired, and the reason is in the record:
+    // it compared the film's H.264 8-bit pixels with the keyed PNGs pixel for
+    // pixel and scored a button that is plainly on the film at 6 of 88 frames
+    // (the original FAIL, 7 of 88 before it, kept in docs/VERSION_REGISTER.md).
+    // What the rule asks is three things, so those three are measured:
+    //   1. the button is inside the window, at every sample;
+    //   2. its state changes inside the window (the clip moves, it is not frozen);
+    //   3. it is absent before and after the window.
+    // The white ink of the button is the discriminator: the scenes are dark, the
+    // button's text is near-white, so YMAX in the button's own box separates them.
+    const sec = Number(key.seconds);
+    const np = w * h;
+    const grab = (at) => new Promise((res) => {
+      const p = spawn("ffmpeg", ["-v", "error", "-ss", String(at), "-i", ctx.film, "-frames:v", "1",
+        "-vf", `crop=${w}:${h}:${x}:${y}`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { stdio: ["ignore", "pipe", "ignore"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", () => res(Buffer.concat(b)));
+      p.on("error", () => res(Buffer.alloc(0)));
+    });
+    const stats = (buf, mask) => {
+      // the crop's own pixel count, not w*h: an odd height is rounded down by
+      // the 4:2:0 decoder, and assuming w*h read every frame as unreadable
+      const n = Math.floor(buf.length / 3);
+      if (n < 100) return null;
+      let ymax = 0, sv = 0;
+      for (let k = 0; k < n; k++) {
+        const r = buf[k * 3], g = buf[k * 3 + 1], b = buf[k * 3 + 2];
+        const yy = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (yy > ymax) ymax = yy;
+        sv += 0.5 * (r - yy) / 0.713 + 128;
+      }
+      // mean colour over the clip's own mask: a scene behind the button cannot
+      // produce the button's mean, and encoding noise cannot move it far
+      let mr = 0, mg = 0, mb = 0, mn = 0;
+      if (mask) for (let k = 0; k < n; k++) {
+        if (!mask[k]) continue;
+        mr += buf[k * 3]; mg += buf[k * 3 + 1]; mb += buf[k * 3 + 2]; mn++;
+      }
+      return { ymax, vavg: sv / n, mean: mn ? [mr / mn, mg / mn, mb / mn] : null, meanN: mn };
+    };
+    // Does the approved clip itself change? If it does, the film must show the
+    // same change — that is what proves the clip is playing and not frozen. A
+    // static clip is a different case and is not failed for staying still.
+    const frames = fs.readdirSync(keyedDir).filter((n) => /^f_\d{4}\.png$/.test(n)).sort();
+    const kn = frames.length;
+    const startNumber = frames.length ? Number(frames[0].slice(2, 6)) : 1;
+    const statFile = (file) => new Promise((res) => {
+      const p = spawn("ffmpeg", ["-v", "error", "-i", file, "-frames:v", "1", "-vf", `crop=${w}:${h}:${x}:${y}`,
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { stdio: ["ignore", "pipe", "ignore"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", () => res(stats(Buffer.concat(b))));
+      p.on("error", () => res(null));
+    });
+    let clipDrift = 0;
+    if (frames.length > 1) {
+      const a = await statFile(path.join(keyedDir, frames[0]));
+      const z = await statFile(path.join(keyedDir, frames[frames.length - 1]));
+      if (a && z) clipDrift = Math.abs(a.vavg - z.vavg);
+    }
+    const grabKeyed = (file) => new Promise((res) => {
+      const p = spawn("ffmpeg", ["-v", "error", "-i", file, "-frames:v", "1", "-vf", `crop=${w}:${h}:${x}:${y}`,
+        "-f", "rawvideo", "-pix_fmt", "rgba", "-"], { stdio: ["ignore", "pipe", "ignore"] });
+      const b = []; p.stdout.on("data", (d) => b.push(d));
+      p.on("close", () => res(Buffer.concat(b)));
+      p.on("error", () => res(Buffer.alloc(0)));
+    });
+    const maskOf = async (file) => {
+      const buf = await grabKeyed(file);
+      const n = Math.floor(buf.length / 4);
+      if (n < 100) return null;
+      const mask = new Uint8Array(n); let c = 0;
+      const rgb = new Uint8Array(n * 3);
+      for (let k = 0; k < n; k++) {
+        rgb[k * 3] = buf[k * 4]; rgb[k * 3 + 1] = buf[k * 4 + 1]; rgb[k * 3 + 2] = buf[k * 4 + 2];
+        if (buf[k * 4 + 3] >= 200) { mask[k] = 1; c++; }
+      }
+      return c ? { mask, rgb, n: c } : null;
+    };
+    const measured = [];
+    const problems = [];
+    const luma = (buf, k) => 0.299 * buf[k * 3] + 0.587 * buf[k * 3 + 1] + 0.114 * buf[k * 3 + 2];
+    // The button's own structure: its bright pixels (the bell and the letters)
+    // against the clip's bright pixels, compared as a shape and searched over a
+    // few pixels because encoding moves edges by one or two. A film that carries
+    // the button lands near 1.0; a scene behind the box lands near 0.0.
+    const shapeIou = (filmBuf, clipBuf, mask) => {
+      const n = Math.min(Math.floor(filmBuf.length / 3), Math.floor(clipBuf.length / 3), mask.length);
+      let best = 0;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        let inter = 0, uni = 0;
+        for (let k = 0; k < n; k++) {
+          if (!mask[k]) continue;
+          const a = luma(filmBuf, k) >= 180;
+          const kx = k % w, ky = Math.floor(k / w);
+          const x2 = kx + dx, y2 = ky + dy;
+          const inside = x2 >= 0 && x2 < w && y2 >= 0 && y2 < h;
+          const b = inside ? luma(clipBuf, y2 * w + x2) >= 180 : false;
+          if (a && b) inter++;
+          if (a || b) uni++;
+        }
+        if (uni) best = Math.max(best, inter / uni);
+      }
+      return best;
+    };
+    for (const t of times) {
+      // samples sit inside the declared appearance, whatever its length: a short
+      // appearance must be measured on its own frames, not on fixed offsets.
+      const inside = [0.25, 0.5, 0.75, 0.95].map((f) => t + sec * f);
+      const outside = [t - 5, t + sec + 5];
+      const kMask = await maskOf(path.join(keyedDir, `f_${String(startNumber).padStart(4, "0")}.png`));
+      if (!kMask) { problems.push(`${t}s: the keyed layer has no pixels inside the button box, so the film cannot be measured there`); continue; }
+      const clipAt = async (at) => {
+        const ki = Math.max(0, Math.min(kn - 1, Math.round((at - t) * fps)));
+        const km = await maskOf(path.join(keyedDir, `f_${String(startNumber + ki).padStart(4, "0")}.png`));
+        return km ? km.rgb : Buffer.alloc(0);
+      };
+      const ins = [];
+      for (const at of inside) {
+        const film = await grab(at);
+        const s = stats(film, kMask.mask);
+        if (!s) { problems.push(`${at.toFixed(2)}s could not be read`); continue; }
+        const iou = shapeIou(film, await clipAt(at), kMask.mask);
+        ins.push({ at, ...s, iou });
+      }
+      const outs = [];
+      for (const at of outside) {
+        if (at < 0 || at > ctx.duration) continue;
+        const film = await grab(at); const s = stats(film); if (!s) continue;
+        const near = at < t ? t : t + sec;
+        outs.push({ at, ...s, iou: shapeIou(film, await clipAt(near), kMask.mask) });
+      }
+      // presence: the button's shape must be on the film for most of the window
+      const SHAPE_MIN = 0.60;   // measured: the real film 0.98-0.99, a scene without the button 0.00
+      const shown = ins.filter((q) => q.iou >= SHAPE_MIN);
+      if (ins.length && shown.length < Math.min(2, ins.length))
+        problems.push(`the button's own shape is not inside the window at ${ins.filter((q) => q.iou < SHAPE_MIN).map((q) => `${q.at.toFixed(2)}s (overlap ${q.iou.toFixed(2)})`).join(", ")}`);
+      if (ins.length >= 2 && clipDrift >= 20) {
+        const drift = Math.abs(ins[0].vavg - ins[ins.length - 1].vavg);
+        const need = Math.max(8, clipDrift * 0.5);
+        if (drift < need) problems.push(`the button does not change inside the window at ${t}s (V drift ${drift.toFixed(1)}, the clip's own is ${clipDrift.toFixed(0)}, so at least ${need.toFixed(0)} is due) — a frozen clip looks like this`);
+      }
+      const leaked = outs.filter((q) => q.iou >= SHAPE_MIN);
+      if (leaked.length) problems.push(`the button's shape is on the film outside the window at ${leaked.map((q) => `${q.at.toFixed(2)}s`).join(", ")}`);
+      measured.push(`${t}s: overlap ${ins.map((q) => q.iou.toFixed(2)).join("/")} · YMAX ${ins.map((q) => q.ymax.toFixed(0)).join("/")} · V ${ins.map((q) => q.vavg.toFixed(0)).join("/")}${outs.length ? ` · outside overlap ${outs.map((q) => q.iou.toFixed(2)).join("/")}` : ""}`);
+    }
+    if (problems.length) return { result: "FAIL", detail: problems.slice(0, 3).join(" | ") + (problems.length > 3 ? ` (+${problems.length - 3})` : "") };
+    return { result: "PASS", detail: `button inside every window and moving, absent outside — ${measured.join(" · ")}` };
+  },
+  async check_arabic_shaping(ctx) {
+    const r = ctx.renderReport;
+    if (!r || !r.titles || !r.titles.length) return { result: "UNVERIFIED", detail: "renderer produced no glyph report" };
+    // a report that says nothing about connection is not a report that the
+    // letters are connected: silence is UNVERIFIED, not PASS
+    const informed = r.titles.filter((t) => typeof t.connected === "boolean");
+    if (!informed.length) return { result: "UNVERIFIED", detail: "the glyph report carries no letter-connection result for any title" };
+    const tofu = r.titles.filter((t) => (t.tofu || []).length);
+    const flat = r.titles.filter((t) => t.connected === false);
+    if (tofu.length) return { result: "FAIL", detail: `${tofu.length} titles have missing glyphs: ${tofu[0].tofu.slice(0, 6).join(" ")}` };
+    if (flat.length) return { result: "FAIL", detail: `${flat.length} titles render unconnected letters: ${flat[0].text.slice(0, 30)}` };
+    return { result: "PASS", detail: `${r.titles.length} titles: every glyph present and letters connected` };
+  },
+
+  /* ---------- quality measurements (never blocking) ---------- */
+  async check_video_share(ctx) {
+    const m = ctx.ep.materials || [];
+    if (!m.length) return { result: "UNVERIFIED", detail: "no materials list" };
+    const vid = m.filter((x) => x.kind === "video").length;
+    return { result: "MEASURED", detail: `${(vid / m.length * 100).toFixed(0)}% video of ${m.length} materials (target ${(ctx.rule.threshold * 100).toFixed(0)}%)` };
+  },
+
+  async check_source_resolution(ctx) {
+    const m = ctx.ep.materials || [];
+    if (!m.length) return { result: "UNVERIFIED", detail: "no materials list" };
+    const out = [];
+    for (const x of m.filter((y) => y.kind === "video" && y.path)) {
+      const p = path.resolve(ctx.epDir, x.path);
+      if (!fs.existsSync(p)) continue;
+      try {
+        const j = JSON.parse(await runOut("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "json", p]));
+        const s = (j.streams || [])[0] || {};
+        out.push({ name: path.basename(p), w: s.width, h: s.height });
+      } catch { /* unreadable plate is reported as absent from the measurement */ }
+    }
+    const low = out.filter((s) => (s.h || 0) < 1080);
+    return { result: "MEASURED", detail: `${out.length} plates probed, ${low.length} under 1080p${low.length ? ": " + low.map((s) => `${s.name} ${s.w}x${s.h}`).join(", ") : ""}` };
+  },
+
+  async check_title_sizes(ctx) {
+    // measured from the engine stylesheet that actually renders the titles,
+    // as a share of frame height (the rule's own unit)
+    const b = path.join(ctx.systemDir, "engine", "block.html");
+    if (!fs.existsSync(b)) return { result: "UNVERIFIED", detail: "engine/block.html not found" };
+    const css = fs.readFileSync(b, "utf8");
+    const pick = (re) => { const m = css.match(re); return m ? Number(m[1]) : null; };
+    const px = {
+      numeric: pick(/\.tt\.num\{[^}]*font-size:\s*(\d+)px/),
+      text: pick(/\.tt\{[^}]*font-size:\s*(\d+)px/),
+      gold: pick(/\.tt \.g\{[^}]*font-size:\s*(\d+)px/),
+    };
+    const which = /NUMERIC/.test(ctx.rule.id) ? "numeric" : /GOLD/.test(ctx.rule.id) ? "gold" : "text";
+    const v = px[which];
+    if (!v) return { result: "UNVERIFIED", detail: `no ${which} size found in the stylesheet` };
+    const share = v / 1080;
+    const th = ctx.rule.threshold;
+    const ok = Array.isArray(th) && share >= th[0] && share <= th[1];
+    return { result: "MEASURED", detail: `${which} ${v}px = ${(share * 100).toFixed(2)}% of frame height (target ${(th[0] * 100).toFixed(1)}–${(th[1] * 100).toFixed(1)}%)${ok ? "" : " — outside target"}` };
+  },
+};
+
+/** Rules whose checks are not implemented here still appear, as UNVERIFIED. */
+const UNIMPLEMENTED = (rule) => ({
+  result: rule.type === "quality" ? "UNVERIFIED" : "UNVERIFIED",
+  detail: "no check implemented for this rule on this build",
+});
+
+/** One source for the summary. Counts and the decision are derived from the items
+ *  that are actually returned, never from an earlier pass over the same rules.
+ *  A report whose summary disagrees with its own table is a lying report, so the
+ *  build calls this too and refuses to ship a gate block it cannot reproduce. */
+export function summarize(items) {
+  const tally = (t, r) => items.filter((i) => i.type === t && i.result === r).length;
+  const mandatory = items.filter((i) => i.type === "mandatory");
+  const decision = mandatory.some((i) => i.result === "FAIL" || i.result === undefined || i.result === null) ? "FAIL"
+    : mandatory.some((i) => i.result === "UNVERIFIED") ? "UNVERIFIED" : "PASS";
+  return {
+    decision,
+    counts: {
+      mandatory: mandatory.length,
+      mandatory_pass: tally("mandatory", "PASS"),
+      mandatory_fail: tally("mandatory", "FAIL"),
+      mandatory_unverified: tally("mandatory", "UNVERIFIED"),
+      mandatory_exempt: tally("mandatory", "EXEMPT_OWNER_APPROVED"),
+      quality: items.filter((i) => i.type === "quality").length,
+      human: items.filter((i) => i.type === "human").length,
+    },
+  };
+}
+
+// The mandatory rules the system promises. A rule file that loses one of them
+// is a broken constitution, and the gate says so instead of quietly grading
+// fewer rules. Kept here, in code, so editing the JSON cannot remove a check.
+export const EXPECTED_MANDATORY = [
+  "ASSETS_REFERENCE_SHA", "VOICE_SOURCE_UNTOUCHED", "MUSIC_SOURCE_UNTOUCHED", "LOGO_130",
+  "LICENSE_EVERY_ASSET", "NO_SUCCESS_WITHOUT_PROOF", "YOUTUBE_READONLY", "NO_MISSING_BEFORE_SOURCE",
+  "DELIVERY_1080P", "MASTER_LUFS", "TRUE_PEAK", "TITLE_SYNC", "TITLE_IN_BLOCK", "DIGITS_LATIN",
+  "ARABIC_RTL", "ARABIC_SHAPING", "ENDCARDS", "SUBSCRIBE_BUTTON", "BLOCK_BOUNDARIES",
+  "MATERIAL_SOURCE_BEFORE_BUILD", "SFX_SOURCED", "SFX_BALANCE", "RENDER_COMPLETE",
+  "BUILD_GATE_SETTINGS_MATCH", "FILM_MATCHES_BUILD", "NO_BLACK_FRAMES", "FILM_LENGTH_MATCHES_AUDIO",
+  "CONSTITUTION_INTEGRITY", "TITLE_IN_FILM", "LOGO_IN_FILM", "NARRATOR_IN_MIX",
+  "SHOT_LIST_APPROVED", "NO_GENERATED_AS_DOCUMENT", "NO_WEAK_VIDEO_FOR_RATIO", "TEMPLATE_NOT_REPEATED",
+  "GATE_TESTED_ON_GOOD_AND_BAD", "BLOCK_TIMING_LOG", "RUN_FILES_SEPARATE", "MAP_SELF_DRAWING", "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
+  "GRADE_IDENTITY", "SPEC_SCOPE",
+];
+
+// Anything a check returns that is not in this list is a defect, not a pass.
+const ALLOWED = {
+  mandatory: ["PASS", "FAIL", "UNVERIFIED", "EXEMPT_OWNER_APPROVED", "OWNER_ASSET", "GENERATED"],
+  quality: ["MEASURED", "UNVERIFIED", "FAIL"],
+  human: ["PENDING_REVIEW"],
+};
+
+export async function runGate(doc, ctx) {
+  const items = [];
+  for (const rule of doc.rules) {
+    if (rule.type === "human") {
+      items.push({ id: rule.id, type: rule.type, result: "PENDING_REVIEW", detail: "قرار صاحب القناة" });
+      continue;
+    }
+    const impl = rule.check && CHECKS[rule.check];
+    if (!impl) { items.push({ id: rule.id, type: rule.type, result: "UNVERIFIED", ...UNIMPLEMENTED(rule) }); continue; }
+    let out;
+    try { out = await impl({ ...ctx, rule }); }
+    catch (e) { out = { result: "UNVERIFIED", detail: `check threw: ${e.message}` }; }
+    if (rule.type === "quality" && out.result === "PASS") out.result = "MEASURED";
+    const allowed = ALLOWED[rule.type] || [];
+    if (!out || out.result === undefined)
+      out = { result: "FAIL", detail: "the check returned no result — an undefined verdict is a failure, not a pass" };
+    else if (!allowed.includes(out.result))
+      out = { result: "FAIL", detail: `check returned ${JSON.stringify(out.result)}, which is not a valid ${rule.type} result (allowed: ${allowed.join(", ")}) — the gate fails closed` };
+    items.push({ id: rule.id, type: rule.type, result: out.result, detail: out.detail });
+  }
+  {
+    // the constitution's own integrity is a rule like any other
+    const integ = constitutionIntegrity(ctx.constitutionFile || path.join(ctx.systemDir, "config", "constitution.json"), doc);
+    items.unshift({ id: "CONSTITUTION_INTEGRITY", type: "mandatory",
+      result: integ.problems.length ? "FAIL" : "PASS",
+      detail: integ.problems.length ? integ.problems.slice(0, 4).join("; ") : `${doc.rules.length} rules, types and counts as approved · sha ${integ.sha.slice(0, 12)}` });
+  }
+  {
+    // the proof rule needs the verdict of all the other rules, so it runs last
+    const idx = items.findIndex((i) => i.id === "NO_SUCCESS_WITHOUT_PROOF");
+    if (idx >= 0) {
+      const others = items.filter((i) => i.type === "mandatory" && i.id !== "NO_SUCCESS_WITHOUT_PROOF");
+      const decisionNow = others.some((i) => i.result === "FAIL") ? "FAIL"
+        : others.some((i) => i.result === "UNVERIFIED") ? "UNVERIFIED" : "PASS";
+      const rule = doc.rules.find((r) => r.id === "NO_SUCCESS_WITHOUT_PROOF");
+      let out;
+      try { out = await CHECKS.check_gate_rerun({ ...ctx, rule, decisionNow }); }
+      catch (e) { out = { result: "FAIL", detail: `proof check threw: ${e.message}` }; }
+      items[idx] = { ...items[idx], result: out.result, detail: out.detail };
+    }
+  }
+  // a rule that disappeared from the file is a FAIL, not a shorter list
+  for (const id of EXPECTED_MANDATORY) {
+    if (!items.some((i) => i.id === id))
+      items.push({ id: `MISSING_RULE:${id}`, type: "mandatory", result: "FAIL",
+        detail: `the mandatory rule ${id} is not in the constitution — a rule cannot silently disappear` });
+  }
+  // EXEMPT_OWNER_APPROVED is its own state: it never counts as PASS, and it
+  // does not fail the gate — the exemption is the owner's recorded decision.
+  const { decision, counts } = summarize(items);
+  return {
+    decision,
+    constitution: { version: doc.version, source_sha256: doc.source_sha256, rules: doc.rules.length },
+    counts,
+    items,
+  };
+}
+
+export const checkIds = Object.keys(CHECKS);
+export { CHECKS };

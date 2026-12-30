@@ -1,0 +1,19 @@
+{
+ "file": "terrain_atlantic_voyage.png",
+ "bounds": [
+  -82.0,
+  12.0,
+  2.0,
+  56.0
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "tile_zoom": 6,
+ "tiles": 176,
+ "source": "Mapzen terrarium elevation tiles (S3, public)",
+ "elevation": "RGB-encoded metres",
+ "shade": "north-west, 45 deg",
+ "sha256": "f5867146932cb025e437cc6b72a0c7b2c7cbbeeb27cb107ac22c8b2f37222c4b"
+}

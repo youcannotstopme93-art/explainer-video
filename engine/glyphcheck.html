@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>basira · glyph check</title>
+<style>
+  @font-face{font-family:AmiriX;src:url('/assets/fonts/amiri.ttf') format('truetype');}
+  @font-face{font-family:CairoX;src:url('/assets/fonts/cairo.ttf') format('truetype');}
+  body{margin:0;background:#111}
+  canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="300"></canvas>
+<script>
+/* Measures the rendered titles with the same fonts the film uses.
+ *
+ * For every title it reports:
+ *   tofu      — characters that draw the same ink as the .notdef box (missing glyph)
+ *   connected — false when the shaped run is not narrower than the sum of the
+ *               isolated characters, i.e. the letters did not connect
+ *   dir       — the resolved direction of the run
+ */
+const c = document.getElementById('c').getContext('2d');
+
+function inkWidth(text, font) {
+  c.font = font;
+  return c.measureText(text).width;
+}
+function inkBox(text, font) {
+  const w = Math.ceil(inkWidth(text, font)) + 8, h = 220;
+  c.canvas.width = Math.max(w, 16); c.canvas.height = h;
+  c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, h);
+  c.font = font; c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.textAlign = 'center';
+  c.fillText(text, c.canvas.width / 2, h / 2);
+  const d = c.getImageData(0, 0, c.canvas.width, h).data;
+  let ink = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i] > 40) ink++;
+  return ink;
+}
+
+window.checkTitles = async (titles) => {
+  await document.fonts.ready;
+  const out = [];
+  for (const t of titles) {
+    const font = t.numeric ? "800 176px CairoX" : "700 82px AmiriX";
+    const text = String(t.text || '');
+    const notdef = inkBox('\uFFFF', font);
+    const tofu = [];
+    for (const ch of Array.from(text)) {
+      if (/\s/.test(ch)) continue;
+      const ink = inkBox(ch, font);
+      if (ink > 0 && Math.abs(ink - notdef) <= Math.max(2, notdef * 0.06)) tofu.push(ch);
+    }
+    const whole = inkWidth(text, font);
+    let sum = 0;
+    for (const ch of Array.from(text)) sum += inkWidth(ch, font);
+    const letters = Array.from(text).filter((ch) => /[\u0621-\u064A]/.test(ch));
+    // short words like "جون" barely narrow when shaped, so only judge runs of 5+ letters
+    const connected = letters.length >= 5 ? whole < sum * 0.995 : true;
+    out.push({ text, font, tofu, connected, width: +whole.toFixed(1), isolated: +sum.toFixed(1) });
+  }
+  return out;
+};
+window.READY = true;
+</script>
+</body>
+</html>

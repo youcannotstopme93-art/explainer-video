@@ -1,0 +1,63 @@
+{
+ "id": "title_spec",
+ "version": "1.1",
+ "decided": "2026-12-25T22:55+02:00",
+ "source": "owner order relayed by main 2026-12-25 22:51",
+ "font": {
+  "family": "Lemonada",
+  "file": "public/Lemonada-Bold.ttf",
+  "weights": [
+   900
+  ],
+  "registration": "FontFace from the file at ONE weight, so no synthesised face can be used",
+  "note": "the file is registered at 700 and 900 today; the 900 request must resolve to the file itself"
+ },
+ "size": {
+  "value": 200,
+  "unit": "px",
+  "floor": 190,
+  "max_width_px": 1728,
+  "basis": "approved hook v23: title ink 219 px tall",
+  "fit_rule": "the size is the largest that fits max_width_px, capped at 200 and never below the floor of 190. A title that cannot reach 190 inside the safe width is too long: shorten the title, never shrink it below the floor.",
+  "why": "below 190 px the alef maqsura's tail reads as a stub on a phone; above 200 px a long title runs past the frame"
+ },
+ "colour": {
+  "white": "#fff",
+  "gold": [
+   "#c9a227",
+   "#f0d47a"
+  ],
+  "rule": "every title carries white text plus at least one gold word on the important word",
+  "gold_rule": {
+   "present": true,
+   "width_px": 290,
+   "height_px": 2.5,
+   "gradient": [
+    "#c9a227",
+    "#f0d47a"
+   ]
+  }
+ },
+ "digits": {
+  "style": "western",
+  "charset": "0123456789",
+  "why": "Arabic-Indic digits are a tofu risk; the owner asked for 0-9 only"
+ },
+ "animation": {
+  "entry": true,
+  "exit": true,
+  "interaction": "a title enters and leaves as part of the motion graphics, it never appears and disappears",
+  "min_entry_frames": 6,
+  "min_exit_frames": 6
+ },
+ "text_checks": [
+  "no broken join",
+  "no missing letter",
+  "no unreadable punctuation",
+  "commas, dots and diacritics render"
+ ],
+ "enforced_by": [
+  "check_title_spec.py (static, refuses a block in build_block.sh)",
+  "gate item title_text"
+ ]
+}
