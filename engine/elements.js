@@ -708,6 +708,14 @@ function drawIllustration(ctx, el, t, p) {
   // coordinate: the glyph height changes with the font size, so any fixed y
   // ends up drawn through the letters
   const textShapes = shapes.filter((x) => x.kind === "text");
+  /* a shape that would sit on top of a word is not drawn: a box through the
+   * letters is the same defect as a rule through them */
+  const textBoxes = textShapes.map((tx) => {
+    const size = (tx.size || 56) * (d.textScale || 1.9);
+    const halfW = ((tx.text || "").length * size * 0.30);
+    return { x0: tx.x - halfW, x1: tx.x + halfW, y0: tx.y - size * 0.95, y1: tx.y + size * 0.30 };
+  });
+  const crossesText = (bx) => textBoxes.some((t) => bx.x0 < t.x1 && bx.x1 > t.x0 && bx.y0 < t.y1 && bx.y1 > t.y0);
   const textScale = d.textScale || 1.9;
   const ruleYFor = (i) => {
     const tx = textShapes[i];
@@ -726,10 +734,12 @@ function drawIllustration(ctx, el, t, p) {
     ctx.fillStyle = sh.fill || "transparent";
     ctx.lineWidth = (sh.width || 3) * (d.lineScale || 1.7);
     if (sh.kind === "rect") {
+      if (crossesText({ x0: sh.x, x1: sh.x + sh.w, y0: sh.y, y1: sh.y + sh.h })) return;
       const [x, y] = T(sh.x, sh.y);
       ctx.globalAlpha *= a;
       ctx.beginPath(); ctx.rect(x, y, sh.w * s, sh.h * s); sh.fill ? ctx.fill() : ctx.stroke();
     } else if (sh.kind === "circle") {
+      if (crossesText({ x0: sh.x - sh.r, x1: sh.x + sh.r, y0: sh.y - sh.r, y1: sh.y + sh.r })) return;
       const [x, y] = T(sh.x, sh.y);
       ctx.globalAlpha *= a;
       ctx.beginPath(); ctx.arc(x, y, sh.r * s, 0, Math.PI * 2); sh.fill ? ctx.fill() : ctx.stroke();
@@ -744,6 +754,7 @@ function drawIllustration(ctx, el, t, p) {
       ctx.globalAlpha *= a;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a); ctx.stroke();
     } else if (sh.kind === "arrow") {
+      if (crossesText({ x0: Math.min(sh.x1, sh.x2), x1: Math.max(sh.x1, sh.x2), y0: Math.min(sh.y1, sh.y2), y1: Math.max(sh.y1, sh.y2) })) return;
       const [x1, y1] = T(sh.x1, sh.y1), [x2, y2] = T(sh.x2, sh.y2);
       ctx.globalAlpha *= a;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
