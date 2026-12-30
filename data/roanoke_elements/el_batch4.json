@@ -14,7 +14,8 @@
     "hold": 4.5,
     "data": {
      "value": "3",
-     "label": "سنين"
+     "label": "سنين",
+     "variant": "ring"
     }
    },
    {
@@ -82,7 +83,8 @@
     "hold": 2.5,
     "data": {
      "value": "4",
-     "label": "مراسي"
+     "label": "مراسي",
+     "variant": "rule"
     }
    }
   ],

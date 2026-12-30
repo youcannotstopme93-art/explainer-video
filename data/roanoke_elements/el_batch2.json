@@ -57,7 +57,8 @@
     "hold": 5.0,
     "data": {
      "value": "15",
-     "label": "واحد"
+     "label": "واحد",
+     "variant": "rule"
     }
    }
   ],
@@ -208,7 +209,8 @@
     "hold": 4.0,
     "data": {
      "value": "40",
-     "label": "راجل"
+     "label": "راجل",
+     "variant": "rule"
     }
    }
   ],
@@ -348,7 +350,8 @@
     "hold": 4.5,
     "data": {
      "value": "80",
-     "label": "كيلومتر جوّه البر"
+     "label": "كيلومتر جوّه البر",
+     "variant": "bar"
     }
    },
    {
@@ -364,7 +367,8 @@
     "hold": 4.0,
     "data": {
      "value": "9",
-     "label": "أيام"
+     "label": "أيام",
+     "variant": "rule"
     }
    }
   ]

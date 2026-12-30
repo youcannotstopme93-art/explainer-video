@@ -302,7 +302,17 @@ function drawCounter(ctx, el, t, p) {
   // the whole string is measured and drawn every frame. A count-up that scales
   // a number through intermediate values is how a digit stream ends up wider
   // than the frame; the number matters more than the animation.
-  const shown = fmt(d.value);
+  /* the figure counts up to its value over the first 0.9 s. The final value is
+   * the widest the number ever gets (it counts from zero), so the layout is
+   * measured once on the final string and the intermediate frames can only be
+   * narrower: a count-up that grows past the frame is what the old comment
+   * warned about, and it cannot happen here. */
+  const nv = num(d.value);
+  const decs = (String(d.value).split(/[.,]/)[1] || "").length;
+  const q = clamp01((t - el.in) / 0.9);
+  const eased = 1 - Math.pow(1 - q, 3);
+  const shown = nv == null ? fmt(d.value)
+    : fmt(decs ? (nv * eased).toFixed(decs) : String(Math.round(nv * eased)));
   const label = d.label || "";
   const unit = d.unit ? ` ${d.unit}` : "";
   const body = `${shown}${unit}`;
@@ -841,6 +851,17 @@ export function drawElement(ctx, el, t, env = {}) {
   const p = clamp01((t - el.in) / Math.max(0.001, el.out - el.in));
   ctx.save();
   ctx.globalAlpha = a;
+  /* an element moves for as long as it is on screen. It used to arrive and then
+   * sit frozen for the back 70-90% of its life, which reads as a slide, not as
+   * motion graphics. This is a slow push (1.2% over the whole life) plus a few
+   * pixels of drift, seeded per element so two elements in a row never travel
+   * the same way. It is small enough to leave the measured rect honest: at most
+   * ~11 px at the frame edge, and every rect keeps a 30 px margin inside it. */
+  const seedM = String(el.id || el.type).split("").reduce((n, ch) => n + ch.charCodeAt(0), 0);
+  const dirM = seedM % 2 ? 1 : -1;
+  const kM = 1 + 0.012 * p;
+  ctx.translate(960, 540); ctx.scale(kM, kM); ctx.translate(-960, -540);
+  ctx.translate(dirM * 5 * (p - 0.5), -3 * p);
   try {
     if (el.type === "counter") drawCounter(ctx, el, t, p);
     else if (el.type === "comparison") drawComparison(ctx, el, t, p);

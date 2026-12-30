@@ -110,7 +110,8 @@
     "hold": 4.5,
     "data": {
      "value": "3",
-     "label": "سنين كاملة"
+     "label": "سنين كاملة",
+     "variant": "ring"
     }
    },
    {
@@ -342,7 +343,8 @@
     "hold": 3.5,
     "data": {
      "value": "7",
-     "label": "من أصل 11"
+     "label": "من أصل 11",
+     "variant": "bar"
     }
    }
   ],
@@ -501,7 +503,8 @@
     "hold": 4.5,
     "data": {
      "value": "5",
-     "label": "صناديق مدفونة"
+     "label": "صناديق مدفونة",
+     "variant": "rule"
     }
    }
   ]

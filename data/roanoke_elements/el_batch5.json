@@ -14,7 +14,8 @@
     "hold": 4.5,
     "data": {
      "value": "115",
-     "label": "واحد"
+     "label": "واحد",
+     "variant": "ring"
     }
    },
    {
@@ -70,7 +71,8 @@
     "hold": 4.0,
     "data": {
      "value": "1585",
-     "label": "ورشة العلم"
+     "label": "ورشة العلم",
+     "variant": "bar"
     }
    },
    {
@@ -257,7 +259,8 @@
     "hold": 4.0,
     "data": {
      "value": "80",
-     "label": "كيلومتر"
+     "label": "كيلومتر",
+     "variant": "bar"
     }
    }
   ],
@@ -275,7 +278,8 @@
     "hold": 4.0,
     "data": {
      "value": "12",
-     "label": "شخص"
+     "label": "شخص",
+     "variant": "ring"
     }
    },
    {
@@ -291,7 +295,8 @@
     "hold": 4.0,
     "data": {
      "value": "115",
-     "label": "كلهم"
+     "label": "كلهم",
+     "variant": "bar"
     }
    },
    {
