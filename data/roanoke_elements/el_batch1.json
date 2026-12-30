@@ -91,7 +91,8 @@
       1000,
       600
      ],
-     "caption": "مفكوك"
+     "caption": "مفكوك",
+     "scene": "house"
     }
    },
    {
@@ -175,7 +176,8 @@
       1000,
       600
      ],
-     "caption": "محصّن زي القلاع"
+     "caption": "محصّن زي القلاع",
+     "scene": "fence"
     }
    },
    {
@@ -217,123 +219,12 @@
      "viewBox": [
       1000,
       650
-     ]
+     ],
+     "scene": "post"
     }
    }
   ],
   "b02": [
-   {
-    "id": "b02.e1",
-    "type": "illustration",
-    "anchor": {
-     "word": "اكتبوا"
-    },
-    "source": {
-     "line": "roanoke_script.md:7",
-     "text": "وهو كان قايل لهم حاجة قبل ما يمشي: لو سبتوا المكان ده، اكتبوا اسم المكان اللي رحتوه. ولو مشيتوا غصب عنكم، ارسموا صليب فوق الاسم."
-    },
-    "hold": 6.0,
-    "data": {
-     "shapes": [
-      {
-       "kind": "rect",
-       "x": 330,
-       "y": 220,
-       "w": 340,
-       "h": 170,
-       "width": 6
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 320,
-       "text": "الاسم",
-       "size": 52
-      },
-      {
-       "kind": "line",
-       "x1": 430,
-       "y1": 150,
-       "x2": 570,
-       "y2": 150,
-       "width": 7
-      },
-      {
-       "kind": "line",
-       "x1": 500,
-       "y1": 90,
-       "x2": 500,
-       "y2": 210,
-       "width": 7
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 520,
-       "text": "الصليب",
-       "size": 42
-      }
-     ],
-     "viewBox": [
-      1000,
-      620
-     ],
-     "caption": "فوق الاسم"
-    }
-   },
-   {
-    "id": "b02.e2",
-    "type": "illustration",
-    "anchor": {
-     "word": "وملقاش"
-    },
-    "source": {
-     "line": "roanoke_script.md:9",
-     "text": "لقى الاسم، وملقاش الصليب."
-    },
-    "hold": 6.9,
-    "data": {
-     "shapes": [
-      {
-       "kind": "rect",
-       "x": 330,
-       "y": 220,
-       "w": 340,
-       "h": 170,
-       "width": 6
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 320,
-       "text": "كرواتوان",
-       "size": 52
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 470,
-       "text": "الصليب",
-       "size": 40,
-       "color": "#8b8b8b"
-      },
-      {
-       "kind": "line",
-       "x1": 400,
-       "y1": 430,
-       "x2": 600,
-       "y2": 430,
-       "width": 4,
-       "color": "#8b8b8b"
-      }
-     ],
-     "viewBox": [
-      1000,
-      620
-     ],
-     "caption": "مفيش صليب"
-    }
-   },
    {
     "id": "b02.e3",
     "type": "counter",
@@ -365,14 +256,14 @@
     "hold": 6.4,
     "data": {
      "imagery": {
-      "file": "assets/map/atlantic.png",
-      "source": "sentinel-2-cloudless-eox",
-      "license": "CC-BY-4.0",
+      "file": "assets/map/terrain_atlantic.png",
+      "source": "Mapzen terrarium elevation (public) + hillshade, built for this window",
+      "license": "public / CC0",
       "bounds": {
-       "west": -85.0,
-       "south": 25.0,
-       "east": 5.0,
-       "north": 56.0
+       "west": -85,
+       "south": 25,
+       "east": 5,
+       "north": 56
       }
      },
      "markers": [
@@ -389,83 +280,10 @@
      ],
      "panel": {
       "cx": 960,
-      "cy": 600,
-      "w": 1500,
-      "h": 760
+      "cy": 560,
+      "w": 1400,
+      "h": 700
      }
-    }
-   },
-   {
-    "id": "b03.e2",
-    "type": "illustration",
-    "anchor": {
-     "word": "تصريح"
-    },
-    "source": {
-     "line": "roanoke_script.md:13",
-     "text": "المستعمرة دي ما كانتش معسكر جيش. كانوا حوالي ١١٥ واحد، فيهم ستات وأطفال، وناس جاية تبدأ حياة، مش تحارب. يعني زي عيلة كبيرة سابت بيتها وراحت أرض فاضية تعيش: ناس تبني وتزرع، وواحدة تولِد. أغلبهم من لندن، ناس عاديين، وبيحلموا بأرض تبقى ملكهم. وفي نفس الوقت، إنجلترا كانت متخانقة مع إسبانيا. إسبانيا كانت ماسكة مستعمرات كبيرة في العالم الجديد، والدهب والفضة اللي عندها كانوا بيزوّدوا قوتها. وإنجلترا عايزة تبقى لها حتة. والسير والتر رالي خد تصريح من الملكة، وصرف من فلوسه على الرحلات دي، وكان بيبيع للمستثمرين حلم إن ده هيرجّع دهب."
-    },
-    "hold": 4.6,
-    "data": {
-     "shapes": [
-      {
-       "kind": "rect",
-       "x": 300,
-       "y": 120,
-       "w": 400,
-       "h": 330,
-       "width": 6
-      },
-      {
-       "kind": "line",
-       "x1": 340,
-       "y1": 200,
-       "x2": 660,
-       "y2": 200,
-       "width": 4
-      },
-      {
-       "kind": "line",
-       "x1": 340,
-       "y1": 250,
-       "x2": 660,
-       "y2": 250,
-       "width": 4
-      },
-      {
-       "kind": "line",
-       "x1": 340,
-       "y1": 300,
-       "x2": 600,
-       "y2": 300,
-       "width": 4
-      },
-      {
-       "kind": "circle",
-       "x": 620,
-       "y": 380,
-       "r": 46,
-       "width": 5
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 540,
-       "text": "تصريح",
-       "size": 50
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 600,
-       "text": "من الملكة",
-       "size": 40
-      }
-     ],
-     "viewBox": [
-      1000,
-      660
-     ]
     }
    }
   ],
@@ -483,14 +301,14 @@
     "hold": 7.2,
     "data": {
      "imagery": {
-      "file": "assets/map/atlantic.png",
-      "source": "sentinel-2-cloudless-eox",
-      "license": "CC-BY-4.0",
+      "file": "assets/map/terrain_atlantic.png",
+      "source": "Mapzen terrarium elevation (public) + hillshade, built for this window",
+      "license": "public / CC0",
       "bounds": {
-       "west": -85.0,
-       "south": 25.0,
-       "east": 5.0,
-       "north": 56.0
+       "west": -85,
+       "south": 25,
+       "east": 5,
+       "north": 56
       }
      },
      "markers": [
@@ -507,9 +325,9 @@
      ],
      "panel": {
       "cx": 960,
-      "cy": 600,
-      "w": 1500,
-      "h": 760
+      "cy": 560,
+      "w": 1400,
+      "h": 700
      }
     }
    },
@@ -569,9 +387,9 @@
     "hold": 3.4,
     "data": {
      "imagery": {
-      "file": "assets/map/chesapeake.png",
-      "source": "sentinel-2-cloudless-eox",
-      "license": "CC-BY-4.0",
+      "file": "assets/map/terrain_chesapeake.png",
+      "source": "Mapzen terrarium elevation (public) + hillshade, built for this window",
+      "license": "public / CC0",
       "bounds": {
        "west": -78.6,
        "south": 35.2,
@@ -593,9 +411,9 @@
      ],
      "panel": {
       "cx": 960,
-      "cy": 600,
+      "cy": 560,
       "w": 1400,
-      "h": 740
+      "h": 700
      }
     }
    }

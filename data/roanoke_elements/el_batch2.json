@@ -14,9 +14,9 @@
     "hold": 6.0,
     "data": {
      "imagery": {
-      "file": "assets/map/chesapeake.png",
-      "source": "sentinel-2-cloudless-eox",
-      "license": "CC-BY-4.0",
+      "file": "assets/map/terrain_chesapeake.png",
+      "source": "Mapzen terrarium elevation (public) + hillshade, built for this window",
+      "license": "public / CC0",
       "bounds": {
        "west": -78.6,
        "south": 35.2,
@@ -38,75 +38,10 @@
      ],
      "panel": {
       "cx": 960,
-      "cy": 600,
+      "cy": 560,
       "w": 1400,
-      "h": 740
+      "h": 700
      }
-    }
-   },
-   {
-    "id": "b06.e2",
-    "type": "illustration",
-    "anchor": {
-     "word": "مستعمرة"
-    },
-    "source": {
-     "line": "roanoke_script.md:19",
-     "text": "وهدفهم ما كانش رونوك. هدفهم كان خليج تشيسابيك، على بعد حوالي ١٤٥ كيلومتر شمال. والمشروع اسمه الرسمي كان «مدينة رالي». يعني مستعمرة، بحاكم، ومجلس، وقوانين. حاجة تفضل."
-    },
-    "hold": 5.0,
-    "data": {
-     "shapes": [
-      {
-       "kind": "rect",
-       "x": 330,
-       "y": 120,
-       "w": 340,
-       "h": 380,
-       "width": 6
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 210,
-       "text": "مدينة رالي",
-       "size": 52
-      },
-      {
-       "kind": "line",
-       "x1": 370,
-       "y1": 260,
-       "x2": 630,
-       "y2": 260,
-       "width": 3
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 320,
-       "text": "بحاكم",
-       "size": 40
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 380,
-       "text": "ومجلس",
-       "size": 40
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 440,
-       "text": "وقوانين",
-       "size": 40
-      }
-     ],
-     "viewBox": [
-      1000,
-      620
-     ],
-     "caption": "مستعمرة"
     }
    },
    {
@@ -256,7 +191,8 @@
       1000,
       560
      ],
-     "caption": "3 سفن"
+     "caption": "3 سفن",
+     "scene": "ship"
     }
    },
    {
@@ -340,7 +276,8 @@
      "viewBox": [
       1000,
       560
-     ]
+     ],
+     "scene": "house"
     }
    },
    {
@@ -394,47 +331,6 @@
       }
      ],
      "width": 1300
-    }
-   },
-   {
-    "id": "b09.e2",
-    "type": "illustration",
-    "anchor": {
-     "word": "اتولدت"
-    },
-    "source": {
-     "line": "roanoke_script.md:29",
-     "text": "وايت ما كانش عايز. بنته هناك، وحفيدته لسه مولودة. في ١٣ أغسطس، مانتيو اتعمّد وبقى لورد رونوك. وفي ١٨ أغسطس، اتولدت فيرجينيا دير، أول طفلة إنجليزية تتولد في أمريكا."
-    },
-    "hold": 5.0,
-    "data": {
-     "shapes": [
-      {
-       "kind": "circle",
-       "x": 500,
-       "y": 300,
-       "r": 110,
-       "width": 6
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 470,
-       "text": "فيرجينيا دير",
-       "size": 50
-      },
-      {
-       "kind": "text",
-       "x": 500,
-       "y": 540,
-       "text": "أول طفلة إنجليزية",
-       "size": 38
-      }
-     ],
-     "viewBox": [
-      1000,
-      620
-     ]
     }
    }
   ],

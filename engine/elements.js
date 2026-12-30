@@ -686,7 +686,17 @@ function drawRasterMap(ctx, el, t, env) {
 
 function drawMapType(ctx, el, t, env) {
   const d0 = el.data || {};
-  if (d0.imagery && d0.imagery.file) return drawRasterMap(ctx, el, t, env);
+  /* a raster that is missing or has not decoded is not a reason to draw
+   * nothing: the vector coastline is the floor, so the frame still carries the
+   * place. The miss is reported once per element instead of silently. */
+  if (d0.imagery && d0.imagery.file) {
+    if (drawRasterMap(ctx, el, t, env)) return true;
+    if (env && !env.__rasterMiss) env.__rasterMiss = new Set();
+    if (env && !env.__rasterMiss.has(el.id)) {
+      env.__rasterMiss.add(el.id);
+      console.error(`[map] ${el.id}: raster ${d0.imagery.file} did not draw — vector coastline used`);
+    }
+  }
   const d = el.data || {};
   const drawMap = env && env.drawMap;
   if (!drawMap) return;

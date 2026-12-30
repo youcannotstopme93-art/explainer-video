@@ -109,25 +109,15 @@ async function frames(block) {
   return block.frameCount;
 }
 
-/* ---- 2. motion floor: titles + elements >= 8 per minute ------------------- */
-const POOL = ["rigging", "island", "smoke_plume", "coins", "fence_palisade", "village", "house", "sign_door_cross", "callout", "counter", "map"];
-// a map element carries its own spec: route, labels and camera. It is never
-// auto-filled into a block (a map has to say something), only declared.
-const MAP_MIN_S = 4, MAP_MAX_S = 5;
-function schedule(block, seed) {
-  const floor = Math.ceil((block.seconds / 60) * (EP.motionPerMinute || 8));
-  const need = Math.max(0, floor - (block.titles || []).length);
-  if ((block.elements || []).length >= need) return block.elements || [];
-  const out = [...(block.elements || [])];
-  const slot = block.seconds / Math.max(1, need);
-  for (let i = out.length; i < need; i++) {
-    let svg = POOL[(seed + i) % POOL.length];
-    if (svg === "map") svg = "callout";   // the map is declared, never auto-filled
-
-    const inS = 0.6 + i * slot;
-    out.push({ svg, in: +inS.toFixed(2), out: +Math.min(block.seconds - 0.4, inS + Math.min(5.4, slot * 1.4)).toFixed(2), x: 0, y: 0, s: 1 });
-  }
-  return out;
+/* ---- 2. no auto-filled graphics: every element is declared in the brief ----
+ * This used to top a block up from a POOL of placeholder shapes when it had
+ * fewer titles than the motion floor. A pool counter carried a printed year
+ * that nobody declared, so a quiet block could put an invented number on
+ * screen. A graphic now comes from the brief or it does not exist: the floor is
+ * a gate question (GAP), answered by measuring the film, never by inventing an
+ * element. */
+function schedule(block) {
+  return block.elements || [];
 }
 
 /* ---- 3. render one block (chunked, resumable, never crashes the run) ------ */
@@ -861,7 +851,7 @@ if (only === "all" || only === "render") {
     // the seed is the block's own index, not a counter over the selected
     // blocks: a partial render (--blocks=b07,b09) must reproduce the same
     // element schedule those blocks get in a full run, or the elements move
-    b.elements = schedule(b, seedBase + EP.blocks.indexOf(b));
+    b.elements = schedule(b);
     scheduledElements.set(b.id, b.elements);
     const entry = { id: b.id, seconds: b.seconds, titles: (b.titles || []).length, elements: b.elements.length };
     report.blocks.push(entry);

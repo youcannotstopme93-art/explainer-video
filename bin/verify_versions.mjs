@@ -64,7 +64,28 @@ const FILES = [
   "config/map_zoom.json",
   "gov/reference_standards.json",
   "bin/rule_parity.mjs",
-];
+
+  "engine/elements.js",
+  "engine/map.js",
+  "engine/shapes.js",
+  "engine/templates.js",
+  "engine/motion.js",
+  "engine/title_rules.js",
+  "engine/server.mjs",
+  "bin/elements_gate.mjs",
+  "bin/elements_align.mjs",
+  "bin/elements_import.mjs",
+  "bin/elements_proof.mjs",
+  "bin/elements_tests.mjs",
+  "bin/measure_build.mjs",
+  "data/roanoke_elements/MANIFEST.json",
+  "data/roanoke_elements/el_batch1.json",
+  "data/roanoke_elements/el_batch2.json",
+  "data/roanoke_elements/el_batch3.json",
+  "data/roanoke_elements/el_batch4.json",
+  "data/roanoke_elements/el_batch5.json",
+  "data/roanoke_elements/el_batch6.json",
+  "data/roanoke_elements/episode_with_elements.json",];
 
 // Kept on disk, not used by the build, recorded so nothing goes unaccounted for.
 const SUPERSEDED = ["bin/constitution.mjs", "bin/basira.mjs"];
