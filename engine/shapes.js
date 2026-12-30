@@ -338,39 +338,120 @@ export const SCENES = {
     }
   },
 
-  /* fire: five tongues over a bed of embers, with a warm core that lights the
-   * ground around it. Sized to the frame so it reads at a glance. */
+  /* fire: a dark silhouette, five lit tongues inside it, a hotter core and a
+   * bed of embers, with the glow kept at the source. Layers, not a flat icon:
+   * the silhouette gives it a body, the tongues give it movement, the embers
+   * put it on the ground. */
   fire(ctx, T, prog) {
     const k = Math.min(1, prog * 1.4);
-    const [cx, cy] = T(500, 545);
-    const glow = ctx.createRadialGradient(cx, cy - 40, 10, cx, cy - 40, 260 * k);
-    glow.addColorStop(0, "rgba(255,196,96,0.40)");
-    glow.addColorStop(1, "rgba(255,120,40,0)");
+    const [cx, cy] = T(500, 548);
+    const S = 1; // sizes are in viewBox units; the scene fit scales the whole thing
+
+    // 1 the light: a warm pool at the base only, never a halo around the drawing
+    const glow = ctx.createRadialGradient(cx, cy - 40 * S, 6, cx, cy - 40 * S, 150 * S * k);
+    glow.addColorStop(0, "rgba(255,186,86,0.34)");
+    glow.addColorStop(0.55, "rgba(255,130,44,0.14)");
+    glow.addColorStop(1, "rgba(255,110,30,0)");
     ctx.fillStyle = glow;
-    ctx.beginPath(); ctx.arc(cx, cy - 40, 260 * k, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy - 40 * S, 150 * S * k, 0, Math.PI * 2); ctx.fill();
+
+    // 2 the silhouette: one dark flame body, wider than the tongues
+    ctx.save(); ctx.globalAlpha *= 0.92 * k;
+    const sil = ctx.createLinearGradient(cx, cy, cx, cy - 300 * S);
+    sil.addColorStop(0, "rgba(96,32,10,0.95)");
+    sil.addColorStop(0.6, "rgba(140,54,14,0.9)");
+    sil.addColorStop(1, "rgba(90,30,8,0.25)");
+    ctx.fillStyle = sil;
+    ctx.beginPath();
+    ctx.moveTo(cx - 120 * S, cy);
+    ctx.bezierCurveTo(cx - 140 * S, cy - 90 * S, cx - 70 * S, cy - 150 * S, cx - 52 * S, cy - 226 * S);
+    ctx.bezierCurveTo(cx - 30 * S, cy - 160 * S, cx - 14 * S, cy - 250 * S, cx + 4 * S, cy - 300 * S);
+    ctx.bezierCurveTo(cx + 22 * S, cy - 236 * S, cx + 30 * S, cy - 168 * S, cx + 58 * S, cy - 210 * S);
+    ctx.bezierCurveTo(cx + 96 * S, cy - 130 * S, cx + 132 * S, cy - 80 * S, cx + 118 * S, cy);
+    ctx.closePath(); ctx.fill();
+    ctx.globalAlpha *= 0.5;
+    ctx.strokeStyle = "rgba(150,58,16,0.55)";
+    ctx.lineWidth = 10; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.restore();
+
+    // 3 the tongues inside the silhouette
     for (let i = 0; i < 5; i++) {
-      const w = 74 - Math.abs(i - 2) * 12;
-      const h = (210 - Math.abs(i - 2) * 46) * k;
-      const x = cx + (i - 2) * 44;
+      const w = (76 - Math.abs(i - 2) * 12) * S;
+      const h = (196 - Math.abs(i - 2) * 44) * S * k;
+      const x = cx + (i - 2) * 40 * S;
       const g = ctx.createLinearGradient(x, cy, x, cy - h);
-      g.addColorStop(0, "rgba(255,146,42,0.95)");
-      g.addColorStop(0.55, "rgba(255,206,96,0.85)");
-      g.addColorStop(1, "rgba(255,244,190,0.05)");
+      g.addColorStop(0, "rgba(255,152,44,0.95)");
+      g.addColorStop(0.5, "rgba(255,208,104,0.9)");
+      g.addColorStop(1, "rgba(255,246,206,0.06)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(x - w / 2, cy);
-      ctx.bezierCurveTo(x - w * 0.55, cy - h * 0.45, x - w * 0.18, cy - h * 0.75, x, cy - h);
-      ctx.bezierCurveTo(x + w * 0.18, cy - h * 0.75, x + w * 0.55, cy - h * 0.45, x + w / 2, cy);
+      ctx.bezierCurveTo(x - w * 0.58, cy - h * 0.42, x - w * 0.16, cy - h * 0.72, x, cy - h);
+      ctx.bezierCurveTo(x + w * 0.16, cy - h * 0.72, x + w * 0.58, cy - h * 0.42, x + w / 2, cy);
       ctx.closePath(); ctx.fill();
     }
-    if (prog > 0.5) {
-      const [lx0, ly] = T(330, 560), [lx1] = T(670, 560);
-      line(ctx, lx0, ly, lx1, ly, 12, WOOD_D);
-      for (let i = 0; i < 5; i++) {
-        const [ex, ey] = T(360 + i * 68, 556);
-        ctx.fillStyle = "rgba(255,150,60,0.9)";
-        ctx.beginPath(); ctx.arc(ex, ey, 9, 0, Math.PI * 2); ctx.fill();
+
+    // 3b texture: a few darker streaks inside the body, so the fill is not flat
+    if (k > 0.6) {
+      ctx.save(); ctx.globalAlpha *= 0.28 * Math.min(1, (k - 0.6) / 0.4);
+      for (let i = 0; i < 6; i++) {
+        const x0 = cx + (-96 + i * 38) * S, y0 = cy - 14 * S;
+        const x1 = cx + (-70 + i * 30) * S, y1 = cy - (120 + (i % 3) * 40) * S;
+        ctx.strokeStyle = "rgba(70,22,6,0.9)"; ctx.lineWidth = 7; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + 10, (y0 + y1) / 2, x1, y1); ctx.stroke();
       }
+      ctx.restore();
+    }
+
+    // 4 the hotter core, low and small: what makes it read as heat, not paper
+    if (k > 0.5) {
+      const ck = Math.min(1, (k - 0.5) * 2);
+      ctx.save(); ctx.globalAlpha *= ck;
+      for (let i = 0; i < 3; i++) {
+        const h = (96 - Math.abs(i - 1) * 30) * S;
+        const x = cx + (i - 1) * 30 * S;
+        const g2 = ctx.createLinearGradient(x, cy - 10, x, cy - h);
+        g2.addColorStop(0, "rgba(255,246,214,0.95)");
+        g2.addColorStop(1, "rgba(255,222,150,0)");
+        ctx.fillStyle = g2;
+        ctx.beginPath();
+        ctx.moveTo(x - 20 * S, cy - 6);
+        ctx.quadraticCurveTo(x - 6 * S, cy - h * 0.6, x, cy - h);
+        ctx.quadraticCurveTo(x + 6 * S, cy - h * 0.6, x + 20 * S, cy - 6);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 5 the ground: a log and the embers it is burning down to
+    if (prog > 0.5) {
+      /* two logs crossed under the fire, not a bar: a bar reads as a shelf */
+      const [a0x, a0y] = T(352, 560), [a1x, a1y] = T(648, 542);
+      const [b0x, b0y] = T(372, 542), [b1x, b1y] = T(628, 562);
+      line(ctx, a0x, a0y, a1x, a1y, 15, "rgba(46,30,18,0.97)");
+      line(ctx, b0x, b0y, b1x, b1y, 13, "rgba(34,22,13,0.97)");
+      line(ctx, a0x, a0y - 7, a1x, a1y - 7, 3, "rgba(255,150,60,0.30)");
+      line(ctx, b0x, b0y - 6, b1x, b1y - 6, 2.4, "rgba(255,140,54,0.22)");
+      for (let i = 0; i < 7; i++) {
+        const [ex, ey] = T(392 + i * 36, 550 - (i % 2) * 4);
+        const r = (7 + (i % 3) * 3) * k;
+        const eg = ctx.createRadialGradient(ex, ey, 1, ex, ey, r * 2.4);
+        eg.addColorStop(0, "rgba(255,214,130,0.95)");
+        eg.addColorStop(1, "rgba(255,110,40,0)");
+        ctx.fillStyle = eg;
+        ctx.beginPath(); ctx.arc(ex, ey, r * 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 6 a few sparks, so the top of the flame is not a cut edge
+    if (prog > 0.75) {
+      ctx.save(); ctx.globalAlpha *= (prog - 0.75) / 0.25;
+      for (let i = 0; i < 5; i++) {
+        const [sx, sy] = T(452 + i * 24, 300 - (i % 3) * 26);
+        ctx.fillStyle = "rgba(255,206,120,0.85)";
+        ctx.beginPath(); ctx.arc(sx, sy, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     }
   },
 

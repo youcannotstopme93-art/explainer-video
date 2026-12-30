@@ -86,9 +86,12 @@ export const CONTRACTS = {
       .concat((d.labels || []).map((l) => l.text)).filter(Boolean),
   },
   illustration: {
-    what: "a schematic drawn from listed shapes, with its own labels",
-    needs: ["shapes"],
-    optional: ["viewBox", "pos", "caption"],
+    what: "a drawing of the thing itself: a scene from the library, or listed shapes",
+    /* a scene is the drawing. An element that names a scene needs no shape list,
+     * and an element that names neither has nothing to draw. */
+    needs: [],
+    anyOf: [["scene"], ["shapes"]],
+    optional: ["viewBox", "pos", "caption", "scene"],
     strings: (d) => (d.shapes || []).filter((s) => s.kind === "text").map((s) => s.text)
       .concat([d.caption]).filter(Boolean),
   },
@@ -141,6 +144,16 @@ export function validateElement(el, where = "") {
     const v = k.split(".").reduce((o, p) => (o == null ? o : o[p]), d);
     const empty = v == null || (Array.isArray(v) && !v.length) || v === "";
     if (empty) push(`${el.type} missing required data.${k}`);
+  }
+  /* a type may accept any one of several shapes of data: an illustration is a
+   * scene or a list of shapes, and neither one alone is "the" requirement. */
+  if (c.anyOf) {
+    const filled = (k) => {
+      const v = k.split(".").reduce((o, p) => (o == null ? o : o[p]), d);
+      return !(v == null || (Array.isArray(v) && !v.length) || v === "");
+    };
+    if (!c.anyOf.some((set) => set.every(filled)))
+      push(`${el.type} needs one of: ${c.anyOf.map((set) => "data." + set.join("+data.")).join(" or ")}`);
   }
   if (!el.source || !el.source.text) push("no source.text — an element with no script line has no value to show");
   if (!el.anchor || !el.anchor.word) push("no anchor.word — an element that is not on a word has no entry");
@@ -737,6 +750,7 @@ function drawIllustration(ctx, el, t, p) {
   const ox = cx - (vb[0] * s) / 2, oy = cy - (vb[1] * s) / 2;
   const T = (x, y) => [ox + x * s, oy + y * s];
   const shapes = d.shapes || [];
+  let capTop = null;   // where the caption band starts, once the drawing is placed
   /* a scene draws the thing itself, before any word: the drawing is chosen by
    * what the element is about, and it builds over its first seconds */
   const scene = d.scene && SCENES[d.scene];
@@ -745,14 +759,23 @@ function drawIllustration(ctx, el, t, p) {
     const prog = Math.max(0, Math.min(1, (t - el.in) / (dur * 0.55)));
     /* the scene owns the middle of the frame; the words go under it, so the
      * drawing is never sat on by its own caption */
-    const sScene = s * 0.78;
+    /* the drawing takes the frame: the box is 92% of the element and each scene
+     * is scaled so its own ink spans most of that box, which puts every
+     * illustration at 40% of the frame height or more. A drawing that needs the
+     * viewer to lean in has failed, and a drawing that sits in a badge in the
+     * middle of the frame has failed twice. */
+    const sScene = s * 0.92;
     const oxS = cx - (vb[0] * sScene) / 2;
-    const oyS = oy - h * 0.14;
+    const oyS = oy - h * 0.20;
     const TS = (x, y) => [oxS + x * sScene, oyS + y * sScene];
+    const fit = SCENE_FIT[d.scene] || 1;
+    const [fpx, fpy] = TS(500, 560);        // the shared ground line
     ctx.save();
     ctx.globalAlpha *= clamp01((t - el.in) / 0.25);
+    ctx.translate(fpx, fpy); ctx.scale(fit, fit); ctx.translate(-fpx, -fpy);
     scene(ctx, TS, prog);
     ctx.restore();
+    capTop = oyS + vb[1] * sScene + 18;
   }
   const per = 1 / Math.max(1, shapes.length);
   // a rule above a word is placed from the word's own ink, never from a typed
@@ -834,7 +857,7 @@ function drawIllustration(ctx, el, t, p) {
       }
     } else if (sh.kind === "text") {
       const [x, yBase] = T(sh.x, sh.y);
-      const y = d.scene ? (cy + h * 0.30 + (capIndex++) * h * 0.15) : yBase;
+      const y = d.scene ? ((capTop ?? cy + h * 0.30) + (capIndex++) * h * 0.15) : yBase;
       inkText(ctx, sh.text, x, y, { size: (sh.size || 56) * s * (d.textScale || 1.9), align: sh.align || "center", color: sh.color || INK_WHITE, alpha: a });
     }
   });
@@ -843,6 +866,11 @@ function drawIllustration(ctx, el, t, p) {
 }
 
 /* ---- the one entry point the engine calls ------------------------------- */
+/* how much each scene is enlarged inside its own viewBox so its ink spans the
+ * box. Measured against each drawing's own height, not guessed at the box. */
+const SCENE_FIT = { post: 1.32, fence: 1.85, house: 2.2, ship: 1.1, oven: 2.05,
+  fire: 2.3, grave: 1.7, barrel: 1.9, treeline: 1.75 };
+
 export function drawElement(ctx, el, t, env = {}) {
   if (!el || !el.type || !CONTRACTS[el.type]) return false;
   if (t < el.in || t > el.out) return false;
