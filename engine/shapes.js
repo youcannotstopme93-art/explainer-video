@@ -13,6 +13,7 @@ const GOLD_D = "#b8892a";
 const WOOD = "#8a6a44";
 const WOOD_D = "#5d4529";
 const INK = "rgba(8,12,16,0.85)";
+const GROUND = 560; // the shared ground line, so every scene stands on the same floor
 
 const line = (ctx, x1, y1, x2, y2, w = 3, color = GOLD) => {
   ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
@@ -22,9 +23,18 @@ const box = (ctx, x, y, w, h, fill, stroke) => {
   if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); }
 };
+/* the contact shadow every object casts, so it sits on the ground and not in
+ * front of it */
+const shadow = (ctx, cx, y, rx, k = 1, ry = 16) => {
+  ctx.save(); ctx.globalAlpha *= 0.45 * k;
+  ctx.fillStyle = "rgba(6,10,14,1)";
+  ctx.beginPath(); ctx.ellipse(cx, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+};
 
 /* one post, tapered, with a pointed top: a palisade reads as a palisade */
 function post(ctx, x, base, h, w, k = 1) {
+  if (h < 4 || k <= 0) return;
   ctx.save(); ctx.globalAlpha *= k;
   ctx.fillStyle = WOOD;
   ctx.beginPath();
@@ -35,149 +45,296 @@ function post(ctx, x, base, h, w, k = 1) {
   ctx.lineTo(x + w / 2, base);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = WOOD_D; ctx.lineWidth = 2; ctx.stroke();
+  // two grain lines, and the cut face catching the light
   line(ctx, x - w * 0.18, base - 6, x - w * 0.18, base - h + w * 1.4, 1.4, "rgba(40,28,16,0.55)");
+  line(ctx, x + w * 0.22, base - 10, x + w * 0.22, base - h + w * 1.6, 1.2, "rgba(40,28,16,0.4)");
+  line(ctx, x, base - h + 2, x, base - h + w * 0.7, 1.6, "rgba(232,198,90,0.35)");
   ctx.restore();
 }
 
 export const SCENES = {
   /* a single heavy post, grain and shadow: the thing the settlers found */
   post(ctx, T, prog) {
-    const [x, y] = T(500, 560);
-    post(ctx, x, y, 420 * Math.min(1, prog * 1.4), 96, 1);
+    const k = Math.min(1, prog * 1.4);
+    const [gx, gy] = T(500, GROUND);
+    shadow(ctx, gx + 20, gy + 6, 120 * k);
+    const [x, y] = T(500, GROUND);
+    post(ctx, x, y, 400 * k, 92, 1);
+    // the notch cut into the timber: this was worked, not just a log
+    if (k > 0.85) {
+      const [nx, ny] = T(500, 380);
+      ctx.save(); ctx.globalAlpha *= (k - 0.85) / 0.15;
+      ctx.fillStyle = "rgba(24,16,10,0.75)";
+      ctx.fillRect(nx - 26, ny - 30, 52, 60);
+      ctx.strokeStyle = GOLD_D; ctx.lineWidth = 2; ctx.strokeRect(nx - 26, ny - 30, 52, 60);
+      ctx.restore();
+    }
   },
 
-  /* the palisade: posts go up one after another, then the rail ties them */
+  /* the palisade: posts go up one after another, then the rails tie them */
   fence(ctx, T, prog) {
     const n = 9;
+    const [gx, gy] = T(500, GROUND);
+    shadow(ctx, gx, gy + 8, 400, Math.min(1, prog * 2), 12);
     for (let i = 0; i < n; i++) {
       const k = Math.max(0, Math.min(1, prog * n - i));
       if (k <= 0) continue;
-      const [x, y] = T(140 + i * 90, 540);
-      post(ctx, x, y, 260 * k, 62, 1);
+      const [x, y] = T(140 + i * 90, GROUND);
+      post(ctx, x, y, 280 * k, 62, 1);
     }
     const rail = Math.max(0, Math.min(1, prog * 1.6 - 0.6));
     if (rail > 0) {
-      const [x1, y1] = T(140, 330), [x2] = T(860, 330);
-      line(ctx, x1, y1, x1 + (x2 - x1) * rail, y1, 10, WOOD_D);
+      const [x1, y1] = T(140, 350), [x2] = T(860, 350);
+      line(ctx, x1, y1, x1 + (x2 - x1) * rail, y1, 11, WOOD_D);
+      line(ctx, x1, y1 - 5, x1 + (x2 - x1) * rail, y1 - 5, 2, "rgba(232,198,90,0.45)");
+    }
+    const rail2 = Math.max(0, Math.min(1, prog * 1.6 - 0.9));
+    if (rail2 > 0) {
+      const [x1, y1] = T(140, 448), [x2] = T(860, 448);
+      line(ctx, x1, y1, x1 + (x2 - x1) * rail2, y1, 9, WOOD_D);
     }
   },
 
-  /* a colony house: walls, then roof, then door and window */
+  /* a colony house: frame, then gabled roof, then door and windows */
   house(ctx, T, prog) {
-    const [x0, y0] = T(360, 430), [x1, y1] = T(640, 560);
-    box(ctx, x0, y0, x1 - x0, y1 - y0, "rgba(120,92,58,0.92)", WOOD_D);
-    const roof = Math.max(0, Math.min(1, prog * 1.6 - 0.35));
-    if (roof > 0) {
-      const [ax, ay] = T(330, 430), [bx, by] = T(500, 330), [cx2] = T(670, 430);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.lineJoin = "round";
-      ctx.beginPath(); ctx.moveTo(ax, ay);
-      ctx.lineTo(ax + (bx - ax) * Math.min(1, roof * 2), ay + (by - ay) * Math.min(1, roof * 2));
-      if (roof > 0.5) ctx.lineTo(bx + (cx2 - bx) * (roof - 0.5) * 2, by + (ay - by) * (roof - 0.5) * 2);
-      ctx.stroke();
+    const P = (x, y) => T(x, y);
+    const [wx0, wy0] = P(352, 428), [wx1, wy1] = P(648, GROUND);
+    const [gx, gy] = P(500, GROUND);
+    shadow(ctx, gx, gy + 6, 200, Math.min(1, prog * 2), 14);
+
+    // walls: upright planks, so the wall is timber and not a slab
+    const wallK = Math.min(1, prog * 1.6);
+    if (wallK > 0) {
+      ctx.save(); ctx.globalAlpha *= wallK;
+      ctx.fillStyle = "rgba(112,86,56,0.96)";
+      ctx.fillRect(wx0, wy0, wx1 - wx0, (wy1 - wy0) * wallK);
+      ctx.strokeStyle = WOOD_D; ctx.lineWidth = 3;
+      ctx.strokeRect(wx0, wy0, wx1 - wx0, (wy1 - wy0) * wallK);
+      for (let x = wx0 + 24; x < wx1 - 8; x += 26) {
+        line(ctx, x, wy0 + 6, x, wy0 + (wy1 - wy0) * wallK - 6, 1.4, "rgba(50,34,20,0.5)");
+      }
+      ctx.restore();
     }
-    if (prog > 0.6) {
-      const [dx, dy] = T(478, 560);
-      box(ctx, dx, dy - 74, 44, 74, "rgba(30,22,14,0.9)", GOLD_D);
-      const [wx, wy] = T(580, 470);
-      box(ctx, wx, wy, 42, 42, "rgba(240,206,104,0.75)", GOLD_D);
+
+    // the roof: a filled gable with an overhang and shingle courses
+    const roof = Math.max(0, Math.min(1, prog * 1.5 - 0.35));
+    if (roof > 0) {
+      const [ax, ay] = P(322, 438), [bx, by] = P(500, 322), [cx2, cy2] = P(678, 438);
+      ctx.save(); ctx.globalAlpha *= Math.min(1, roof * 1.6);
+      ctx.fillStyle = "rgba(70,50,32,0.98)";
+      ctx.beginPath();
+      const midL = [ax + (bx - ax) * Math.min(1, roof * 2), ay + (by - ay) * Math.min(1, roof * 2)];
+      ctx.moveTo(ax, ay); ctx.lineTo(midL[0], midL[1]);
+      if (roof > 0.5) {
+        const f = (roof - 0.5) * 2;
+        ctx.lineTo(bx + (cx2 - bx) * f, by + (cy2 - by) * f);
+        if (f >= 1) ctx.lineTo(cx2, cy2 + 26);
+      }
+      ctx.lineTo(ax, ay + 26);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 3.5; ctx.stroke();
+      if (roof >= 1) {
+        // shingle courses running down the slope
+        for (let i = 1; i <= 3; i++) {
+          const t = i / 4;
+          line(ctx, ax + (bx - ax) * t, ay + (by - ay) * t + 6, cx2 + (bx - cx2) * t, cy2 + (by - cy2) * t + 6, 1.4, "rgba(232,198,90,0.28)");
+        }
+        // the eave shadow the roof throws on the wall
+        ctx.fillStyle = "rgba(10,10,12,0.5)";
+        ctx.fillRect(wx0, wy0, wx1 - wx0, 16);
+      }
+      ctx.restore();
+    }
+
+    // the chimney on the right slope
+    if (roof >= 1) {
+      const [cx0, cy0] = P(590, 372);
+      box(ctx, cx0, cy0 - 58, 34, 62, "rgba(96,74,58,0.98)", GOLD_D);
+      line(ctx, cx0 - 4, cy0 - 58, cx0 + 38, cy0 - 58, 5, GOLD_D);
+    }
+
+    // the door, and the two lit windows either side of it
+    if (prog > 0.62) {
+      const [dx, dy] = P(500, GROUND);
+      box(ctx, dx - 30, dy - 92, 60, 92, "rgba(28,20,13,0.96)", GOLD);
+      ctx.fillStyle = "rgba(232,198,90,0.85)";
+      ctx.beginPath(); ctx.arc(dx + 17, dy - 46, 4, 0, Math.PI * 2); ctx.fill();
+      for (const wx of [404, 596]) {
+        const [x, y] = P(wx, 470);
+        box(ctx, x - 26, y - 26, 52, 52, "rgba(246,206,110,0.72)", GOLD);
+        line(ctx, x, y - 26, x, y + 26, 2, "rgba(70,50,30,0.9)");
+        line(ctx, x - 26, y, x + 26, y, 2, "rgba(70,50,30,0.9)");
+      }
     }
   },
 
-  /* the ship: a curved hull that rises at the stern, three masts, billowing
-   * sails and a bowsprit. It has to read as a ship before any label says so. */
+  /* the ship: a hull that rises at the stern, three masts, square sails bellied
+   * by the wind, a bowsprit and rigging. It has to read as a ship before any
+   * label says so. */
   ship(ctx, T, prog) {
+    const P = (x, y) => T(x, y);
     const hullK = Math.max(0, Math.min(1, prog * 1.5));
+    const deckY = 452;
+
+    // water
+    if (prog > 0.2) {
+      const [w0, wy] = P(150, 585), [w1] = P(860, 585);
+      ctx.save(); ctx.globalAlpha *= Math.min(1, (prog - 0.2) * 3);
+      line(ctx, w0, wy, w1, wy, 3, "rgba(232,198,90,0.45)");
+      for (let i = 0; i < 6; i++) {
+        const [dx0, dy0] = P(210 + i * 110, 600 + (i % 2) * 8);
+        line(ctx, dx0, dy0, dx0 + 46, dy0, 2, "rgba(232,198,90,0.25)");
+      }
+      ctx.restore();
+    }
+
+    // the hull: one closed profile, deck line on top, keel under the waterline
     if (hullK > 0) {
-      const P = (x, y) => T(x, y);
-      const [sx, sy] = P(200, 448);      // stern top
-      const [ax, ay] = P(248, 505);      // stern waterline
-      const [qx, qy] = P(500, 572);      // keel
-      const [bx, by] = P(752, 505);      // bow waterline
-      const [ex, ey] = P(800, 440);      // bow top
-      const [dx0, dy0] = P(768, 470);
-      const [dx1, dy1] = P(232, 470);
+      const [sx, sy] = P(206, deckY + 4);      // stern, top
+      const [kx, ky] = P(232, 520);            // stern, waterline
+      const [qx, qy] = P(500, 576);            // keel
+      const [jx, jy] = P(768, 520);            // bow, waterline
+      const [ex, ey] = P(792, deckY - 6);      // bow, top
       ctx.save();
       ctx.globalAlpha *= hullK;
       ctx.fillStyle = "rgba(84,58,34,0.97)";
       ctx.beginPath();
       ctx.moveTo(sx, sy);
-      ctx.lineTo(ax, ay);
-      ctx.quadraticCurveTo(qx, qy, bx, by);
-      ctx.lineTo(ex, ey);
-      ctx.lineTo(dx0, dy0);
-      ctx.lineTo(dx1, dy1);
-      ctx.closePath();
-      ctx.fill();
+      ctx.quadraticCurveTo(500, deckY + 22, ex, ey);   // the deck, slightly hogged
+      ctx.lineTo(jx, jy);
+      ctx.quadraticCurveTo(qx, qy, kx, ky);
+      ctx.closePath(); ctx.fill();
       ctx.strokeStyle = GOLD; ctx.lineWidth = 3.5; ctx.stroke();
-      // the wale and the deck line: what makes it a hull and not a shape
+      // the wale: a second strake line, what makes it a hull and not a shape
       ctx.beginPath();
-      ctx.moveTo(ax + 8, ay - 12);
-      ctx.quadraticCurveTo(qx, qy - 26, bx - 8, by - 12);
-      ctx.strokeStyle = "rgba(232,198,90,0.6)"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(dx1, dy1); ctx.lineTo(dx0, dy0);
-      ctx.strokeStyle = "rgba(232,198,90,0.9)"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.moveTo(kx + 10, ky - 16);
+      ctx.quadraticCurveTo(qx, qy - 30, jx - 10, jy - 16);
+      ctx.strokeStyle = "rgba(232,198,90,0.55)"; ctx.lineWidth = 2.5; ctx.stroke();
+      // the transom at the stern and the stem post at the bow
+      line(ctx, sx, sy, kx, ky, 5, "rgba(232,198,90,0.85)");
+      line(ctx, ex, ey, jx, jy, 5, "rgba(232,198,90,0.85)");
+      // gunports
+      for (let i = 0; i < 4; i++) {
+        const [px, py] = P(320 + i * 110, deckY + 52);
+        ctx.fillStyle = "rgba(16,10,6,0.9)";
+        ctx.fillRect(px - 9, py - 9, 18, 18);
+        ctx.strokeStyle = "rgba(232,198,90,0.6)"; ctx.lineWidth = 1.6; ctx.strokeRect(px - 9, py - 9, 18, 18);
+      }
       ctx.restore();
     }
-    const masts = [[330, 0.62], [500, 1.0], [665, 0.78]];
+
+    // three masts, each with a yard and a square sail bellied forward
+    const masts = [[330, 300], [500, 360], [662, 320]];
     for (let i = 0; i < masts.length; i++) {
-      const [mx0, scale] = masts[i];
-      const k = Math.max(0, Math.min(1, prog * 1.9 - 0.25 - i * 0.12));
+      const [mx0, mh] = masts[i];
+      const k = Math.max(0, Math.min(1, prog * 1.9 - 0.25 - i * 0.1));
       if (k <= 0) continue;
-      const [mx, my] = T(mx0, 470);
-      const [mtx, mty] = T(mx0, 470 - 330 * scale);
+      const [mx, my] = P(mx0, deckY + 6);
+      const [mtx, mty] = P(mx0, deckY + 6 - mh);
       line(ctx, mx, my, mx, my + (mty - my) * k, 6, GOLD);
-      if (k > 0.85) {
-        const sk = (k - 0.85) / 0.15;
-        const [sx0, sy0] = T(mx0 - 62 * scale, 470 - 300 * scale);
-        const [sx1, sy1] = T(mx0 + 62 * scale, 470 - 140 * scale);
+      // the sail: a curved rectangle hanging from a yard, bellying to the right
+      if (k > 0.7) {
+        const sk = (k - 0.7) / 0.3;
+        const sw = 74 + i * 6;
+        const top = deckY + 6 - mh + 34;
+        const bot = top + mh * 0.52;
+        const [y0x, y0y] = P(mx0 - sw, top), [y1x, y1y] = P(mx0 + sw, top);
+        const [b0x, b0y] = P(mx0 - sw + 8, bot), [b1x, b1y] = P(mx0 + sw + 8, bot);
         ctx.save(); ctx.globalAlpha *= sk;
-        ctx.fillStyle = "rgba(240,232,210,0.88)";
+        line(ctx, y0x, y0y - 4, y1x, y1y - 4, 4, GOLD_D);      // the yard
+        ctx.fillStyle = "rgba(242,234,212,0.9)";
         ctx.beginPath();
-        ctx.moveTo(sx0, sy0);
-        ctx.quadraticCurveTo((sx0 + sx1) / 2, sy0 + (sy1 - sy0) * 0.18, sx1, sy0);
-        ctx.lineTo(sx1, sy1 - (sy1 - sy0) * 0.12);
-        ctx.quadraticCurveTo((sx0 + sx1) / 2, sy1 + (sy1 - sy0) * 0.10, sx0, sy1);
+        ctx.moveTo(y0x, y0y);
+        ctx.quadraticCurveTo((y0x + y1x) / 2 + 26, (y0y + y1y) / 2 + 10, y1x, y1y);
+        ctx.lineTo(b1x, b1y);
+        ctx.quadraticCurveTo((b0x + b1x) / 2 + 26, (b0y + b1y) / 2 - 6, b0x, b0y);
         ctx.closePath(); ctx.fill();
         ctx.strokeStyle = GOLD_D; ctx.lineWidth = 2; ctx.stroke();
+        // the reef band across the sail
+        line(ctx, (y0x + b0x) / 2 + 12, (y0y + b0y) / 2, (y1x + b1x) / 2 + 12, (y1y + b1y) / 2, 1.6, "rgba(160,120,50,0.5)");
         ctx.restore();
       }
     }
-    if (prog > 0.6) {
-      const [px, py] = T(770, 440), [qx, qy] = T(900, 400);
-      line(ctx, px, py, qx, qy, 5, GOLD);
-    }
-    if (prog > 0.75) {
-      const [wx0, wy0] = T(210, 520), [wx1] = T(790, 520);
-      line(ctx, wx0, wy0, wx1, wy0, 3, "rgba(232,198,90,0.5)");
+
+    // bowsprit and the rigging that holds the masts up
+    if (prog > 0.55) {
+      const rk = Math.min(1, (prog - 0.55) / 0.3);
+      const [px, py] = P(786, deckY - 4), [qx, qy] = P(912, deckY - 74);
+      line(ctx, px, py, px + (qx - px) * rk, py + (qy - py) * rk, 5, GOLD);
+      const [sx0, sy0] = P(206, deckY + 4), [sx1, sy1] = P(792, deckY - 6);
+      const [m1x, m1y] = P(500, deckY - 354);
+      ctx.save(); ctx.globalAlpha *= rk;
+      line(ctx, sx0, sy0, m1x, m1y, 1.4, "rgba(232,198,90,0.5)");
+      line(ctx, sx1, sy1, m1x, m1y, 1.4, "rgba(232,198,90,0.5)");
+      // the ensign at the main masthead
+      const [fx, fy] = P(500, deckY - 354);
+      ctx.fillStyle = "rgba(232,198,90,0.85)";
+      ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + 40, fy + 12); ctx.lineTo(fx, fy + 24); ctx.closePath(); ctx.fill();
+      ctx.restore();
     }
   },
 
-  /* the workshop oven: a brick dome, a mouth, and fire inside it */
+  /* the workshop oven: a brick beehive, an arched mouth, fire inside it */
   oven(ctx, T, prog) {
-    const [cx, cy] = T(500, 470);
-    const r = 150 * Math.min(1, prog * 1.5);
+    const P = (x, y) => T(x, y);
+    const k = Math.min(1, prog * 1.5);
+    const [gx, gy] = P(500, GROUND);
+    shadow(ctx, gx, gy + 6, 190, k, 14);
+    const [bx0, by0] = P(346, GROUND);
+    const [cx, cy] = P(500, 512);
+    const r = 156 * k;
     if (r > 2) {
-      ctx.fillStyle = "rgba(112,74,52,0.95)";
-      ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 0); ctx.closePath(); ctx.fill();
+      // the plinth, then the dome
+      ctx.fillStyle = "rgba(96,64,44,0.98)";
+      ctx.fillRect(cx - r, cy - 10, r * 2, 58 * k);
+      ctx.fillStyle = "rgba(124,82,56,0.98)";
+      ctx.beginPath(); ctx.arc(cx, cy - 10, r, Math.PI, 0); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
-      // courses of brick
-      for (let i = 1; i <= 3; i++) {
-        const rr = r * (0.35 + i * 0.2);
-        ctx.beginPath(); ctx.arc(cx, cy, rr, Math.PI, 0);
-        ctx.strokeStyle = "rgba(232,198,90,0.35)"; ctx.lineWidth = 1.6; ctx.stroke();
+      // courses of brick: staggered, so it reads as masonry
+      for (let i = 1; i <= 4; i++) {
+        const rr = r * (0.24 + i * 0.19);
+        ctx.beginPath(); ctx.arc(cx, cy - 10, rr, Math.PI, 0);
+        ctx.strokeStyle = "rgba(232,198,90,0.3)"; ctx.lineWidth = 1.8; ctx.stroke();
+        const n = 5 + i * 2;
+        for (let j = 0; j <= n; j++) {
+          const a = Math.PI + (j / n) * Math.PI + (i % 2 ? Math.PI / n / 2 : 0);
+          const ax = cx + Math.cos(a) * rr, ay = cy - 10 + Math.sin(a) * rr;
+          const bx = cx + Math.cos(a) * (rr + r * 0.19), by = cy - 10 + Math.sin(a) * (rr + r * 0.19);
+          line(ctx, ax, ay, bx, by, 1.2, "rgba(60,40,26,0.45)");
+        }
       }
+      // the chimney stub on the crown
+      const [chx, chy] = P(500, 366);
+      box(ctx, chx - 20, chy - 46, 40, 52, "rgba(108,74,50,0.98)", GOLD_D);
     }
-    if (prog > 0.45) {
-      const mw = 64, mh = 74;
-      ctx.fillStyle = "rgba(24,16,10,0.95)";
-      ctx.fillRect(cx - mw / 2, cy - mh, mw, mh);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.strokeRect(cx - mw / 2, cy - mh, mw, mh);
+    // the mouth: an arch, with the fire behind it
+    if (prog > 0.4) {
+      const [mx, my] = P(500, GROUND - 10);
+      const mw = 96, mh = 118;
+      ctx.fillStyle = "rgba(22,14,8,0.97)";
+      ctx.beginPath();
+      ctx.moveTo(mx - mw / 2, my);
+      ctx.lineTo(mx - mw / 2, my - mh + mw / 2);
+      ctx.arc(mx, my - mh + mw / 2, mw / 2, Math.PI, 0);
+      ctx.lineTo(mx + mw / 2, my);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 4; ctx.stroke();
     }
-    if (prog > 0.65) {
-      const f = (prog - 0.65) / 0.35;
-      const g = ctx.createRadialGradient(cx, cy - 30, 4, cx, cy - 30, 70 * f);
-      g.addColorStop(0, "rgba(255,214,120,0.95)"); g.addColorStop(1, "rgba(255,120,40,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy - 30, 70 * f, 0, Math.PI * 2); ctx.fill();
+    if (prog > 0.6) {
+      const f = (prog - 0.6) / 0.4;
+      const [fx, fy] = P(500, GROUND - 42);
+      const g = ctx.createRadialGradient(fx, fy, 4, fx, fy, 90 * f);
+      g.addColorStop(0, "rgba(255,220,130,0.95)"); g.addColorStop(1, "rgba(255,120,40,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, 90 * f, 0, Math.PI * 2); ctx.fill();
+      for (let i = 0; i < 3; i++) {
+        const tx = fx + (i - 1) * 24, th = (52 - Math.abs(i - 1) * 16) * f;
+        ctx.fillStyle = "rgba(255,178,70,0.9)";
+        ctx.beginPath();
+        ctx.moveTo(tx - 12, fy + 30);
+        ctx.quadraticCurveTo(tx - 6, fy - th * 0.4, tx, fy - th);
+        ctx.quadraticCurveTo(tx + 6, fy - th * 0.4, tx + 12, fy + 30);
+        ctx.closePath(); ctx.fill();
+      }
     }
   },
 
@@ -217,29 +374,69 @@ export const SCENES = {
     }
   },
 
-  /* a grave: a headstone and the turned earth in front of it */
+  /* a grave: a headstone with a cut cross, the mound of turned earth in front,
+   * and a wooden marker beside it */
   grave(ctx, T, prog) {
+    const P = (x, y) => T(x, y);
     const k = Math.min(1, prog * 1.6);
-    const [x, y] = T(500, 500);
-    ctx.fillStyle = "rgba(120,120,124,0.95)";
-    ctx.beginPath();
-    ctx.moveTo(x - 70, y); ctx.lineTo(x - 70, y - 150 * k);
-    ctx.arc(x, y - 150 * k, 70, Math.PI, 0);
-    ctx.lineTo(x + 70, y); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
-    if (prog > 0.6) {
-      const [ex, ey] = T(500, 545);
-      ctx.fillStyle = "rgba(58,40,26,0.95)";
-      ctx.beginPath(); ctx.ellipse(ex, ey, 150, 34, 0, 0, Math.PI * 2); ctx.fill();
+    const [gx, gy] = P(500, GROUND);
+    shadow(ctx, gx, gy + 8, 210, k, 14);
+    // the mound first, so the stone stands in front of it
+    if (prog > 0.5) {
+      const mk = Math.min(1, (prog - 0.5) * 2.4);
+      const [ex, ey] = P(500, GROUND + 2);
+      ctx.save(); ctx.globalAlpha *= mk;
+      ctx.fillStyle = "rgba(62,44,30,0.96)";
+      ctx.beginPath(); ctx.ellipse(ex, ey, 190, 40 * mk, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(232,198,90,0.35)"; ctx.lineWidth = 2; ctx.stroke();
+      for (let i = 0; i < 7; i++) {
+        const [tx, ty] = P(340 + i * 54, GROUND - 6 - (i % 2) * 6);
+        line(ctx, tx, ty, tx + 12, ty - 14, 1.6, "rgba(120,150,90,0.7)");
+      }
+      ctx.restore();
     }
+    // the headstone
+    const [x, y] = P(500, GROUND - 8);
+    ctx.save(); ctx.globalAlpha *= k;
+    ctx.fillStyle = "rgba(122,124,128,0.98)";
+    ctx.beginPath();
+    ctx.moveTo(x - 76, y);
+    ctx.lineTo(x - 76, y - 168 * k);
+    ctx.arc(x, y - 168 * k, 76, Math.PI, 0);
+    ctx.lineTo(x + 76, y);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
+    // a cut cross, so it reads as a grave and not a standing stone
+    if (prog > 0.7) {
+      const ck = Math.min(1, (prog - 0.7) / 0.2);
+      ctx.save(); ctx.globalAlpha *= ck;
+      const [ccx, ccy] = P(500, 372);
+      line(ctx, ccx, ccy - 46, ccx, ccy + 46, 9, "rgba(60,58,56,0.95)");
+      line(ctx, ccx - 30, ccy - 14, ccx + 30, ccy - 14, 9, "rgba(60,58,56,0.95)");
+      ctx.restore();
+    }
+    // the wooden marker leaning at the side
+    if (prog > 0.85) {
+      const mk = Math.min(1, (prog - 0.85) / 0.15);
+      ctx.save(); ctx.globalAlpha *= mk;
+      const [ax, ay] = P(690, GROUND - 6), [bx, by] = P(676, GROUND - 156);
+      line(ctx, ax, ay, bx, by, 12, WOOD_D);
+      line(ctx, bx - 34, by + 34, bx + 34, by + 46, 9, WOOD_D);
+      ctx.restore();
+    }
+    ctx.restore();
   },
 
-  /* a barrel: staves and two hoops */
+  /* a barrel: staves, two hoops, and the stave ends visible on the head */
   barrel(ctx, T, prog) {
+    const P = (x, y) => T(x, y);
     const k = Math.min(1, prog * 1.5);
-    const [cx, cy] = T(500, 430);
-    const h = 260 * k, w = 150, bulge = 26;
-    ctx.fillStyle = "rgba(110,80,48,0.95)";
+    const [cx, cy] = P(500, 430);
+    const h = 270 * k, w = 152, bulge = 28;
+    const [gx, gy] = P(500, GROUND);
+    shadow(ctx, gx, gy + 4, 120, k, 12);
+    ctx.save(); ctx.globalAlpha *= k;
+    ctx.fillStyle = "rgba(110,80,48,0.98)";
     ctx.beginPath();
     ctx.moveTo(cx - w / 2, cy - h / 2);
     ctx.quadraticCurveTo(cx - w / 2 - bulge, cy, cx - w / 2, cy + h / 2);
@@ -247,26 +444,59 @@ export const SCENES = {
     ctx.quadraticCurveTo(cx + w / 2 + bulge, cy, cx + w / 2, cy - h / 2);
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
-    for (const t of [0.3, 0.7]) {
-      if (k < t) continue;
+    // staves: vertical seams that follow the bulge
+    for (let i = -2; i <= 2; i++) {
+      const t = i / 2.6;
+      const off = Math.sin((t + 1) * Math.PI / 2) * bulge * 0.9;
       ctx.beginPath();
-      ctx.ellipse(cx, cy - h / 2 + h * t, w / 2 + bulge * 0.8, 12, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.stroke();
+      ctx.moveTo(cx + t * w / 2, cy - h / 2);
+      ctx.quadraticCurveTo(cx + t * w / 2 + off, cy, cx + t * w / 2, cy + h / 2);
+      ctx.strokeStyle = "rgba(52,34,20,0.55)"; ctx.lineWidth = 1.8; ctx.stroke();
     }
+    // the two iron hoops, hugging the staves at their own height
+    const halfAt = (u) => {
+      const a = -w / 2, c = -w / 2 - bulge;
+      return Math.abs((1 - u) * (1 - u) * a + 2 * u * (1 - u) * c + u * u * a);
+    };
+    for (const t of [0.24, 0.76]) {
+      const yy = cy - h / 2 + h * t;
+      const wide = halfAt(t) + 1.5;
+      ctx.beginPath(); ctx.ellipse(cx, yy, wide, 13, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.stroke();
+    }
+    // the head: the ends of the staves in a ring
+    ctx.beginPath(); ctx.ellipse(cx, cy - h / 2, w / 2, 15, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(138,102,62,0.98)"; ctx.fill();
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      line(ctx, cx + Math.cos(a) * 12, cy - h / 2 + Math.sin(a) * 4, cx + Math.cos(a) * (w / 2 - 4), cy - h / 2 + Math.sin(a) * 12, 1.4, "rgba(52,34,20,0.6)");
+    }
+    ctx.restore();
   },
 
   /* a stand of pines, for a place that is a forest and nothing else */
   treeline(ctx, T, prog) {
+    const [gx, gy] = T(500, GROUND);
+    shadow(ctx, gx, gy + 6, 420, Math.min(1, prog * 2), 12);
     for (let i = 0; i < 7; i++) {
       const k = Math.max(0, Math.min(1, prog * 7 - i));
       if (k <= 0) continue;
-      const [x, y] = T(120 + i * 128, 540);
+      const [x, y] = T(120 + i * 128, GROUND);
       const h = (200 + (i % 3) * 40) * k;
-      ctx.fillStyle = "rgba(34,52,40,0.95)";
-      ctx.beginPath();
-      ctx.moveTo(x, y - h); ctx.lineTo(x - h * 0.24, y); ctx.lineTo(x + h * 0.24, y);
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "rgba(232,198,90,0.55)"; ctx.lineWidth = 1.6; ctx.stroke();
+      // trunk
+      line(ctx, x, y, x, y - h * 0.28, 7, WOOD_D);
+      // three tiers of boughs, so it reads as a pine and not a triangle
+      ctx.fillStyle = "rgba(34,52,40,0.96)";
+      for (let t = 0; t < 3; t++) {
+        const ty = y - h * (0.24 + t * 0.26);
+        const tw = h * (0.30 - t * 0.06);
+        const th = h * 0.36;
+        ctx.beginPath();
+        ctx.moveTo(x, ty - th); ctx.lineTo(x - tw, ty); ctx.lineTo(x + tw, ty);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(232,198,90,0.4)"; ctx.lineWidth = 1.4; ctx.stroke();
+      }
     }
   },
 };
