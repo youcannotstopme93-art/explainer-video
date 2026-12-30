@@ -15,5 +15,5 @@
  "source": "Mapzen terrarium elevation tiles (S3, public)",
  "elevation": "RGB-encoded metres",
  "shade": "north-west, 45 deg",
- "sha256": "470208073263eceee5a783de2c6be2aa8cdde682c2665e6446b6b41d1eccb91e"
+ "sha256": "774d16c2ece2ccec47fbfc91f56f0544f77164a8931441925cf74faf46a68dd5"
 }

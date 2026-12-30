@@ -83,7 +83,7 @@ def main():
     op = out.load()
     az = math.radians(315.0); alt = math.radians(45.0)
     lx, ly, lz = math.cos(alt) * math.sin(az), math.cos(alt) * math.cos(az), math.sin(alt)
-    sea = (11, 26, 38)
+    sea = (7, 17, 30)
     for y in range(H):
         for x in range(W):
             h = elev[y][x]
@@ -92,9 +92,9 @@ def main():
                 continue
             # hypsometric tint: wet sand -> ochre -> stone -> pale summit
             t = min(1.0, h / 2600.0)
-            if t < 0.25:  k = t / 0.25; c = (int(96 + 34 * k), int(82 + 26 * k), int(58 + 16 * k))
-            elif t < 0.6: k = (t - 0.25) / 0.35; c = (int(130 + 40 * k), int(108 + 26 * k), int(74 + 10 * k))
-            elif t < 0.85: k = (t - 0.6) / 0.25; c = (int(170 + 22 * k), int(134 + 22 * k), int(84 + 18 * k))
+            if t < 0.25:  k = t / 0.25; c = (int(120 + 40 * k), int(96 + 32 * k), int(62 + 18 * k))
+            elif t < 0.6: k = (t - 0.25) / 0.35; c = (int(160 + 34 * k), int(128 + 26 * k), int(80 + 12 * k))
+            elif t < 0.85: k = (t - 0.6) / 0.25; c = (int(194 + 26 * k), int(154 + 24 * k), int(92 + 20 * k))
             else: k = (t - 0.85) / 0.15; c = (int(192 + 40 * k), int(156 + 40 * k), int(102 + 40 * k))
             xm, xp = max(0, x - 1), min(W - 1, x + 1)
             ym, yp = max(0, y - 1), min(H - 1, y + 1)
@@ -103,7 +103,7 @@ def main():
             nx, ny, nz = -dx / 90.0, -dy / 90.0, 1.0
             ln = math.sqrt(nx * nx + ny * ny + nz * nz)
             shade = max(0.0, (nx * lx + ny * ly + nz * lz) / ln)
-            shade = 0.34 + 0.92 * shade
+            shade = 0.30 + 1.00 * shade
             op[x, y] = tuple(min(255, int(v * shade)) for v in c)
     out.save(a.out)
     side = {"file": os.path.basename(a.out), "bounds": [w, s, e, n], "size": [W, H], "tile_zoom": z,

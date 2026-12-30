@@ -354,7 +354,19 @@ function drawCounter(ctx, el, t, p) {
     inkText(ctx, `${shownNow}${unit}`, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
     rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
   }
-  if (label) goldText(ctx, label, cx, variant === "ring" ? ringLabelY : cy + (d.labelGap ?? 94), { size: d.labelSize ?? 72 });
+  if (label) {
+    /* the caption sits under the number's own ink, not at a typed offset: at a
+     * large size the figure's descender reached the caption and crossed it */
+    let capY = cy + (d.labelGap ?? 94);
+    if (variant !== "ring") {
+      ctx.save();
+      ctx.font = `700 ${size}px ${FONT}, serif`;
+      const desc = ctx.measureText(body).actualBoundingBoxDescent || size * 0.28;
+      ctx.restore();
+      capY = cy + desc + Math.max(44, size * 0.18);
+    }
+    goldText(ctx, label, cx, variant === "ring" ? ringLabelY : capY, { size: d.labelSize ?? 72 });
+  }
 }
 
 function drawComparison(ctx, el, t, p) {
@@ -660,8 +672,9 @@ function drawRasterMap(ctx, el, t, env) {
       ctx.font = `700 34px ${FONT}, serif`;
       const halfW = (ctx.measureText(String(m.label)).width || 60) / 2 + 26;
       ctx.restore();
-      const lx = Math.max(x0 + halfW, Math.min(x0 + P.w - halfW, mx + (m.dx ?? -18)));
-      const ly = Math.max(y0 + 48, Math.min(y0 + P.h - 52, my + (m.dy ?? -34)));
+      const safeX = Math.max(halfW, P.w * 0.10), safeY = P.h * 0.10;
+      const lx = Math.max(x0 + safeX, Math.min(x0 + P.w - safeX, mx + (m.dx ?? -18)));
+      const ly = Math.max(y0 + safeY, Math.min(y0 + P.h - safeY, my + (m.dy ?? -34)));
       inkText(ctx, m.label, lx, ly, { size: 34, color: GOLD_LIGHT, align: "center", stroke: 7 });
     }
     ctx.restore();
