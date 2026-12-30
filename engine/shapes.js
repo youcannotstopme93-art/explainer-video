@@ -83,39 +83,72 @@ export const SCENES = {
     }
   },
 
-  /* the ship: hull, mast, sail — read as a ship before any label */
+  /* the ship: a curved hull that rises at the stern, three masts, billowing
+   * sails and a bowsprit. It has to read as a ship before any label says so. */
   ship(ctx, T, prog) {
-    const hull = Math.max(0, Math.min(1, prog * 1.5));
-    const [hx0, hy] = T(250, 470), [hx1] = T(750, 470), [hxb] = T(500, 545);
-    if (hull > 0) {
-      ctx.fillStyle = "rgba(96,70,42,0.95)";
+    const hullK = Math.max(0, Math.min(1, prog * 1.5));
+    if (hullK > 0) {
+      const P = (x, y) => T(x, y);
+      const [sx, sy] = P(200, 448);      // stern top
+      const [ax, ay] = P(248, 505);      // stern waterline
+      const [qx, qy] = P(500, 572);      // keel
+      const [bx, by] = P(752, 505);      // bow waterline
+      const [ex, ey] = P(800, 440);      // bow top
+      const [dx0, dy0] = P(768, 470);
+      const [dx1, dy1] = P(232, 470);
+      ctx.save();
+      ctx.globalAlpha *= hullK;
+      ctx.fillStyle = "rgba(84,58,34,0.97)";
       ctx.beginPath();
-      ctx.moveTo(hx0, hy);
-      ctx.lineTo(hx1, hy);
-      ctx.lineTo(hx1 - (hx1 - hx0) * 0.22, hy + (hxb - hy) * hull);
-      ctx.lineTo(hx0 + (hx1 - hx0) * 0.22, hy + (hxb - hy) * hull);
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(ax, ay);
+      ctx.quadraticCurveTo(qx, qy, bx, by);
+      ctx.lineTo(ex, ey);
+      ctx.lineTo(dx0, dy0);
+      ctx.lineTo(dx1, dy1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 3.5; ctx.stroke();
+      // the wale and the deck line: what makes it a hull and not a shape
+      ctx.beginPath();
+      ctx.moveTo(ax + 8, ay - 12);
+      ctx.quadraticCurveTo(qx, qy - 26, bx - 8, by - 12);
+      ctx.strokeStyle = "rgba(232,198,90,0.6)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(dx1, dy1); ctx.lineTo(dx0, dy0);
+      ctx.strokeStyle = "rgba(232,198,90,0.9)"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.restore();
     }
-    const mast = Math.max(0, Math.min(1, prog * 1.8 - 0.3));
-    if (mast > 0) {
-      const [mx, my] = T(500, 470), [mt] = T(500, 140);
-      line(ctx, mx, my, mx, my + (mt - my) * mast, 7, GOLD);
-      if (mast > 0.7) {
-        const s = (mast - 0.7) / 0.3;
-        const [sx0, sy0] = T(400, 200), [sx1, sy1] = T(600, 380);
-        ctx.save(); ctx.globalAlpha *= s;
-        ctx.fillStyle = "rgba(240,232,210,0.85)";
-        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(sx1, sy0);
-        ctx.lineTo(sx1, sy0 + (sy1 - sy0) * 0.9); ctx.lineTo(sx0, sy0 + (sy1 - sy0) * 0.9);
+    const masts = [[330, 0.62], [500, 1.0], [665, 0.78]];
+    for (let i = 0; i < masts.length; i++) {
+      const [mx0, scale] = masts[i];
+      const k = Math.max(0, Math.min(1, prog * 1.9 - 0.25 - i * 0.12));
+      if (k <= 0) continue;
+      const [mx, my] = T(mx0, 470);
+      const [mtx, mty] = T(mx0, 470 - 330 * scale);
+      line(ctx, mx, my, mx, my + (mty - my) * k, 6, GOLD);
+      if (k > 0.85) {
+        const sk = (k - 0.85) / 0.15;
+        const [sx0, sy0] = T(mx0 - 62 * scale, 470 - 300 * scale);
+        const [sx1, sy1] = T(mx0 + 62 * scale, 470 - 140 * scale);
+        ctx.save(); ctx.globalAlpha *= sk;
+        ctx.fillStyle = "rgba(240,232,210,0.88)";
+        ctx.beginPath();
+        ctx.moveTo(sx0, sy0);
+        ctx.quadraticCurveTo((sx0 + sx1) / 2, sy0 + (sy1 - sy0) * 0.18, sx1, sy0);
+        ctx.lineTo(sx1, sy1 - (sy1 - sy0) * 0.12);
+        ctx.quadraticCurveTo((sx0 + sx1) / 2, sy1 + (sy1 - sy0) * 0.10, sx0, sy1);
         ctx.closePath(); ctx.fill();
         ctx.strokeStyle = GOLD_D; ctx.lineWidth = 2; ctx.stroke();
         ctx.restore();
       }
     }
-    if (prog > 0.55) {
-      const [wx0, wy0] = T(250, 480), [wx1] = T(750, 480);
-      line(ctx, wx0, wy0, wx1, wy0, 4, GOLD_D);
+    if (prog > 0.6) {
+      const [px, py] = T(770, 440), [qx, qy] = T(900, 400);
+      line(ctx, px, py, qx, qy, 5, GOLD);
+    }
+    if (prog > 0.75) {
+      const [wx0, wy0] = T(210, 520), [wx1] = T(790, 520);
+      line(ctx, wx0, wy0, wx1, wy0, 3, "rgba(232,198,90,0.5)");
     }
   },
 
@@ -148,23 +181,40 @@ export const SCENES = {
     }
   },
 
-  /* fire: three flames that rise and settle */
+  /* fire: five tongues over a bed of embers, with a warm core that lights the
+   * ground around it. Sized to the frame so it reads at a glance. */
   fire(ctx, T, prog) {
-    const [cx, cy] = T(500, 520);
-    const k = Math.min(1, prog * 1.5);
-    for (let i = 0; i < 3; i++) {
-      const w = 60 - i * 12, h = (150 - i * 26) * k;
-      const x = cx + (i - 1) * 46;
+    const k = Math.min(1, prog * 1.4);
+    const [cx, cy] = T(500, 545);
+    const glow = ctx.createRadialGradient(cx, cy - 40, 10, cx, cy - 40, 260 * k);
+    glow.addColorStop(0, "rgba(255,196,96,0.40)");
+    glow.addColorStop(1, "rgba(255,120,40,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(cx, cy - 40, 260 * k, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const w = 74 - Math.abs(i - 2) * 12;
+      const h = (210 - Math.abs(i - 2) * 46) * k;
+      const x = cx + (i - 2) * 44;
       const g = ctx.createLinearGradient(x, cy, x, cy - h);
-      g.addColorStop(0, "rgba(255,150,50,0.95)"); g.addColorStop(1, "rgba(255,230,150,0.15)");
+      g.addColorStop(0, "rgba(255,146,42,0.95)");
+      g.addColorStop(0.55, "rgba(255,206,96,0.85)");
+      g.addColorStop(1, "rgba(255,244,190,0.05)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(x - w / 2, cy);
-      ctx.quadraticCurveTo(x - w / 2, cy - h * 0.6, x, cy - h);
-      ctx.quadraticCurveTo(x + w / 2, cy - h * 0.6, x + w / 2, cy);
+      ctx.bezierCurveTo(x - w * 0.55, cy - h * 0.45, x - w * 0.18, cy - h * 0.75, x, cy - h);
+      ctx.bezierCurveTo(x + w * 0.18, cy - h * 0.75, x + w * 0.55, cy - h * 0.45, x + w / 2, cy);
       ctx.closePath(); ctx.fill();
     }
-    line(ctx, cx - 90, cy, cx + 90, cy, 5, WOOD_D);
+    if (prog > 0.5) {
+      const [lx0, ly] = T(330, 560), [lx1] = T(670, 560);
+      line(ctx, lx0, ly, lx1, ly, 12, WOOD_D);
+      for (let i = 0; i < 5; i++) {
+        const [ex, ey] = T(360 + i * 68, 556);
+        ctx.fillStyle = "rgba(255,150,60,0.9)";
+        ctx.beginPath(); ctx.arc(ex, ey, 9, 0, Math.PI * 2); ctx.fill();
+      }
+    }
   },
 
   /* a grave: a headstone and the turned earth in front of it */
