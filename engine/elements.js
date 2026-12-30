@@ -16,6 +16,7 @@
  *      table, which own the frame while they are up.
  */
 
+import { SCENES } from "./shapes.js";
 export const TYPES = ["map", "table", "comparison", "timeline", "counter", "illustration"];
 
 /* ---- the channel's one voice -------------------------------------------- */
@@ -716,11 +717,23 @@ function drawIllustration(ctx, el, t, p) {
   const ox = cx - (vb[0] * s) / 2, oy = cy - (vb[1] * s) / 2;
   const T = (x, y) => [ox + x * s, oy + y * s];
   const shapes = d.shapes || [];
+  /* a scene draws the thing itself, before any word: the drawing is chosen by
+   * what the element is about, and it builds over its first seconds */
+  const scene = d.scene && SCENES[d.scene];
+  if (scene) {
+    const dur = Math.max(0.001, el.out - el.in);
+    const prog = Math.max(0, Math.min(1, (t - el.in) / (dur * 0.55)));
+    ctx.save();
+    ctx.globalAlpha *= clamp01((t - el.in) / 0.25);
+    scene(ctx, T, prog);
+    ctx.restore();
+  }
   const per = 1 / Math.max(1, shapes.length);
   // a rule above a word is placed from the word's own ink, never from a typed
   // coordinate: the glyph height changes with the font size, so any fixed y
   // ends up drawn through the letters
   const textShapes = shapes.filter((x) => x.kind === "text");
+  const drawShapes = d.scene ? [] : shapes;
   /* a shape that would sit on top of a word is not drawn: a box through the
    * letters is the same defect as a rule through them */
   const textBoxes = textShapes.map((tx) => {
