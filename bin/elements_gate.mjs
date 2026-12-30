@@ -129,6 +129,17 @@ for (const b of EP.blocks || []) {
     if (len > MAX_GAP) fail("GAP", b.id, "-", `${len}s with no graphic (${g0.toFixed(2)}-${g1.toFixed(2)}), limit ${MAX_GAP}s`, len);
   }
 
+  /* ---- 3b · two titles may not share the screen ----
+   * Two lines of type on top of each other is a reading defect, not a style
+   * choice: the viewer cannot tell which one belongs to what is being said. */
+  const tSorted = (b.titles || []).slice().sort((a, c) => a.in - c.in);
+  for (let i = 0; i + 1 < tSorted.length; i++) {
+    const a = tSorted[i], c = tSorted[i + 1];
+    if (+c.in < +a.out - 1e-6) {
+      fail("TITLE_OVERLAP", b.id, "title", `«${a.text}» ${a.in}-${a.out} overlaps «${c.text}» ${c.in}-${c.out} by ${(+a.out - +c.in).toFixed(2)}s`, +a.out - +c.in);
+    }
+  }
+
   /* ---- 4 · titles: only a title whose words are not in the recording is a
    * reject. A short title is the point, not the fault. Out-of-block is a
    * warning for the parent, never a silent removal. */

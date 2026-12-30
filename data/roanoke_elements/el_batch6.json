@@ -191,21 +191,25 @@
   "b31": [
    {
     "id": "b31.e1",
-    "type": "illustration",
+    "type": "table",
     "anchor": {
      "word": "الكلمة"
     },
+    "hold": 5.0,
     "source": {
-     "line": "roanoke_script.md:103",
+     "line": "roanoke_script.md:97",
      "text": "والكلمة اللي سابوها كانت إجابة. إحنا بس لسه مش عارفين نقراها."
     },
-    "hold": 5.0,
     "data": {
-     "viewBox": [
-      1000,
-      560
+     "columns": [
+      "سابوها"
      ],
-     "scene": "post"
+     "rows": [
+      [
+       "كلمة واحدة"
+      ]
+     ],
+     "width": 800
     }
    }
   ]

@@ -56,19 +56,46 @@ export const SCENES = {
   /* a single heavy post, grain and shadow: the thing the settlers found */
   post(ctx, T, prog) {
     const k = Math.min(1, prog * 1.4);
-    const [gx, gy] = T(500, GROUND);
-    shadow(ctx, gx + 20, gy + 6, 120 * k);
-    const [x, y] = T(500, GROUND);
-    post(ctx, x, y, 400 * k, 92, 1);
-    // the notch cut into the timber: this was worked, not just a log
-    if (k > 0.85) {
-      const [nx, ny] = T(500, 380);
-      ctx.save(); ctx.globalAlpha *= (k - 0.85) / 0.15;
-      ctx.fillStyle = "rgba(24,16,10,0.75)";
-      ctx.fillRect(nx - 26, ny - 30, 52, 60);
-      ctx.strokeStyle = GOLD_D; ctx.lineWidth = 2; ctx.strokeRect(nx - 26, ny - 30, 52, 60);
-      ctx.restore();
+    const P = (x, y) => T(x, y);
+    const [gx, gy] = P(500, GROUND);
+    shadow(ctx, gx + 26, gy + 6, 118 * k, 1, 13);
+    if (k <= 0) return;
+    const [x, y] = P(500, GROUND);
+    const h = 400 * k, wTop = 74, wBase = 96;
+    // the trunk: wider at the base, so it stands in perspective
+    const grad = ctx.createLinearGradient(x - wBase / 2, 0, x + wBase / 2, 0);
+    grad.addColorStop(0, "rgba(58,40,24,0.98)");
+    grad.addColorStop(0.42, "rgba(104,76,46,0.98)");
+    grad.addColorStop(1, "rgba(44,30,18,0.98)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(x - wBase / 2, y);
+    ctx.lineTo(x - wTop / 2, y - h);
+    ctx.lineTo(x + wTop / 2, y - h);
+    ctx.lineTo(x + wBase / 2, y);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(232,198,90,0.55)"; ctx.lineWidth = 2.4; ctx.stroke();
+    // grain: curved lines that follow the trunk, thicker near the base
+    for (let i = 0; i < 7; i++) {
+      const t = (i - 3) / 3.2;
+      const x0 = x + t * wBase * 0.42, x1 = x + t * wTop * 0.40;
+      ctx.strokeStyle = `rgba(34,22,12,${0.18 + (i % 3) * 0.09})`;
+      ctx.lineWidth = 1.2 + (i % 3) * 0.7;
+      ctx.beginPath();
+      ctx.moveTo(x0, y - 6);
+      ctx.bezierCurveTo(x0 + 5, y - h * 0.4, x1 - 4, y - h * 0.7, x1, y - h + 8);
+      ctx.stroke();
     }
+    // a chiselled notch: the face cut into the post, with its own shadow
+    const [nx, ny] = P(500, 372);
+    ctx.fillStyle = "rgba(20,13,7,0.92)";
+    ctx.beginPath();
+    ctx.moveTo(nx - 30, ny - 34); ctx.lineTo(nx + 26, ny - 30);
+    ctx.lineTo(nx + 30, ny + 32); ctx.lineTo(nx - 26, ny + 36);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(232,198,90,0.45)"; ctx.lineWidth = 1.6; ctx.stroke();
+    // the light that falls on the left edge of the cut
+    line(ctx, nx - 30, ny - 34, nx - 26, ny + 36, 2, "rgba(255,224,150,0.35)");
   },
 
   /* the palisade: posts go up one after another, then the rails tie them */
@@ -285,9 +312,17 @@ export const SCENES = {
     const r = 156 * k;
     if (r > 2) {
       // the plinth, then the dome
-      ctx.fillStyle = "rgba(96,64,44,0.98)";
+      ctx.fillStyle = "rgba(78,52,36,0.98)";
       ctx.fillRect(cx - r, cy - 10, r * 2, 58 * k);
-      ctx.fillStyle = "rgba(124,82,56,0.98)";
+      for (let i = 0; i < 9; i++) {           // stone joints in the plinth
+        const px = cx - r + (i + 0.5) * (r * 2 / 9);
+        line(ctx, px, cy - 8, px, cy + 44 * k, 1.3, "rgba(20,14,9,0.45)");
+      }
+      const dome = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.55, r * 0.15, cx, cy - 10, r * 1.15);
+      dome.addColorStop(0, "rgba(150,102,70,0.98)");
+      dome.addColorStop(0.62, "rgba(112,74,50,0.98)");
+      dome.addColorStop(1, "rgba(64,42,28,0.98)");
+      ctx.fillStyle = dome;
       ctx.beginPath(); ctx.arc(cx, cy - 10, r, Math.PI, 0); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
       // courses of brick: staggered, so it reads as masonry
@@ -303,6 +338,12 @@ export const SCENES = {
           line(ctx, ax, ay, bx, by, 1.2, "rgba(60,40,26,0.45)");
         }
       }
+      // soot above the mouth: where the smoke has been going for years
+      const sg = ctx.createRadialGradient(cx, cy - 20, 8, cx, cy - 20, r * 0.72);
+      sg.addColorStop(0, "rgba(14,9,5,0.55)");
+      sg.addColorStop(1, "rgba(14,9,5,0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(cx, cy - 20, r * 0.72, Math.PI, 0); ctx.fill();
       // the chimney stub on the crown
       const [chx, chy] = P(500, 366);
       box(ctx, chx - 20, chy - 46, 40, 52, "rgba(108,74,50,0.98)", GOLD_D);
@@ -487,6 +528,25 @@ export const SCENES = {
     ctx.lineTo(x + 76, y);
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke();
+    // the stone is stone: mottling, a chipped corner and a shadow side
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x - 76, y); ctx.lineTo(x - 76, y - 168 * k);
+    ctx.arc(x, y - 168 * k, 76, Math.PI, 0); ctx.lineTo(x + 76, y); ctx.closePath();
+    ctx.clip();
+    for (let i = 0; i < 26; i++) {
+      const sx2 = x - 76 + ((i * 37) % 152), sy2 = y - ((i * 53) % (168 * k));
+      ctx.fillStyle = `rgba(${i % 2 ? 40 : 190},${i % 2 ? 44 : 192},${i % 2 ? 46 : 196},0.10)`;
+      ctx.beginPath(); ctx.ellipse(sx2, sy2, 9 + (i % 5) * 4, 5 + (i % 4) * 3, i, 0, Math.PI * 2); ctx.fill();
+    }
+    const sh = ctx.createLinearGradient(x + 20, 0, x + 80, 0);
+    sh.addColorStop(0, "rgba(10,10,12,0)"); sh.addColorStop(1, "rgba(10,10,12,0.45)");
+    ctx.fillStyle = sh; ctx.fillRect(x, y - 250, 80, 250);
+    ctx.restore();
+    // a chipped corner, so it is not a clean vector rectangle
+    ctx.fillStyle = "rgba(24,26,28,0.9)";
+    ctx.beginPath();
+    ctx.moveTo(x - 76, y - 40); ctx.lineTo(x - 60, y - 52); ctx.lineTo(x - 62, y - 30); ctx.closePath(); ctx.fill();
     // a cut cross, so it reads as a grave and not a standing stone
     if (prog > 0.7) {
       const ck = Math.min(1, (prog - 0.7) / 0.2);

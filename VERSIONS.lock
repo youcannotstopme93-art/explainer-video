@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-30T20:12:06.000Z",
+  "written_at": "2026-12-30T21:15:06.538Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -167,8 +167,8 @@
       "bytes": 13721
     },
     "engine/shapes.js": {
-      "sha256": "25f917ebd85f31798ad511f33efbe5d1b7561497744939110baf150e0f9cf92e",
-      "bytes": 25502
+      "sha256": "b5e0b2cbe604c71e1a4bae65e982a2abd65e36a0ef7926388b10448c97980d26",
+      "bytes": 28682
     },
     "engine/templates.js": {
       "sha256": "fd3899203e068ee50b94563116cfb51f3a72853fbecef2906a46e5bb52069a2b",
@@ -187,8 +187,8 @@
       "bytes": 1766
     },
     "bin/elements_gate.mjs": {
-      "sha256": "d1ee1826c5ce73c6278842446105166950bbfe914ec3585459896b38803d3fd2",
-      "bytes": 8859
+      "sha256": "a80fb0e000ae341a69f68301d1b6674335229422082c6e3885e11a976ec0b816",
+      "bytes": 9453
     },
     "bin/elements_align.mjs": {
       "sha256": "42263b6242ad7fa0edb3df9cb1924b54db5b451f34f38dd936a909ff2b879b86",
@@ -215,28 +215,28 @@
       "bytes": 718
     },
     "data/roanoke_elements/el_batch1.json": {
-      "sha256": "049cbb420769074c7d90c08488cd0bc7c369f12e9127071fa3a6cab177df0c55",
-      "bytes": 9518
+      "sha256": "7fb88b47e8eb2dee2c4ca6cce1d22314385c827f25ecf16c00556ff118d15bd9",
+      "bytes": 9171
     },
     "data/roanoke_elements/el_batch2.json": {
-      "sha256": "b03fd84491eea5776cc976c611c155fc449c1bc1af7b1531a2ab0b7692682238",
-      "bytes": 7775
+      "sha256": "697ddc5603c1e5f9195a64530b51b89f3053125c52dad31e1d467aa5e865f509",
+      "bytes": 6754
     },
     "data/roanoke_elements/el_batch3.json": {
-      "sha256": "6566b55efb14609c335b9be3042eaeee602a9820a46250ecc7ea2c5f08b45010",
-      "bytes": 9974
+      "sha256": "da63b87995477d9b22b300c8618dd02f6cd7f23d82689263bf4d5702e4575762",
+      "bytes": 7699
     },
     "data/roanoke_elements/el_batch4.json": {
-      "sha256": "4546c1ec443a65b395dbcf46f0fd2f0565ec14adcd10f91257030e1369f8f652",
-      "bytes": 7457
+      "sha256": "9fb8281d9f9ab8743d6b3c4be27336539598ff6c5b5f4f3af250246a390052cb",
+      "bytes": 6821
     },
     "data/roanoke_elements/el_batch5.json": {
-      "sha256": "26f2a07b1181f4bc467823eb9f0cee36b3640170ae7c5e8ea0cd50b1992573b8",
-      "bytes": 11350
+      "sha256": "263b5874ebb8be2f9b4850f96fac990d0b7bf5b42b85c68b85dd3ba8d2fbd1f4",
+      "bytes": 10407
     },
     "data/roanoke_elements/el_batch6.json": {
-      "sha256": "0683ddbf1d2760c1d7f686178edf70184bcbbfb8929478e77323ff19582cea6b",
-      "bytes": 7102
+      "sha256": "29a5e0127311b3c8feebb9510b913f9d7ce6759a2b98117b8a3d72b1da27c89c",
+      "bytes": 7158
     },
     "data/roanoke_elements/episode_with_elements.json": {
       "sha256": "d5bf7abc8ffedca0030f5d234204ae9455006d0baf6855665a312930a5a2c466",
