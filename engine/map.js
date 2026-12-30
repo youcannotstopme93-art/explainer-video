@@ -100,9 +100,14 @@ export function drawMap(ctx, t, o) {
   const D = o.duration || 5;
   const p = Math.max(0, Math.min(1, t / D));
 
-  // camera: wide first, then close on the route
-  const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-  const cp = ease(Math.max(0, Math.min(1, (p - 0.15) / 0.7)));
+  /* camera: wide first, then close on the route — and moving for the whole life
+   * of the element. It used to be clamped to the middle 70% with a smoothstep on
+   * top, which froze the camera for the first and last 15% of every map: measured
+   * on the film, that produced 320 identical frames inside map windows (20.9% of
+   * them, one run of 41 frames in b12). A documentary camera does not stop in the
+   * middle of a move; it keeps a constant speed, so the projection changes on
+   * every frame. */
+  const cp = Math.max(0, Math.min(1, p));
   // a bounded panel: the map lives inside a rectangle, never over the whole
   // frame, with a soft local scrim under it so the plate darkens only there
   const P = o.panel || null;
@@ -347,7 +352,7 @@ function layerFor(w, h) {
 
 // where the chart sits when nothing else says: 80% of the frame's width, low
 // enough to clear the title band, softened so the plate does not fight it
-export const MAP_PANEL = { cx: 960, cy: 636, w: 1536, h: 792, radius: 34, scrim: 0.97, blur: 0, feather: 72 };
+export const MAP_PANEL = { cx: 960, cy: 560, w: 1440, h: 720, radius: 34, scrim: 0.97, blur: 0, feather: 72 };
 
 export const MAP_DEFAULTS = {
   duration: 5,
