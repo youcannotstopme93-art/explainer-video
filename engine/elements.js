@@ -276,12 +276,28 @@ const fmt = (v) => {
 };
 
 /* ---- the six drawers ---------------------------------------------------- */
+/* a counter is not one design repeated: the same number can be a bare figure on
+ * a rule, a figure inside a drawn ring, a figure over a growing bar, or a figure
+ * counting up inside a frame that never changes width. The treatment is chosen
+ * by what the number means, so twenty counters do not look like one counter
+ * twenty times. */
+function counterVariant(d) {
+  if (d.variant) return d.variant;
+  const v = Number(d.value);
+  if (Number.isFinite(v) && v >= 1000) return "bar";
+  if (d.unit) return "bar";
+  if (d.label && /سنة|عام|قرن|١٤|١٥|١٦|١٧|١٨|١٩|٢٠/.test(String(d.label))) return "ring";
+  const h = String(d.id || d.value || "").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  return ["rule", "ring", "bar", "count"][h % 4];
+}
+
 function drawCounter(ctx, el, t, p) {
   const d = el.data, W = 1920;
   const pos = d.pos || {};
   const size = d.size || 288;
   const cx = pos.x ?? W / 2;
   const cy = pos.y ?? 560;
+  const variant = counterVariant(d);
   // the whole string is measured and drawn every frame. A count-up that scales
   // a number through intermediate values is how a digit stream ends up wider
   // than the frame; the number matters more than the animation.
@@ -293,9 +309,52 @@ function drawCounter(ctx, el, t, p) {
   ctx.font = `700 ${size}px ${FONT}, serif`;
   const w = ctx.measureText(body).width;
   ctx.restore();
-  rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
-  inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
-  if (label) goldText(ctx, label, cx, cy + (d.labelGap ?? 94), { size: d.labelSize ?? 72 });
+  const grow = clamp01((t - el.in) / 0.45);
+  if (variant === "rule") {
+    rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
+    inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+  } else if (variant === "ring") {
+    /* the ring draws itself around the figure: the number is framed, not ruled */
+    ctx.save();
+    ctx.globalAlpha *= grow;
+    ctx.strokeStyle = "rgba(232,198,90,0.95)";
+    ctx.lineWidth = Math.max(3, size * 0.022);
+    const r = Math.max(w * 0.62, size * 0.60);
+    /* the caption goes below the ring, never inside it: a ring that closes on a
+     * line of type is the same defect as a rule through a word */
+    var ringLabelY = cy - size * 0.34 + r + Math.max(78, size * 0.30);
+    ctx.beginPath();
+    ctx.arc(cx, cy - size * 0.34, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * grow);
+    ctx.stroke();
+    ctx.restore();
+    inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+  } else if (variant === "bar") {
+    /* a bar grows under the figure: the number has a size you can see */
+    const bw = Math.max(w * 1.25, 420), bh = Math.max(14, size * 0.07);
+    const by = cy + (d.labelGap ?? 94) + Math.max(52, size * 0.18);
+    ctx.save();
+    ctx.globalAlpha *= 0.28;
+    ctx.fillStyle = "rgba(240,212,122,1)";
+    ctx.fillRect(cx - bw / 2, by, bw, bh);
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha *= 1;
+    const g = ctx.createLinearGradient(cx - bw / 2, 0, cx + bw / 2, 0);
+    g.addColorStop(0, GOLD_DARK); g.addColorStop(1, GOLD_LIGHT);
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - bw / 2, by, bw * grow, bh);
+    ctx.restore();
+    inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+  } else {
+    /* count-up inside a frame that never changes width: the final string is
+     * measured once, so the digits can climb without the number jumping */
+    const v = Number(d.value);
+    const n = Number.isFinite(v) ? Math.max(0, Math.round(v * grow)) : null;
+    const shownNow = n == null ? shown : fmt(n);
+    inkText(ctx, `${shownNow}${unit}`, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+    rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
+  }
+  if (label) goldText(ctx, label, cx, variant === "ring" ? ringLabelY : cy + (d.labelGap ?? 94), { size: d.labelSize ?? 72 });
 }
 
 function drawComparison(ctx, el, t, p) {
@@ -468,6 +527,23 @@ function drawRasterMap(ctx, el, t, env) {
   if (aspect < FRAME_ASPECT) winLon = winMerc * 57.2958 * FRAME_ASPECT;
   else winMerc = winLon / (57.2958 * FRAME_ASPECT);
   const P = { cx: base.cx, cy: base.cy, w: base.w, h: base.h, radius: 0 };
+  /* framing from the story, not from a hand-typed scale: the window is fitted
+   * to everything the element names, so the route and its names are inside the
+   * frame instead of running off the edge of it */
+  if (cam.auto !== false) {
+    const pts = (d.route && d.route.length > 1 ? d.route : marks.map((m) => [m.lon, m.lat]));
+    if (pts.length > 1) {
+      const lons2 = pts.map((q) => q[0]), lats2 = pts.map((q) => q[1]);
+      const cLon2 = (Math.min(...lons2) + Math.max(...lons2)) / 2;
+      const cLat2 = (Math.min(...lats2) + Math.max(...lats2)) / 2;
+      const kk = Math.cos((cLat2 * Math.PI) / 180);
+      const spanLon = Math.max(1e-3, (Math.max(...lons2) - Math.min(...lons2)) * kk);
+      const spanMer = Math.max(1e-4, merc(Math.max(...lats2)) - merc(Math.min(...lats2)));
+      const fill = cam.fill ?? 0.78;
+      const fit = Math.min((fill * P.w) / spanLon, (fill * P.h) / (spanMer * 57.2958));
+      cLon = cLon2; cLat = cLat2; winLon = P.w / fit;
+    }
+  }
   const fitScale = P.w / Math.max(1e-6, winLon);
   /* how far the raster can be stretched before it is a smear: the image holds
    * iw pixels across its east-west span, so any scale beyond that is
@@ -578,8 +654,14 @@ function drawRasterMap(ctx, el, t, env) {
     ctx.fillStyle = GOLD_LIGHT;
     ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI * 2); ctx.fill();
     if (m.label) {
-      const lx = Math.max(x0 + 90, Math.min(x0 + P.w - 90, mx + (m.dx ?? -18)));
-      const ly = Math.max(y0 + 40, Math.min(y0 + P.h - 16, my + (m.dy ?? -34)));
+      /* a name is clamped by its own measured width, not by a fixed margin: a
+       * long name at the edge of the frame was being cut in half */
+      ctx.save();
+      ctx.font = `700 34px ${FONT}, serif`;
+      const halfW = (ctx.measureText(String(m.label)).width || 60) / 2 + 26;
+      ctx.restore();
+      const lx = Math.max(x0 + halfW, Math.min(x0 + P.w - halfW, mx + (m.dx ?? -18)));
+      const ly = Math.max(y0 + 48, Math.min(y0 + P.h - 52, my + (m.dy ?? -34)));
       inkText(ctx, m.label, lx, ly, { size: 34, color: GOLD_LIGHT, align: "center", stroke: 7 });
     }
     ctx.restore();

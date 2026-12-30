@@ -1,0 +1,19 @@
+{
+ "file": "terrain_roanoke.png",
+ "bounds": [
+  -78.3,
+  35.4,
+  -74.1,
+  37.4
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "tile_zoom": 11,
+ "tiles": 375,
+ "source": "Mapzen terrarium elevation tiles (S3, public)",
+ "elevation": "RGB-encoded metres",
+ "shade": "north-west, 45 deg",
+ "sha256": "f6be1b21ded8844a3c9dcae1532988b72b60df50a1dc07cc8063c71ef05e391e"
+}

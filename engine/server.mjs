@@ -29,7 +29,7 @@ export function startServer({ systemRoot, projectDir, port = 0 }) {
       if (!file || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
         res.writeHead(404, { "content-type": "text/plain" }); res.end("not found"); return;
       }
-      res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
+      res.writeHead(200, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream", "cache-control": "no-store" });
       fs.createReadStream(file).pipe(res);
     });
     server.listen(port, "127.0.0.1", () => resolve({ server, port: server.address().port }));

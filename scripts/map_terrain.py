@@ -103,7 +103,7 @@ def main():
             nx, ny, nz = -dx / 90.0, -dy / 90.0, 1.0
             ln = math.sqrt(nx * nx + ny * ny + nz * nz)
             shade = max(0.0, (nx * lx + ny * ly + nz * lz) / ln)
-            shade = 0.42 + 0.72 * shade
+            shade = 0.34 + 0.92 * shade
             op[x, y] = tuple(min(255, int(v * shade)) for v in c)
     out.save(a.out)
     side = {"file": os.path.basename(a.out), "bounds": [w, s, e, n], "size": [W, H], "tile_zoom": z,

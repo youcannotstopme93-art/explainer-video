@@ -31,6 +31,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 import { Easing, clamp } from "/engine/motion.js";
 import { TEMPLATES } from "/engine/templates.js";
 import { drawMap, MAP_PANEL } from "/engine/map.js";
+import { drawElement } from "/engine/elements.js";
 const W=1920,H=1080;
 const EP=await (await fetch('/project/episode.json')).json();
 const BID=new URLSearchParams(location.search).get('block')||EP.blocks[0].id;
@@ -38,6 +39,7 @@ const B=EP.blocks.find(b=>b.id===BID);
 const FPS=EP.fps||30, DUR=B.seconds;
 const c=document.getElementById('c'),ctx=c.getContext('2d');
 const stage=document.getElementById('stage'), titlesEl=document.getElementById('titles');
+const ELCANVAS=new Map();
 const pad=n=>String(n).padStart(4,'0');
 const frameOf=t=>Math.max(1,Math.min(B.frameCount||99999,1+Math.round(t*(B.srcFps||25))));
 const img=s=>{const i=new Image();i.decoding='sync';i.src=s;return i;};
@@ -158,6 +160,15 @@ window.seekTo=(t)=>{
   ctx.fillStyle=s;ctx.fillRect(0,H*0.62,W,H*0.38);
   for(const k in NODES) drawOne(NODES[k],t);
   for(const el of mapEls) drawMapEl(el,t);
+  /* the six typed elements: each one draws from its own data block on a layer of
+   * its own, so an element cannot inherit another element's canvas state */
+  for(const el of (B.elements||[])) if(el.type){
+    const off=ELCANVAS.get(el)||(()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;ELCANVAS.set(el,cv);return cv;})();
+    const octx=off.getContext('2d');
+    octx.setTransform(1,0,0,1,0,0); octx.clearRect(0,0,W,H); octx.globalAlpha=1;
+    const ENV={drawMap, mapPanel:MAP_PANEL, getImage:getIm};
+    if(drawElement(octx, el, t, ENV)) ctx.drawImage(off,0,0);
+  }
   for(const tp of TPLS){
     const a=clamp((t-tp.in)/0.5)*clamp((tp.out-t)/0.4);
     if(a<=0.01) continue;
@@ -183,5 +194,7 @@ window.seekTo=(t)=>{
 };
 await document.fonts.load('700 96px AmiriX');await document.fonts.load('800 78px CairoX');await document.fonts.ready;
 await Promise.all((B.elements||[]).filter(e=>e.svg&&e.svg!=="map").map(loadOne));
+await Promise.all((B.elements||[]).filter(e=>e.type==="map"&&e.data&&e.data.imagery&&e.data.imagery.file)
+  .map(e=>new Promise(res=>{const i=getIm(`/project/${e.data.imagery.file}`); if(i&&i.complete) return res(); if(i){i.onload=()=>res();i.onerror=()=>res();} else res();})));
 window.DUR=DUR;window.READY=true;
 </script></body></html>
