@@ -24,7 +24,7 @@ const good = {
   comparison: base("comparison", { left: { value: "12" }, right: { value: "115" } }, "كانوا 12 من 115", "12"),
   timeline: base("timeline", { events: [{ at: "1587", label: "وصلوا" }, { at: "1607", label: "جيمستاون" }] }, "سنة 1587 وصلوا وسنة 1607 جيمستاون", "1587"),
   table: base("table", { columns: ["السنة", "العدد"], rows: [["1587", "115"]] }, "السنة 1587 والعدد 115", "1587"),
-  map: base("map", { imagery: { source: "sentinel-2-eox", license: "CC-BY-4.0" }, markers: [{ lon: -75.6, lat: 35.8, label: "رونوك" }] }, "رونوك على الخريطة", "رونوك"),
+  map: base("map", { imagery: { file: "assets/map/terrain_roanoke.png", bounds: { west: -78.3, south: 35.4, east: -74.1, north: 37.4 }, source: "mapzen-terrarium + hillshade", license: "CC0" }, markers: [{ lon: -75.6, lat: 35.8, label: "رونوك" }] }, "رونوك على الخريطة", "رونوك"),
   illustration: base("illustration", { shapes: [{ kind: "text", x: 1, y: 2, text: "السور" }] }, "القرية والسور", "السور"),
 };
 for (const t of TYPES) ok(`contract ${t} accepts a valid element`, validateElement(good[t]).length === 0, JSON.stringify(validateElement(good[t])));
@@ -70,7 +70,9 @@ const withType = (list, type, patch) => list.map((e) => (e.type === type ? { ...
 const off = withType(clean, "table", { in: 1 + 3 * 3.6 + 0.4 });
 ok("gate rejects OFF_WORD", run(project("offword", off)).rules.includes("OFF_WORD"));
 
-const gap = clean.map((e) => (e.type === "map" ? { ...e, in: e.in + 8, out: e.out + 8 } : e));
+/* a real gap: everything at the head of the block, one element at the tail, so
+ * the hole between them is longer than the limit whatever the fixture layout is */
+const gap = clean.map((e, i) => (i === 0 ? { ...e, in: 23, out: 24, anchor: { ...e.anchor, at: 23 } } : { ...e, in: 0.2 + i * 0.1, out: 0.9 + i * 0.1 }));
 ok("gate rejects GAP", run(project("gap", gap)).rules.includes("GAP"));
 
 const digits = withType(clean, "counter", { data: { value: "١١٥" }, source: { line: "t", text: "١١٥" } });

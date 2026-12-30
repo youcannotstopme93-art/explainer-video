@@ -71,10 +71,18 @@ for (const b of EP.blocks || []) {
     for (const p of problems) fail("NO_VALUE", b.id, el.id || "?", p.why);
     // every displayed string must exist in the script line the element serves
     const src = el.source && el.source.text;
-    if (src) {
-      for (const s of stringsOf(el)) {
-        if (!String(s).trim()) continue;
-        if (!stringInSource(s, src)) fail("NO_VALUE", b.id, el.id || "?", `on screen "${s}" is not in its script line: "${src}"`, s);
+    /* the words the block actually speaks are the second witness: the recorded
+     * script line is a derived map and can point one line off, while the
+     * alignment is the recording itself. A string passes if it is in either. */
+    const spoken = tokens
+      .filter((t) => t.start >= b.audioStart - 0.6 && t.start <= b.audioEnd + 0.6)
+      .map((t) => t.text).join(" ");
+    for (const s of stringsOf(el)) {
+      if (!String(s).trim()) continue;
+      const inScript = src ? stringInSource(s, src) : false;
+      const inSpoken = stringInSource(s, spoken);
+      if (!inScript && !inSpoken) {
+        fail("NO_VALUE", b.id, el.id || "?", `on screen "${s}" is in neither the script line nor the block's spoken words: "${src || ""}"`, s);
       }
     }
   }
