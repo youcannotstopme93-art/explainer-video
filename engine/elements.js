@@ -723,9 +723,15 @@ function drawIllustration(ctx, el, t, p) {
   if (scene) {
     const dur = Math.max(0.001, el.out - el.in);
     const prog = Math.max(0, Math.min(1, (t - el.in) / (dur * 0.55)));
+    /* the scene owns the middle of the frame; the words go under it, so the
+     * drawing is never sat on by its own caption */
+    const sScene = s * 0.78;
+    const oxS = cx - (vb[0] * sScene) / 2;
+    const oyS = oy - h * 0.14;
+    const TS = (x, y) => [oxS + x * sScene, oyS + y * sScene];
     ctx.save();
     ctx.globalAlpha *= clamp01((t - el.in) / 0.25);
-    scene(ctx, T, prog);
+    scene(ctx, TS, prog);
     ctx.restore();
   }
   const per = 1 / Math.max(1, shapes.length);
@@ -734,6 +740,7 @@ function drawIllustration(ctx, el, t, p) {
   // ends up drawn through the letters
   const textShapes = shapes.filter((x) => x.kind === "text");
   const drawShapes = d.scene ? [] : shapes;
+  let capIndex = 0;
   /* a shape that would sit on top of a word is not drawn: a box through the
    * letters is the same defect as a rule through them */
   const textBoxes = textShapes.map((tx) => {
@@ -806,7 +813,8 @@ function drawIllustration(ctx, el, t, p) {
         ctx.stroke();
       }
     } else if (sh.kind === "text") {
-      const [x, y] = T(sh.x, sh.y);
+      const [x, yBase] = T(sh.x, sh.y);
+      const y = d.scene ? (cy + h * 0.30 + (capIndex++) * h * 0.15) : yBase;
       inkText(ctx, sh.text, x, y, { size: (sh.size || 56) * s * (d.textScale || 1.9), align: sh.align || "center", color: sh.color || INK_WHITE, alpha: a });
     }
   });
