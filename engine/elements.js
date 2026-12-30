@@ -485,7 +485,9 @@ function drawTable(ctx, el, t, p) {
   const reveal = easeOut((t - el.in) / 0.5);
   const X = (i) => cx + w / 2 - cw * (i + 0.5);   // right-to-left column order
   cols.forEach((cname, i) => goldText(ctx, cname, X(i), top + rh * 0.62, { size: d.headSize ?? 40, alpha: reveal }));
-  rule(ctx, cx, inkRuleY(ctx, cols.map(String), top + rh * 0.62, d.headSize ?? 40), w * reveal, 1);
+  /* the rule sits between rows, never on the type: an ink-derived y put the
+   * line through the words of the row above it */
+  rule(ctx, cx, top + rh * 0.96, w * reveal, 1);
   rows.forEach((row, ri) => {
     const y = top + rh * (ri + 1);
     const hi = d.highlightRow === ri;
@@ -504,7 +506,7 @@ function drawTable(ctx, el, t, p) {
       if (ci === 0) inkText(ctx, txt, X(ci), y + rh * 0.66, { size: d.cellSize ?? 42, alpha: a });
       else inkText(ctx, txt, X(ci), y + rh * 0.66, { size: d.cellSize ?? 42, alpha: a, color: hi ? GOLD_LIGHT : INK_WHITE });
     });
-    rule(ctx, cx, inkRuleY(ctx, row.map(String), y + rh * 0.66, d.cellSize ?? 42), w * 0.96, 0.25 * a);
+    rule(ctx, cx, y + rh * 0.96, w * 0.96, 0.25 * a);
   });
 }
 
