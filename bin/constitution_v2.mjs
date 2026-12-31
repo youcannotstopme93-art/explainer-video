@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "f0b378bfe498e84ac4ad3120bb03a0daf0c7fe2dcc02f0513067e5a6f4ca4a39", rules: 84, mandatory: 59, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "11b295feb2c5ba57e886d14def0f914b6de2b9a9e7431918405c5082ef50e9d0", rules: 85, mandatory: 60, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -113,6 +113,7 @@ export const PINNED_TYPES = {
   ILLUSTRATION_REQUIRED: "mandatory",
   ELEMENT_DWELL: "mandatory",
   SUBSCRIBE_AUDIO_CUE: "mandatory",
+  GENERATED_VIDEO_ACCOUNTED: "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1166,6 +1167,26 @@ const CHECKS = {
     if (!rows.length) return { result: "UNVERIFIED", detail: "no subscribe moment to measure" };
     if (bad.length) return { result: bad.some((r) => r.verdict === "FAIL") ? "FAIL" : "UNVERIFIED", detail };
     return { result: "PASS", detail };
+  },
+
+  async check_generated_video_accounted(ctx) {
+    const { findGenerated, declaredFrom, classify, verdict } = await import("../engine/generated_video_rule.js");
+    const ep = ctx.ep || {};
+    /* the pool is declared by the episode when it says so; otherwise it is the
+     * project's materials source, and only then the default drop folder */
+    const dirs = Array.isArray(ep.generatedVideoSourceDirs) ? ep.generatedVideoSourceDirs
+      : ep.materialsSource ? [ep.materialsSource] : ["/downloads"];
+    const existing = dirs.filter((d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } });
+    if (!existing.length) return { result: "UNVERIFIED", detail: `no source folder to scan (${dirs.join(", ")}) — no generated clip could be accounted for` };
+    let manifest = null;
+    const mf = path.join(ctx.epDir || ".", "materials_manifest.json");
+    try { if (fs.existsSync(mf)) manifest = JSON.parse(fs.readFileSync(mf, "utf8")); } catch {}
+    const rows = classify(findGenerated(existing), declaredFrom(ep, manifest));
+    const v = verdict(rows);
+    const clips = rows.map((r) => ({ name: r.name, path: r.path, bytes: r.bytes, w: r.w, h: r.h, fps: r.fps,
+      duration_s: r.dur, creation_time: r.created, sha256: r.sha256, status: r.status, reason: r.reason }));
+    const list = clips.map((c) => `${c.name} ${c.w}x${c.h} ${c.fps}fps ${c.duration_s}s ${c.status}${c.reason ? ` (${c.reason})` : ""}`).join(" · ");
+    return { ...v, detail: v.detail + (list ? ` — ${list}` : ""), clips };
   },
 
   async check_element_dwell(ctx) {

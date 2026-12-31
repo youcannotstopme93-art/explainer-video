@@ -70,8 +70,8 @@ export async function narratorInMix({ film, recording, floorLufs = -45, windowS 
   // one-second windows: the momentary series is 100 ms, so a window is a mean of
   // ten of them. A tone or silence cannot follow a narrator's phrasing at this
   // scale, and a real narrator follows it closely
-  const bucket = (arr) => {
-    const per = Math.max(1, Math.round(windowS / 0.1));
+  const bucket = (arr, win = windowS) => {
+    const per = Math.max(1, Math.round(win / 0.1));
     const out = [];
     for (let i = 0; i + per <= arr.length; i += per) {
       let sum = 0;
@@ -80,13 +80,22 @@ export async function narratorInMix({ film, recording, floorLufs = -45, windowS 
     }
     return out;
   };
-  const xb = bucket(xs), yb = bucket(ys);
+  const xb0 = bucket(xs), yb0 = bucket(ys);
+  // A short film cannot fill ten one-second windows, and pearson needs ten values:
+  // the check then returned "a flat envelope on one side", which was untrue — the
+  // envelope was fine, there were simply too few windows to correlate. The window
+  // now shortens until the film yields enough windows, and a film that is still
+  // too short says so instead of blaming a flat envelope.
+  let win = windowS, xb = xb0, yb = yb0;
+  while (xb.length < 10 && win > windowS / 8) { win = win / 2; xb = bucket(xs, win); yb = bucket(ys, win); }
+  if (xb.length < 10)
+    return { result: "FAIL", detail: `too short to correlate: ${xb.length} windows of ${win}s from ${xs.length} sounding 100ms frames — a film needs at least 10`, correlation: null };
   const r = pearson(xb, yb);
   if (r == null) return { result: "FAIL", detail: "the correlation could not be computed (a flat envelope on one side)", correlation: null };
   const rr = +r.toFixed(3);
   return {
     result: rr >= 0.7 ? "PASS" : "FAIL",
     correlation: rr,
-    detail: `film envelope vs recording over ${xb.length} windows of ${windowS}s (${xs.length} sounding 100ms frames) · r = ${rr}${rr >= 0.7 ? " — the narrator's sound is in the film" : " — the film does not carry this recording"}`,
+    detail: `film envelope vs recording over ${xb.length} windows of ${win}s (${xs.length} sounding 100ms frames) · r = ${rr}${rr >= 0.7 ? " — the narrator's sound is in the film" : " — the film does not carry this recording"}`,
   };
 }

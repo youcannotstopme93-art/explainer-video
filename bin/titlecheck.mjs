@@ -16,6 +16,11 @@ import { spawn } from "node:child_process";
 const BAND = { y: 560, h: 520, w: 1920 };
 const INK = 140;        // luminance above which a pixel counts as title ink (block)
 const WHITE_INK = 230;  // the white title line alone: #fff 255 vs the lightest gold 210
+// D15: the title layer is gold only, with no white line. The visible glyph is
+// therefore GOLD, and the band's only other lit object is the gold rule, whose
+// luminance is 159. The glyph's own gold runs 150-229 (lightest #f0d47a = 210),
+// so a glyph-row threshold of 195 keeps the letters and drops the rule.
+const GLYPH_INK = 195;
 const DELTA = 45;       // how much brighter than the empty frame a drawn pixel is
 
 const raw = (args) => new Promise((res, rej) => {
@@ -62,6 +67,13 @@ function compare(expected, filmNow, filmGap) {
       ink++; colE[x]++;
       if (f >= FADE_K * e) { hit++; colF[x]++; }
     } else if (e >= GOLD_LO && e <= GOLD_HI) {
+      // D15 made the title gold only and cancelled the white line for good. The
+      // coverage that decides the rule must therefore count the GOLD glyph as the
+      // title's ink: counting white alone left every moment at ink 0, the check
+      // reported "6 empty layers" over a title that measures 18,844 gold pixels
+      // on the film, and no gold-only film could ever pass.
+      ink++; colE[x]++;
+      if (f >= FADE_K * e) { hit++; colF[x]++; }
       gInk++; if (f >= FADE_K * e) gHit++;
     } else { clean++; if (f >= WHITE) falseInk++; }
   }
@@ -188,7 +200,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
             for (let x = 0; x < BAND.w; x += 2) {
               const g = expGray[y * BAND.w + x];
               if (g > INK) anyInk = true;
-              if (g >= WHITE_INK) anyWhite = true;
+              if (g >= GLYPH_INK) anyWhite = true;
               if (anyInk && anyWhite) break;
             }
             if (anyInk) { if (bTop < 0) bTop = y; bBottom = y; }
