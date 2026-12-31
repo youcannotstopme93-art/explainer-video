@@ -602,8 +602,8 @@
       "file": "assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XX; public domain",
       "license": "Public domain",
-      "sha256": "614a56449bc0e25dcb125499103fad4146b7b06e0efc1676727a40954c7a4534",
-      "crop": "picture area, key letters K/G/H/F inpainted (b02, verified by eye)",
+      "sha256": "41291a5e77277b320b1c20011f98a76c9e7e82271dbca4dd065b096fc68532d8",
+      "crop": "left of the plate (village, paths, people); key letter K carried out along the plate's own strokes",
       "lettering_note": "engraved key letters removed by inpainting from the plate's own texture (tools/delogo_letters.py)",
       "_letter_marks": [
        [
