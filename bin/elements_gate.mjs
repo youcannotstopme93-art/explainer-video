@@ -186,7 +186,32 @@ for (const b of EP.blocks || []) {
     if (!hits.some((h) => Math.abs(h.start - abs) <= 0.35)) warnings.push({ block: b.id, title: tt.text, at: +abs.toFixed(2), words_at: hits.map((h) => +h.start.toFixed(2)) });
   }
 
-  /* ---- 5 · Arabic-Indic digits ---- */
+  /* ---- 5 · one word, once ---- */
+  /* Two strings that say the same thing at the same moment read as a mistake,
+   * not as emphasis: a map label «كرواتوان» under a title whose small line is
+   * also «كرواتوان» is the same word written twice in one frame. A title's own
+   * two lines count too. The word may come back later, in another beat. */
+  const normWord = (s) => normaliseArabic(String(s)).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  {
+    const shown = [];
+    for (const tt of b.titles || []) {
+      shown.push({ at: [tt.in, tt.out], word: normWord(tt.text), where: `title "${tt.text}"` });
+      if (tt.gold) shown.push({ at: [tt.in, tt.out], word: normWord(tt.gold), where: `title "${tt.text}" / "${tt.gold}"` });
+    }
+    for (const el of els) for (const st of stringsOf(el)) {
+      if (!String(st).trim()) continue;
+      shown.push({ at: [el.in, el.out], word: normWord(st), where: `${el.id || el.type} "${st}"` });
+    }
+    for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
+      const a = shown[i], c = shown[j];
+      if (!a.word || a.word !== c.word) continue;
+      const overlap = Math.min(a.at[1], c.at[1]) - Math.max(a.at[0], c.at[0]);
+      if (overlap <= 0.001) continue;
+      fail("DUP_WORD", b.id, "screen", `"${a.word}" is on screen twice at once — ${a.where} and ${c.where}, ${overlap.toFixed(2)}s together`, a.word);
+    }
+  }
+
+  /* ---- 6 · Arabic-Indic digits ---- */
   const ar = /[\u0660-\u0669\u06F0-\u06F9]/;
   for (const tt of b.titles || []) {
     const s = `${tt.text || ""} ${tt.gold || ""}`;

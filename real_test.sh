@@ -130,6 +130,13 @@ else
   printf 'SKIPPED frames_cover: bin/frames_cover_tests.mjs is not in this tree\n'
 fi
 
+step "15. one word once: the same word twice in a frame fails the gate"
+if [ -f bin/dup_word_tests.mjs ]; then
+  if node bin/dup_word_tests.mjs; then ok dup_word; else bad dup_word "the gate did not reject a word shown twice"; fi
+else
+  printf 'SKIPPED dup_word: bin/dup_word_tests.mjs is not in this tree\n'
+fi
+
 rm -rf "$TMP"
 printf '\n===== SUMMARY =====\n'
 if [ "$FAILED" -eq 0 ]; then echo "ALL PASS"; exit 0; else echo "$FAILED STEP(S) FAILED"; exit 1; fi

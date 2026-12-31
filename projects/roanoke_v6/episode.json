@@ -417,7 +417,7 @@
    "titles": [
     {
      "text": "1590",
-     "gold": "1590",
+     "gold": "",
      "in": 0.28,
      "out": 1.08,
      "source": "episode.ts"
@@ -496,7 +496,7 @@
        {
         "lon": -75.5,
         "lat": 35.35,
-        "label": "كرواتوان"
+        "label": ""
        }
       ],
       "panel": {
@@ -1506,7 +1506,7 @@
        {
         "lon": -65.0,
         "lat": 18.0,
-        "label": "الكاريبي"
+        "label": ""
        }
       ],
       "route": [
@@ -1671,7 +1671,6 @@
        400,
        300
       ],
-      "caption": "نار",
       "shapes": [
        {
         "kind": "text",
@@ -1877,13 +1876,6 @@
    "plateSha256": "8",
    "srcFps": 25,
    "titles": [
-    {
-     "text": "كرواتوان",
-     "gold": "الصبح",
-     "in": 11,
-     "out": 11.8,
-     "source": "episode.ts"
-    },
     {
      "text": "البحر",
      "gold": "رأي تاني",
@@ -2562,7 +2554,6 @@
        400,
        300
       ],
-      "caption": "طلّعوا",
       "shapes": [
        {
         "kind": "rect",
