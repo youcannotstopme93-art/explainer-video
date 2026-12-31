@@ -57,6 +57,7 @@ const norm = (s) => String(s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "")
 
 const failures = [];
 const warnings = [];
+const unverified = [];
 const fail = (rule, block, id, detail, measured) => failures.push({ rule, block, id, detail, measured });
 
 const types = Object.fromEntries(TYPES.map((t) => [t, 0]));
@@ -155,7 +156,21 @@ for (const b of EP.blocks || []) {
     // words are spoken in another block is a warning, and it stays on screen
     // until the owner says otherwise.
     const any = tokens.filter((t) => normTitle(t.text) === w.split(" ")[0]);
-    if (!any.length) { fail("TITLE_NOT_IN_SCRIPT", b.id, "title", `"${tt.text}" — its words are not in the recording`, null); continue; }
+    if (!any.length) {
+      /* Owner decision 2026-12-31: an unverified token is not evidence of absence.
+       * When the alignment carries unverified tokens at this moment, the title's
+       * status is UNVERIFIED with its reason — not FAIL, and never a pass. Only a
+       * moment the alignment knows nothing about is a failure. */
+      const near = tokens.filter((t) => t.start != null && t.start >= b.audioStart + Number(tt.in) - 0.8
+        && t.start <= b.audioStart + Number(tt.in) + 0.8);
+      const unv = near.filter((t) => t.status && t.status !== "exact");
+      if (unv.length) {
+        unverified.push({ block: b.id, title: tt.text, at: +(b.audioStart + Number(tt.in)).toFixed(2),
+          why: `no exact token; ${unv.length} unverified token(s) at this moment (${unv.slice(0, 2).map((t) => `${t.text}=${t.status}`).join(", ")}) — unverified is not evidence of absence` });
+        continue;
+      }
+      fail("TITLE_NOT_IN_SCRIPT", b.id, "title", `"${tt.text}" — its words are not in the recording`, null); continue;
+    }
     const hits = any.filter((t) => t.start >= b.audioStart - 0.6 && t.start <= b.audioEnd + 0.6);
     if (!hits.length) { warnings.push({ block: b.id, title: tt.text, why: "its words are spoken in another block", at: any.map((t) => +t.start.toFixed(2)) }); continue; }
     const abs = b.audioStart + Number(tt.in);
