@@ -17,7 +17,14 @@
    "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
    "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/15295580/",
+   "link": "https://www.pexels.com/video/15295580/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b02_plate",
@@ -25,7 +32,14 @@
    "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
    "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/17428163/",
+   "link": "https://www.pexels.com/video/17428163/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b03_plate",
@@ -33,7 +47,14 @@
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
    "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/16318779/",
+   "link": "https://www.pexels.com/video/16318779/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b04_plate",
@@ -41,7 +62,14 @@
    "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
    "sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/4036096/",
+   "link": "https://www.pexels.com/video/4036096/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b05_plate",
@@ -49,7 +77,14 @@
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
    "sha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/4180679/",
+   "link": "https://www.pexels.com/video/4180679/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b06_plate",
@@ -57,7 +92,14 @@
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
    "sha256": "c433dcbd86d7394121b41d1fba10ad35d42cd4d9eff4b9933bef0966f4abd15f",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/5610288/",
+   "link": "https://www.pexels.com/video/5610288/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b07_plate",
@@ -65,7 +107,14 @@
    "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
    "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/4888684/",
+   "link": "https://www.pexels.com/video/4888684/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b08_plate",
@@ -73,7 +122,14 @@
    "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
    "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/6487246/",
+   "link": "https://www.pexels.com/video/6487246/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b09_plate",
@@ -81,7 +137,14 @@
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
    "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/14090582/",
+   "link": "https://www.pexels.com/video/14090582/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b10_plate",
@@ -89,7 +152,14 @@
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
    "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/17471485/",
+   "link": "https://www.pexels.com/video/17471485/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b11_plate",
@@ -97,7 +167,14 @@
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
    "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/12068976/",
+   "link": "https://www.pexels.com/video/12068976/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b12_plate",
@@ -105,7 +182,14 @@
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
    "sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/5702263/",
+   "link": "https://www.pexels.com/video/5702263/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b13_plate",
@@ -113,7 +197,14 @@
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
    "sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/30493717/",
+   "link": "https://www.pexels.com/video/30493717/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b14_plate",
@@ -121,7 +212,14 @@
    "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
    "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/10372272/",
+   "link": "https://www.pexels.com/video/10372272/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b15_plate",
@@ -129,7 +227,14 @@
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
    "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/7062672/",
+   "link": "https://www.pexels.com/video/7062672/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b16_plate",
@@ -137,7 +242,14 @@
    "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
    "sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/6863934/",
+   "link": "https://www.pexels.com/video/6863934/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b17_plate",
@@ -145,7 +257,14 @@
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
    "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/36220244/",
+   "link": "https://www.pexels.com/video/36220244/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b18_plate",
@@ -153,7 +272,14 @@
    "path": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
    "sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/32391067/",
+   "link": "https://www.pexels.com/video/32391067/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b19_plate",
@@ -161,7 +287,14 @@
    "path": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
    "sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/11903824/",
+   "link": "https://www.pexels.com/video/11903824/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b20_plate",
@@ -169,7 +302,14 @@
    "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
    "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/8710930/",
+   "link": "https://www.pexels.com/video/8710930/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b21_plate",
@@ -177,7 +317,14 @@
    "path": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
    "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/7645657/",
+   "link": "https://www.pexels.com/video/7645657/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b22_plate",
@@ -185,7 +332,14 @@
    "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
    "sha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/7830749/",
+   "link": "https://www.pexels.com/video/7830749/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b23_plate",
@@ -193,7 +347,14 @@
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
    "sha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/12550303/",
+   "link": "https://www.pexels.com/video/12550303/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b24_plate",
@@ -201,7 +362,14 @@
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
    "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/11986678/",
+   "link": "https://www.pexels.com/video/11986678/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b25_plate",
@@ -209,7 +377,14 @@
    "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-farmhouse-in-a-foggy-area__pexels-10433812.mp4",
    "sha256": "2bdd1058772c6084aad76aba6e072169132812f178d9538bd053a92ec6757294",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/10433812/",
+   "link": "https://www.pexels.com/video/10433812/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b26_plate",
@@ -217,7 +392,14 @@
    "path": "/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
    "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/10502109/",
+   "link": "https://www.pexels.com/video/10502109/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b27_plate",
@@ -225,7 +407,14 @@
    "path": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
    "sha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/8711357/",
+   "link": "https://www.pexels.com/video/8711357/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b28_plate",
@@ -233,7 +422,14 @@
    "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
    "sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/11140035/",
+   "link": "https://www.pexels.com/video/11140035/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b29_plate",
@@ -241,7 +437,14 @@
    "path": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
    "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/29779739/",
+   "link": "https://www.pexels.com/video/29779739/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b30_plate",
@@ -249,7 +452,14 @@
    "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
    "sha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/7977624/",
+   "link": "https://www.pexels.com/video/7977624/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b31_plate",
@@ -257,151 +467,254 @@
    "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
    "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
    "role": "block plate",
-   "license_status": "STATED"
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/41916126/",
+   "link": "https://www.pexels.com/video/41916126/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
    "id": "b02_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
    "sha256": "614a56449bc0e25dcb125499103fad4146b7b06e0efc1676727a40954c7a4534",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XX; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XX; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b03_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
    "sha256": "e3d828e2c504b3d3bb03f0d863dbf1085f8f9ece1364891e3718ebd96952c71e",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVI; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVI; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b06_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
    "sha256": "8e99a660d0e7b73ac362688773733c6b90b9de828d5799b78cad98e2a00b0b23",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-II; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-II; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b08_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
    "sha256": "b95dc6acea36499cb7bffa34db0cc39c5f92660aaf663a530e3c6b7bffa78fe6",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVIII; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVIII; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b10_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
    "sha256": "cc894d8e7db30ade7831df3863292961b6bcb6f795a5ed799b6f4726538a4e25",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIII; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIII; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b12_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
    "sha256": "3dc1f451612aa1cbf42392969b66b989bd01c1066ae91a080b2aea81280e2410",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIV; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIV; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b15_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
    "sha256": "85bb2bf898f0df51cf43043bf21468f9301432cbe69d20b123cab2de269e9eab",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXII; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXII; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b16_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
    "sha256": "d72cd17a6d9bad5d70b1001ed86033a0c6aec10983eae04f8bc9e5581e36b314",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-I; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-I; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b19_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
    "sha256": "e6441612b293f6618b5ad42d5a69ffe4c68f312c6b0825caf08f67d8c7db58f1",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXIII; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXIII; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b20_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
    "sha256": "acfa7db801343a3f6789951315d0c7725615c69f527e870a260c31439e357c45",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVII; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVII; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b21_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
    "sha256": "af148502695d9555943d4324964df21981d1c77927c71654ca8953f1d68f0538",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIX; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIX; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b27_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
    "sha256": "6e57079116d4a28847759a77c35f8a73256bc2bc7ed135009d4c05e47c7a7c50",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-V; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-V; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b28_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
    "sha256": "097c481d7ed82597ac40aaf60dc5b2ee385760e71899a856436001d6ad3f1b00",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-IX; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-IX; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b31_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
+   "path": "assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
    "sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Roanoke Island, 1917 book illustration — Wikimedia Commons, public domain"
+   "source": "Roanoke Island, 1917 book illustration — Wikimedia Commons, public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public domain",
+   "license_documented": true,
+   "link": "https://commons.wikimedia.org/wiki/Category:Maps_of_Roanoke_Island",
+   "source_url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Roanoke_Island",
+   "link_basis": "the Commons category holding the file (found by search 31 Dec 19:00); the exact file page was not captured at download time"
   },
   {
    "id": "b04_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
    "sha256": "e3d827505da0c20b2f2dd1c5265c5c9bc8ce11765e161a33079d7e7a97da8e75",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VII; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VII; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
    "id": "b26_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
+   "path": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
    "sha256": "a09ea1b7facaa822b8ebb06d42bf680b339eff427aa648a1d1caeea3ab60e555",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXI; public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXI; public domain",
+   "source_type": "public_domain_holding",
+   "license": "Public Domain Mark",
+   "license_documented": true,
+   "link": "https://wellcomecollection.org/works/qmdcdu95",
+   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
+   "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   }
  ],
  "blocks": [
@@ -411,7 +724,7 @@
    "audioStart": 0,
    "audioEnd": 30,
    "plate": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
-   "plateSha256": "5",
+   "plateSha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
    "srcFps": 25,
    "titles": [
     {
@@ -532,7 +845,7 @@
    "audioStart": 30,
    "audioEnd": 60,
    "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
-   "plateSha256": "0",
+   "plateSha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
    "srcFps": 25,
    "titles": [
     {
@@ -700,7 +1013,7 @@
    "audioStart": 60,
    "audioEnd": 90,
    "plate": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
-   "plateSha256": "e",
+   "plateSha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
    "srcFps": 25,
    "titles": [
     {
@@ -819,7 +1132,7 @@
    "audioStart": 90,
    "audioEnd": 120,
    "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
-   "plateSha256": "0",
+   "plateSha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
    "srcFps": 25,
    "titles": [
     {
@@ -912,7 +1225,7 @@
    "audioStart": 120,
    "audioEnd": 150,
    "plate": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
-   "plateSha256": "5",
+   "plateSha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
    "srcFps": 25,
    "titles": [
     {
@@ -1076,7 +1389,7 @@
    "audioStart": 150,
    "audioEnd": 180,
    "plate": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
-   "plateSha256": "c",
+   "plateSha256": "c433dcbd86d7394121b41d1fba10ad35d42cd4d9eff4b9933bef0966f4abd15f",
    "srcFps": 25,
    "titles": [
     {
@@ -1127,7 +1440,7 @@
    "audioStart": 180,
    "audioEnd": 210,
    "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
-   "plateSha256": "e",
+   "plateSha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
    "srcFps": 25,
    "titles": [
     {
@@ -1214,7 +1527,7 @@
    "audioStart": 210,
    "audioEnd": 240,
    "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
-   "plateSha256": "9",
+   "plateSha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
    "srcFps": 25,
    "titles": [
     {
@@ -1307,7 +1620,7 @@
    "audioStart": 240,
    "audioEnd": 270,
    "plate": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
-   "plateSha256": "7",
+   "plateSha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
    "srcFps": 25,
    "titles": [
     {
@@ -1402,7 +1715,7 @@
    "audioStart": 270,
    "audioEnd": 300,
    "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
-   "plateSha256": "0",
+   "plateSha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
    "srcFps": 25,
    "titles": [
     {
@@ -1617,7 +1930,7 @@
    "audioStart": 330,
    "audioEnd": 360,
    "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
-   "plateSha256": "6",
+   "plateSha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
    "srcFps": 25,
    "titles": [
     {
@@ -1682,7 +1995,7 @@
    "audioStart": 360,
    "audioEnd": 390,
    "plate": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
-   "plateSha256": "2",
+   "plateSha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
    "srcFps": 25,
    "titles": [
     {
@@ -1774,7 +2087,7 @@
    "audioStart": 390,
    "audioEnd": 420,
    "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
-   "plateSha256": "0",
+   "plateSha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
    "srcFps": 25,
    "titles": [
     {
@@ -1884,7 +2197,7 @@
    "audioStart": 420,
    "audioEnd": 450,
    "plate": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
-   "plateSha256": "4",
+   "plateSha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
    "srcFps": 25,
    "titles": [
     {
@@ -1963,7 +2276,7 @@
    "audioStart": 450,
    "audioEnd": 480,
    "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
-   "plateSha256": "8",
+   "plateSha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
    "srcFps": 25,
    "titles": [
     {
@@ -2153,7 +2466,7 @@
    "audioStart": 510,
    "audioEnd": 540,
    "plate": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
-   "plateSha256": "3",
+   "plateSha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
    "srcFps": 25,
    "titles": [
     {
@@ -2264,7 +2577,7 @@
    "audioStart": 540,
    "audioEnd": 570,
    "plate": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
-   "plateSha256": "2",
+   "plateSha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
    "srcFps": 25,
    "titles": [
     {
@@ -2344,7 +2657,7 @@
    "audioStart": 570,
    "audioEnd": 600,
    "plate": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
-   "plateSha256": "c",
+   "plateSha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
    "srcFps": 25,
    "titles": [
     {
@@ -2430,7 +2743,7 @@
    "audioStart": 600,
    "audioEnd": 630,
    "plate": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
-   "plateSha256": "f",
+   "plateSha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
    "srcFps": 25,
    "titles": [
     {
@@ -2509,7 +2822,7 @@
    "audioStart": 630,
    "audioEnd": 660,
    "plate": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
-   "plateSha256": "b",
+   "plateSha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
    "srcFps": 25,
    "titles": [
     {
@@ -2612,7 +2925,7 @@
    "audioStart": 660,
    "audioEnd": 690,
    "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
-   "plateSha256": "7",
+   "plateSha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
    "srcFps": 25,
    "titles": [
     {
@@ -2993,7 +3306,7 @@
    "audioStart": 780,
    "audioEnd": 810,
    "plate": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
-   "plateSha256": "8",
+   "plateSha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
    "srcFps": 25,
    "titles": [
     {
@@ -3065,7 +3378,7 @@
    "audioStart": 810,
    "audioEnd": 840,
    "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
-   "plateSha256": "4",
+   "plateSha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
    "srcFps": 25,
    "titles": [
     {
@@ -3250,7 +3563,7 @@
    "audioStart": 870,
    "audioEnd": 900,
    "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
-   "plateSha256": "4",
+   "plateSha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
    "srcFps": 25,
    "titles": [
     {
