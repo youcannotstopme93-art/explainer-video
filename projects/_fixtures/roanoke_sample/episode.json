@@ -16,13 +16,14 @@
  "endcards": {
   "files": [
    {
-    "path": "public/endcard.mp4",
-    "sha256": "07ab211deae9f4856a1f6634e56ea931f24b1d0faa95c58ce3384381424c58bd",
-    "audio": "anullsrc",
-    "audioSha256": "07ab211deae9f4856a1f6634e56ea931f24b1d0faa95c58ce3384381424c58bd"
+    "path": "public/endcard_audio.mp4",
+    "sha256": "2ace1ef6a38774f07c660820e9bd951827f2342b41a8402d1d0b719b2ee56f1d",
+    "audio": "assets/sfx/endcard_own_audio.m4a",
+    "audioSha256": "913a659cbd007b1b8e8484325cbd85f4c7782557f1a7ef61cfc01754e4d45a07",
+    "audio_source": "the owner's documented SFX library (assets/sfx/manifest.json)"
    }
   ],
-  "used": "public/endcard.mp4"
+  "used": "public/endcard_audio.mp4"
  },
  "subscribe": {
   "file": "public/subscribe_button.mp4",
@@ -705,5 +706,6 @@
    "license_status": "OWN_OR_DERIVED",
    "link": null
   }
- ]
+ ],
+ "endCard": "public/endcard_audio.mp4"
 }
