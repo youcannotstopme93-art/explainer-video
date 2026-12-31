@@ -296,10 +296,17 @@ function inkText(ctx, s, x, y, o = {}) {
   ctx.textAlign = o.align || "center";
   ctx.textBaseline = "alphabetic";
   if (o.alpha != null) ctx.globalAlpha *= o.alpha;
-  ctx.lineWidth = o.stroke || Math.max(8, size * 0.075);
+  /* D15 applies to every string on screen, not only to titles: a number, a
+   * counter, a label and a sign are gold like everything else. The white figure
+   * with a heavy black outline that the counter drew was the one element on the
+   * film breaking a rule the gate never looked at. The outline stays only as a
+   * thin ground for legibility — it is not part of the letterform. */
+  ctx.lineWidth = Math.max(4, size * 0.028);
   ctx.strokeStyle = INK_SHADOW;
   ctx.strokeText(s, x, y);
-  ctx.fillStyle = o.color || INK_WHITE;
+  const gold = ctx.createLinearGradient(x - 200, y, x + 200, y);
+  gold.addColorStop(0, GOLD_DARK); gold.addColorStop(1, GOLD_LIGHT);
+  ctx.fillStyle = gold;
   ctx.fillText(s, x, y);
   ctx.restore();
   return ctx.measureText ? 0 : 0;
@@ -352,7 +359,7 @@ function drawCounter(ctx, el, t, p) {
   const pos = d.pos || {};
   const size = d.size || 288;
   const cx = pos.x ?? W / 2;
-  const cy = pos.y ?? 560;
+  const cy = pos.y ?? 720;   // the lower third, clear of the picture
   const variant = counterVariant(d);
   // the whole string is measured and drawn every frame. A count-up that scales
   // a number through intermediate values is how a digit stream ends up wider
@@ -377,8 +384,10 @@ function drawCounter(ctx, el, t, p) {
   ctx.restore();
   const grow = clamp01((t - el.in) / 0.45);
   if (variant === "rule") {
-    rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
-    inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+    /* a rule with no word under it is an orphan line: it is drawn only when
+     * there is a label for it to sit above */
+    if (label) rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
+    inkText(ctx, body, cx, cy, { size });
   } else if (variant === "ring") {
     /* the ring draws itself around the figure: the number is framed, not ruled */
     ctx.save();
@@ -393,7 +402,7 @@ function drawCounter(ctx, el, t, p) {
     ctx.arc(cx, cy - size * 0.34, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * grow);
     ctx.stroke();
     ctx.restore();
-    inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+    inkText(ctx, body, cx, cy, { size });
   } else if (variant === "bar") {
     /* a bar grows under the figure: the number has a size you can see */
     const bw = Math.max(w * 1.25, 420), bh = Math.max(14, size * 0.07);
@@ -410,14 +419,14 @@ function drawCounter(ctx, el, t, p) {
     ctx.fillStyle = g;
     ctx.fillRect(cx - bw / 2, by, bw * grow, bh);
     ctx.restore();
-    inkText(ctx, body, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+    inkText(ctx, body, cx, cy, { size });
   } else {
     /* count-up inside a frame that never changes width: the final string is
      * measured once, so the digits can climb without the number jumping */
     const v = Number(d.value);
     const n = Number.isFinite(v) ? Math.max(0, Math.round(v * grow)) : null;
     const shownNow = n == null ? shown : fmt(n);
-    inkText(ctx, `${shownNow}${unit}`, cx, cy, { size, stroke: Math.max(18, size * 0.09) });
+    inkText(ctx, `${shownNow}${unit}`, cx, cy, { size });
     rule(ctx, cx, cy - size * 0.92, Math.max(w * 0.72, 160), clamp01((t - el.in) / 0.28));
   }
   if (label) {

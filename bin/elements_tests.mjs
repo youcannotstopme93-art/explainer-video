@@ -192,6 +192,19 @@ ok("a still with no licence is refused", still({ file: "a.jpg", source: "British
 ok("a still with no sha is refused", still({ file: "a.jpg", source: "British Museum", license: "Public domain" }).some((w) => /no sha256/.test(w)));
 ok("a still with its origin passes", still({ file: "a.jpg", source: "British Museum", license: "Public domain", sha256: "abc" }).length === 0);
 
+
+/* ---- gold is the only ink on screen -------------------------------------
+ * Owner rule D15, restated 2026-12-31: every string on screen is gold — title,
+ * number, counter, label, sign. The counter drew a white figure with a heavy
+ * black outline and no gate looked at it, because the rule was wired to titles
+ * only. This reads the engine's own ink: no text path may fill with white. */
+const ENG = fs.readFileSync(path.join(HERE, "..", "engine", "elements.js"), "utf8");
+const inkFns = ENG.split(/\nfunction /).filter((b) => /fillText\(/.test(b));
+const whiteInk = inkFns.filter((b) => /fillStyle\s*=\s*(o\.color\s*\|\|\s*)?(INK_WHITE|"#fff|'#fff|"white")/.test(b));
+ok("no text path fills with white", whiteInk.length === 0, whiteInk.map((b) => b.slice(0, 40)).join(" | "));
+ok("the counter's outline is not a slab", !/stroke:\s*Math\.max\(18/.test(ENG));
+ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

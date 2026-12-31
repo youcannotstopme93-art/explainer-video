@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-31T10:21:58.572Z",
+  "written_at": "2026-12-31T10:22:31.700Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -159,8 +159,8 @@
       "bytes": 2821
     },
     "engine/elements.js": {
-      "sha256": "c776652fc09930c106d1cf7f461245b4b2d94b264bc037d2a92ca898cbfadc32",
-      "bytes": 52674
+      "sha256": "2eca859945c84caf633779a9e2afce24ba3dc49623d48f3cfec0ac0d5bc281f2",
+      "bytes": 53209
     },
     "engine/map.js": {
       "sha256": "504173029f4caf964af784c69792174452436ddad059e50f1deb865cae0d7b20",
@@ -203,8 +203,8 @@
       "bytes": 9465
     },
     "bin/elements_tests.mjs": {
-      "sha256": "d5faa8e55e6c62203bef0ed308d08aa6e3e8d8f2876feb2c7b4b4a87cd4d7dab",
-      "bytes": 15589
+      "sha256": "120d642388e24e790275676a6f0f27b5f12c3f71d1cf64a002a86b35ade0caec",
+      "bytes": 16532
     },
     "bin/measure_build.mjs": {
       "sha256": "075e41866bffe0ef6389ad8f0888df21fdc097b80268735b2b5768cdf2d67c27",
