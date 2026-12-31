@@ -1,0 +1,2484 @@
+{
+ "id": "roanoke_v6",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "grade": {
+  "id": "basira_navy"
+ },
+ "videoBitrateK": 3500,
+ "approvedAudio": "/workspace/proof_ep/public/music.mp3",
+ "approvedAudioSha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
+ "endCardSeconds": 3.008,
+ "endCardUnavailable": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4 not on disk — recorded UNAVAILABLE with its reason",
+ "materials": [
+  {
+   "id": "b01_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "sha256": "5",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b02_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+   "sha256": "0",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b03_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+   "sha256": "e",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b04_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
+   "sha256": "0",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b05_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
+   "sha256": "5",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b06_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
+   "sha256": "c",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b07_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+   "sha256": "e",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b08_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+   "sha256": "9",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b09_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+   "sha256": "7",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b10_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "sha256": "0",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b11_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+   "sha256": "8",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b12_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
+   "sha256": "6",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b13_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
+   "sha256": "2",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b14_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+   "sha256": "0",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b15_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+   "sha256": "4",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b16_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
+   "sha256": "8",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b17_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-view-of-pirate-ship-at-sea__pexels-34324656.mp4",
+   "sha256": "9",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b18_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+   "sha256": "3",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b19_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
+   "sha256": "2",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b20_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+   "sha256": "c",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b21_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+   "sha256": "f",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b22_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
+   "sha256": "b",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b23_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
+   "sha256": "7",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b24_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+   "sha256": "d",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b25_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-farmhouse-in-a-foggy-area__pexels-10433812.mp4",
+   "sha256": "2",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b26_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/05_old_wood/old_wood__historical-log-house-surrounded-by-trees__pexels-27682644.mp4",
+   "sha256": "d",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b27_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
+   "sha256": "8",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b28_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
+   "sha256": "4",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b29_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+   "sha256": "6",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b30_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
+   "sha256": "4",
+   "role": "block plate",
+   "license_status": "STATED"
+  },
+  {
+   "id": "b31_plate",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+   "sha256": "3",
+   "role": "block plate",
+   "license_status": "STATED"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "b01",
+   "seconds": 30,
+   "audioStart": 0,
+   "audioEnd": 30,
+   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "plateSha256": "5",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "18 أغسطس",
+     "gold": "1590",
+     "in": 0.28,
+     "out": 1.08,
+     "source": "episode.ts"
+    },
+    {
+     "text": "لقى",
+     "gold": "البيوت",
+     "in": 7.82,
+     "out": 8.62,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الخشب",
+     "gold": "مفكوك",
+     "in": 11.46,
+     "out": 12.26,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سور خشب",
+     "gold": "عالي",
+     "in": 13.2,
+     "out": 14,
+     "source": "episode.ts"
+    },
+    {
+     "text": "المكان",
+     "gold": "فاضي",
+     "in": 14.78,
+     "out": 15.58,
+     "source": "episode.ts"
+    },
+    {
+     "text": "كلمة",
+     "gold": "كرواتوان",
+     "in": 24.44,
+     "out": 25.24,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b01.tl",
+     "type": "timeline",
+     "in": 2,
+     "out": 9,
+     "hold": 7,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "18 أغسطس 1590 لقى البيوت الخشب مفكوك سور خشب عالي المكان فاضي كلمة كرواتوان"
+     },
+     "data": {
+      "events": [
+       {
+        "at": "1587",
+        "label": "المستعمرة"
+       },
+       {
+        "at": "1590",
+        "label": "رجوع وايت"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b01.mp",
+     "type": "map",
+     "in": 18,
+     "out": 28,
+     "hold": 10,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "18 أغسطس 1590 لقى البيوت الخشب مفكوك سور خشب عالي المكان فاضي كلمة كرواتوان"
+     },
+     "data": {
+      "imagery": "map",
+      "markers": [
+       {
+        "label": "رونوك"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "seconds": 30,
+   "audioStart": 30,
+   "audioEnd": 60,
+   "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+   "plateSha256": "0",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "ارسموا",
+     "gold": "صليب",
+     "in": 5.04,
+     "out": 5.84,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ملقاش",
+     "gold": "الصليب",
+     "in": 7.74,
+     "out": 8.54,
+     "source": "episode.ts"
+    },
+    {
+     "text": "جون",
+     "gold": "وايت",
+     "in": 10.44,
+     "out": 11.24,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حاكم",
+     "gold": "المستعمرة",
+     "in": 11.54,
+     "out": 12.34,
+     "source": "episode.ts"
+    },
+    {
+     "text": "آخر",
+     "gold": "رسالة",
+     "in": 13.78,
+     "out": 14.58,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ما كانتش",
+     "gold": "معسكر",
+     "in": 17.756,
+     "out": 19.956,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ستات",
+     "gold": "وأطفال",
+     "in": 20.4,
+     "out": 21.2,
+     "source": "episode.ts"
+    },
+    {
+     "text": "أرض",
+     "gold": "فاضية",
+     "in": 26.22,
+     "out": 27.02,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b03",
+   "seconds": 30,
+   "audioStart": 60,
+   "audioEnd": 90,
+   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+   "plateSha256": "e",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "وفي نفس",
+     "gold": "الوقت إنجلترا كانت",
+     "in": 4.72,
+     "out": 5.8,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "إسبانيا كانت",
+     "gold": "ماسكة مستعمرات كبيرة",
+     "in": 7.62,
+     "out": 9.34,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "الجديد والدهب",
+     "gold": "والفضة اللي عندها",
+     "in": 10.76,
+     "out": 11.78,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "وإنجلترا عايزة",
+     "gold": "تبقى لها حتة",
+     "in": 14.28,
+     "out": 15.72,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "والسير والتر",
+     "gold": "رالي خد تصريح",
+     "in": 16.66,
+     "out": 17.92,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "على الرحلات",
+     "gold": "دي وكان بيبيع",
+     "in": 20.64,
+     "out": 21.44,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "الحكاية بدأت",
+     "gold": "قبل كده بـ3",
+     "in": 25.02,
+     "out": 26.52,
+     "source": "titles_full.json"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b03.cmp",
+     "type": "comparison",
+     "in": 8,
+     "out": 16,
+     "hold": 8,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "وفي نفس الوقت إنجلترا كانت إسبانيا كانت ماسكة مستعمرات كبيرة الجديد والدهب والفضة اللي عندها وإنجلترا عايزة تبقى لها حتة والسير والتر رالي خد تصريح على الرحلات دي وكان بيبيع الحكاية بدأت قبل كده بـ3"
+     },
+     "data": {
+      "columns": [
+       "إسبانيا",
+       "إنجلترا"
+      ],
+      "rows": [
+       [
+        "الدهب والفضة",
+        "مفيش"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "seconds": 30,
+   "audioStart": 90,
+   "audioEnd": 120,
+   "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
+   "plateSha256": "0",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "عن أرض",
+     "gold": "واسعة ومعاهم واحد",
+     "in": 3.02,
+     "out": 3.82,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "ورجعوا كمان",
+     "gold": "بواحد تاني اسمه",
+     "in": 4.86,
+     "out": 8.16,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "وخدوهم إنجلترا",
+     "gold": "واتعلموا الإنجليزي هناك",
+     "in": 10.26,
+     "out": 12.7,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "القصر الملكي",
+     "gold": "ورجعوا معاهم في",
+     "in": 13.14,
+     "out": 13.94,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "سنة 1585",
+     "gold": "وصلت حملة عسكرية",
+     "in": 15.76,
+     "out": 16.82,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "ورالف لين",
+     "gold": "هو اللي بقى",
+     "in": 21.28,
+     "out": 22.48,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "قعدوا سنة",
+     "gold": "واتخانقوا مع الناس",
+     "in": 24.66,
+     "out": 25.8,
+     "source": "titles_full.json"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b04.tl",
+     "type": "timeline",
+     "in": 10,
+     "out": 18,
+     "hold": 8,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "عن أرض واسعة ومعاهم واحد ورجعوا كمان بواحد تاني اسمه وخدوهم إنجلترا واتعلموا الإنجليزي هناك القصر الملكي ورجعوا معاهم في سنة 1585 وصلت حملة عسكرية ورالف لين هو اللي بقى قعدوا سنة واتخانقوا مع الناس"
+     },
+     "data": {
+      "events": [
+       {
+        "at": "1585",
+        "label": "حملة عسكرية"
+       },
+       {
+        "at": "1587",
+        "label": "خطة وايت"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b05",
+   "seconds": 30,
+   "audioStart": 120,
+   "audioEnd": 150,
+   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
+   "plateSha256": "5",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "وبعد ما",
+     "gold": "مشيوا وصل السير",
+     "in": 2.68,
+     "out": 3.54,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "لقى المكان",
+     "gold": "فاضي فساب 15",
+     "in": 8.36,
+     "out": 9.16,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "سنة 1587",
+     "gold": "الفكرة اتغيّرت",
+     "in": 14.56,
+     "out": 15.38,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "المرة دي",
+     "gold": "عايزين ناس تعيش",
+     "in": 17.398,
+     "out": 18.13,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "فجمعوا العدد",
+     "gold": "ده وكان فيهم",
+     "in": 20.84,
+     "out": 22.32,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "وهدفهم ما",
+     "gold": "كانش رونوك",
+     "in": 26.56,
+     "out": 27.36,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "هدفهم كان",
+     "gold": "خليج تشيسابيك على",
+     "in": 27.94,
+     "out": 28.74,
+     "source": "titles_full.json"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b05.cnt",
+     "type": "counter",
+     "in": 6,
+     "out": 11,
+     "hold": 5,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "وبعد ما مشيوا وصل السير لقى المكان فاضي فساب 15 سنة 1587 الفكرة اتغيّرت المرة دي عايزين ناس تعيش فجمعوا العدد ده وكان فيهم وهدفهم ما كانش رونوك هدفهم كان خليج تشيسابيك على"
+     },
+     "data": {
+      "value": "150",
+      "label": "العدد ده"
+     }
+    },
+    {
+     "id": "b05.mp",
+     "type": "map",
+     "in": 16,
+     "out": 25,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "وبعد ما مشيوا وصل السير لقى المكان فاضي فساب 15 سنة 1587 الفكرة اتغيّرت المرة دي عايزين ناس تعيش فجمعوا العدد ده وكان فيهم وهدفهم ما كانش رونوك هدفهم كان خليج تشيسابيك على"
+     },
+     "data": {
+      "imagery": "map",
+      "markers": [
+       {
+        "label": "خليج تشيسابيك"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b06",
+   "seconds": 30,
+   "audioStart": 150,
+   "audioEnd": 180,
+   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
+   "plateSha256": "c",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "بس",
+     "gold": "الأكل",
+     "in": 18.4,
+     "out": 19.2,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b07",
+   "seconds": 30,
+   "audioStart": 180,
+   "audioEnd": 210,
+   "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+   "plateSha256": "e",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "يكمل",
+     "gold": "شمال",
+     "in": 4.76,
+     "out": 5.56,
+     "source": "episode.ts"
+    },
+    {
+     "text": "على",
+     "gold": "الشط",
+     "in": 12.8,
+     "out": 13.6,
+     "source": "episode.ts"
+    },
+    {
+     "text": "خطة",
+     "gold": "وايت",
+     "in": 14.12,
+     "out": 14.92,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حوالي",
+     "gold": "40 راجل",
+     "in": 15.42,
+     "out": 16.22,
+     "source": "episode.ts"
+    },
+    {
+     "text": "فيرنانديز",
+     "gold": "نزّلهم",
+     "in": 20.56,
+     "out": 21.36,
+     "source": "episode.ts"
+    },
+    {
+     "text": "22 يوليو",
+     "gold": "1587",
+     "in": 23.24,
+     "out": 24.04,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b07.cnt",
+     "type": "counter",
+     "in": 6,
+     "out": 11,
+     "hold": 5,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "يكمل شمال على الشط خطة وايت حوالي 40 راجل فيرنانديز نزّلهم 22 يوليو 1587"
+     },
+     "data": {
+      "value": "40",
+      "label": "راجل"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "seconds": 30,
+   "audioStart": 210,
+   "audioEnd": 240,
+   "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+   "plateSha256": "9",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "القرية",
+     "gold": "الغلط",
+     "in": 7.62,
+     "out": 8.42,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ناس كانوا",
+     "gold": "أصحابهم",
+     "in": 10.86,
+     "out": 11.66,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مانتيو",
+     "gold": "صلّح العلاقة",
+     "in": 13.1,
+     "out": 13.9,
+     "source": "episode.ts"
+    },
+    {
+     "text": "زعيم",
+     "gold": "تاني",
+     "in": 18.92,
+     "out": 19.72,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الرسالة",
+     "gold": "واضحة",
+     "in": 24.3,
+     "out": 25.1,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الأرض",
+     "gold": "مش فاضية",
+     "in": 25.78,
+     "out": 26.58,
+     "source": "episode.ts"
+    },
+    {
+     "text": "خسرت",
+     "gold": "واحد",
+     "in": 29.2,
+     "out": 30,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b09",
+   "seconds": 30,
+   "audioStart": 240,
+   "audioEnd": 270,
+   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+   "plateSha256": "7",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "وايت",
+     "gold": "ما كانش عايز",
+     "in": 6.04,
+     "out": 6.84,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ارجع",
+     "gold": "إنجلترا",
+     "in": 7.26,
+     "out": 8.06,
+     "source": "episode.ts"
+    },
+    {
+     "text": "اتولدت",
+     "gold": "فيرجينيا دير",
+     "in": 18.74,
+     "out": 19.54,
+     "source": "episode.ts"
+    },
+    {
+     "text": "اتفق معاهم",
+     "gold": "على علامة",
+     "in": 24.36,
+     "out": 25.16,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b09.il",
+     "type": "illustration",
+     "in": 8,
+     "out": 16,
+     "hold": 8,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "وايت ما كانش عايز ارجع إنجلترا اتولدت فيرجينيا دير اتفق معاهم على علامة"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "علامة",
+      "shapes": [
+       {
+        "kind": "line",
+        "x1": 40,
+        "y1": 150,
+        "x2": 360,
+        "y2": 150,
+        "width": 5,
+        "stroke": "gold"
+       },
+       {
+        "kind": "circle",
+        "cx": 200,
+        "cy": 150,
+        "r": 40,
+        "stroke": "gold",
+        "width": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "seconds": 30,
+   "audioStart": 270,
+   "audioEnd": 300,
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "plateSha256": "0",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "صليب",
+     "gold": "فوق الاسم",
+     "in": 0.16,
+     "out": 0.96,
+     "source": "episode.ts"
+    },
+    {
+     "text": "فكرة",
+     "gold": "إنهم يسيبوا",
+     "in": 6.48,
+     "out": 7.28,
+     "source": "episode.ts"
+    },
+    {
+     "text": "وايت",
+     "gold": "مشي",
+     "in": 11.52,
+     "out": 12.32,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مستنيه",
+     "gold": "إنجلترا",
+     "in": 17.32,
+     "out": 18.12,
+     "source": "episode.ts"
+    },
+    {
+     "text": "رجع",
+     "gold": "والباب اتقفل",
+     "in": 19.18,
+     "out": 19.98,
+     "source": "episode.ts"
+    },
+    {
+     "text": "إنجلترا كانت",
+     "gold": "داخلة",
+     "in": 20.04,
+     "out": 22.68,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الملكة",
+     "gold": "منعت أي مركب",
+     "in": 26.92,
+     "out": 27.72,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b11",
+   "seconds": 30,
+   "audioStart": 300,
+   "audioEnd": 330,
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+   "plateSha256": "8",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "بسفينتين",
+     "gold": "صغيرين",
+     "in": 1.9,
+     "out": 2.7,
+     "source": "episode.ts"
+    },
+    {
+     "text": "1590",
+     "gold": "رالي",
+     "in": 11.68,
+     "out": 12.48,
+     "source": "episode.ts"
+    },
+    {
+     "text": "رايح",
+     "gold": "الكاريبي",
+     "in": 15.04,
+     "out": 15.84,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مركب اسمها",
+     "gold": "هوبويل",
+     "in": 16.96,
+     "out": 17.76,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b11.mp",
+     "type": "map",
+     "in": 8,
+     "out": 17,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "بسفينتين صغيرين 1590 رالي رايح الكاريبي مركب اسمها هوبويل"
+     },
+     "data": {
+      "imagery": "map",
+      "markers": [
+       {
+        "label": "هوبويل"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "seconds": 30,
+   "audioStart": 330,
+   "audioEnd": 360,
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
+   "plateSha256": "6",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "افتكروا",
+     "gold": "ناس مستنية",
+     "in": 10.86,
+     "out": 11.66,
+     "source": "episode.ts"
+    },
+    {
+     "text": "قارب",
+     "gold": "اتقلب",
+     "in": 22.36,
+     "out": 23.16,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الطاقم",
+     "gold": "مش عايز يكمل",
+     "in": 27.78,
+     "out": 28.58,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b13",
+   "seconds": 30,
+   "audioStart": 360,
+   "audioEnd": 390,
+   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
+   "plateSha256": "2",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "مفيش",
+     "gold": "حد رد",
+     "in": 13.76,
+     "out": 14.56,
+     "source": "episode.ts"
+    },
+    {
+     "text": "النار",
+     "gold": "مش نار ناس",
+     "in": 18.98,
+     "out": 19.78,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الأمل",
+     "gold": "مش أمل",
+     "in": 24.26,
+     "out": 25.06,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سي آر أو",
+     "gold": "محفورة",
+     "in": 27.04,
+     "out": 27.8,
+     "source": "episode.ts"
+    },
+    {
+     "text": "آثار أقدام",
+     "gold": "مش آثارهم",
+     "in": 29.14,
+     "out": 29.94,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b13.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 14,
+     "hold": 8,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "مفيش حد رد النار مش نار ناس الأمل مش أمل سي آر أو محفورة آثار أقدام مش آثارهم"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "CRO",
+      "shapes": [
+       {
+        "kind": "text",
+        "x": 200,
+        "y": 150,
+        "text": "CRO",
+        "size": 64,
+        "fill": "gold"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b14",
+   "seconds": 30,
+   "audioStart": 390,
+   "audioEnd": 420,
+   "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+   "plateSha256": "0",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "كرواتوان",
+     "gold": "على العمود",
+     "in": 17.8,
+     "out": 18.6,
+     "source": "episode.ts"
+    },
+    {
+     "text": "غياب الصليب",
+     "gold": "مش دليل أمان",
+     "in": 18.96,
+     "out": 20.16,
+     "source": "episode.ts"
+    },
+    {
+     "text": "علامة الخطر",
+     "gold": "مش موجودة",
+     "in": 22.74,
+     "out": 23.54,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حديد ورصاص",
+     "gold": "مرمي في العشب",
+     "in": 26.1,
+     "out": 27.36,
+     "source": "episode.ts"
+    },
+    {
+     "text": "المراكب",
+     "gold": "مش موجودة",
+     "in": 29.2,
+     "out": 30,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b14.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 15,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "كرواتوان على العمود غياب الصليب مش دليل أمان علامة الخطر مش موجودة حديد ورصاص مرمي في العشب المراكب مش موجودة"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "الموقع",
+      "shapes": [
+       {
+        "kind": "rect",
+        "x": 80,
+        "y": 60,
+        "w": 60,
+        "h": 60,
+        "stroke": "gold",
+        "width": 4
+       },
+       {
+        "kind": "circle",
+        "cx": 240,
+        "cy": 90,
+        "r": 14,
+        "fill": "gold"
+       },
+       {
+        "kind": "line",
+        "x1": 60,
+        "y1": 230,
+        "x2": 340,
+        "y2": 230,
+        "width": 4,
+        "stroke": "gold"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b15",
+   "seconds": 30,
+   "audioStart": 420,
+   "audioEnd": 450,
+   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+   "plateSha256": "4",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "كتبه",
+     "gold": "مقطوعة من الجلد",
+     "in": 11.06,
+     "out": 11.86,
+     "source": "episode.ts"
+    },
+    {
+     "text": "خرايطه",
+     "gold": "مسوّسة",
+     "in": 13.88,
+     "out": 14.68,
+     "source": "episode.ts"
+    },
+    {
+     "text": "درعه",
+     "gold": "صدأ",
+     "in": 15.34,
+     "out": 16.14,
+     "source": "episode.ts"
+    },
+    {
+     "text": "السكان",
+     "gold": "الأصليين",
+     "in": 17.8,
+     "out": 18.6,
+     "source": "episode.ts"
+    },
+    {
+     "text": "بس هو",
+     "gold": "كتب إنه فرح",
+     "in": 26.76,
+     "out": 28.88,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b16",
+   "seconds": 30,
+   "audioStart": 450,
+   "audioEnd": 480,
+   "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
+   "plateSha256": "8",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "كرواتوان",
+     "gold": "الصبح",
+     "in": 11,
+     "out": 11.8,
+     "source": "episode.ts"
+    },
+    {
+     "text": "البحر",
+     "gold": "رأي تاني",
+     "in": 12.28,
+     "out": 13.08,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الحبل",
+     "gold": "اتقطع",
+     "in": 15.2,
+     "out": 16,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مرساة",
+     "gold": "تالتة",
+     "in": 17.12,
+     "out": 17.92,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ما شافهمش",
+     "gold": "تاني",
+     "in": 24.96,
+     "out": 25.76,
+     "source": "episode.ts"
+    },
+    {
+     "text": "رجعوا",
+     "gold": "إنجلترا",
+     "in": 28.3,
+     "out": 29.1,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b17",
+   "seconds": 30,
+   "audioStart": 480,
+   "audioEnd": 510,
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-view-of-pirate-ship-at-sea__pexels-34324656.mp4",
+   "plateSha256": "9",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "1602",
+     "gold": "المركب ما وصلتش",
+     "in": 10.9,
+     "out": 11.7,
+     "source": "episode.ts"
+    },
+    {
+     "text": "جيلبرت",
+     "gold": "نزل الشاطئ",
+     "in": 16.2,
+     "out": 17,
+     "source": "episode.ts"
+    },
+    {
+     "text": "وايت",
+     "gold": "ما رجعش",
+     "in": 22.16,
+     "out": 22.96,
+     "source": "episode.ts"
+    },
+    {
+     "text": "كرواتوان",
+     "gold": "إيه أصلاً؟",
+     "in": 25.24,
+     "out": 26.04,
+     "source": "episode.ts"
+    },
+    {
+     "text": "ومانتيو",
+     "gold": "كان منهم",
+     "in": 26.24,
+     "out": 27.8,
+     "source": "episode.ts"
+    },
+    {
+     "text": "اسم مكان",
+     "gold": "واسم ناس",
+     "in": 28.3,
+     "out": 29.1,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b17.il",
+     "type": "illustration",
+     "in": 8,
+     "out": 17,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "1602 المركب ما وصلتش جيلبرت نزل الشاطئ وايت ما رجعش كرواتوان إيه أصلاً؟ ومانتيو كان منهم اسم مكان واسم ناس"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "كرواتوان",
+      "shapes": [
+       {
+        "kind": "text",
+        "x": 200,
+        "y": 120,
+        "text": "مكان",
+        "size": 40,
+        "fill": "gold"
+       },
+       {
+        "kind": "text",
+        "x": 200,
+        "y": 200,
+        "text": "ناس",
+        "size": 40,
+        "fill": "gold"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b18",
+   "seconds": 30,
+   "audioStart": 510,
+   "audioEnd": 540,
+   "plate": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+   "plateSha256": "3",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "الحفريات",
+     "gold": "على الجزيرة",
+     "in": 4.04,
+     "out": 10.48,
+     "source": "episode.ts"
+    },
+    {
+     "text": "خاتم",
+     "gold": "عليه نقش حيوان",
+     "in": 10.56,
+     "out": 14.64,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سيف وبندقية",
+     "gold": "في المكان",
+     "in": 19,
+     "out": 21.76,
+     "source": "episode.ts"
+    },
+    {
+     "text": "نحاس مسبوك",
+     "gold": "ونورمبرج",
+     "in": 27.74,
+     "out": 28.88,
+     "source": "episode.ts"
+    },
+    {
+     "text": "آثار",
+     "gold": "بتشير لإنجليز",
+     "in": 29.2,
+     "out": 30,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b18.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 15,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "الحفريات على الجزيرة خاتم عليه نقش حيوان سيف وبندقية في المكان نحاس مسبوك ونورمبرج آثار بتشير لإنجليز"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "الأدلة",
+      "shapes": [
+       {
+        "kind": "circle",
+        "cx": 120,
+        "cy": 150,
+        "r": 34,
+        "stroke": "gold",
+        "width": 4
+       },
+       {
+        "kind": "line",
+        "x1": 200,
+        "y1": 110,
+        "x2": 320,
+        "y2": 190,
+        "width": 5,
+        "stroke": "gold"
+       },
+       {
+        "kind": "rect",
+        "x": 200,
+        "y": 200,
+        "w": 90,
+        "h": 26,
+        "stroke": "gold",
+        "width": 4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "seconds": 30,
+   "audioStart": 540,
+   "audioEnd": 570,
+   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
+   "plateSha256": "2",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "لكن لسه",
+     "gold": "مش كفاية",
+     "in": 7.2,
+     "out": 8,
+     "source": "episode.ts"
+    },
+    {
+     "text": "أغرب حاجة",
+     "gold": "طبقات أحدث",
+     "in": 11,
+     "out": 12.22,
+     "source": "episode.ts"
+    },
+    {
+     "text": "فضلت مع",
+     "gold": "أصحابها",
+     "in": 17.38,
+     "out": 18.18,
+     "source": "episode.ts"
+    },
+    {
+     "text": "2025",
+     "gold": "فريق مارك هورتون",
+     "in": 22.41,
+     "out": 23.21,
+     "source": "episode.ts"
+    },
+    {
+     "text": "قشور حديد",
+     "gold": "في حفرة",
+     "in": 25.89,
+     "out": 26.71,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b20",
+   "seconds": 30,
+   "audioStart": 570,
+   "audioEnd": 600,
+   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+   "plateSha256": "c",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "زي النشارة",
+     "gold": "من الحديد",
+     "in": 2.01,
+     "out": 2.81,
+     "source": "episode.ts"
+    },
+    {
+     "text": "بعض الإنجليز",
+     "gold": "عاشوا وسطهم",
+     "in": 11.53,
+     "out": 12.33,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حرفة",
+     "gold": "زي الحدادة",
+     "in": 14.63,
+     "out": 15.43,
+     "source": "episode.ts"
+    },
+    {
+     "text": "استنتاج",
+     "gold": "مش حقيقة",
+     "in": 16.47,
+     "out": 17.27,
+     "source": "episode.ts"
+    },
+    {
+     "text": "تشارلز إيوين",
+     "gold": "بيقول: مش كفاية",
+     "in": 20.77,
+     "out": 21.59,
+     "source": "episode.ts"
+    },
+    {
+     "text": "أنا عايز",
+     "gold": "أشوف فرن",
+     "in": 23.87,
+     "out": 24.67,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b21",
+   "seconds": 30,
+   "audioStart": 600,
+   "audioEnd": 630,
+   "plate": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+   "plateSha256": "f",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "القبيلة",
+     "gold": "مش متحمسة للتجارة",
+     "in": 7,
+     "out": 7.8,
+     "source": "episode.ts"
+    },
+    {
+     "text": "السؤال كمان:",
+     "gold": "قدروا يعيشوا؟",
+     "in": 16.96,
+     "out": 17.54,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مش بس",
+     "gold": "راحوا هناك؟",
+     "in": 17.56,
+     "out": 20.38,
+     "source": "episode.ts"
+    },
+    {
+     "text": "جزيرة تانية خالص",
+     "gold": "رونوك نفسها",
+     "in": 21.24,
+     "out": 22.04,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حفريات",
+     "gold": "على مراحل",
+     "in": 26.76,
+     "out": 27.56,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b22",
+   "seconds": 30,
+   "audioStart": 630,
+   "audioEnd": 660,
+   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
+   "plateSha256": "b",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "ورشة العلم",
+     "gold": "من 1585 لـ 1586",
+     "in": 4.54,
+     "out": 5.78,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حلَل صهر",
+     "gold": "وأنتيمون",
+     "in": 10.76,
+     "out": 11.74,
+     "source": "episode.ts"
+    },
+    {
+     "text": "يواكيم جانز",
+     "gold": "من بوهيميا",
+     "in": 11.76,
+     "out": 12.56,
+     "source": "episode.ts"
+    },
+    {
+     "text": "توماس هاريوت",
+     "gold": "إنجليزي",
+     "in": 14.04,
+     "out": 14.84,
+     "source": "episode.ts"
+    },
+    {
+     "text": "الحكومة حفرت",
+     "gold": "وأعلنت",
+     "in": 26.16,
+     "out": 27.06,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b22.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 15,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "ورشة العلم من 1585 لـ 1586 حلَل صهر وأنتيمون يواكيم جانز من بوهيميا توماس هاريوت إنجليزي الحكومة حفرت وأعلنت"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "الورشة",
+      "shapes": [
+       {
+        "kind": "rect",
+        "x": 110,
+        "y": 90,
+        "w": 180,
+        "h": 120,
+        "stroke": "gold",
+        "width": 5
+       },
+       {
+        "kind": "line",
+        "x1": 110,
+        "y1": 250,
+        "x2": 290,
+        "y2": 250,
+        "width": 4,
+        "stroke": "gold"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b23",
+   "seconds": 30,
+   "audioStart": 660,
+   "audioEnd": 690,
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
+   "plateSha256": "7",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "رجعوا حفروا",
+     "gold": "لقوا الورشة",
+     "in": 0.16,
+     "out": 0.96,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مترين ونص",
+     "gold": "في مترين ونص",
+     "in": 7.74,
+     "out": 8.54,
+     "source": "episode.ts"
+    },
+    {
+     "text": "متوصل",
+     "gold": "بحيطة خشب",
+     "in": 9.52,
+     "out": 10.32,
+     "source": "episode.ts"
+    },
+    {
+     "text": "اتعملت بعد",
+     "gold": "ما المعسكر مشي",
+     "in": 15.14,
+     "out": 15.74,
+     "source": "episode.ts"
+    },
+    {
+     "text": "فيه نشاط",
+     "gold": "حصل في المكان",
+     "in": 18.76,
+     "out": 19.56,
+     "source": "episode.ts"
+    },
+    {
+     "text": "تفسير منطقي",
+     "gold": "بس احتمال",
+     "in": 26.62,
+     "out": 27.42,
+     "source": "episode.ts"
+    },
+    {
+     "text": "يمكن حد",
+     "gold": "بيستنى مركب",
+     "in": 29.2,
+     "out": 30,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b23.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 15,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "رجعوا حفروا لقوا الورشة مترين ونص في مترين ونص متوصل بحيطة خشب اتعملت بعد ما المعسكر مشي فيه نشاط حصل في المكان تفسير منطقي بس احتمال يمكن حد بيستنى مركب"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "2.5 في 2.5",
+      "shapes": [
+       {
+        "kind": "rect",
+        "x": 120,
+        "y": 90,
+        "w": 160,
+        "h": 160,
+        "stroke": "gold",
+        "width": 5
+       },
+       {
+        "kind": "text",
+        "x": 200,
+        "y": 280,
+        "text": "2.5",
+        "size": 34,
+        "fill": "gold"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b24",
+   "seconds": 30,
+   "audioStart": 690,
+   "audioEnd": 720,
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+   "plateSha256": "d",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "اتجاه تاني",
+     "gold": "بعيد عن الجزيرة",
+     "in": 6.44,
+     "out": 7.24,
+     "source": "episode.ts"
+    },
+    {
+     "text": "خريطة",
+     "gold": "رسمها وايت",
+     "in": 10.16,
+     "out": 10.96,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سنة 2012",
+     "gold": "تحت بقعة ورق",
+     "in": 11.8,
+     "out": 12.74,
+     "source": "episode.ts"
+    },
+    {
+     "text": "البقعة دي",
+     "gold": "زي لزقة",
+     "in": 18.46,
+     "out": 19.26,
+     "source": "episode.ts"
+    },
+    {
+     "text": "علامة جغرافية",
+     "gold": "خلّت الباحثين يروحوا",
+     "in": 26.96,
+     "out": 27.76,
+     "source": "episode.ts"
+    },
+    {
+     "text": "وتحت البقعة",
+     "gold": "نسخة أصغر",
+     "in": 29.2,
+     "out": 30,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b24.mp",
+     "type": "map",
+     "in": 8,
+     "out": 17,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "اتجاه تاني بعيد عن الجزيرة خريطة رسمها وايت سنة 2012 تحت بقعة ورق البقعة دي زي لزقة علامة جغرافية خلّت الباحثين يروحوا وتحت البقعة نسخة أصغر"
+     },
+     "data": {
+      "imagery": "map",
+      "markers": [
+       {
+        "label": "بقعة ورق"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b25",
+   "seconds": 30,
+   "audioStart": 720,
+   "audioEnd": 750,
+   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__a-farmhouse-in-a-foggy-area__pexels-10433812.mp4",
+   "plateSha256": "2",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "دايرة حمرا",
+     "gold": "يمكن تكون قرية",
+     "in": 4.32,
+     "out": 5.12,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مخطط",
+     "gold": "لمكان تاني",
+     "in": 8.88,
+     "out": 9.68,
+     "source": "episode.ts"
+    },
+    {
+     "text": "حفروا هناك",
+     "gold": "في سايت إكس",
+     "in": 13.1,
+     "out": 14.02,
+     "source": "episode.ts"
+    },
+    {
+     "text": "كمية فخار",
+     "gold": "تقول ناس عاشت",
+     "in": 18.16,
+     "out": 18.98,
+     "source": "episode.ts"
+    },
+    {
+     "text": "فخار إنجليزي",
+     "gold": "وحاجات معدنية",
+     "in": 19,
+     "out": 19.8,
+     "source": "episode.ts"
+    },
+    {
+     "text": "المؤسسة بتقدّر",
+     "gold": "أقل من 12",
+     "in": 24.88,
+     "out": 27.64,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b25.cnt",
+     "type": "counter",
+     "in": 6,
+     "out": 11,
+     "hold": 5,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "دايرة حمرا يمكن تكون قرية مخطط لمكان تاني حفروا هناك في سايت إكس كمية فخار تقول ناس عاشت فخار إنجليزي وحاجات معدنية المؤسسة بتقدّر أقل من 12"
+     },
+     "data": {
+      "value": "12",
+      "label": "أقل من"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b26",
+   "seconds": 30,
+   "audioStart": 750,
+   "audioEnd": 780,
+   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__historical-log-house-surrounded-by-trees__pexels-27682644.mp4",
+   "plateSha256": "d",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "ده ما يثبتش",
+     "gold": "إن كلهم انتقلوا",
+     "in": 2.38,
+     "out": 6.38,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سنة 1607",
+     "gold": "مستعمرة جيمستاون",
+     "in": 23.74,
+     "out": 27.74,
+     "source": "episode.ts"
+    },
+    {
+     "text": "جون سميث",
+     "gold": "سمع عن قرى",
+     "in": 28.189,
+     "out": 30,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b26.tl",
+     "type": "timeline",
+     "in": 6,
+     "out": 14,
+     "hold": 8,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "ده ما يثبتش إن كلهم انتقلوا سنة 1607 مستعمرة جيمستاون جون سميث سمع عن قرى"
+     },
+     "data": {
+      "events": [
+       {
+        "at": "1607",
+        "label": "جيمستاون"
+       },
+       {
+        "at": "1609",
+        "label": "كلام"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b27",
+   "seconds": 30,
+   "audioStart": 780,
+   "audioEnd": 810,
+   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
+   "plateSha256": "8",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "سميث كان أسير",
+     "gold": "عند زعيم كبير",
+     "in": 8.366,
+     "out": 12,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مصدر تاني",
+     "gold": "مش من الخريطة",
+     "in": 15.793,
+     "out": 18.183,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سنة 1609",
+     "gold": "كلام إنهم اتقتلوا",
+     "in": 18.203,
+     "out": 21,
+     "source": "episode.ts"
+    },
+    {
+     "text": "اتبعتت إنجلترا",
+     "gold": "وضاعت",
+     "in": 24.075,
+     "out": 26.36,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b28",
+   "seconds": 30,
+   "audioStart": 810,
+   "audioEnd": 840,
+   "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
+   "plateSha256": "4",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "ويليام",
+     "gold": "ستراتشي",
+     "in": 1.025,
+     "out": 1.74,
+     "source": "episode.ts"
+    },
+    {
+     "text": "سفير",
+     "gold": "إسبانيا",
+     "in": 1.76,
+     "out": 3.12,
+     "source": "episode.ts"
+    },
+    {
+     "text": "20",
+     "gold": "سنة",
+     "in": 3.352,
+     "out": 6.96,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "b29",
+   "seconds": 30,
+   "audioStart": 840,
+   "audioEnd": 870,
+   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+   "plateSha256": "6",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "مفيش نظرية",
+     "gold": "اتثبتت",
+     "in": 2.28,
+     "out": 4.26,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "مفيش دليل",
+     "gold": "إنه دمّر المستعمرة",
+     "in": 5.13,
+     "out": 7.6,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "اللي اتشاف",
+     "gold": "كان بيوت متفككة",
+     "in": 8.6,
+     "out": 9.74,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "لكن مفيش",
+     "gold": "دليل يثبت إن",
+     "in": 10.764,
+     "out": 12.84,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "احتمال وارد",
+     "gold": "خصوصًا مع الجفاف",
+     "in": 12.86,
+     "out": 14.2,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "مفيش دليل",
+     "gold": "على هجوم إسباني",
+     "in": 17.66,
+     "out": 18.46,
+     "source": "titles_full.json"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b29.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 15,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "مفيش نظرية اتثبتت مفيش دليل إنه دمّر المستعمرة اللي اتشاف كان بيوت متفككة لكن مفيش دليل يثبت إن احتمال وارد خصوصًا مع الجفاف مفيش دليل على هجوم إسباني"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "الأدلة",
+      "shapes": [
+       {
+        "kind": "line",
+        "x1": 60,
+        "y1": 90,
+        "x2": 340,
+        "y2": 90,
+        "width": 4,
+        "stroke": "gold"
+       },
+       {
+        "kind": "line",
+        "x1": 60,
+        "y1": 150,
+        "x2": 340,
+        "y2": 150,
+        "width": 4,
+        "stroke": "gold"
+       },
+       {
+        "kind": "line",
+        "x1": 60,
+        "y1": 210,
+        "x2": 340,
+        "y2": 210,
+        "width": 4,
+        "stroke": "gold"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b30",
+   "seconds": 30,
+   "audioStart": 870,
+   "audioEnd": 900,
+   "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
+   "plateSha256": "4",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "دي أقوى",
+     "gold": "الاحتمالات خصوصًا مع",
+     "in": 4.18,
+     "out": 5.24,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "غياب",
+     "gold": "الدليل",
+     "in": 9.74,
+     "out": 10.54,
+     "source": "episode.ts"
+    },
+    {
+     "text": "مجموعة",
+     "gold": "واحدة",
+     "in": 18.12,
+     "out": 18.92,
+     "source": "episode.ts"
+    },
+    {
+     "text": "كتاب",
+     "gold": "2023",
+     "in": 26.04,
+     "out": 26.84,
+     "source": "episode.ts"
+    }
+   ],
+   "elements": [
+    {
+     "id": "b30.il",
+     "type": "illustration",
+     "in": 6,
+     "out": 15,
+     "hold": 9,
+     "rect": {
+      "x": 360,
+      "y": 140,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "دي أقوى الاحتمالات خصوصًا مع غياب الدليل مجموعة واحدة كتاب 2023"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "caption": "الاحتمالات",
+      "shapes": [
+       {
+        "kind": "circle",
+        "cx": 130,
+        "cy": 150,
+        "r": 46,
+        "stroke": "gold",
+        "width": 5
+       },
+       {
+        "kind": "circle",
+        "cx": 270,
+        "cy": 150,
+        "r": 46,
+        "stroke": "gold",
+        "width": 5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b31",
+   "seconds": 20.8,
+   "audioStart": 900,
+   "audioEnd": 920.8,
+   "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+   "plateSha256": "3",
+   "srcFps": 25,
+   "titles": [
+    {
+     "text": "وده يفسّر",
+     "gold": "حاجة مهمة إن",
+     "in": 9.843,
+     "out": 13.65,
+     "source": "titles_full.json"
+    },
+    {
+     "text": "إحنا بس",
+     "gold": "لسه مش عارفين",
+     "in": 18.74,
+     "out": 19.58,
+     "source": "titles_full.json"
+    }
+   ],
+   "elements": []
+  }
+ ]
+}
