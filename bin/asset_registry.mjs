@@ -1,5 +1,5 @@
 // Build the asset registry from the declared sources, and print the census.
-//   node bin/asset_registry.mjs [--sources config/sources.json] [--out registry/assets.json] [--report out/asset_census.json]
+//   node bin/asset_registry.mjs [--sources config/sources.json] [--out data/asset_registry.json] [--report out/asset_census.json]
 import fs from "node:fs";
 import path from "node:path";
 import { importSource, mergeInto, loadRegistry, saveRegistry, completeness, loadSources, cacheFrom, walk, sha256File, kindOf } from "../engine/asset_registry.js";
@@ -9,7 +9,7 @@ const arg = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 /* the source list is machine configuration, like config.json: the system code carries no path */
 const srcFile = arg("sources", path.join(SYSTEM, "config.json"));
-const outFile = arg("out", path.join(SYSTEM, "registry", "assets.json"));
+const outFile = arg("out", path.join(SYSTEM, "data", "asset_registry.json"));
 const repFile = arg("report", path.join(SYSTEM, "out", "asset_census.json"));
 
 const only = arg("only", null);

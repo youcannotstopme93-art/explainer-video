@@ -735,6 +735,30 @@ async function gate(film) {
     gateState: path.join(OUT, `gate_pass1_${filmSha.slice(0, 12)}.state.json`) });
   // the report exists before the proof rule is evaluated on the second pass, and
   // it is bound to this run, this film and these settings
+  /* Owner decision 2026-12-31: an auditable record of which gate let what through.
+   * Written by the gate itself, one JSON line per run, bound to the film's own sha. */
+  const appendGateAudit = (decision) => {
+    try {
+      const entry = {
+        at: new Date().toISOString(),
+        run_id: RUN_ID,
+        film: path.resolve(film),
+        film_sha256: sha256(film),
+        constitution_sha256: sha256(consFile),
+        gate_mode: FAST ? "fast — not a delivery verdict" : "delivery",
+        command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
+        exit_code: decision === "PASS" ? 0 : 1,
+        result: decision,
+        counts: { mandatory: items.filter((i) => i.type === "mandatory").length,
+          pass: items.filter((i) => i.type === "mandatory" && i.result === "PASS").length,
+          fail: items.filter((i) => i.type === "mandatory" && i.result === "FAIL").length,
+          unverified: items.filter((i) => i.type === "mandatory" && i.result === "UNVERIFIED").length },
+        allowed_by: decision === "PASS" ? "bin/basira_v2.mjs — every mandatory rule PASS, human approval still pending" : "refused",
+      };
+      fs.appendFileSync(path.join(OUT, "gate_audit.jsonl"), JSON.stringify(entry) + "\n");
+    } catch (e) { console.error("[gate] audit append failed:", e.message); }
+  };
+
   const writeGateReport = (decision) => {
     // keep the last finished report: a verdict is proof only when a separate run
     // reached the same decision on the same film, and that needs both on disk
@@ -774,6 +798,7 @@ async function gate(film) {
   report.counts = summary.counts;
   report.self_check = verifyReport(report);
   writeGateReport(report.decision);
+  appendGateAudit(report.decision);
   // every rule's verdict and reason, so the delivery carries the table itself
   fs.writeFileSync(path.join(OUT, "gate_items.json"), JSON.stringify({
     run_id: RUN_ID, at: new Date().toISOString(), film: path.basename(film),

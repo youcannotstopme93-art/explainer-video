@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "133d89286ecb4ca340f96079969c713930a9e02b887fb549340f0f969ef55daa", rules: 87, mandatory: 62, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "958ec78fd5186021d7b50d62475fe69b639b68831ce4231153d66bb6979265fb", rules: 89, mandatory: 64, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -116,6 +116,8 @@ export const PINNED_TYPES = {
   GENERATED_VIDEO_ACCOUNTED: "mandatory",
   GENERATED_CLIP_REGISTERED_ON_ARRIVAL: "mandatory",
   GENERATED_NATIVE_AUDIO: "mandatory",
+  DELIVERY_HASH_LOCK: "mandatory",
+  GATE_AUDIT_LOG: "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1218,7 +1220,7 @@ const CHECKS = {
   async check_generated_clip_registered(ctx) {
     const { GEN_VID_PROFILE } = await import("../engine/generated_video_rule.js");
     const { loadRegistry } = await import("../engine/asset_registry.js");
-    const reg = loadRegistry(path.join(ctx.systemDir || ".", "registry", "assets.json"));
+    const reg = loadRegistry(path.join(ctx.systemDir || ".", "data", "asset_registry.json"));
     const entries = Object.values(reg.entries || {});
     if (!entries.length) return { result: "UNVERIFIED", detail: "the asset registry holds no entries — run bin/asset_registry.mjs before a build" };
     const gen = entries.filter((e) => e.kind === "video" && e.media && e.media.h
@@ -1252,7 +1254,7 @@ const CHECKS = {
   async check_generated_native_audio(ctx) {
     const { GEN_VID_PROFILE } = await import("../engine/generated_video_rule.js");
     const { loadRegistry } = await import("../engine/asset_registry.js");
-    const reg = loadRegistry(path.join(ctx.systemDir || ".", "registry", "assets.json"));
+    const reg = loadRegistry(path.join(ctx.systemDir || ".", "data", "asset_registry.json"));
     const gen = Object.values(reg.entries || {}).filter((e) => e.kind === "video" && e.media && e.media.h
       && GEN_VID_PROFILE.fps[0] <= e.media.fps && e.media.fps <= GEN_VID_PROFILE.fps[1]
       && GEN_VID_PROFILE.heights.includes(e.media.h));
@@ -1267,6 +1269,33 @@ const CHECKS = {
     if (problems.length) return { result: "FAIL", detail: problems.join(" · ") };
     const withSound = gen.filter((e) => e.audio && e.audio.present === true).length;
     return { result: "PASS", detail: `${gen.length} generated clip(s) inspected: ${withSound} carry a recorded audio track, ${gen.length - withSound} recorded silent with a reason` };
+  },
+
+  /* Owner decision 2026-12-31: what is delivered is the exact bytes that passed. */
+  async check_delivery_hash_lock(ctx) {
+    const { verifyLock } = await import("../engine/delivery_lock.js");
+    const film = ctx.film || (ctx.outDir && fs.existsSync(path.join(ctx.outDir, (ctx.ep && ctx.ep.fileName) || "episode.mp4"))
+      ? path.join(ctx.outDir, (ctx.ep && ctx.ep.fileName) || "episode.mp4") : null);
+    if (!film || !fs.existsSync(film)) return { result: "UNVERIFIED", detail: "no film to lock" };
+    const r = verifyLock(film);
+    if (!r.ok) return { result: "FAIL", detail: r.reason };
+    return { result: "PASS", detail: r.detail };
+  },
+
+  /* Owner decision 2026-12-31: an auditable record of which gate let what through. */
+  async check_gate_audit_log(ctx) {
+    const file = path.join(ctx.outDir || ".", "gate_audit.jsonl");
+    if (!fs.existsSync(file)) return { result: "FAIL", detail: "no out/gate_audit.jsonl — nothing records which gate let this film through, with what command, what exit code and who allowed it" };
+    const rows = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+    if (!rows.length) return { result: "FAIL", detail: "out/gate_audit.jsonl holds no readable entry" };
+    const filmSha = ctx.film && fs.existsSync(ctx.film) ? sha256(ctx.film) : null;
+    const mine = rows.filter((r) => r.film_sha256 && filmSha && r.film_sha256 === filmSha);
+    const last = mine[mine.length - 1] || rows[rows.length - 1];
+    const missing = ["film", "film_sha256", "command", "exit_code", "result", "allowed_by"].filter((k) => last[k] === undefined || last[k] === null || last[k] === "");
+    if (missing.length) return { result: "FAIL", detail: `the newest audit entry is missing ${missing.join(", ")} — an entry that cannot be checked is not a record` };
+    if (filmSha && last.film_sha256 !== filmSha)
+      return { result: "FAIL", detail: `the newest audit entry is for ${last.film_sha256.slice(0, 12)}, not the film being judged (${filmSha.slice(0, 12)})` };
+    return { result: "PASS", detail: `${rows.length} audit entries · newest: ${path.basename(last.film)} ${last.film_sha256.slice(0, 12)} · ${last.command} · exit ${last.exit_code} · ${last.result} · allowed by ${last.allowed_by}` };
   },
 
   async check_element_dwell(ctx) {

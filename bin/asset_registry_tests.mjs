@@ -65,7 +65,7 @@ check("every entry lands in exactly one state", rep.used + rep.unused + rep.unve
 check("the duplicate is reported", rep.duplicate === 1, String(rep.duplicate));
 
 /* 7. the registry survives a reload: the file on disk is the source of truth */
-const file = path.join(root, "registry", "assets.json");
+const file = path.join(root, "data", "asset_registry.json");
 saveRegistry(file, reg);
 const back = loadRegistry(file);
 check("the reloaded registry has the same entries", Object.keys(back.entries).length === Object.keys(reg.entries).length);

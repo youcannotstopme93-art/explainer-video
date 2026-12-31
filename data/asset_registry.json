@@ -111354,12 +111354,20 @@
    "files": 55
   },
   {
+   "id": "archive-roanoke",
+   "path": "/downloads/archive_roanoke",
+   "status": "IMPORTED",
+   "reason": null,
+   "files": 51,
+   "processed": 51
+  },
+  {
    "id": "episode-project",
    "path": "/workspace/roanoke_ep",
    "status": "IMPORTED",
    "reason": null,
    "files": 4657,
-   "processed": 1425
+   "processed": 850
   },
   {
    "id": "telegram-attachments",
@@ -111368,15 +111376,7 @@
    "reason": "no telegram connector in this environment; attachments arrive through the app chat and land in /downloads",
    "files": 0,
    "processed": 0
-  },
-  {
-   "id": "archive-roanoke",
-   "path": "/downloads/archive_roanoke",
-   "status": "IMPORTED",
-   "reason": null,
-   "files": 51,
-   "processed": 51
   }
  ],
- "updated_at": "2026-12-31T06:08:47.584Z"
+ "updated_at": "2026-12-31T06:10:36.471Z"
 }

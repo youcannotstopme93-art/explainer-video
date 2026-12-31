@@ -80,6 +80,13 @@
    "approved_by": "channel owner (message 318930485, relayed)",
    "reason": "two declared rules: generated clips enter the registry on arrival and are used only when bound to a real shot; generated native audio is inspected, recorded, evaluated and allowed in the mix (the old 'never in the mix' rule is cancelled)",
    "rules": 87
+  },
+  {
+   "sha256": "958ec78fd5186021d7b50d62475fe69b639b68831ce4231153d66bb6979265fb",
+   "at": "2026-12-31T08:11:00+02:00",
+   "approved_by": "channel owner (message 319275433, relayed)",
+   "reason": "DELIVERY_HASH_LOCK (what is delivered must be the exact bytes that passed) and GATE_AUDIT_LOG (an auditable record of which gate let what through, with command, exit code and who allowed it)",
+   "rules": 89
   }
  ]
 }

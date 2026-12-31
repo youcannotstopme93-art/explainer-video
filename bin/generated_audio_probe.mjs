@@ -5,7 +5,7 @@
 // Deleting it for being generated is the failure. This tool writes the measurement;
 // the judgement of fit stays with the edit, and is recorded as such.
 //
-//   node bin/generated_audio_probe.mjs [--registry registry/assets.json]
+//   node bin/generated_audio_probe.mjs [--registry data/asset_registry.json]
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -16,7 +16,7 @@ import { GEN_VID_PROFILE } from "../engine/generated_video_rule.js";
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const file = arg("registry", path.join(SYSTEM, "registry", "assets.json"));
+const file = arg("registry", path.join(SYSTEM, "data", "asset_registry.json"));
 const reg = loadRegistry(file);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "genaudio-"));
 let n = 0, withSound = 0;
