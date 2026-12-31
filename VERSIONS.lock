@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-31T08:59:38.824Z",
+  "written_at": "2026-12-31T09:00:05.563Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -103,8 +103,8 @@
       "bytes": 3722
     },
     "bin/mix_gate.mjs": {
-      "sha256": "daacb2be2247ba154e0e68028fbb9e98b1b4b00c4db7f067e42d513b0e12a948",
-      "bytes": 13535
+      "sha256": "71c820150e336b477349539b527c45af153db5bcac43fb609bd456e86c2f83ed",
+      "bytes": 14769
     },
     "real_test.sh": {
       "sha256": "a7283b618d3a4f222fc39bf92416220321f5a9421012c37da2000813950d14f1",

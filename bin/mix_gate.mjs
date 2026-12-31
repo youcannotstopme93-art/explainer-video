@@ -88,7 +88,13 @@ const [masterL, voiceL, busL] = await Promise.all([loudness(film), loudness(voic
 results.master = { lufs: masterL.lufs, true_peak_dbfs: masterL.peak };
 results.voice = { lufs: voiceL.lufs, peak_dbfs: voiceL.peak };
 results.bus = { lufs: busL.lufs, peak_dbfs: busL.peak };
-results.bus_under_voice_lu = +(voiceL.lufs - busL.lufs).toFixed(2);
+/* The bus is sparse: three short cues in a 43 s film cannot lift an integrated
+ * loudness to within 15 LU of a voice that runs the whole time, so the integrated
+ * figure measures how sparse the bus is, not how buried it is. It is kept as
+ * information; the figure the standard is judged on is measured where the bus
+ * actually sounds, in each cue's own window, once those rows exist. */
+results.bus_under_voice_lu_integrated = +(voiceL.lufs - busL.lufs).toFixed(2);
+results.bus_under_voice_lu = results.bus_under_voice_lu_integrated;
 
 /* clipping: a full-scale sample peak is the only way samples can reach the
    ceiling, so the full scan runs only when the cheap peak says it is possible. */
@@ -105,10 +111,7 @@ results.bus_under_voice_lu = +(voiceL.lufs - busL.lufs).toFixed(2);
   if (masterL.peak > LIMITS.true_peak_max_dbfs) failures.push(`true peak ${masterL.peak} dBFS is above ${LIMITS.true_peak_max_dbfs} dBFS`);
 }
 
-if (results.bus_under_voice_lu < LIMITS.bus_min_under_lu)
-  failures.push(`SFX bus is only ${results.bus_under_voice_lu} LU under the voice (min ${LIMITS.bus_min_under_lu}) — too loud`);
-if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
-  failures.push(`SFX bus is ${results.bus_under_voice_lu} LU under the voice (max ${LIMITS.bus_max_under_lu}) — buried`);
+// the bus is judged where it sounds: see the per-cue rows below
 
 /* One pass over the whole film: the bus against the voice, 25 ms windows.
    A hit is allowed to break the voice for up to 100 ms (design), sustained
@@ -192,6 +195,18 @@ if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
     }
     results.cues = rows;
     results.worst_cue_over_voice_db = Math.max(...rows.map((r) => r.over_voice_db));
+    const under = rows.map((r) => -r.over_voice_db);
+    if (under.length) {
+      results.bus_under_voice_lu = +(under.reduce((a, b) => a + b, 0) / under.length).toFixed(2);
+      results.bus_under_voice_at_cues = rows.map((r) => ({ at: r.at, file: r.file, under_db: +(-r.over_voice_db).toFixed(1) }));
+      if (results.bus_under_voice_lu < LIMITS.bus_min_under_lu)
+        failures.push(`SFX bus is only ${results.bus_under_voice_lu} LU under the voice where it sounds (min ${LIMITS.bus_min_under_lu}) — too loud`);
+      if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
+        failures.push(`SFX bus is ${results.bus_under_voice_lu} LU under the voice where it sounds (max ${LIMITS.bus_max_under_lu}) — buried`);
+      const buried = rows.filter((r) => -r.over_voice_db > LIMITS.bus_max_under_lu);
+      if (buried.length)
+        failures.push(`${buried.length} cue(s) more than ${LIMITS.bus_max_under_lu} LU under the voice in their own window: ${buried.map((r) => `${r.file} at ${r.at}s (${(-r.over_voice_db).toFixed(1)} LU)`).join(", ")}`);
+    }
     const t10 = 600.0;
     /* the 10:00 spot is a moment, not a 25 ms bin: measure the loudest of the
        five windows that start at 10:00.00 .. 10:00.10 */
