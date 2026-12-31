@@ -1966,8 +1966,15 @@ const CHECKS = {
     const r = spawnSync(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), "graphic_motion.mjs"),
       "--film", film, "--episode", ep, "--json"], { encoding: "utf8", maxBuffer: 1 << 26 });
     if (r.status === 0) {
-      let s = {}; try { s = JSON.parse(r.stdout).summary; } catch { /* older tool */ }
-      return { result: "PASS", detail: `${s.elements ?? "?"} element windows, ${s.frames_measured ?? "?"} frames measured, 0 repeated frames` };
+      let s = null; try { s = JSON.parse(r.stdout).summary; } catch { /* older tool */ }
+      /* PASS needs a measurement, not an exit code: the tool used to be able to
+       * print "? element windows, ? frames measured" and still pass, which is a
+       * pass on nothing at all. */
+      const els = Number(s && s.elements), frames = Number(s && s.frames_measured);
+      if (!(els > 0) || !(frames > 0)) {
+        return { result: "UNVERIFIED", detail: `graphic_motion returned no measurement (${els || 0} element windows, ${frames || 0} frames) — nothing was measured, so nothing passes` };
+      }
+      return { result: "PASS", detail: `${els} element windows, ${frames} frames measured, ${s.identical_frames ?? 0} repeated frames` };
     }
     let s = {}, rows = [];
     try { const j = JSON.parse(r.stdout); s = j.summary; rows = j.rows; } catch { /* keep quiet */ }

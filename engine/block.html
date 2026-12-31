@@ -9,15 +9,20 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
 #stage svg{position:absolute;left:0;top:0;overflow:visible}
 #titles{position:absolute;left:0;right:0;bottom:108px;height:260px;pointer-events:none}
+/* D15_TITLE_GOLD_ONLY (owner, 2026-12-31): a title is gold and nothing else.
+ * The white line above the gold word is cancelled for good — there is no white
+ * ink anywhere in a title. The gold rule stays, the type is larger and heavier
+ * so it reads on a phone, and the count per block is set by the content. */
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;font-family:LemonadaX;font-weight:700;
  font-variation-settings:'wght' 700;font-synthesis:none;
- font-size:68px;color:#fff;-webkit-text-stroke:0;line-height:1.12;
- text-shadow:0 4px 10px rgba(0,0,0,.95),0 10px 42px rgba(0,0,0,.85),0 0 90px rgba(0,0,0,.55)}
-.tt.num{font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-size:176px;letter-spacing:-1px;-webkit-text-stroke:0}
-.tt .g{display:block;font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:30px;
+ font-size:84px;background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-stroke:0;line-height:1.12;
+ filter:drop-shadow(0 4px 10px rgba(0,0,0,.95)) drop-shadow(0 10px 34px rgba(0,0,0,.85))}
+.tt.num{font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-size:196px;letter-spacing:-1px;-webkit-text-stroke:0}
+.tt .g{display:block;font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:36px;
  background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
  margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
-.tt.num .g{font-family:LemonadaX;font-size:30px}
+.tt.num .g{font-family:LemonadaX;font-size:36px}
 .tt .r{display:block;width:290px;height:2.5px;background:linear-gradient(90deg,#c9a227,#f0d47a);margin:0 auto 18px;
  box-shadow:0 0 16px rgba(201,162,39,.5)}
 #logo{position:absolute;left:56px;top:44px;width:130px;height:130px}

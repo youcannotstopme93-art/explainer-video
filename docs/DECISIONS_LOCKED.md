@@ -2,9 +2,10 @@
 
 Generated 2026-12-29T05:06:17.600158Z. Every decision carries its source and the sha256 of the file it governs.
 
-## D01_TITLE_SHAPE — approved
+## D01_TITLE_SHAPE — superseded by D15_TITLE_GOLD_ONLY (2026-12-31)
 A title block is: gold rule on top, white line above, gold word below. The owner approved the shape from the six b01 frames below, and their measured values are the reference: rule 2 px thick at y 812-813, rule width 262-288 px, white ink 71-95 px tall, gold ink 24-34 px tall, white-to-gold gap 28-36 px, block bottom fixed at y 975.
 
+- superseded: D15_TITLE_GOLD_ONLY (2026-12-31) — the owner cancelled the white line permanently: a title is gold only, with no white ink anywhere. The record stays here unchanged.
 - source: owner via main, 2026-12-29 07:05 (frame approval) + the six frames listed in reference_frames
 - date: 2026-12-29
 - governs: engine/block.html
@@ -99,6 +100,15 @@ Delivery is the fork youcannotstopme93-art/explainer-video, branch basira-system
 - B01_TITLE_t05_almakan_15.50.png · 4a1e4b7069edaff303a5e1a93051e5492e8fbf75cf14fd800f42a7f2ae34b7f8
 - B01_TITLE_t06_kalima_23.98.png · 0a634300d956c5febd49bdc6423d33c8b40f0ad9d488cb865c49275dd57922f7
 
+## D15_TITLE_GOLD_ONLY — approved
+A title is gold and nothing else. The white line above the gold word is cancelled permanently — no white ink appears anywhere in a title, and the white-over-gold shape of D01 is retired. The gold rule stays, the type is larger and heavier so it reads on a phone, and the distribution across the screen is tuned for balance. There is no fixed minimum and no fixed maximum number of titles per block: the count comes from the content, with enough titles to keep the screen carrying useful visual information and no unjustified gap.
+
+- source: owner via main, 2026-12-31 06:02 — «العنوان ذهبى بس من غير أى سطر أبيض. ده بيلغى قرار «الأبيض فوق والذهبى تحت» نهائيًا. تكبير الخط وتحسين وضوحه ووزنه وتوزيعه»
+- date: 2026-12-31
+- governs: engine/block.html (title shape), bin/title_policy.mjs (count and spacing), engine/title_rules.js
+- supersedes: D01_TITLE_SHAPE
+
 ## Superseded
 
 - sfx-cues.superseded.json · c5126cb92eff0b3660b778c67673c1279c5f1d7cc760af703815e3ed4ec0b59d · replaced by sfx-cues.json (ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf)
+- D01_TITLE_SHAPE · replaced by D15_TITLE_GOLD_ONLY · why: the owner cancelled the white line permanently — a title is gold only, with no white ink anywhere

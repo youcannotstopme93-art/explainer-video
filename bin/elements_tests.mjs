@@ -52,6 +52,41 @@ ok("approved asset still needs its source line", validateElement({ ...sub, sourc
 ok("approved asset is exempt from the word anchor", !!CONTRACTS.subscribe_button.assetOnly);
 ok("asset types are outside the six drawn types", !TYPES.includes("subscribe_button"));
 
+/* ---- D15: a title is gold only, and the count is set by the content ----- */
+const BLOCK = fs.readFileSync(path.join(HERE, "..", "engine", "block.html"), "utf8");
+const ttRule = (BLOCK.match(/\.tt\{[^}]*\}/) || [""])[0];
+const ttPx = Number((ttRule.match(/font-size:(\d+)px/) || [])[1] || 0);
+ok("title rule has no white ink", !!ttRule && !/#fff|#ffffff|\bwhite\b/.test(ttRule), ttRule.slice(0, 120));
+ok("title rule is the gold gradient", /#c9a227/.test(ttRule) && /background-clip:text/.test(ttRule));
+ok("title type is larger than the old 68 px", ttPx >= 80, `font-size ${ttPx}px`);
+ok("the gold rule above the title stays", /\.tt \.r\{[^}]*background:linear-gradient/.test(BLOCK));
+const DEC = JSON.parse(fs.readFileSync(path.join(HERE, "..", "docs", "DECISIONS_LOCKED.json"), "utf8"));
+ok("D15 is recorded", (DEC.decisions || []).some((d) => d.id === "D15_TITLE_GOLD_ONLY"));
+ok("D01 is superseded, not deleted", (DEC.decisions || []).some((d) => d.id === "D01_TITLE_SHAPE")
+   && (DEC.superseded || []).some((x) => x.id === "D01_TITLE_SHAPE" && x.replaced_by === "D15_TITLE_GOLD_ONLY"));
+const POLICY = fs.readFileSync(path.join(HERE, "title_policy.mjs"), "utf8");
+ok("no fixed title-count bound in the policy", !/MIN_TITLES|MAX_TITLES|titles_max|titles_min/i.test(POLICY));
+
+/* ---- one number per limit, and every rule wired to a real check --------- */
+const LIMITS = fs.readFileSync(path.join(HERE, "..", "engine", "gate_limits.js"), "utf8");
+const gapValue = Number((LIMITS.match(/MAX_GAP_SECONDS\s*=\s*([0-9.]+)/) || [])[1] || NaN);
+ok("gate_limits declares the gap limit", gapValue > 0, String(gapValue));
+const GATE_SRC = fs.readFileSync(path.join(HERE, "elements_gate.mjs"), "utf8");
+const gateDefault = Number((GATE_SRC.match(/opt\("max-gap",\s*String\(MAX_GAP_SECONDS\)\)/) ? gapValue : NaN));
+ok("the gate takes its default from gate_limits", gateDefault === gapValue);
+ok("no second literal gap default in the gate", !/opt\("max-gap",\s*"[0-9]/.test(GATE_SRC));
+const RULES_MD = fs.readFileSync(path.join(HERE, "..", "docs", "RULES.md"), "utf8");
+const docGap = Number((RULES_MD.match(/GAP`? \(more than ([0-9.]+) s/) || [])[1] || NaN);
+ok("docs/RULES.md states the same gap limit", docGap === gapValue, `doc ${docGap} vs ${gapValue}`);
+const CONST = JSON.parse(fs.readFileSync(path.join(HERE, "..", "config", "constitution.json"), "utf8"));
+const CONSV2 = fs.readFileSync(path.join(HERE, "constitution_v2.mjs"), "utf8");
+const unwired = (CONST.rules || []).filter((r) => !String(r.id).startsWith("HUMAN") && !r.check);
+ok("every non-human rule is wired to a check", unwired.length === 0, unwired.map((r) => r.id).join(","));
+const dangling = (CONST.rules || []).filter((r) => r.check && !new RegExp(`(async\\s+)?${r.check}\\s*\\(`).test(CONSV2));
+ok("every named check exists in constitution_v2", dangling.length === 0, dangling.map((r) => `${r.id}:${r.check}`).join(","));
+ok("the stutter rule is wired", (CONST.rules || []).some((r) => r.id === "GRAPHIC_MOTION_NO_STUTTER" && r.check === "check_graphic_motion_no_stutter"));
+ok("the stutter check cannot pass without a measurement", /UNVERIFIED[^]*?no measurement/.test(CONSV2));
+
 /* ---- the gate, on real project dirs ------------------------------------- */
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "elements-tests-"));
 const tokens = TYPES.map((t, i) => ({ text: good[t].anchor.word, spoken: [], kind: "word", status: "exact", start: 1 + i * 3.6, end: 1.3 + i * 3.6, conf: 1 }));

@@ -199,6 +199,15 @@
    },
    "governs": "config/constitution.json SUBSCRIBE_BUTTON · bin/subscribe_rule.mjs · bin/constitution_v2.mjs check_subscribe",
    "state": "approved"
+  },
+  {
+   "id": "D15_TITLE_GOLD_ONLY",
+   "decision": "A title is gold and nothing else. The white line above the gold word is cancelled permanently — no white ink appears anywhere in a title, and the white-over-gold shape of D01 is retired. The gold rule stays, the type is larger and heavier so it reads on a phone, and the distribution across the screen is tuned for balance. There is no fixed minimum and no fixed maximum number of titles per block: the count comes from the content, with enough titles to keep the screen carrying useful visual information and no unjustified gap.",
+   "source": "owner via main, 2026-12-31 06:02 — «العنوان ذهبى بس من غير أى سطر أبيض. ده بيلغى قرار «الأبيض فوق والذهبى تحت» نهائيًا. تكبير الخط وتحسين وضوحه ووزنه وتوزيعه»",
+   "date": "2026-12-31",
+   "governs": "engine/block.html (title shape), bin/title_policy.mjs (count and spacing), engine/title_rules.js",
+   "supersedes": "D01_TITLE_SHAPE",
+   "status": "approved"
   }
  ],
  "reference_frames": [
@@ -241,6 +250,12 @@
    "replaced_by": "sfx-cues.json",
    "replaced_by_sha256": "ce795c9c845c9e13a749ddc767f785baaddae4453c1e45f1d90aba46353460bf",
    "why": "levels were typed by hand (28 of 29 off the approved five) and 10 cues sat up to 10.4 s from their word",
+   "state": "superseded"
+  },
+  {
+   "id": "D01_TITLE_SHAPE",
+   "replaced_by": "D15_TITLE_GOLD_ONLY",
+   "why": "the owner cancelled the white line permanently: a title is gold only, with no white ink anywhere",
    "state": "superseded"
   }
  ]

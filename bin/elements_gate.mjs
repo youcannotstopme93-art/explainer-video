@@ -10,8 +10,9 @@
  *                is missing or is not the kind of value it claims to be
  *   2 OFF_WORD   an element whose entry is not the start of its anchor word in
  *                the alignment the build uses (tolerance: one frame at 30 fps)
- *   3 GAP        more than --max-gap seconds of a block with no graphic on
- *                screen. Titles do not count: a title is not a graphic
+ *   3 GAP        more than MAX_GAP_SECONDS (20 s) of a block with no graphic on
+ *                screen. Titles do not count: a title is not a graphic. The
+ *                number lives in engine/gate_limits.js and nowhere else
  *   4 AR_DIGITS  Arabic-Indic digits anywhere that reaches the screen
  *
  * Every reject prints the element, the rule, the measured number and the limit
@@ -22,11 +23,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS } from "../engine/elements.js";
 import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
+import { MAX_GAP_SECONDS } from "../engine/gate_limits.js";
 
 const args = process.argv.slice(2);
 const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
-const MAX_GAP = parseFloat(opt("max-gap", "20.0"));   // the owner's rule: never more than 20 s without a graphic
+const MAX_GAP = parseFloat(opt("max-gap", String(MAX_GAP_SECONDS)));   // the owner's rule: never more than 20 s without a graphic
 const TOL = 1 / 30 + 1e-6;   // one frame: an element enters on the word, not near it
 
 function pickAlignment(dir, explicit) {
