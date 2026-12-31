@@ -403,8 +403,9 @@ function drawCounter(ctx, el, t, p) {
     ctx.stroke();
     ctx.restore();
     inkText(ctx, body, cx, cy, { size });
-  } else if (variant === "bar") {
-    /* a bar grows under the figure: the number has a size you can see */
+  } else if (variant === "bar" && label) {
+    /* a bar grows under the figure: the number has a size you can see. With no
+     * label under it the bar is an orphan line, and an orphan line is removed. */
     const bw = Math.max(w * 1.25, 420), bh = Math.max(14, size * 0.07);
     const by = cy + (d.labelGap ?? 94) + Math.max(52, size * 0.18);
     ctx.save();
