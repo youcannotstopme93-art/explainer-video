@@ -125,7 +125,8 @@ function drawMapEl(el,t){
     camera: el.map && el.map.camera ? el.map.camera : { from:{lon:-30,lat:33,scale:11}, to:{auto:true} },
     route: (el.map && el.map.route) || [],
     labels: (el.map && el.map.labels) || [],
-    panel: (el.map && el.map.panel) || MAP_PANEL });
+    panel: (el.map && el.map.panel) || MAP_PANEL,
+    style: (el.map && el.map.style) || el.style || "satellite" });
   ctx.restore();
 }
 

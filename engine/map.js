@@ -131,6 +131,16 @@ export function drawMap(ctx, t, o) {
       cx: Number.isFinite(Number(q.cx)) ? Number(q.cx) : x + w / 2,
       cy: Number.isFinite(Number(q.cy)) ? Number(q.cy) : y + h / 2 };
   })() : null;
+  /* Two styles, one geometry. "satellite" is the warm sepia land on a dark sea
+   * that the first cuts used; "contour" is the same coastline drawn as a dark
+   * chart with a pale graticule and a cold coast line, so two maps in one film
+   * do not look like the same map twice. Both keep the gold route and markers:
+   * the type layer stays gold whatever the chart does. */
+  const ST = o.style === "contour"
+    ? { land: "rgba(9,20,30,1)", landAlpha: P ? 0.78 : 0.70, coast: "rgba(158,206,232,0.95)",
+        river: "rgba(126,182,220,1)", grid: "rgba(150,200,225,0.16)" }
+    : { land: "rgba(104,84,52,1)", landAlpha: P ? 0.40 : 0.36, coast: "rgba(240,212,122,1)",
+        river: "rgba(120,196,238,1)", grid: null };
   const fit = P ? P.h / 1080 : 1;
   const effW = P ? P.w : 1920, effH = P ? P.h : 1080;
 
@@ -216,7 +226,7 @@ export function drawMap(ctx, t, o) {
   if (o.river && o.river.length > 1) {
     ctx.save();
     ctx.globalAlpha = (P ? 0.92 : 0.85) * fade;
-    ctx.strokeStyle = "rgba(120,196,238,1)";
+    ctx.strokeStyle = ST.river;
     ctx.lineWidth = P ? 3.4 : 3.0;
     ctx.lineCap = "round";
     ctx.beginPath();
@@ -225,11 +235,32 @@ export function drawMap(ctx, t, o) {
     ctx.restore();
   }
 
+  /* the contour style's graticule: a pale lattice under the coastline, drawn on
+     the same projection so it moves with the camera and never slides */
+  if (ST.grid) {
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.strokeStyle = ST.grid;
+    ctx.lineWidth = 1;
+    const span = 12;
+    for (let lon = -180; lon <= 180; lon += span) {
+      ctx.beginPath();
+      for (let lat = -80; lat <= 80; lat += 4) { const q = proj(lon, lat, cam); lat === -80 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
+      ctx.stroke();
+    }
+    for (let lat = -80; lat <= 80; lat += span) {
+      ctx.beginPath();
+      for (let lon = -180; lon <= 180; lon += 4) { const q = proj(lon, lat, cam); lon === -180 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   const TOL = 2.0;
   // the land: the polygon itself in a muted sepia, so the eye has figure and ground
   ctx.save();
-  ctx.globalAlpha = (P ? 0.40 : 0.36) * fade;
-  ctx.fillStyle = "rgba(104,84,52,1)";
+  ctx.globalAlpha = ST.landAlpha * fade;
+  ctx.fillStyle = ST.land;
   for (const r of rings(o.geo)) {
     const pts = projected(r, cam, TOL);
     if (pts.length < 3) continue;
@@ -243,7 +274,7 @@ export function drawMap(ctx, t, o) {
   // one plain gold line: the shape carries the map, not the glow
   ctx.save();
   ctx.globalAlpha = (P ? 0.95 : 0.88) * fade;
-  ctx.strokeStyle = "rgba(240,212,122,1)";
+  ctx.strokeStyle = ST.coast;
   ctx.lineWidth = P ? 1.8 : 1.5;
   const coastRings = rings(o.coast);
   for (const r of coastRings) {
