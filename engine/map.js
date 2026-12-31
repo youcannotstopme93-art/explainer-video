@@ -14,6 +14,7 @@ const PUSH_K = 1.7;  // a camera with no destination still pushes a little
 
 const GOLD = "#c9a227";
 const GOLD_LIGHT = "#e8c964";
+const GOLD_DARK = "#c9a227";
 const INK = "#f5f1e6";
 
 // equirectangular with a cosine correction at the centre latitude: cheap, stable,
@@ -322,7 +323,13 @@ export function drawMap(ctx, t, o) {
     ctx.lineWidth = 6;
     ctx.strokeStyle = "rgba(0,0,0,0.95)";
     ctx.strokeText(lb.text, x, ty);
-    ctx.fillStyle = "#ffffff";
+    /* D15 reaches the map too: a place name is gold like every other string on
+     * screen. It was the last white ink in the film, and the gold check only
+     * read elements.js, so no test ever saw it. */
+    const gw = Math.max(60, ctx.measureText(lb.text).width / 2);
+    const lg = ctx.createLinearGradient(x - gw, ty, x + gw, ty);
+    lg.addColorStop(0, GOLD_DARK); lg.addColorStop(1, GOLD_LIGHT);
+    ctx.fillStyle = lg;
     ctx.fillText(lb.text, x, ty);
     // the gold rule sits under the deepest descender, never through it,
     // and it is shorter than the name so the name reads as ruled, not crossed

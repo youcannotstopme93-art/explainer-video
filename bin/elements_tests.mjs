@@ -202,6 +202,12 @@ const ENG = fs.readFileSync(path.join(HERE, "..", "engine", "elements.js"), "utf
 const inkFns = ENG.split(/\nfunction /).filter((b) => /fillText\(/.test(b));
 const whiteInk = inkFns.filter((b) => /fillStyle\s*=\s*(o\.color\s*\|\|\s*)?(INK_WHITE|"#fff|'#fff|"white")/.test(b));
 ok("no text path fills with white", whiteInk.length === 0, whiteInk.map((b) => b.slice(0, 40)).join(" | "));
+/* the map draws its own strings, and the gold check only read elements.js: a
+ * white place name sat on every map window and no test saw it. */
+const MAPSRC = fs.readFileSync(path.join(HERE, "..", "engine", "map.js"), "utf8");
+const mapWhite = MAPSRC.split(/\n/).filter((l) => /fillText\(/.test(l) && /#ffffff|white/.test(l));
+ok("no map label fills with white", mapWhite.length === 0, mapWhite.join(" | "));
+ok("a map label is gold", /const lg = ctx\.createLinearGradient/.test(MAPSRC));
 ok("the counter's outline is not a slab", !/stroke:\s*Math\.max\(18/.test(ENG));
 ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
 
