@@ -579,7 +579,11 @@ function drawRasterMap(ctx, el, t, env) {
       const spanMer = Math.max(1e-4, merc(Math.max(...lats2)) - merc(Math.min(...lats2)));
       const fill = cam.fill ?? 0.78;
       const fit = Math.min((fill * P.w) / spanLon, (fill * P.h) / (spanMer * 57.2958));
-      cLon = cLon2; cLat = cLat2; winLon = P.w / fit;
+      /* the story sits on the coast, so a window fitted to the names puts half
+       * the frame in open sea. The camera is biased onto the land: the sea is a
+       * margin on the right, not half the picture. */
+      const bias = cam.bias || {};
+      cLon = cLon2 + (bias.lon ?? 0); cLat = cLat2 + (bias.lat ?? 0); winLon = P.w / fit;
     }
   }
   const fitScale = P.w / Math.max(1e-6, winLon);
@@ -707,7 +711,7 @@ function drawRasterMap(ctx, el, t, env) {
       const safeX = Math.max(halfW, P.w * 0.10), safeY = P.h * 0.10;
       const lx = Math.max(x0 + safeX, Math.min(x0 + P.w - safeX, mx + (m.dx ?? -18)));
       const ly = Math.max(y0 + safeY, Math.min(y0 + P.h - safeY, my + (m.dy ?? -34)));
-      inkText(ctx, m.label, lx, ly, { size: 34, color: GOLD_LIGHT, align: "center", stroke: 7 });
+      inkText(ctx, m.label, lx, ly, { size: 36, color: "#F6DF9A", align: "center", stroke: 11 });
     }
     ctx.restore();
   }
