@@ -109,6 +109,13 @@ else
   printf 'SKIPPED duplicate_material: bin/dup_selftest.mjs is not in this tree\n'
 fi
 
+step "12. plate lettering: fingerprint and key letters, with a mutation selftest"
+if [ -f bin/plate_letters_tests.py ]; then
+  if python3 bin/plate_letters_tests.py; then ok plate_lettering; else bad plate_lettering "a plate fingerprint or a key letter was not accounted for"; fi
+else
+  printf 'SKIPPED plate_lettering: bin/plate_letters_tests.py is not in this tree\n'
+fi
+
 rm -rf "$TMP"
 printf '\n===== SUMMARY =====\n'
 if [ "$FAILED" -eq 0 ]; then echo "ALL PASS"; exit 0; else echo "$FAILED STEP(S) FAILED"; exit 1; fi
