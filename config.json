@@ -37,8 +37,10 @@
   },
   {
    "id": "stock-expansion",
-   "kind": "dir",
-   "path": "/downloads/stock_expansion"
+   "kind": "manifest-only",
+   "path": "/downloads/stock_expansion",
+   "manifest": "/downloads/roanoke_stock_library-f9050b53.csv",
+   "why": "the folder is not on this machine; only the library manifest (CSV, 55 rows, 1688.1 s) arrived with the stock agent, so the clips are recorded from the manifest and marked UNIMPORTED until the files are copied here"
   }
  ],
  "sources_note": "Every place an input can arrive from. A source this machine does not have is declared with kind unavailable and a reason, so it is reported as UNIMPORTED instead of vanishing."

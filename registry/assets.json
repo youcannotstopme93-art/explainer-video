@@ -103408,6 +103408,468 @@
      "mtimeMs": 1798462148079.209
     }
    }
+  },
+  "cacb0a92f09e0faf9d942d6f77868e83cf532292d7d8251e74e38e3d46f17860": {
+   "sha256": "cacb0a92f09e0faf9d942d6f77868e83cf532292d7d8251e74e38e3d46f17860",
+   "bytes": 18843,
+   "kind": "image",
+   "names": [
+    "exp_b30_16035.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_16035.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_16035.png": {
+     "bytes": 18843,
+     "mtimeMs": 1798462148945.0674
+    }
+   }
+  },
+  "6028ed6a4695cced149783bc550978a8be314ddd49d6d4166ce8b0016fe0249d": {
+   "sha256": "6028ed6a4695cced149783bc550978a8be314ddd49d6d4166ce8b0016fe0249d",
+   "bytes": 16665,
+   "kind": "image",
+   "names": [
+    "exp_b30_23529.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_23529.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_23529.png": {
+     "bytes": 16665,
+     "mtimeMs": 1798462149828.7651
+    }
+   }
+  },
+  "f00ebfabf1f32ccd66773c6ceac727a425aa62702c1051629444656802176646": {
+   "sha256": "f00ebfabf1f32ccd66773c6ceac727a425aa62702c1051629444656802176646",
+   "bytes": 16522,
+   "kind": "image",
+   "names": [
+    "exp_b30_23601.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_23601.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_23601.png": {
+     "bytes": 16522,
+     "mtimeMs": 1798462150613.601
+    }
+   }
+  },
+  "ca181617387c11c07c7eeb05aea9011369d89d93d27930e1f40b18feb1438f8c": {
+   "sha256": "ca181617387c11c07c7eeb05aea9011369d89d93d27930e1f40b18feb1438f8c",
+   "bytes": 13951,
+   "kind": "image",
+   "names": [
+    "exp_b30_23721.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_23721.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_23721.png": {
+     "bytes": 13951,
+     "mtimeMs": 1798462151410.914
+    }
+   }
+  },
+  "ce3b8f33794b9624c6b5aa1fa78672c5bcd566dad8c0aa23dbbca832b8b5b4df": {
+   "sha256": "ce3b8f33794b9624c6b5aa1fa78672c5bcd566dad8c0aa23dbbca832b8b5b4df",
+   "bytes": 20280,
+   "kind": "image",
+   "names": [
+    "exp_b30_6073.png",
+    "exp_b30_7027.png",
+    "exp_b30_8130.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_6073.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_7027.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_8130.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_6073.png": {
+     "bytes": 20280,
+     "mtimeMs": 1798462145312.0173
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_7027.png": {
+     "bytes": 20280,
+     "mtimeMs": 1798462145822.6848
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b30_8130.png": {
+     "bytes": 20280,
+     "mtimeMs": 1798462146412.0728
+    }
+   }
+  },
+  "11a8ba266d04510a717322498b2e48e9a664e222b8acc063cd6e1a054e684f39": {
+   "sha256": "11a8ba266d04510a717322498b2e48e9a664e222b8acc063cd6e1a054e684f39",
+   "bytes": 29029,
+   "kind": "image",
+   "names": [
+    "exp_b31_10343.png",
+    "exp_b31_11747.png",
+    "exp_b31_13300.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_10343.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_11747.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_13300.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_10343.png": {
+     "bytes": 29029,
+     "mtimeMs": 1798462152349.9058
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_11747.png": {
+     "bytes": 29029,
+     "mtimeMs": 1798462153406.0632
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_13300.png": {
+     "bytes": 29029,
+     "mtimeMs": 1798462154616.1106
+    }
+   }
+  },
+  "278989a6a7eec6e3bde3a0d42baa6700b797c0b4eeece4129e5a0e5128467e49": {
+   "sha256": "278989a6a7eec6e3bde3a0d42baa6700b797c0b4eeece4129e5a0e5128467e49",
+   "bytes": 37024,
+   "kind": "image",
+   "names": [
+    "exp_b31_16168.png",
+    "exp_b31_17144.png",
+    "exp_b31_18270.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_16168.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_17144.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_18270.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_16168.png": {
+     "bytes": 37024,
+     "mtimeMs": 1798462156046.4185
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_17144.png": {
+     "bytes": 37024,
+     "mtimeMs": 1798462156433.0706
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_18270.png": {
+     "bytes": 37024,
+     "mtimeMs": 1798462156898.6729
+    }
+   }
+  },
+  "222aa76dcceef44234b490475de48fe3aca13e67660e8ee443883f4fb99cdaa7": {
+   "sha256": "222aa76dcceef44234b490475de48fe3aca13e67660e8ee443883f4fb99cdaa7",
+   "bytes": 28073,
+   "kind": "image",
+   "names": [
+    "exp_b31_18822.png",
+    "exp_b31_19796.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_18822.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_19796.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_18822.png": {
+     "bytes": 28073,
+     "mtimeMs": 1798462157464.0647
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/titlecheck/exp_b31_19796.png": {
+     "bytes": 28073,
+     "mtimeMs": 1798462158212.8423
+    }
+   }
+  },
+  "be0526d1cf03aef4fc0c2471a0dc93ba7e26b8bcc50f1c3999ecb91127fe52e6": {
+   "sha256": "be0526d1cf03aef4fc0c2471a0dc93ba7e26b8bcc50f1c3999ecb91127fe52e6",
+   "bytes": 3382920,
+   "kind": "unknown",
+   "names": [
+    "x264pass-0.log"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/x264pass-0.log"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/x264pass-0.log": {
+     "bytes": 3382920,
+     "mtimeMs": 1798455788383.6118
+    }
+   }
+  },
+  "4938a75d55ea21c21ce0f127bbf1f2776dc8c7a2c91e7a01c56d87e098dd9239": {
+   "sha256": "4938a75d55ea21c21ce0f127bbf1f2776dc8c7a2c91e7a01c56d87e098dd9239",
+   "bytes": 231529706,
+   "kind": "unknown",
+   "names": [
+    "x264pass-0.log.mbtree"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/x264pass-0.log.mbtree"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/x264pass-0.log.mbtree": {
+     "bytes": 231529706,
+     "mtimeMs": 1798455788560.6484
+    }
+   }
+  },
+  "b2d1613bcbbe2a2d8aadd86ae77a1473023d311c325ab51085bc96231a7f3953": {
+   "sha256": "b2d1613bcbbe2a2d8aadd86ae77a1473023d311c325ab51085bc96231a7f3953",
+   "bytes": 208,
+   "kind": "unknown",
+   "names": [
+    "x264pass-2.done"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/x264pass-2.done"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/x264pass-2.done": {
+     "bytes": 208,
+     "mtimeMs": 1798459005734.5757
+    }
+   }
+  },
+  "5e00677ced156d99e86ff28145d849da0836ab63ec9d63f452ad2fad8e2bf633": {
+   "sha256": "5e00677ced156d99e86ff28145d849da0836ab63ec9d63f452ad2fad8e2bf633",
+   "bytes": 63469897,
+   "kind": "video",
+   "names": [
+    "b01_bg_v043.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b01_bg_v043.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b01_bg_v043.mp4": {
+     "bytes": 63469897,
+     "mtimeMs": 1798416312604.3672
+    }
+   }
+  },
+  "3c85a8a7ad5af89318a8b2ffdf6dc5a7a1abaa6701327d92ef8518c547d46b73": {
+   "sha256": "3c85a8a7ad5af89318a8b2ffdf6dc5a7a1abaa6701327d92ef8518c547d46b73",
+   "bytes": 52580912,
+   "kind": "video",
+   "names": [
+    "b02_bg_v003.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b02_bg_v003.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b02_bg_v003.mp4": {
+     "bytes": 52580912,
+     "mtimeMs": 1798227154962.7327
+    }
+   }
+  },
+  "d22c09e1e17b892eba5e17efccc2cc351d8de90f93a7189219f41a2b94f724ed": {
+   "sha256": "d22c09e1e17b892eba5e17efccc2cc351d8de90f93a7189219f41a2b94f724ed",
+   "bytes": 35063038,
+   "kind": "video",
+   "names": [
+    "b03_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b03_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b03_bg_v001.mp4": {
+     "bytes": 35063038,
+     "mtimeMs": 1798432455319.948
+    }
+   }
+  },
+  "353a6ac9600fc89168e81da1c8438d51f1de686f423a2a04676bb59480ba39e0": {
+   "sha256": "353a6ac9600fc89168e81da1c8438d51f1de686f423a2a04676bb59480ba39e0",
+   "bytes": 40887568,
+   "kind": "video",
+   "names": [
+    "b04_bg_cfr.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b04_bg_cfr.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b04_bg_cfr.mp4": {
+     "bytes": 40887568,
+     "mtimeMs": 1798151446829.1042
+    }
+   }
+  },
+  "0d44c479f1a10a1b7c7a02a017a0ab051329f15149b5dd61f40092fbbf3a22a3": {
+   "sha256": "0d44c479f1a10a1b7c7a02a017a0ab051329f15149b5dd61f40092fbbf3a22a3",
+   "bytes": 44573329,
+   "kind": "video",
+   "names": [
+    "b05_bg_cfr.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b05_bg_cfr.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b05_bg_cfr.mp4": {
+     "bytes": 44573329,
+     "mtimeMs": 1798152798295.0034
+    }
+   }
+  },
+  "d32c721e344366a10f1985f333db3ab76d254f228e75c3e2b7f6a31e8b1837d4": {
+   "sha256": "d32c721e344366a10f1985f333db3ab76d254f228e75c3e2b7f6a31e8b1837d4",
+   "bytes": 17281538,
+   "kind": "video",
+   "names": [
+    "b06_bg_cfr.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b06_bg_cfr.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b06_bg_cfr.mp4": {
+     "bytes": 17281538,
+     "mtimeMs": 1798153697580.9758
+    }
+   }
+  },
+  "8b4d26ac61824853dc20653acbd6ad6f1877ed0c6da61f0b47319fa701c5fde1": {
+   "sha256": "8b4d26ac61824853dc20653acbd6ad6f1877ed0c6da61f0b47319fa701c5fde1",
+   "bytes": 15483654,
+   "kind": "video",
+   "names": [
+    "b07_bg_cfr.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b07_bg_cfr.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b07_bg_cfr.mp4": {
+     "bytes": 15483654,
+     "mtimeMs": 1798156116708.082
+    }
+   }
   }
  },
  "sources": [
@@ -103430,7 +103892,7 @@
    "path": "/workspace/roanoke_ep",
    "status": "IMPORTED",
    "reason": null,
-   "files": 2175
+   "files": 3100
   },
   {
    "id": "telegram-attachments",
@@ -103438,7 +103900,14 @@
    "status": "UNIMPORTED",
    "reason": "no telegram connector in this environment; attachments arrive through the app chat and land in /downloads",
    "files": 0
+  },
+  {
+   "id": "stock-expansion",
+   "path": "/downloads/stock_expansion",
+   "status": "UNIMPORTED",
+   "reason": "not reachable: ENOENT",
+   "files": 0
   }
  ],
- "updated_at": "2026-12-31T05:39:38.865Z"
+ "updated_at": "2026-12-31T05:41:55.320Z"
 }
