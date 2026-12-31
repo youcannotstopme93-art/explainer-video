@@ -266,7 +266,13 @@ async function assembleBlocks(timing = {}, blocks = EP.blocks) {
     timing[b.id] = { chunks: files.length, chunk_seconds: EP.chunkSeconds || 10,
       rendered_seconds: +(files.length * (EP.chunkSeconds || 10)).toFixed(3) };
     const bl = path.join(OUT, `${b.id}.mp4`);
-    if (!fs.existsSync(bl)) {
+    /* a block file older than its newest chunk is stale and must be rebuilt: the
+     * old check only asked whether the file existed, so a 10 s block file from an
+     * earlier render outlived a 40 s re-render and the master was cut from it */
+    const newestChunk = Math.max(...files.map((f) => fs.statSync(path.join(CHUNKS, f)).mtimeMs));
+    const stale = fs.existsSync(bl) && fs.statSync(bl).mtimeMs < newestChunk;
+    if (!fs.existsSync(bl) || stale) {
+      if (stale) log(`${b.id}: block file older than its newest chunk — rebuilt`);
       const list = path.join(OUT, `${b.id}.txt`);
       fs.writeFileSync(list, files.map((f) => `file '${path.join(CHUNKS, f)}'`).join("\n") + "\n");
       await run("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-an", bl]);
@@ -301,7 +307,8 @@ async function assembleMix(timing = {}) {
     timing[b.id] = { chunks: files.length, chunk_seconds: EP.chunkSeconds || 10,
       rendered_seconds: +(files.length * (EP.chunkSeconds || 10)).toFixed(3) };
     const bl = path.join(OUT, `${b.id}.mp4`);
-    if (!fs.existsSync(bl)) {
+    const newest = Math.max(...files.map((f) => fs.statSync(path.join(CHUNKS, f)).mtimeMs));
+    if (!fs.existsSync(bl) || fs.statSync(bl).mtimeMs < newest) {
       const list = path.join(OUT, `${b.id}.txt`);
       fs.writeFileSync(list, files.map((f) => `file '${path.join(CHUNKS, f)}'`).join("\n") + "\n");
       await run("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-an", bl]);

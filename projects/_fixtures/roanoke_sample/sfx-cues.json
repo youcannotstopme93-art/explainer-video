@@ -1,1 +1,53 @@
-[]
+[
+ {
+  "block": "b01",
+  "file": "new_cinematic_488.mp3",
+  "provenance": "documented_mixkit",
+  "duck_db": -6.0,
+  "duck_ramp_ms": 250,
+  "envelope": {
+   "full_s": 1.5,
+   "late_db": -6.0,
+   "fade_from_s": 3.0
+  },
+  "reason": "opening hit under the first title",
+  "at": 0.28,
+  "at_in_block": 0.28,
+  "level_db": -14,
+  "kind": "cinematic"
+ },
+ {
+  "block": "b01",
+  "file": "impact_01.mp3",
+  "provenance": "documented_mixkit",
+  "duck_db": -6.0,
+  "duck_ramp_ms": 250,
+  "envelope": {
+   "full_s": 1.2,
+   "late_db": -6.0,
+   "fade_from_s": 2.5
+  },
+  "reason": "hit on the pirates line",
+  "at": 4.31,
+  "at_in_block": 4.31,
+  "level_db": -15,
+  "kind": "impact"
+ },
+ {
+  "block": "b01",
+  "file": "impact_02.mp3",
+  "provenance": "documented_mixkit",
+  "duck_db": -6.0,
+  "duck_ramp_ms": 250,
+  "envelope": {
+   "full_s": 1.2,
+   "late_db": -6.0,
+   "fade_from_s": 2.5
+  },
+  "reason": "hit on the 1590 arrival",
+  "at": 30.0,
+  "at_in_block": 30.0,
+  "level_db": -15,
+  "kind": "impact"
+ }
+]
