@@ -20,7 +20,12 @@ export function filmAudioBitrateK(ep = {}) {
  * encoded at the resolved bitrate. */
 export function filmAudioArgs({ codec, bitrateK } = {}) {
   const c = String(codec || "").toLowerCase();
-  if (c === "aac") return ["-c:a", "copy"];
+  /* Owner decision 2026-12-31 19:52: the film's sound is 48 kHz, not the mix's
+   * 96 kHz. A 96 kHz film is not more quality — the recording is not 96 kHz and
+   * YouTube downsamples to 48 anyway — it only makes the file bigger. The film
+   * re-encodes the mix at 48 kHz with headroom over the 320 kbps floor, because
+   * a copy would carry the mix's sample rate into the delivery. */
+  if (c === "aac") return ["-c:a", "aac", "-b:a", "448k", "-ar", "48000"];
   const k = Number(bitrateK);
   return ["-c:a", "aac", "-b:a", `${Number.isFinite(k) && k >= MASTER_AUDIO_FLOOR_K ? Math.round(k) : 320}k`];
 }

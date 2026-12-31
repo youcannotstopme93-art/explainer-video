@@ -374,8 +374,8 @@
   {
    "id": "b25_plate",
    "kind": "video",
-   "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-farmhouse-in-a-foggy-area__pexels-10433812.mp4",
-   "sha256": "2bdd1058772c6084aad76aba6e072169132812f178d9538bd053a92ec6757294",
+   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
+   "sha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
    "role": "block plate",
    "license_status": "STATED",
    "source_type": "stock_pexels",
@@ -3152,8 +3152,8 @@
    "seconds": 30,
    "audioStart": 720,
    "audioEnd": 750,
-   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__a-farmhouse-in-a-foggy-area__pexels-10433812.mp4",
-   "plateSha256": "2bdd1058772c6084aad76aba6e072169132812f178d9538bd053a92ec6757294",
+   "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
+   "plateSha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
    "srcFps": 25,
    "titles": [
     {
