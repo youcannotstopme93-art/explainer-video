@@ -8,7 +8,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 #c{position:absolute;left:0;top:0}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
 #stage svg{position:absolute;left:0;top:0;overflow:visible}
-#titles{position:absolute;left:0;right:0;bottom:104px;height:260px;pointer-events:none}
+#titles{position:absolute;left:0;right:0;bottom:108px;height:260px;pointer-events:none}
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;font-family:LemonadaX;font-weight:700;
  font-variation-settings:'wght' 700;font-synthesis:none;
  font-size:68px;color:#fff;-webkit-text-stroke:0;line-height:1.12;
@@ -46,6 +46,16 @@ const img=s=>{const i=new Image();i.decoding='sync';i.src=s;return i;};
 const cache=new Map();
 const getIm=s=>{if(!cache.has(s))cache.set(s,img(s));return cache.get(s);};
 window.prepare=t=>new Promise(r=>{const i=getIm(`/project/out/frames/${BID}/f_${pad(frameOf(t))}.jpg`);
+ /* the subscribe frames are an overlay of their own: they are not part of the
+  * plate's frame cache, so they have to be fetched here or the first drawn frame
+  * shows nothing while the image is still loading. */
+ if(SUBKEY&&subEls.length){
+   const el=subEls[0], dt=t-(el.time||0);
+   if(dt>=0&&dt<SUBKEY.seconds){
+     const n=Math.min(SUBKEY.frames,Math.floor(dt*SUBKEY.fps)+3);
+     for(let k=Math.max(1,Math.floor(dt*SUBKEY.fps)-2);k<=n;k++) getIm(`/project/out/subscribe_button/f_${pad(k)}.png`);
+   }
+ }
  if(i.complete) return r(true); i.onload=()=>r(true); i.onerror=()=>r(false);});
 
 /* ---- titles: 3 to 9 per block, each in/out on its own word ---------------- */
@@ -79,7 +89,10 @@ const subFrame=(el,t)=>{
   const dt=t-el.time;
   if(dt<0||dt>=SUBKEY.seconds) return null;
   const i=Math.min(SUBKEY.frames-1,Math.floor(dt*SUBKEY.fps));
-  return getIm(`/project/out/subscribe_button/f_${pad(i)}.png`);
+  /* the keyer writes f_0001.png … f_00NN.png, so the file for index i is i+1:
+   * reading f_0000.png for the first frame was a 404 and the button started one
+   * frame late. */
+  return getIm(`/project/out/subscribe_button/f_${pad(i + 1)}.png`);
 };
 function drawSubEl(el,t){
   const im=subFrame(el,t);
