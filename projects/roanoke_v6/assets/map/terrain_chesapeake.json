@@ -1,0 +1,19 @@
+{
+ "file": "terrain_chesapeake.png",
+ "bounds": [
+  -78.6,
+  35.2,
+  -74.4,
+  38.6
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "tile_zoom": 11,
+ "tiles": 625,
+ "source": "Mapzen terrarium elevation tiles (S3, public)",
+ "elevation": "RGB-encoded metres",
+ "shade": "north-west, 45 deg",
+ "sha256": "774d16c2ece2ccec47fbfc91f56f0544f77164a8931441925cf74faf46a68dd5"
+}
