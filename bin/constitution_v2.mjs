@@ -1974,7 +1974,7 @@ const CHECKS = {
     const worst = (rows || []).filter((x) => x.dup > 0).sort((a, c) => c.dup - a.dup).slice(0, 4)
       .map((x) => `${x.block}.${x.element} ${x.dup}/${x.frames}`).join(" · ");
     return { result: "FAIL", detail: `${s.duplicate_frames ?? "?"} repeated frames inside element windows (${s.elements_with_duplicates ?? "?"} elements)${worst ? " — worst: " + worst : ""}` };
-  }
+  },
 
   async check_safe_area_10(ctx) {
     const geo = readGeometry(ctx);
