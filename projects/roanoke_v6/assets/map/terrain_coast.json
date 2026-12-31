@@ -1,0 +1,25 @@
+{
+ "file": "terrain_coast.png",
+ "bounds": [
+  -78.6,
+  34.4,
+  -73.0,
+  38.8
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "tile_zoom": 10,
+ "tiles": 272,
+ "source": "Mapzen terrarium elevation tiles (S3, public)",
+ "elevation": "RGB-encoded metres",
+ "shade": "north-west, 45 deg, hypsometric tint, sea shelf",
+ "title": "Roanoke, Croatoan and Chesapeake",
+ "sha256": "034517cf1eb2cf491fdd96e7f345d4fadc0c41658194087b3028902a47b48a12",
+ "elev_range": [
+  0.0,
+  1219.0
+ ],
+ "bathy": true
+}

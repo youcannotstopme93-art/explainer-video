@@ -492,14 +492,14 @@
      },
      "data": {
       "imagery": {
-       "file": "assets/map/terrain_chesapeake.png",
-       "source": "Mapzen terrarium elevation tiles (S3, public), hillshade built for this window — assets/map/terrain_chesapeake.json",
+       "file": "assets/map/terrain_coast.png",
+       "source": "Mapzen terrarium elevation tiles (S3, public), hillshade built for this window — assets/map/terrain_coast.json, sha 034517cf1eb2cf49",
        "license": "public / CC0",
        "bounds": {
         "west": -78.6,
-        "south": 35.2,
-        "east": -74.4,
-        "north": 38.6
+        "south": 34.4,
+        "east": -73.0,
+        "north": 38.8
        }
       },
       "markers": [
@@ -523,8 +523,8 @@
       "camera": {
        "from": {
         "lon": -75.9,
-        "lat": 36.7,
-        "scale": 277
+        "lat": 36.72,
+        "scale": 250
        }
       }
      },
@@ -937,14 +937,14 @@
      },
      "data": {
       "imagery": {
-       "file": "assets/map/terrain_chesapeake.png",
-       "source": "Mapzen terrarium elevation tiles (S3, public), hillshade built for this window — assets/map/terrain_chesapeake.json",
+       "file": "assets/map/terrain_coast.png",
+       "source": "Mapzen terrarium elevation tiles (S3, public), hillshade built for this window — assets/map/terrain_coast.json, sha 034517cf1eb2cf49",
        "license": "public / CC0",
        "bounds": {
         "west": -78.6,
-        "south": 35.2,
-        "east": -74.4,
-        "north": 38.6
+        "south": 34.4,
+        "east": -73.0,
+        "north": 38.8
        }
       },
       "markers": [
@@ -978,8 +978,8 @@
       "camera": {
        "from": {
         "lon": -75.9,
-        "lat": 36.7,
-        "scale": 277
+        "lat": 36.72,
+        "scale": 250
        }
       }
      },

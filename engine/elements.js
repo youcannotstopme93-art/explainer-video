@@ -811,12 +811,14 @@ function drawRasterMap(ctx, el, t, env) {
        * long name at the edge of the frame was being cut in half */
       ctx.save();
       ctx.font = `700 34px ${FONT}, serif`;
-      const halfW = (ctx.measureText(String(m.label)).width || 60) / 2 + 26;
+      const halfW = (ctx.measureText(String(m.label)).width || 60) / 2 + 34;
       ctx.restore();
       const safeX = Math.max(halfW, P.w * 0.10), safeY = P.h * 0.10;
       const lx = Math.max(x0 + safeX, Math.min(x0 + P.w - safeX, mx + (m.dx ?? -18)));
-      const ly = Math.max(y0 + safeY, Math.min(y0 + P.h - safeY, my + (m.dy ?? -34)));
-      inkText(ctx, m.label, lx, ly, { size: 36, color: "#F6DF9A", align: "center", stroke: 11 });
+      const ly = Math.max(y0 + safeY, Math.min(y0 + P.h - safeY, my + (m.dy ?? -54)));
+      /* a place name has to read on a phone: 25% larger than it was, and set
+       * clear above its marker rather than on top of it */
+      inkText(ctx, m.label, lx, ly, { size: 45, align: "center" });
     }
     ctx.restore();
   }
