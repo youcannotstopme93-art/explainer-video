@@ -94,6 +94,13 @@
    "approved_by": "channel owner (message 319286276, relayed)",
    "reason": "creative acceptance standard: VISUAL_RHYTHM (16 cuts/min floor, 28-40 in the first minute), NEGATIVE_SPACE_AUDIT (what should be there and is not, block by block, as a permanent gate check) and CREATIVE_REVIEW_INDEPENDENT (a third review judging pleasure and boredom, separate from the builder and from the technical review)",
    "rules": 92
+  },
+  {
+   "sha256": "fe0f8e7afb30c579b4c39bdba5cc50b813fa1cf3827753b96e5fa08d7459c44d",
+   "at": "2026-12-31T08:25:00+02:00",
+   "approved_by": "channel owner (messages 319275433 and 319286276, relayed)",
+   "reason": "SHOT_MATERIAL_BOUND: every shot carries the sha256 of the asset it came from, and that asset must be in the central registry; a shot with no known asset, or an unindexed asset, fails the gate",
+   "rules": 93
   }
  ]
 }

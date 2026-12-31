@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "20a8fc45840bc77f5ebf05294aca29db4605d5bc356cf2de8f09dcf9355f9cc2", rules: 92, mandatory: 66, quality: 18, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "fe0f8e7afb30c579b4c39bdba5cc50b813fa1cf3827753b96e5fa08d7459c44d", rules: 93, mandatory: 67, quality: 18, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -120,6 +120,7 @@ export const PINNED_TYPES = {
   GATE_AUDIT_LOG: "mandatory",
   VISUAL_RHYTHM: "mandatory",
   NEGATIVE_SPACE_AUDIT: "mandatory",
+  SHOT_MATERIAL_BOUND: "mandatory",
   CREATIVE_REVIEW_INDEPENDENT: "human",
 };
 
@@ -1349,6 +1350,25 @@ const CHECKS = {
     if (unevidenced.length) return { result: "FAIL", detail: `${unevidenced.length} audited item(s) carry no verdict: ${unevidenced.slice(0, 5).join(", ")}` };
     if (gaps.length) return { result: "FAIL", detail: `${gaps.length} thing(s) the story needs and the film does not have: ${gaps.slice(0, 5).join(" · ")}` };
     return { result: "PASS", detail: `${blocks.length} blocks audited across ${CATS.length} categories; nothing the story needs is missing` };
+  },
+
+  /* Owner decision 2026-12-31: no shot without a known asset, bound at the shot. */
+  async check_shot_material_bound(ctx) {
+    const { loadRegistry } = await import("../engine/asset_registry.js");
+    const reg = loadRegistry(path.join(ctx.systemDir || ".", "data", "asset_registry.json"));
+    const known = new Set(Object.keys(reg.entries || {}));
+    const blocks = (ctx.ep && ctx.ep.blocks) || [];
+    const shots = blocks.flatMap((b) => (b.shots || []).map((sh) => ({ b: b.id, sh })));
+    if (!shots.length) return { result: "UNVERIFIED", detail: "the episode declares no shots — there is nothing to bind" };
+    const unbound = shots.filter((x) => !x.sh || !x.sh.materialSha256);
+    const unknown = shots.filter((x) => x.sh && x.sh.materialSha256 && !known.has(String(x.sh.materialSha256).toLowerCase()));
+    if (unbound.length || unknown.length) {
+      const parts = [];
+      if (unbound.length) parts.push(`${unbound.length} of ${shots.length} shot(s) carry no asset sha (${[...new Set(unbound.map((x) => x.b))].slice(0, 5).join(", ")})`);
+      if (unknown.length) parts.push(`${unknown.length} shot(s) name an asset that is not in the registry (${unknown.slice(0, 3).map((x) => String(x.sh.materialSha256).slice(0, 12)).join(", ")})`);
+      return { result: "FAIL", detail: parts.join(" · ") };
+    }
+    return { result: "PASS", detail: `${shots.length} shot(s) in ${blocks.length} block(s), every one bound to an indexed asset` };
   },
 
   async check_element_dwell(ctx) {
