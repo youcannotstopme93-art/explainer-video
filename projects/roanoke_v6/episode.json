@@ -385,6 +385,24 @@
    "role": "element still",
    "license_status": "STATED",
    "source": "Roanoke Island, 1917 book illustration — Wikimedia Commons, public domain"
+  },
+  {
+   "id": "b04_still",
+   "kind": "image",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
+   "sha256": "c3dd4c7030d4209029d0db07789cddd2b80e38df1c2f2aabe8089ba51e381f0b",
+   "role": "element still",
+   "license_status": "STATED",
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VII; public domain"
+  },
+  {
+   "id": "b26_still",
+   "kind": "image",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
+   "sha256": "bf54476164f72e5b1c12f32aa7e8b370bf049d022d900fb9533887d87d957dc9",
+   "role": "element still",
+   "license_status": "STATED",
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXI; public domain"
   }
  ],
  "blocks": [
@@ -441,39 +459,6 @@
     }
    ],
    "elements": [
-    {
-     "id": "b01.tl",
-     "type": "timeline",
-     "in": 2.22,
-     "out": 9.22,
-     "hold": 7,
-     "rect": {
-      "x": 360,
-      "y": 140,
-      "w": 1200,
-      "h": 520
-     },
-     "source": {
-      "line": "the words spoken in this block",
-      "text": "18 أغسطس 1590 لقى البيوت الخشب مفكوك سور خشب عالي المكان فاضي كلمة كرواتوان"
-     },
-     "data": {
-      "events": [
-       {
-        "at": "1590",
-        "label": "1590"
-       },
-       {
-        "at": "1590",
-        "label": "1590"
-       }
-      ]
-     },
-     "anchor": {
-      "word": "١٥٩٠",
-      "at": 2.22
-     }
-    },
     {
      "id": "b01.mp",
      "type": "map",
@@ -800,36 +785,25 @@
    ],
    "elements": [
     {
-     "id": "b04.tl",
-     "type": "timeline",
-     "in": 9.801,
-     "out": 17.801,
-     "hold": 8,
-     "rect": {
-      "x": 360,
-      "y": 140,
-      "w": 1200,
-      "h": 520
-     },
+     "id": "b04.il",
+     "type": "illustration",
+     "in": 0.51,
+     "out": 18.51,
+     "hold": 18,
      "source": {
-      "line": "the words spoken in this block",
-      "text": "عن أرض واسعة ومعاهم واحد ورجعوا كمان بواحد تاني اسمه وخدوهم إنجلترا واتعلموا الإنجليزي هناك القصر الملكي ورجعوا معاهم في سنة 1585 وصلت حملة عسكرية ورالف لين هو اللي بقى قعدوا سنة واتخانقوا مع الناس"
+      "line": "archive: debry1590_pl-VII_p064_primus-nobilis__wellcome.jpg",
+      "text": "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة"
      },
      "data": {
-      "events": [
-       {
-        "at": "1585",
-        "label": "سنة"
-       },
-       {
-        "at": "سنة",
-        "label": "وخدوهم"
-       }
-      ]
+      "file": "assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
+      "sha256": "c3dd4c7030d4209029d0db07789cddd2b80e38df1c2f2aabe8089ba51e381f0b",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VII; public domain",
+      "license": "Public domain",
+      "crop": "framed from the Wellcome scan 3460x5149"
      },
      "anchor": {
-      "word": "وخدوهم",
-      "at": 99.801
+      "word": "بعتت",
+      "at": 90.51
      }
     }
    ],
@@ -2756,36 +2730,25 @@
    ],
    "elements": [
     {
-     "id": "b26.tl",
-     "type": "timeline",
-     "in": 6.206,
-     "out": 14.206,
-     "hold": 8,
-     "rect": {
-      "x": 360,
-      "y": 140,
-      "w": 1200,
-      "h": 520
-     },
+     "id": "b26.il",
+     "type": "illustration",
+     "in": 1.086,
+     "out": 19.086,
+     "hold": 18,
      "source": {
-      "line": "the words spoken in this block",
-      "text": "ده ما يثبتش إن كلهم انتقلوا سنة 1607 مستعمرة جيمستاون جون سميث سمع عن قرى"
+      "line": "archive: debry1590_pl-XXI_p098_idolorum-temple__wellcome.jpg",
+      "text": "في الموقع ده كانت أقل من ١٢ شخص ناس عادية مش عساكر بس ده ما يثبتش إن الـ١١٥ كلهم انتقلوا هناك ولا بيقول لنا إيه حصل لباقي المستعمرة بس مفيش عضم بشري ولا قبور ولا مباني واللي بيحموا المكان بيقولوا يمكن الحاجات دي وصلتلهم عن طريق التجارة يعني حتى الدليل ده ينفع يبقى له معنيين وبعد سنين جم ناس جداد وسألوا"
      },
      "data": {
-      "events": [
-       {
-        "at": "1607",
-        "label": "جيمستاون"
-       },
-       {
-        "at": "القديمة",
-        "label": "كلهم"
-       }
-      ]
+      "file": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
+      "sha256": "bf54476164f72e5b1c12f32aa7e8b370bf049d022d900fb9533887d87d957dc9",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXI; public domain",
+      "license": "Public domain",
+      "crop": "framed from the Wellcome scan 3481x5149"
      },
      "anchor": {
-      "word": "كلهم",
-      "at": 756.206
+      "word": "من",
+      "at": 751.086
      }
     }
    ],
