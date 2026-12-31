@@ -36,7 +36,9 @@ const run = spawnSync("sh", [path.join(tree, "scripts", "run.sh"), epDir, "--onl
 const out = (run.stdout || "") + (run.stderr || "");
 ok("the run exits non-zero when the lock refuses", run.status !== 0, `exit ${run.status}`);
 ok("the lock says REFUSED", /REFUSED/.test(out), out.slice(0, 200));
-ok("the build never started (no measure_build output)", !/measure|MEASURED|block b\d\d/i.test(out), out.slice(0, 200));
+/* the lock table itself lists bin/measure_build.mjs, so the marker has to be
+ * measure_build's own output line, not the word "measure" anywhere. */
+ok("the build never started (no measure_build output)", !/\[measure\]|MEASURED\b|blocks measured/i.test(out), out.slice(0, 200));
 ok("the refusal names the changed file", /config\/constitution\.json/.test(out), out.slice(0, 300));
 console.log(JSON.stringify({ pass, fail, dir }));
 process.exit(fail ? 1 : 0);
