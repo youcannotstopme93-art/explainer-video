@@ -795,7 +795,7 @@
        "bounds": {
         "west": -78.6,
         "south": 34.4,
-        "east": -73.0,
+        "east": -73,
         "north": 38.8
        }
       },
@@ -1028,7 +1028,8 @@
      "gold": "ماسكة مستعمرات كبيرة",
      "in": 7.62,
      "out": 10.7,
-     "source": "titles_full.json"
+     "source": "titles_full.json",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "الجديد والدهب",
@@ -1240,7 +1241,8 @@
      "gold": "فاضي فساب 15",
      "in": 8.36,
      "out": 14.5,
-     "source": "titles_full.json"
+     "source": "titles_full.json",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "سنة 1587",
@@ -1329,7 +1331,7 @@
        "bounds": {
         "west": -78.6,
         "south": 34.4,
-        "east": -73.0,
+        "east": -73,
         "north": 38.8
        }
       },
@@ -1453,16 +1455,22 @@
     {
      "text": "على",
      "gold": "الشط",
-     "in": 12.8,
-     "out": 13.6,
-     "source": "episode.ts"
+     "in": 26.58,
+     "out": 27.38,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "على",
+      "at": 206.58,
+      "scope": "own_block"
+     }
     },
     {
      "text": "خطة",
      "gold": "وايت",
      "in": 14.12,
      "out": 14.92,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "حوالي",
@@ -1519,7 +1527,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b08",
@@ -1549,7 +1558,8 @@
      "gold": "صلّح العلاقة",
      "in": 13.1,
      "out": 13.9,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "زعيم",
@@ -1561,9 +1571,14 @@
     {
      "text": "الـ15",
      "gold": "واضحة",
-     "in": 24.3,
-     "out": 25.72,
-     "source": "episode.ts"
+     "in": 21.14,
+     "out": 22.56,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "الـ15",
+      "at": 231.14,
+      "scope": "own_block"
+     }
     },
     {
      "text": "الرسالة",
@@ -1612,7 +1627,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b09",
@@ -1751,7 +1767,8 @@
      "gold": "والباب اتقفل",
      "in": 19.18,
      "out": 19.98,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "إنجلترا كانت",
@@ -1763,9 +1780,14 @@
     {
      "text": "وايت",
      "gold": "منعت أي مركب",
-     "in": 26.92,
-     "out": 27.72,
-     "source": "episode.ts"
+     "in": 30.18,
+     "out": 30,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "وايت",
+      "at": 300.18,
+      "scope": "own_block"
+     }
     }
    ],
    "elements": [
@@ -1800,7 +1822,8 @@
     "note": "a distant vessel on the horizon, silhouette only",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b11",
@@ -1863,10 +1886,10 @@
        "source": "Mapzen terrarium elevation tiles (S3, public), hillshade built for this window — assets/map/terrain_atlantic_voyage.json",
        "license": "public / CC0",
        "bounds": {
-        "west": -82.0,
-        "south": 12.0,
-        "east": 2.0,
-        "north": 56.0
+        "west": -82,
+        "south": 12,
+        "east": 2,
+        "north": 56
        }
       },
       "markers": [
@@ -1876,8 +1899,8 @@
         "label": ""
        },
        {
-        "lon": -65.0,
-        "lat": 18.0,
+        "lon": -65,
+        "lat": 18,
         "label": ""
        }
       ],
@@ -1887,8 +1910,8 @@
         51.5
        ],
        [
-        -65.0,
-        18.0
+        -65,
+        18
        ],
        [
         -75.712,
@@ -1903,8 +1926,8 @@
       },
       "camera": {
        "from": {
-        "lon": -40.0,
-        "lat": 33.0,
+        "lon": -40,
+        "lat": 33,
         "scale": 24
        }
       }
@@ -1943,9 +1966,14 @@
     {
      "text": "وايت",
      "gold": "اتقلب",
-     "in": 22.36,
-     "out": 23.16,
-     "source": "episode.ts"
+     "in": 30.3,
+     "out": 30,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "وايت",
+      "at": 360.3,
+      "scope": "own_block"
+     }
     },
     {
      "text": "الطاقم",
@@ -1987,7 +2015,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b13",
@@ -2017,13 +2046,6 @@
      "gold": "مش أمل",
      "in": 24.26,
      "out": 25.06,
-     "source": "episode.ts"
-    },
-    {
-     "text": "سي آر أو",
-     "gold": "محفورة",
-     "in": 27.04,
-     "out": 28.424,
      "source": "episode.ts"
     },
     {
@@ -2079,7 +2101,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b14",
@@ -2095,7 +2118,8 @@
      "gold": "على العمود",
      "in": 17.8,
      "out": 18.6,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "غياب الصليب",
@@ -2109,7 +2133,8 @@
      "gold": "مش موجودة",
      "in": 22.74,
      "out": 23.798,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "حديد ورصاص",
@@ -2124,6 +2149,18 @@
      "in": 29.2,
      "out": 30,
      "source": "episode.ts"
+    },
+    {
+     "text": "سي آر أو",
+     "gold": "محفورة",
+     "in": 7.64,
+     "out": 9.02,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "سي آر أو",
+      "at": 397.64,
+      "scope": "moved_to:b14"
+     }
     }
    ],
    "elements": [
@@ -2189,7 +2226,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b15",
@@ -2212,7 +2250,8 @@
      "gold": "مسوّسة",
      "in": 13.88,
      "out": 15.28,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "درعه",
@@ -2226,14 +2265,16 @@
      "gold": "الأصليين",
      "in": 17.8,
      "out": 22.728,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "بس هو",
      "gold": "كتب إنه فرح",
      "in": 26.76,
      "out": 29.95,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     }
    ],
    "elements": [
@@ -2305,7 +2346,8 @@
      "gold": "تاني",
      "in": 24.96,
      "out": 27.736,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "إنجلترا",
@@ -2365,35 +2407,32 @@
      "gold": "المركب ما وصلتش",
      "in": 10.9,
      "out": 13.062,
-     "source": "episode.ts"
-    },
-    {
-     "text": "جيلبرت",
-     "gold": "نزل الشاطئ",
-     "in": 16.2,
-     "out": 17.282,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "وايت",
      "gold": "ما رجعش",
-     "in": 22.16,
-     "out": 24.612,
-     "source": "episode.ts"
-    },
-    {
-     "text": "جيلبرت",
-     "gold": "إيه أصلاً؟",
-     "in": 25.24,
-     "out": 26.18,
-     "source": "episode.ts"
+     "in": 2.96,
+     "out": 5.41,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "وايت",
+      "at": 482.96,
+      "scope": "own_block"
+     }
     },
     {
      "text": "بارثولوميو",
      "gold": "كان منهم",
-     "in": 26.24,
-     "out": 28.24,
-     "source": "episode.ts"
+     "in": 15.57,
+     "out": 17.57,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "بارثولوميو",
+      "at": 495.57,
+      "scope": "own_block"
+     }
     },
     {
      "text": "اسم مكان",
@@ -2458,7 +2497,8 @@
     "note": "replaced for a modern apartment block; this clip is open water and the ship alone",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 900
   },
   {
    "id": "b18",
@@ -2472,23 +2512,26 @@
     {
      "text": "الحفريات",
      "gold": "على الجزيرة",
-     "in": 4.04,
-     "out": 10.48,
-     "source": "episode.ts"
+     "in": 12.98,
+     "out": 19.42,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "الحفريات",
+      "at": 522.98,
+      "scope": "own_block"
+     }
     },
     {
      "text": "خاتم",
      "gold": "عليه نقش حيوان",
-     "in": 10.56,
-     "out": 14.64,
-     "source": "episode.ts"
-    },
-    {
-     "text": "سيف وبندقية",
-     "gold": "في المكان",
-     "in": 19,
-     "out": 23.122,
-     "source": "episode.ts"
+     "in": 19.22,
+     "out": 23.3,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "خاتم",
+      "at": 529.22,
+      "scope": "own_block"
+     }
     },
     {
      "text": "نورمبرج",
@@ -2502,7 +2545,8 @@
      "gold": "بتشير لإنجليز",
      "in": 29.2,
      "out": 30,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     }
    ],
    "elements": [
@@ -2569,7 +2613,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b19",
@@ -2606,7 +2651,8 @@
      "gold": "فريق مارك هورتون",
      "in": 22.41,
      "out": 23.21,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "قشور حديد",
@@ -2614,6 +2660,18 @@
      "in": 25.89,
      "out": 29.882,
      "source": "episode.ts"
+    },
+    {
+     "text": "سيف وبندقية",
+     "gold": "في المكان",
+     "in": 3.07,
+     "out": 7.19,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "سيف وبندقية",
+      "at": 543.07,
+      "scope": "moved_to:b19"
+     }
     }
    ],
    "elements": [
@@ -2649,7 +2707,8 @@
     "note": "a bare hand and a knife carving wood — no modern object in frame",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b20",
@@ -2756,23 +2815,34 @@
     {
      "text": "السؤال كمان:",
      "gold": "قدروا يعيشوا؟",
-     "in": 16.96,
-     "out": 17.54,
-     "source": "episode.ts"
+     "in": 21.6,
+     "out": 22.18,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "السؤال كمان:",
+      "at": 621.6,
+      "scope": "own_block"
+     }
     },
     {
      "text": "مش بس",
      "gold": "راحوا هناك؟",
      "in": 17.56,
      "out": 20.38,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "جزيرة تانية خالص",
      "gold": "رونوك نفسها",
-     "in": 21.24,
-     "out": 26.7,
-     "source": "episode.ts"
+     "in": 24.26,
+     "out": 29.72,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "جزيرة تانية خالص",
+      "at": 624.26,
+      "scope": "own_block"
+     }
     },
     {
      "text": "حفريات",
@@ -2814,7 +2884,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b22",
@@ -2835,9 +2906,14 @@
     {
      "text": "حلَل صهر",
      "gold": "وأنتيمون",
-     "in": 10.76,
-     "out": 11.74,
-     "source": "episode.ts"
+     "in": 17.05,
+     "out": 18.03,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "حلَل صهر",
+      "at": 647.05,
+      "scope": "own_block"
+     }
     },
     {
      "text": "يواكيم جانز",
@@ -2851,14 +2927,16 @@
      "gold": "إنجليزي",
      "in": 14.04,
      "out": 18.762,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "الحكومة حفرت",
      "gold": "وأعلنت",
      "in": 26.16,
      "out": 27.06,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     }
    ],
    "elements": [
@@ -2917,7 +2995,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b23",
@@ -2961,14 +3040,20 @@
      "gold": "حصل في المكان",
      "in": 18.76,
      "out": 23.498,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "1585",
      "gold": "بس احتمال",
-     "in": 26.62,
-     "out": 27.42,
-     "source": "episode.ts"
+     "in": 17.37,
+     "out": 18.17,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "1585",
+      "at": 677.37,
+      "scope": "own_block"
+     }
     },
     {
      "text": "يمكن حد",
@@ -3032,7 +3117,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b24",
@@ -3069,7 +3155,8 @@
      "gold": "زي لزقة",
      "in": 18.46,
      "out": 19.26,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "علامة جغرافية",
@@ -3120,7 +3207,7 @@
       "note": "contemporary document, not a survey map: shown as the archive print it is, with no coordinate claim and no markers",
       "camera": {
        "from": {
-        "lon": -79.0,
+        "lon": -79,
         "lat": 36.5,
         "scale": 120
        }
@@ -3180,9 +3267,14 @@
     {
      "text": "80",
      "gold": "تقول ناس عاشت",
-     "in": 18.16,
-     "out": 18.98,
-     "source": "episode.ts"
+     "in": 11.35,
+     "out": 12.17,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "80",
+      "at": 731.35,
+      "scope": "own_block"
+     }
     },
     {
      "text": "فخار إنجليزي",
@@ -3194,9 +3286,14 @@
     {
      "text": "الموقع",
      "gold": "أقل من 12",
-     "in": 24.88,
-     "out": 29.03,
-     "source": "episode.ts"
+     "in": 29.56,
+     "out": 30,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "الموقع",
+      "at": 749.56,
+      "scope": "own_block"
+     }
     }
    ],
    "elements": [
@@ -3233,7 +3330,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the farmhouse clip carries a modern agricultural silo. This clip is a hand-built log house in trees, checked at 30% and 70%."
+   "plateNote": "replaced: the farmhouse clip carries a modern agricultural silo. This clip is a hand-built log house in trees, checked at 30% and 70%.",
+   "frameCount": 750
   },
   {
    "id": "b26",
@@ -3249,7 +3347,8 @@
      "gold": "إن كلهم انتقلوا",
      "in": 2.38,
      "out": 6.38,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "سنة 1607",
@@ -3314,7 +3413,8 @@
      "gold": "عند زعيم كبير",
      "in": 8.366,
      "out": 12,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "مصدر تاني",
@@ -3333,9 +3433,14 @@
     {
      "text": "إسبانيا",
      "gold": "وضاعت",
-     "in": 24.075,
-     "out": 26.36,
-     "source": "episode.ts"
+     "in": 29.17,
+     "out": 30,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "إسبانيا",
+      "at": 809.17,
+      "scope": "own_block"
+     }
     }
    ],
    "elements": [
@@ -3370,7 +3475,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b28",
@@ -3384,9 +3490,14 @@
     {
      "text": "ويليام",
      "gold": "ستراتشي",
-     "in": 1.025,
-     "out": 1.74,
-     "source": "episode.ts"
+     "in": 5.09,
+     "out": 5.8,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "ويليام",
+      "at": 815.09,
+      "scope": "own_block"
+     }
     },
     {
      "text": "سفير",
@@ -3398,9 +3509,14 @@
     {
      "text": "20",
      "gold": "سنة",
-     "in": 3.352,
-     "out": 6.96,
-     "source": "episode.ts"
+     "in": 7.1,
+     "out": 10.71,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "20",
+      "at": 817.1,
+      "scope": "own_block"
+     }
     }
    ],
    "elements": [
@@ -3408,7 +3524,7 @@
      "id": "b28.il",
      "type": "illustration",
      "in": 2.126,
-     "out": 27.0,
+     "out": 27,
      "hold": 24.874,
      "source": {
       "line": "archive: debry_engraving_algonkin-ritual-02_1590__commons.jpg",
@@ -3435,7 +3551,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b29",
@@ -3470,9 +3587,14 @@
     {
      "text": "لكن مفيش",
      "gold": "دليل يثبت إن",
-     "in": 10.764,
-     "out": 12.84,
-     "source": "titles_full.json"
+     "in": 17.29,
+     "out": 19.37,
+     "source": "titles_full.json",
+     "anchor": {
+      "word": "لكن مفيش",
+      "at": 857.29,
+      "scope": "own_block"
+     }
     },
     {
      "text": "احتمال وارد",
@@ -3555,7 +3677,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the cottage clip carries sash windows, hanging baskets, planters and a painted sign. This clip is a stone cottage on a hillside with no modern fitting, checked at 30% and 70%."
+   "plateNote": "replaced: the cottage clip carries sash windows, hanging baskets, planters and a painted sign. This clip is a stone cottage on a hillside with no modern fitting, checked at 30% and 70%.",
+   "frameCount": 750
   },
   {
    "id": "b30",
@@ -3571,28 +3694,40 @@
      "gold": "الاحتمالات خصوصًا مع",
      "in": 4.18,
      "out": 5.24,
-     "source": "titles_full.json"
+     "source": "titles_full.json",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "غياب",
      "gold": "الدليل",
      "in": 9.74,
      "out": 10.54,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "مجموعة",
      "gold": "واحدة",
-     "in": 18.12,
-     "out": 25.98,
-     "source": "episode.ts"
+     "in": 1.58,
+     "out": 9.44,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "مجموعة",
+      "at": 871.58,
+      "scope": "own_block"
+     }
     },
     {
      "text": "اكتشاف",
      "gold": "2023",
-     "in": 26.04,
-     "out": 29.95,
-     "source": "episode.ts"
+     "in": 0.24,
+     "out": 4.15,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "اكتشاف",
+      "at": 870.24,
+      "scope": "own_block"
+     }
     }
    ],
    "elements": [
@@ -3649,7 +3784,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b31",
