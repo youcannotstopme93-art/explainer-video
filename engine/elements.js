@@ -484,10 +484,24 @@ function drawTable(ctx, el, t, p) {
   const cw = w / Math.max(1, cols.length);
   const reveal = easeOut((t - el.in) / 0.5);
   const X = (i) => cx + w / 2 - cw * (i + 0.5);   // right-to-left column order
-  cols.forEach((cname, i) => goldText(ctx, cname, X(i), top + rh * 0.62, { size: d.headSize ?? 40, alpha: reveal }));
-  /* the rule sits between rows, never on the type: an ink-derived y put the
-   * line through the words of the row above it */
-  rule(ctx, cx, top + rh * 0.96, w * reveal, 1);
+  /* where the type actually ends, measured from the glyphs and not from the
+   * font size: Arabic bowls and tails reach well below the nominal descent, and
+   * a rule placed on a guessed y crossed the words it was meant to separate.
+   * Every rule in the table is now placed from the deepest ink above it. */
+  const inkBottom = (txt, y, size) => {
+    ctx.save();
+    ctx.font = `700 ${size}px ${FONT}, serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    const m = ctx.measureText(String(txt));
+    const desc = (m && m.actualBoundingBoxDescent) || size * 0.32;
+    ctx.restore();
+    return y + desc;
+  };
+  const headSize = d.headSize ?? 40, cellSize = d.cellSize ?? 42;
+  const headBase = top + rh * 0.62;
+  cols.forEach((cname, i) => goldText(ctx, cname, X(i), headBase, { size: headSize, alpha: reveal }));
+  const headInk = Math.max(...cols.map((cname) => inkBottom(cname, headBase, headSize)));
+  rule(ctx, cx, Math.min(top + rh * 0.995, Math.max(headInk + 14, top + rh * 0.82)), w * reveal, 1);
   rows.forEach((row, ri) => {
     const y = top + rh * (ri + 1);
     const hi = d.highlightRow === ri;
@@ -503,10 +517,11 @@ function drawTable(ctx, el, t, p) {
     }
     row.forEach((cell, ci) => {
       const txt = String(cell);
-      if (ci === 0) inkText(ctx, txt, X(ci), y + rh * 0.66, { size: d.cellSize ?? 42, alpha: a });
-      else inkText(ctx, txt, X(ci), y + rh * 0.66, { size: d.cellSize ?? 42, alpha: a, color: hi ? GOLD_LIGHT : INK_WHITE });
+      if (ci === 0) inkText(ctx, txt, X(ci), y + rh * 0.66, { size: cellSize, alpha: a });
+      else inkText(ctx, txt, X(ci), y + rh * 0.66, { size: cellSize, alpha: a, color: hi ? GOLD_LIGHT : INK_WHITE });
     });
-    rule(ctx, cx, y + rh * 0.96, w * 0.96, 0.25 * a);
+    const rowInk = Math.max(...row.map((cell) => inkBottom(cell, y + rh * 0.66, cellSize)));
+    rule(ctx, cx, Math.min(y + rh * 0.995, Math.max(rowInk + 14, y + rh * 0.82)), w * 0.96, 0.25 * a);
   });
 }
 
