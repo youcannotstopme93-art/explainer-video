@@ -185,7 +185,10 @@ export function generateCueSheet(ep, systemDir, wordsPath) {
       let level = approvedLevel;
       let levelBasis = approvedLevel != null ? (levels[e.event] != null ? `event:${e.event}` : `kind:${kind}`) : null;
       if (level == null) {
-        const back = (approvedSheet || []).find((c) => c.block === b.id && c.file === file &&
+        // Membership by TIME, not by a block field: the cue's absolute time is
+        // the approved fact, the block it falls in is computed here against the
+        // episode's own windows (owner, 16:57 and 18:08).
+        const back = (approvedSheet || []).find((c) => c.file === file &&
           Math.abs(Number(c.at) - (w ? w.start : absEvent)) <= 0.25);
         if (back && Number.isFinite(Number(back.level_db))) {
           level = Number(back.level_db);

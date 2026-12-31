@@ -206,7 +206,27 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
             if (anyInk) { if (bTop < 0) bTop = y; bBottom = y; }
             if (anyWhite) { if (top < 0) top = y; bottom = y; }
           }
-          const inkHeight = top >= 0 ? bottom - top + 1 : null;
+          /* Rule 43 asks how tall the VISIBLE GLYPH is. The white-line measure
+           * above was written for a two-line title with a white top line; V6's
+           * titles are gold only (D15), so on the film it found the thin gold
+           * rule and reported 2px for a 76px word. The measure below takes the
+           * tallest CLUSTER of gold ink rows: rows of a text line sit within a
+           * few px of each other, while the rule is its own thin line above the
+           * text and the plate's bright tan is far less dense per row. */
+          const textRows = [];
+          for (let y = 0; y < BAND.h; y++) {
+            let ink = 0;
+            for (let x = 0; x < BAND.w; x++) if (expGray[y * BAND.w + x] >= GOLD_LO) ink++;
+            if (ink >= 5) textRows.push(y);
+          }
+          let goldTop = -1, goldBottom = -1, runTop = -1;
+          for (let i = 0; i < textRows.length; i++) {
+            if (i === 0 || textRows[i] - textRows[i - 1] > 14) runTop = textRows[i];
+            if (textRows[i] - runTop + 1 > (goldBottom - goldTop + 1)) { goldTop = runTop; goldBottom = textRows[i]; }
+          }
+          const goldHeight = goldTop >= 0 ? goldBottom - goldTop + 1 : null;
+          const whiteHeight = top >= 0 ? bottom - top + 1 : null;
+          const inkHeight = Math.max(whiteHeight || 0, goldHeight || 0) || null;
           const blockHeight = bTop >= 0 ? bBottom - bTop + 1 : null;
           const row = { block: blockId, text: t.text, gold: t.gold || null, moment: m.name, at: +abs.toFixed(2),
             expected_ink_px: c.ink, coverage: c.ink ? +c.coverage.toFixed(3) : null, extra: +c.extra.toFixed(3),

@@ -363,7 +363,13 @@ async function assembleMix(timing = {}) {
   // The cue sheet is a reviewed artefact that lives with the project. The build
   // never invents cues and never overwrites it. --auto-cues is for experiments
   // only and is documented as non-compliant: the gate rejects generated sheets.
-  const approvedCue = path.join(epDir, "sfx-cues.json");
+  /* Item 5 (owner, 18:08): docs/SFX_CUES_APPROVED.json is the ONE sheet. The
+   * build reads it directly and the mix derives each cue's block from its own
+   * absolute time against the episode's block windows at run time — no derived
+   * sheet, no second file. The project copy stays only as a fallback for an
+   * older project that has no docs sheet. */
+  const docsCue = path.join(SYSTEM, "docs", "SFX_CUES_APPROVED.json");
+  const approvedCue = fs.existsSync(docsCue) ? docsCue : path.join(epDir, "sfx-cues.json");
   const cueSheet = path.join(OUT, "sfx-cues.json");
   const generatedCue = path.join(OUT, "sfx-cues.generated.json");
   const { generateCueSheet, mix } = await import("./mix.mjs");
