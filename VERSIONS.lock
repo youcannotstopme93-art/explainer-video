@@ -1,14 +1,14 @@
 {
-  "written_at": "2026-12-31T03:27:54.078Z",
+  "written_at": "2026-12-31T04:17:08.330Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
-      "sha256": "83de70c259c8ba317a55f43e8dc44f2643aeeb659bffa58ecab141c382b15e99",
-      "bytes": 70733
+      "sha256": "52a14800ae4ab51d5d41343afb510762507cb6eb641bd43e05e1284a66095a0b",
+      "bytes": 70780
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "d519b0131b1191b18dfebbf35369da54a73a46356d7a535741d46fc53f4e5bea",
-      "bytes": 149439
+      "sha256": "e24dfc47bb3a62c2594a6a8c9a219ee3ccbc60d0cc346cc16de7902b54a06ec0",
+      "bytes": 149953
     },
     "bin/basira_v2.mjs": {
       "sha256": "0af098271bfce24eb5f7064d0d2e96e44530a6d272f1a12812a8eaa6bd578632",
@@ -47,8 +47,8 @@
       "bytes": 14085
     },
     "engine/block.html": {
-      "sha256": "ff1fe5a353be8deb132ac5b07c4f7a0a57be057be34fbe4d392916852a0f0802",
-      "bytes": 12997
+      "sha256": "db45698a6799de6810f6afdfb13bc6ac6e65168d48e254ffb6bcb06588d7d6a9",
+      "bytes": 13419
     },
     "registry/ASSET_REGISTRY.json": {
       "sha256": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
@@ -187,8 +187,8 @@
       "bytes": 1766
     },
     "bin/elements_gate.mjs": {
-      "sha256": "76ea5b4d03023e5c2810b3c8d908c549c60455fd5ef9538787fa81809260d204",
-      "bytes": 9694
+      "sha256": "d37d5ed43aefeeb77c1a64f43ec4712bd4b1673aa85776b762cb5469fbba626a",
+      "bytes": 9854
     },
     "bin/elements_align.mjs": {
       "sha256": "42263b6242ad7fa0edb3df9cb1924b54db5b451f34f38dd936a909ff2b879b86",
@@ -203,8 +203,8 @@
       "bytes": 9465
     },
     "bin/elements_tests.mjs": {
-      "sha256": "de04f24373482f6a6675e484f50f574cb6e242b2e8b0d60810739c5ff6939547",
-      "bytes": 9219
+      "sha256": "bf93e24e694ea28dfe4b8f049a5d566b807146c5c2880c0af5bfc8baad1bbbbc",
+      "bytes": 12375
     },
     "bin/measure_build.mjs": {
       "sha256": "075e41866bffe0ef6389ad8f0888df21fdc097b80268735b2b5768cdf2d67c27",
