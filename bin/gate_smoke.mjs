@@ -11,7 +11,7 @@ const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..
 // that does have a film: the sample if it was built, otherwise the real episode
 // at /tmp/roanoke_final. A gate that crashes is what this exists to catch, and a
 // crash shows up the same way on either film.
-const sampleDir = path.join(SYSTEM, "projects", "roanoke_sample");
+const sampleDir = path.join(SYSTEM, "projects", "_fixtures", "roanoke_sample");
 const realDir = "/tmp/roanoke_final";
 const dir = [sampleDir, realDir].find((d) => fs.existsSync(path.join(d, "out", "episode.mp4")));
 if (!dir) {

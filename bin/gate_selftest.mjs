@@ -46,7 +46,7 @@ const fixFilm = path.join(FIX_OUT, "episode.mp4");
 }
 
 // a declaration of its own; the sample project's is used only as a shape if present
-const sampleEp = path.join(SYSTEM, "projects", "roanoke_sample", "episode.json");
+const sampleEp = path.join(SYSTEM, "projects", "_fixtures", "roanoke_sample", "episode.json");
 let ep;
 if (fs.existsSync(sampleEp)) ep = JSON.parse(fs.readFileSync(sampleEp, "utf8"));
 else ep = { id: "selftest", blocks: [{ id: "b01", seconds: 30 }, { id: "b02", seconds: 30 }], materials: [], titles: [] };

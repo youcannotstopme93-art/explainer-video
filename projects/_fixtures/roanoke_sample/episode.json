@@ -85,5 +85,6 @@
   }
  ],
  "materials": [],
- "materialsSource": "materials_manifest.json"
+ "materialsSource": "materials_manifest.json",
+ "fixture": true
 }

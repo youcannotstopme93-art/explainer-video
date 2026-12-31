@@ -25,7 +25,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 
 const args = process.argv.slice(2);
-const projArg = args.find((a) => !a.startsWith("--")) || "projects/roanoke_sample";
+const projArg = args.find((a) => !a.startsWith("--")) || "projects/_fixtures/roanoke_sample";
 const PROJ = path.resolve(projArg);
 const epFile = path.join(PROJ, "episode.json");
 if (!fs.existsSync(epFile)) { console.error(`no episode.json in ${PROJ}`); process.exit(2); }

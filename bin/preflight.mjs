@@ -23,7 +23,7 @@ const required = [
   "engine/templates.js",
   "assets/logo130.png",
   "assets/sfx/manifest.json",
-  "projects/roanoke_sample/episode.json",
+  "projects/_fixtures/roanoke_sample/episode.json",
   "bin/constitution.mjs",
   "bin/basira.mjs",
   "bin/gate_selftest.mjs",

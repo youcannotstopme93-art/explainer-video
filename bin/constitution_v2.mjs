@@ -676,6 +676,20 @@ const CHECKS = {
   // The shot list must be approved before anything is rendered: a film whose
   // plan was never approved cannot be judged finished.
   async check_shot_list(ctx) {
+    /* SCOPE (owner decision 2026-12-31): SHOT_LIST_APPROVED is a PRODUCTION rule.
+     * A reference fixture is not production, and the owner's approval cannot be
+     * invented for it. The exemption holds only when BOTH are true: the project
+     * sits under projects/_fixtures/, and its episode declares "fixture": true.
+     * A project carrying the mark anywhere else is refused, so the mark cannot be
+     * used to walk a real episode past the rule. */
+    const fixturesRoot = path.resolve(ctx.systemDir || ".", "projects", "_fixtures");
+    const rel = path.relative(fixturesRoot, path.resolve(ctx.epDir || "."));
+    const underFixtures = Boolean(rel) && !rel.startsWith("..") && !path.isAbsolute(rel);
+    const marked = ctx.ep && ctx.ep.fixture === true;
+    if (marked && !underFixtures)
+      return { result: "FAIL", detail: `episode declares "fixture": true but sits outside projects/_fixtures/ (${path.relative(ctx.systemDir || ".", path.resolve(ctx.epDir || "."))}) — the fixture exemption covers the fixture path only, so this project needs the owner's recorded approval` };
+    if (marked && underFixtures)
+      return { result: "EXEMPT_FIXTURE", detail: `reference fixture under projects/_fixtures/ — SHOT_LIST_APPROVED is a production rule and no owner approval exists for a film the owner did not produce; the rule is scoped out, and this exemption is printed in the gate report` };
     const f = ctx.ep.shotList ? path.resolve(ctx.epDir, ctx.ep.shotList) : path.join(ctx.epDir, "shot_list.json");
     if (!fs.existsSync(f)) return { result: "FAIL", detail: "no approved shot list in the project — the plan was never approved" };
     let d;
@@ -2346,7 +2360,7 @@ export const EXPECTED_MANDATORY = [
 
 // Anything a check returns that is not in this list is a defect, not a pass.
 const ALLOWED = {
-  mandatory: ["PASS", "FAIL", "UNVERIFIED", "EXEMPT_OWNER_APPROVED", "OWNER_ASSET", "GENERATED"],
+  mandatory: ["PASS", "FAIL", "UNVERIFIED", "EXEMPT_OWNER_APPROVED", "OWNER_ASSET", "GENERATED", "EXEMPT_FIXTURE"],
   // NOT_APPLICABLE is a recorded owner decision for one episode, never a pass:
   // it is counted on its own and it never turns a quality rule green.
   quality: ["MEASURED", "UNVERIFIED", "FAIL", "NOT_APPLICABLE"],

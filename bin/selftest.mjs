@@ -1,6 +1,6 @@
 // Regression test for the gate report: a summary that disagrees with the items
 // is a FAIL, not something a reviewer has to notice.
-//   node bin/selftest.mjs <projectDir>   (defaults to projects/roanoke_sample)
+//   node bin/selftest.mjs <projectDir>   (defaults to projects/_fixtures/roanoke_sample)
 import fs from "node:fs";
 import path from "node:path";
 import { verifyReport } from "./report.mjs";
@@ -9,7 +9,7 @@ import { verifyReport } from "./report.mjs";
 // someone runs the build there. When it has no log, the real episode's log is
 // the same shape and tests the same thing; only when neither exists is this a
 // failure — and then it fails as a check, not as a usage error.
-const candidates = [process.argv[2], "projects/roanoke_sample", "/tmp/roanoke_final"].filter(Boolean);
+const candidates = [process.argv[2], "projects/_fixtures/roanoke_sample", "/tmp/roanoke_final"].filter(Boolean);
 const dir = candidates.find((d) => fs.existsSync(path.join(d, "out", "build_log.json")));
 if (!dir) {
   console.log(`BAD  no build_log.json in any of: ${candidates.join(", ")} — run the gate on an episode first`);
