@@ -18,6 +18,7 @@
  * ship image sequences.
  */
 import fs from "node:fs";
+import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -746,23 +747,11 @@ async function gate(film) {
    * Written by the gate itself, one JSON line per run, bound to the film's own sha. */
   const appendGateAudit = (decision) => {
     try {
-      const entry = {
-        at: new Date().toISOString(),
-        run_id: RUN_ID,
-        film: path.resolve(film),
-        film_sha256: sha256(film),
-        constitution_sha256: sha256(consFile),
-        gate_mode: FAST ? "fast — not a delivery verdict" : "delivery",
+      appendGateAuditEntry(path.join(OUT, "gate_audit.jsonl"), buildGateAuditEntry({
+        runId: RUN_ID, film, filmSha256: sha256(film), constitutionSha256: sha256(consFile),
+        items: (report && report.items) || [], decision, fast: FAST,
         command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
-        exit_code: decision === "PASS" ? 0 : 1,
-        result: decision,
-        counts: { mandatory: items.filter((i) => i.type === "mandatory").length,
-          pass: items.filter((i) => i.type === "mandatory" && i.result === "PASS").length,
-          fail: items.filter((i) => i.type === "mandatory" && i.result === "FAIL").length,
-          unverified: items.filter((i) => i.type === "mandatory" && i.result === "UNVERIFIED").length },
-        allowed_by: decision === "PASS" ? "bin/basira_v2.mjs — every mandatory rule PASS, human approval still pending" : "refused",
-      };
-      fs.appendFileSync(path.join(OUT, "gate_audit.jsonl"), JSON.stringify(entry) + "\n");
+      }));
     } catch (e) { console.error("[gate] audit append failed:", e.message); }
   };
 
