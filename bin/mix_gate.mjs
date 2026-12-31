@@ -187,15 +187,25 @@ results.bus_under_voice_lu = results.bus_under_voice_lu_integrated;
         run = d > LIMITS.sustained_max_db ? run + 1 : 0;
         if (run > longest) longest = run;
       }
-      rows.push({ at: c.at, file: c.file, level_db: c.level_db,
-        over_voice_db: +mx.toFixed(1), at_s: +mxAt.toFixed(2),
+      /* A window where the bus never sounds is not a measurement of burial: the
+       * sentinel -999 was averaged in as 999 LU and produced "43.48 LU under the
+       * voice" for a mix whose real cues sit 12.57 LU under (median 9.9). The
+       * row is kept, marked, and left out of the average. (Measurement bug fix,
+       * owner-approved 31 Dec 23:02 — the rule is unchanged.) */
+      const busSounded = mx > -900;
+      rows.push({ at: c.at, file: c.file, level_db: c.level_db, bus_sounded: busSounded,
+        over_voice_db: busSounded ? +mx.toFixed(1) : null, at_s: +mxAt.toFixed(2),
         over_instant_ceiling: mx > LIMITS.instant_max_db,
         over_sustained_ceiling: longest * winMs > LIMITS.instant_window_ms,
         exceed_ms: Math.round(longest * winMs) });
     }
     results.cues = rows;
-    results.worst_cue_over_voice_db = Math.max(...rows.map((r) => r.over_voice_db));
-    const under = rows.map((r) => -r.over_voice_db);
+    results.cues_measured = rows.filter((r) => r.bus_sounded).length;
+    results.cues_excluded_bus_silent = rows.filter((r) => !r.bus_sounded).length;
+    results.cues_excluded_at = rows.filter((r) => !r.bus_sounded).map((r) => r.at);
+    results.worst_cue_over_voice_db = rows.some((r) => r.bus_sounded)
+      ? Math.max(...rows.filter((r) => r.bus_sounded).map((r) => r.over_voice_db)) : null;
+    const under = rows.filter((r) => r.bus_sounded).map((r) => -r.over_voice_db);
     if (under.length) {
       results.bus_under_voice_lu = +(under.reduce((a, b) => a + b, 0) / under.length).toFixed(2);
       results.bus_under_voice_at_cues = rows.map((r) => ({ at: r.at, file: r.file, under_db: +(-r.over_voice_db).toFixed(1) }));
@@ -203,7 +213,7 @@ results.bus_under_voice_lu = results.bus_under_voice_lu_integrated;
         failures.push(`SFX bus is only ${results.bus_under_voice_lu} LU under the voice where it sounds (min ${LIMITS.bus_min_under_lu}) — too loud`);
       if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
         failures.push(`SFX bus is ${results.bus_under_voice_lu} LU under the voice where it sounds (max ${LIMITS.bus_max_under_lu}) — buried`);
-      const buried = rows.filter((r) => -r.over_voice_db > LIMITS.bus_max_under_lu);
+      const buried = rows.filter((r) => r.bus_sounded && -r.over_voice_db > LIMITS.bus_max_under_lu);
       if (buried.length)
         failures.push(`${buried.length} cue(s) more than ${LIMITS.bus_max_under_lu} LU under the voice in their own window: ${buried.map((r) => `${r.file} at ${r.at}s (${(-r.over_voice_db).toFixed(1)} LU)`).join(", ")}`);
     }

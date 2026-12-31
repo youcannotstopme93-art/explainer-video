@@ -32,13 +32,26 @@ sh(["-f", "lavfi", "-i", "sine=frequency=900:duration=6:sample_rate=48000", "-af
 const cues = path.join(tmp, "sfx-cues.json");
 fs.writeFileSync(cues, JSON.stringify([{ at: 3.0, file: "t.mp3", level_db: -10 }]));
 
-function run(bus) {
+function run(bus, cueFile = cues) {
   const r = spawnSync(process.execPath, [path.join(process.cwd(), "bin/mix_gate.mjs"), tmp,
-    "--film=" + voice, "--voice=" + voice, "--bus=" + bus, "--cues=" + cues, "--json"], { encoding: "utf8" });
+    "--film=" + voice, "--voice=" + voice, "--bus=" + bus, "--cues=" + cueFile, "--json"], { encoding: "utf8" });
   let out = null;
   try { out = JSON.parse(r.stdout); } catch {}
   return { code: r.status, out };
 }
+
+/* a bus that sounds for the first 3 s and is digitally silent after: a cue whose
+ * window falls in the silence is not a measurement of burial. Averaging its
+ * sentinel in as 999 LU produced the false "43.48 LU under the voice". */
+const busHalfSilent = path.join(tmp, "bus_half_silent.wav");
+sh(["-i", busOk, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-filter_complex",
+  "[0:a]atrim=0:3,asetpts=N/SR/TB[a];[1:a]atrim=0:3,asetpts=N/SR/TB[b];[a][b]concat=n=2:v=0:a=1[out]",
+  "-map", "[out]", busHalfSilent]);
+const cuesSilentWindow = path.join(tmp, "cues_silent_window.json");
+fs.writeFileSync(cuesSilentWindow, JSON.stringify([
+  { at: 1.0, file: "a.mp3", level_db: -10 },
+  { at: 5.0, file: "b.mp3", level_db: -10 },
+]));
 
 const cases = [];
 {
@@ -50,6 +63,17 @@ const cases = [];
   const { code, out } = run(busOk);
   const ok = code === 0 && out && out.verdict === "PASS";
   cases.push({ name: "bus inside 10-15 LU must PASS", ok, code, failures: out?.failures });
+}
+
+{
+  /* the sentinel fix: one sounded cue at 12 LU and one silent window must read
+     as 12 LU, not (12 + 999) / 2 */
+  const { code, out } = run(busHalfSilent, cuesSilentWindow);
+  const ok = code === 0 && out && out.verdict === "PASS"
+    && out.cues_excluded_bus_silent === 1 && Math.abs(out.bus_under_voice_lu - 12) < 3
+    && (out.cues || []).some((r) => r.bus_sounded === false);
+  cases.push({ name: "a silent bus window is excluded from the average, not counted as 999", ok, code,
+    failures: out?.failures, note: out ? `mean ${out.bus_under_voice_lu}, excluded ${out.cues_excluded_bus_silent}, rows ${JSON.stringify((out.cues||[]).map((r) => [r.at, r.bus_sounded, r.over_voice_db]))}` : null });
 }
 
 /* the rule and the tool must agree: MIX_GATE's own threshold is what the tool
@@ -68,6 +92,7 @@ const cases = [];
 let bad = 0;
 for (const c of cases) {
   console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name}  (exit ${c.code})`);
+  if (c.note) console.log(`      ${c.note}`);
   if (!c.ok) { bad++; if (c.failures) console.log("   " + c.failures.join("\n   ")); }
 }
 fs.rmSync(tmp, { recursive: true, force: true });

@@ -67,6 +67,9 @@ export function loadLevels(systemDir) {
 // the report, so nothing here is silent.
 export const DEFAULTS = {
   safety_db: 10, target_tolerance_db: 1,
+  /* "loudness" = each cue set by its momentary loudness (owner 31 Dec 23:10);
+     "peak" is the old basis, kept only so the change can be compared. */
+  cue_target_basis: "loudness",
   duck_db: -6, duck_ramp_ms: 250, duck_ratio: 4, duck_attack_ms: 25,
   envelope: { full_s: 1.5, drop_db: -6, fade_from_s: 3.0, fade_len_s: 1.0 },
   mobile_floor_db: -55, speech_floor_lufs: -35, mix_rise_limit_db: 0.5,
@@ -251,6 +254,15 @@ async function sliceLevels(file, from, dur) {
   const rms = [...err.matchAll(/RMS level dB:\s*(-?[0-9.]+|inf)/g)].map((m) => m[1]);
   const num = (v) => (v === undefined ? null : v === "-inf" || v === "inf" ? -120 : Number(v));
   return { peak: num(all[all.length - 1]), rms: num(rms[rms.length - 1]) };
+}
+
+/* the loudness a cue is heard at: max ebur128 momentary (400 ms) over the slice,
+ * the same series and the same window the narrator is measured on. */
+async function momentaryMax(file, from, dur) {
+  const err = await run("ffmpeg", ["-hide_banner", "-nostats", "-ss", String(Math.max(0, from)), "-t", String(dur),
+    "-i", file, "-af", "ebur128=metadata=1,ametadata=mode=print:file=-", "-f", "null", "-"]);
+  const vals = [...String(err).matchAll(/lavfi\.r128\.M=(-?[0-9.]+)/g)].map((m) => Number(m[1])).filter((v) => Number.isFinite(v));
+  return vals.length ? Math.max(...vals) : null;
 }
 
 async function bandLevels(file, from, dur, lo = 300, hi = 3000) {
@@ -444,7 +456,15 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     const ceiling = silentWindow ? null : narr.max - S.safety_db;
     const targetAbs = anchor + target;
     const wantAbs = ceiling == null ? targetAbs : Math.min(targetAbs, ceiling);
-    const gain = srcLv.peak == null ? 0 : wantAbs - srcLv.peak;
+    /* Owner decision 31 Dec 23:10: a cue is set by the loudness it is heard at,
+     * not by its peak. Peak targeting put each cue's own crest factor between it
+     * and the sheet — a 0.2 s impact and a 6 s riser both had their PEAKS at
+     * narrator-10, so the impact arrived ~8 dB quieter in the ear and the mix
+     * read as "effects from different rooms". The basis is the cue's momentary
+     * maximum, the same 400 ms series the narrator is measured on. */
+    const srcMomentary = await momentaryMax(src, 0, dur);
+    const srcBasis = S.cue_target_basis === "peak" ? srcLv.peak : (srcMomentary ?? srcLv.peak);
+    const gain = srcBasis == null ? 0 : wantAbs - srcBasis;
 
     const pre = path.join(stemDir, `${String(i).padStart(2, "0")}_pre.wav`);
     const post = path.join(stemDir, `${String(i).padStart(2, "0")}_post.wav`);
@@ -456,9 +476,10 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     await buildStem(gain);
     let appliedGain = gain, correction = 0;
     {
-      const got = await sliceLevels(pre, t0, dur);
-      if (got.peak != null && Math.abs(got.peak - wantAbs) > 0.2) {
-        correction = +(wantAbs - got.peak).toFixed(2);
+      const gotPeak = await sliceLevels(pre, t0, dur);
+      const got = S.cue_target_basis === "peak" ? gotPeak.peak : (await momentaryMax(pre, t0, dur)) ?? gotPeak.peak;
+      if (got != null && Math.abs(got - wantAbs) > 0.2) {
+        correction = +(wantAbs - got).toFixed(2);
         appliedGain = +(gain + correction).toFixed(2);
         await buildStem(appliedGain);
       }
@@ -500,7 +521,9 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     cueReports.push({
       index: i, block: c.block ?? null, file: c.file, event: c.event ?? null,
       at: +t0.toFixed(3), duration: +dur.toFixed(3), at_in_sheet: c.at,
-      sheet_level_db: c.level_db ?? null,
+      sheet_level_db: c.level_db ?? null, target_basis: S.cue_target_basis,
+      source_momentary_max_db: srcMomentary == null ? null : +srcMomentary.toFixed(2),
+      target_abs_db: +wantAbs.toFixed(2), achieved_basis_db: null,
       narrator_short_term_max_db: narr.max, narrator_short_term_mean_db: narr.mean == null ? null : +narr.mean.toFixed(2),
       narrator_peak_db: narrSlice.peak, source_peak_db: srcLv.peak, silent_window: silentWindow,
       target_gain_db: +target.toFixed(2), ceiling_gain_db: ceilingForCue == null ? null : +ceilingForCue.toFixed(2),
@@ -508,6 +531,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
       applied_gain_db: +appliedGain.toFixed(2), gain_correction_db: correction, target_peak_db: +targetAbs.toFixed(2),
       placement, envelope_applied: true, envelope: { ...ENV }, envelope_proof_db: envProof,
       peak_db_before_duck: preLv.peak, peak_db_after_duck: postLv.peak,
+      achieved_basis_db: S.cue_target_basis === "peak" ? preLv.peak : (await momentaryMax(pre, t0, dur)),
       rms_db_before_duck: preLv.rms, rms_db_after_duck: postLv.rms, duck_measured_db: duckMeasured,
       band_rms_300_3000_db: band,
       speech_overlap_ms: overlap, in_speech: overlap > 0,
@@ -640,6 +664,23 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     cursor += secs;
   }
 
+  /* the number the owner hears the mix by: how far each cue's loudness sits
+   * under the narrator's, and how tight that spread is. A wide spread is the
+   * "effects from different rooms" complaint, measured. */
+  const underVoice = cueReports
+    .map((c) => (c.narrator_short_term_max_db == null || c.achieved_basis_db == null ? null
+      : +(c.narrator_short_term_max_db - c.achieved_basis_db).toFixed(2)))
+    .filter((v) => v != null)
+    .sort((a, b) => a - b);
+  const medianUnder = underVoice.length ? underVoice[Math.floor(underVoice.length / 2)] : null;
+  const cueSpread = {
+    basis: S.cue_target_basis, cues_measured: underVoice.length,
+    under_voice_median_lu: medianUnder,
+    under_voice_min_lu: underVoice.length ? underVoice[0] : null,
+    under_voice_max_lu: underVoice.length ? underVoice[underVoice.length - 1] : null,
+    spread_lu: underVoice.length ? +(underVoice[underVoice.length - 1] - underVoice[0]).toFixed(2) : null,
+  };
+
   const warnings = [];
   for (const c of cueReports) {
     if (c.mobile_band_ok === false) warnings.push(`cue ${c.index} (${c.file}) band 300–3000Hz RMS ${c.band_rms_300_3000_db?.toFixed(1)} dB is below the mobile floor ${S.mobile_floor_db} dB`);
@@ -657,6 +698,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
       clipping_samples: clip.clip, cues: cues.length },
     sfx_bus: { file: path.relative(epDir, busFile), sha256: sha256(busFile),
       max_excess_over_narrator_minus_10_db: maxExcess },
+    cue_balance: cueSpread,
     stems: { voice: { file: path.relative(epDir, voiceStem), sha256: sha256(voiceStem) },
       sfx: { file: path.relative(epDir, sfxStem), sha256: sha256(sfxStem) },
       music: musicStem ? { file: path.relative(epDir, musicStem), sha256: sha256(musicStem) } : null,
