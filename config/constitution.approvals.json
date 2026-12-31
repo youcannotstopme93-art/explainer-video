@@ -108,6 +108,16 @@
    "approved_by": "channel owner (message 319275433, relayed)",
    "reason": "MATERIALS_MANIFEST_COMPLETE: the system-level manifest must cover every indexed asset, and every asset used in the film must carry a stated licence or be the project's own material; unverified stays unverified",
    "rules": 94
+  },
+  {
+   "sha256": "d4f820526f4ff1ae12decfea2d39a1f0e55ed24a5c55f5cad2ecb578b05b46da",
+   "at": "2026-12-31T11:09:30+02:00",
+   "approved_by": "channel owner (messages 318915590, 318939650, 320484178 — relayed)",
+   "reason": "SOURCE FIELDS ONLY: the five rules whose owner message was unrecorded now carry it (ILLUSTRATION_REQUIRED, ELEMENT_DWELL, SUBSCRIBE_AUDIO_CUE, GENERATED_VIDEO_ACCOUNTED, MATERIALS_MANIFEST_COMPLETE). No rule text changed — see rule_text_digest, identical before and after.",
+   "source_only": true,
+   "previous_sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
+   "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
+   "rules": 94
   }
  ]
 }

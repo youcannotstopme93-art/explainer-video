@@ -171,9 +171,36 @@ export function constitutionIntegrity(file, doc) {
   return { sha, problems };
 }
 
+/** sha256 over every rule's id and text, in file order: what an approval binds. */
+export function ruleTextDigest(rules = []) {
+  const h = crypto.createHash("sha256");
+  for (const r of rules) h.update(`${r.id}\t${r.text || ""}\n`);
+  return h.digest("hex");
+}
+
 export function loadConstitution(file) {
   const doc = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!Array.isArray(doc.rules) || !doc.rules.length) throw new Error("constitution has no rules");
+  /* An approval binds the rules' words. A source field may be corrected without a
+   * new decision — the rule's text may not change without one. The newest approval
+   * records the digest of the text it approved; if the text no longer matches it,
+   * the file is not the constitution that was approved and the gate refuses to run
+   * on it. */
+  const apFile = path.join(path.dirname(file), "constitution.approvals.json");
+  if (fs.existsSync(apFile)) {
+    try {
+      const ap = JSON.parse(fs.readFileSync(apFile, "utf8"));
+      const last = (ap.approvals || []).slice(-1)[0];
+      if (last && last.rule_text_digest) {
+        const now = ruleTextDigest(doc.rules);
+        if (now !== last.rule_text_digest)
+          throw new Error(`the rule text no longer matches the approval: approved ${String(last.rule_text_digest).slice(0, 16)}, file ${now.slice(0, 16)} — a rule's words may not change without a new decision`);
+      }
+    } catch (e) {
+      if (/no longer matches the approval/.test(e.message)) throw e;
+      /* an unreadable approvals file is not evidence of a changed rule */
+    }
+  }
   const ids = new Set();
   for (const r of doc.rules) {
     if (!r.id || !r.type || !r.check === undefined) throw new Error(`bad rule ${JSON.stringify(r).slice(0, 80)}`);
