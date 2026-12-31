@@ -2397,14 +2397,6 @@
    "srcFps": 30,
    "titles": [
     {
-     "text": "1602",
-     "gold": "المركب ما وصلتش",
-     "in": 10.9,
-     "out": 13.062,
-     "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
      "text": "وايت",
      "gold": "ما رجعش",
      "in": 2.96,
@@ -2417,6 +2409,14 @@
      }
     },
     {
+     "text": "1602",
+     "gold": "المركب ما وصلتش",
+     "in": 10.9,
+     "out": 13.062,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+    },
+    {
      "text": "بارثولوميو",
      "gold": "كان منهم",
      "in": 15.57,
@@ -2427,6 +2427,13 @@
       "at": 495.57,
       "scope": "own_block"
      }
+    },
+    {
+     "text": "جيلبرت",
+     "gold": "إيه أصلاً؟",
+     "in": 25.24,
+     "out": 26.18,
+     "source": "episode.ts"
     },
     {
      "text": "اسم مكان",
