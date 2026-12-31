@@ -801,8 +801,10 @@ async function gate(film) {
   // other rule, and that is what the history stores.
   const decisionWithoutProof = summarize(report.items.filter((i) => i.id !== "NO_SUCCESS_WITHOUT_PROOF")).decision;
   const items2 = (await runGate(doc, { ...runCtx, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
-    gateJournal: path.join(OUT, `gate_pass2_${filmSha.slice(0, 12)}.jsonl`),
-    gateState: path.join(OUT, `gate_pass2_${filmSha.slice(0, 12)}.state.json`) })).items;
+    // pass 2 writes the verdict that is recorded: it must not replay answers
+    // computed against inputs that have since changed either
+    gateJournal: path.join(OUT, `${journalName(filmSha, { pass: "2", ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.jsonl`),
+    gateState: path.join(OUT, `${journalName(filmSha, { pass: "2", ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.state.json`) })).items;
   report.items = items2;
   // the summary must describe the items that ship, not an earlier pass over
   // the same rules. Derive both from items2 in one place.

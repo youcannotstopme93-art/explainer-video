@@ -313,6 +313,16 @@ function readGeometry(ctx) {
   return out;
 }
 
+// Two things can only collide while both are on screen. A title carries in/out; an
+// element carries at/until or in/out. When either side declares no timing the
+// comparison stays geometric, because a missing window is not evidence of none.
+export function onScreenTogether(t = {}, e = {}) {
+  const ti = Number(t.in ?? t.at), to = Number(t.out ?? t.until);
+  const ei = Number(e.at ?? e.in), eo = Number(e.until ?? e.out);
+  if (![ti, to, ei, eo].every((v) => Number.isFinite(v))) return true;
+  return ti < eo && ei < to;
+}
+
 const CHECKS = {
   /* ---------- deliverables measured on the produced film ---------- */
   async check_resolution(ctx) {
@@ -2353,11 +2363,31 @@ const CHECKS = {
     const geo = readGeometry(ctx);
     if (!geo.ok) return { result: "UNVERIFIED", detail: geo.why };
     if (!geo.map) return { result: "UNVERIFIED", detail: "MAP_PANEL not found in engine/map.js — the map's own geometry is unknown" };
-    const m = geo.map;
-    const full = m.w >= 1920 && m.h >= 1080 && Math.abs(m.cx - 960) <= 0.5 && Math.abs(m.cy - 540) <= 0.5;
-    return full
-      ? { result: "PASS", detail: `the map fills the frame: ${m.w}×${m.h} at (${m.cx},${m.cy})` }
-      : { result: "FAIL", detail: `the map is a ${m.w}×${m.h} panel at (${m.cx},${m.cy}) — [${m.x0},${m.y0}]–[${m.x1},${m.y1}] — not a 1920×1080 full-bleed frame` };
+    /* Owner decision 2026-12-31: a map is drawn over the running shot, transparent,
+     * by default. Full-bleed is a separate, declared state — the map becomes the
+     * picture and is cut between shots. Both are legal; what is not legal is a map
+     * that claims one and is the other. */
+    const maps = ((ctx.ep && ctx.ep.blocks) || []).flatMap((b) => (b.elements || []).filter((e) => e && (e.svg === "map" || e.type === "map")));
+    const declaredFull = maps.filter((e) => e.fullBleed === true || (e.map && e.map.fullBleed === true));
+    const panelOf = (e) => (e.map && e.map.panel) || null;
+    const g = geo.map;
+    if (!declaredFull.length) {
+      // overlay: it must be inside the frame and smaller than it in at least one axis
+      const inside = g.x0 >= 0 && g.y0 >= 0 && g.x1 <= 1920 && g.y1 <= 1080;
+      const smaller = g.w < 1920 || g.h < 1080;
+      return inside && smaller
+        ? { result: "PASS", detail: `overlay map (the default): a ${g.w}×${g.h} panel at (${g.cx},${g.cy}) drawn over the shot, inside the frame — full-bleed is not declared` }
+        : { result: "FAIL", detail: `the map is a ${g.w}×${g.h} panel at (${g.cx},${g.cy}) — [${g.x0},${g.y0}]–[${g.x1},${g.y1}] — neither an overlay inside the frame nor a declared full-bleed` };
+    }
+    const bad = declaredFull.filter((e) => {
+      const p = panelOf(e) || { x: g.x0, y: g.y0, w: g.w, h: g.h };
+      return !(p.w >= 1920 && p.h >= 1080 && Math.abs((p.x + p.w / 2) - 960) <= 0.5 && Math.abs((p.y + p.h / 2) - 540) <= 0.5);
+    });
+    if (bad.length) {
+      const p = panelOf(bad[0]) || { x: g.x0, y: g.y0, w: g.w, h: g.h };
+      return { result: "FAIL", detail: `${bad.length} map element(s) declare full-bleed but their panel is ${p.w}×${p.h} at (${p.x + p.w / 2},${p.y + p.h / 2}) — a declared full-bleed map must be a 1920×1080 frame centred at 960,540` };
+    }
+    return { result: "PASS", detail: `declared full-bleed: ${declaredFull.length} map element(s) fill a 1920×1080 frame` };
   },
 
   // The zoom ceiling is set by what the tiles can actually show: a 256 px tile
@@ -2408,6 +2438,11 @@ const CHECKS = {
     if (noTitleRect.length) return { result: "UNVERIFIED", detail: `${noTitleRect.length} blocks have titles without a rect (x,y,w,h) — the drawn text box is not declared` };
     const hits = [];
     for (const b of blocks) for (const t of (b.titles || [])) for (const e of (b.elements || [])) {
+      // Owner decision 2026-12-31: a declared background layer is the picture, not
+      // an element on it — a full-bleed map under the type is the normal case.
+      if (e.layer === "background") continue;
+      // an element that is not on screen cannot be under the type
+      if (!onScreenTogether(t, e)) continue;
       const a = t.rect, c = e.rect;
       if (a.x < c.x + c.w && c.x < a.x + a.w && a.y < c.y + c.h && c.y < a.y + a.h) hits.push(`${b.id}: «${t.text}» × ${e.svg || e.type}`);
     }
@@ -2424,6 +2459,8 @@ const CHECKS = {
     const bad = [];
     for (const b of blocks) for (const t of (b.titles || [])) for (const ln of (t.lines || [])) for (const e of (b.elements || [])) {
       if (!e.rect) continue;
+      if (e.layer === "background") continue;
+      if (!onScreenTogether(t, e)) continue;
       if (ln.x < e.rect.x + e.rect.w && e.rect.x < ln.x + ln.w && ln.y < e.rect.y + e.rect.h && e.rect.y < ln.y + ln.h) bad.push(`${b.id}: «${t.text}» line × ${e.svg || e.type}`);
     }
     return bad.length ? { result: "FAIL", detail: `${bad.length} line(s) cross an element — ${bad.slice(0, 4).join(" · ")}` }

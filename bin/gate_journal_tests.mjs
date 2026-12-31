@@ -31,6 +31,7 @@ check("basira_v2.mjs imports the journal helper", Boolean(spec), spec || "no imp
 check("and the import resolves", Boolean(spec) && fs.existsSync(path.resolve(here, spec)), spec);
 check("and the journal is no longer named by the film sha alone", !/gate_pass1_\$\{filmSha\.slice\(0, 12\)\}\.jsonl/.test(src));
 check("and it carries the inputs digest", /journalName\(filmSha/.test(src));
+check("and pass 2 is keyed the same way", !/gate_pass2_\$\{filmSha\.slice\(0, 12\)\}/.test(src));
 
 console.log(`\ngate_journal_tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

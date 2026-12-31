@@ -581,9 +581,9 @@
      },
      "rect": {
       "x": 240,
-      "y": 140,
+      "y": 110,
       "w": 1440,
-      "h": 660
+      "h": 600
      },
      "data": {
       "panel": {
@@ -637,6 +637,14 @@
        "source": "De Bry, Admiranda narratio (1590), Wellcome Library via Internet Archive",
        "license": "Public Domain Mark 1.0",
        "bounds_note": "approximate graticule of the 1590 chart: good enough to place the two markers, not a survey"
+      }
+     },
+     "map": {
+      "panel": {
+       "x": 240,
+       "y": 110,
+       "w": 1440,
+       "h": 600
       }
      }
     }
