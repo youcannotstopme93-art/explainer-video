@@ -74,7 +74,10 @@ const tEls=(B.titles||[]).map(t=>{
 });
 /* ---- the map: real coastline, a route that draws itself, camera movement -- */
 let MAPGEO=null, MAPCOAST=null;
-const mapEls=(B.elements||[]).filter(e=>e.svg==="map");
+/* a map is a typed element: it declares type "map". The old build also stamped
+ * svg:"map" on it, and keying the loader on that alone meant a project built
+ * without the stamp drew a map with no coastline and threw on the first frame. */
+const mapEls=(B.elements||[]).filter(e=>e.svg==="map"||e.type==="map");
 if(mapEls.length){
   MAPGEO=await (await fetch("/assets/map/ne_110m_land.geojson")).json();
   MAPCOAST=await (await fetch("/assets/map/ne_110m_coastline.geojson")).json();
@@ -193,7 +196,9 @@ window.seekTo=(t)=>{
     const off=ELCANVAS.get(el)||(()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;ELCANVAS.set(el,cv);return cv;})();
     const octx=off.getContext('2d');
     octx.setTransform(1,0,0,1,0,0); octx.clearRect(0,0,W,H); octx.globalAlpha=1;
-    const ENV={drawMap, mapPanel:MAP_PANEL, getImage:getIm};
+    /* the typed map draws through the same coastline the block loads: without these
+   * it was handed undefined and threw on the first frame that carried a map */
+    const ENV={drawMap, mapPanel:MAP_PANEL, getImage:getIm, mapGeo:MAPGEO, mapCoast:MAPCOAST};
     if(drawElement(octx, el, t, ENV)) ctx.drawImage(off,0,0);
   }
   for(const tp of TPLS){
