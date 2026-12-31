@@ -740,6 +740,13 @@ function drawRasterMap(ctx, el, t, env) {
   ctx.imageSmoothingQuality = "high";
   ctx.fillStyle = "#0b1c2b";
   ctx.fillRect(x0, y0, P.w, P.h);
+  /* the second chart style. The sepia look is the raster's own colour, so a
+   * style cannot come from the vector layer underneath it: the raster itself is
+   * graded cold and dark, then a lattice is laid on the same projection. The
+   * gold route, markers and names are drawn after this and stay gold. */
+  const mapStyle = d.style || el.style || "satellite";
+  const contour = mapStyle === "contour";
+  if (contour) ctx.filter = "grayscale(1) brightness(0.62) contrast(1.22)";
   if (cs1 > cs0 + 1 && cy1 > cy0 + 1) {
     const dxr = x0 + (cs0 - wx0) * kx, dyr = y0 + (cy0 - wy0) * ky;
     const dwr = (cs1 - cs0) * kx, dhr = (cy1 - cy0) * ky;
@@ -754,6 +761,33 @@ function drawRasterMap(ctx, el, t, env) {
     if (dxr + dwr < x0 + P.w) edge(cs1 - 1, cy0, 1, cy1 - cy0, dxr + dwr, dyr, x0 + P.w - (dxr + dwr), dhr);
     if (dyr > y0) edge(cs0, cy0, cs1 - cs0, 1, dxr, y0, dwr, dyr - y0);
     if (dyr + dhr < y0 + P.h) edge(cs0, cy1 - 1, cs1 - cs0, 1, dxr, dyr + dhr, dwr, y0 + P.h - (dyr + dhr));
+  }
+  if (contour) {
+    ctx.filter = "none";
+    ctx.save();
+    ctx.globalAlpha = 0.28;
+    ctx.fillStyle = "#0b2740";
+    ctx.fillRect(x0, y0, P.w, P.h);
+    ctx.restore();
+    /* the lattice: one line every 2 degrees of longitude and latitude, drawn
+       through the same projection as the coast so it moves with the camera */
+    ctx.save();
+    ctx.globalAlpha = 0.30;
+    ctx.strokeStyle = "rgba(168,214,238,0.85)";
+    ctx.lineWidth = 1;
+    const toX = (lon) => x0 + (px(lon) - wx0) * kx;
+    const toY = (lat) => y0 + (py(lat) - wy0) * ky;
+    for (let lon = Math.floor(lonL / 2) * 2; lon <= lonR; lon += 2) {
+      const gx = toX(lon);
+      if (gx < x0 - 1 || gx > x0 + P.w + 1) continue;
+      ctx.beginPath(); ctx.moveTo(gx, y0); ctx.lineTo(gx, y0 + P.h); ctx.stroke();
+    }
+    for (let lat = Math.floor(b.south / 2) * 2; lat <= b.north; lat += 2) {
+      const gy = toY(lat);
+      if (gy < y0 - 1 || gy > y0 + P.h + 1) continue;
+      ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + P.w, gy); ctx.stroke();
+    }
+    ctx.restore();
   }
   // the sea/land read: a soft scrim so the gold type sits on quiet ground
   const g = ctx.createRadialGradient(P.cx, P.cy, Math.min(P.w, P.h) * 0.25, P.cx, P.cy, Math.max(P.w, P.h) * 0.62);

@@ -824,7 +824,17 @@
         "scale": 250
        }
       },
-      "style": "contour"
+      "style": "contour",
+      "route": [
+       [
+        -75.712,
+        35.936
+       ],
+       [
+        -75.5,
+        35.35
+       ]
+      ]
      },
      "anchor": {
       "word": "فاضي",
