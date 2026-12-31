@@ -304,8 +304,12 @@ function inkText(ctx, s, x, y, o = {}) {
   ctx.lineWidth = Math.max(4, size * 0.028);
   ctx.strokeStyle = INK_SHADOW;
   ctx.strokeText(s, x, y);
-  const gold = ctx.createLinearGradient(x - 200, y, x + 200, y);
-  gold.addColorStop(0, GOLD_DARK); gold.addColorStop(1, GOLD_LIGHT);
+  /* the same gradient the title wears, measured across the string itself: a
+   * fixed 400 px window turns flat on a 288 px figure, and one element in a
+   * different gold from the rest reads as work assembled from two places. */
+  const halfW = Math.max(60, ctx.measureText(s).width / 2);
+  const gold = ctx.createLinearGradient(x - halfW, y, x + halfW, y);
+  gold.addColorStop(0, GOLD_DARK); gold.addColorStop(0.55, "#e2c25c"); gold.addColorStop(1, GOLD_LIGHT);
   ctx.fillStyle = gold;
   ctx.fillText(s, x, y);
   ctx.restore();
@@ -359,7 +363,7 @@ function drawCounter(ctx, el, t, p) {
   const pos = d.pos || {};
   const size = d.size || 288;
   const cx = pos.x ?? W / 2;
-  const cy = pos.y ?? 720;   // the lower third, clear of the picture
+  const cy = pos.y ?? 830;   // the lower third: a figure never covers the picture
   const variant = counterVariant(d);
   // the whole string is measured and drawn every frame. A count-up that scales
   // a number through intermediate values is how a digit stream ends up wider
