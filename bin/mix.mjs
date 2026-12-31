@@ -70,6 +70,9 @@ export const DEFAULTS = {
   /* "loudness" = each cue set by its momentary loudness (owner 31 Dec 23:10);
      "peak" is the old basis, kept only so the change can be compared. */
   cue_target_basis: "loudness",
+  /* where the bus as a whole sits: the median cue distance the mix aims for,
+     inside the approved 10-15 band and closest to 10 */
+  bus_median_under_lu: 10.5,
   duck_db: -6, duck_ramp_ms: 250, duck_ratio: 4, duck_attack_ms: 25,
   envelope: { full_s: 1.5, drop_db: -6, fade_from_s: 3.0, fade_len_s: 1.0 },
   mobile_floor_db: -55, speech_floor_lufs: -35, mix_rise_limit_db: 0.5,
@@ -259,9 +262,12 @@ async function sliceLevels(file, from, dur) {
 /* the loudness a cue is heard at: max ebur128 momentary (400 ms) over the slice,
  * the same series and the same window the narrator is measured on. */
 async function momentaryMax(file, from, dur) {
-  const err = await run("ffmpeg", ["-hide_banner", "-nostats", "-ss", String(Math.max(0, from)), "-t", String(dur),
+  /* ametadata prints to stdout, not stderr: reading run()'s stderr here found
+   * nothing, returned null, and every cue silently fell back to the peak basis —
+   * the first run of this change produced the old gains to two decimals. */
+  const out = await runOut("ffmpeg", ["-hide_banner", "-nostats", "-ss", String(Math.max(0, from)), "-t", String(dur),
     "-i", file, "-af", "ebur128=metadata=1,ametadata=mode=print:file=-", "-f", "null", "-"]);
-  const vals = [...String(err).matchAll(/lavfi\.r128\.M=(-?[0-9.]+)/g)].map((m) => Number(m[1])).filter((v) => Number.isFinite(v));
+  const vals = [...String(out).matchAll(/lavfi\.r128\.M=(-?[0-9.]+)/g)].map((m) => Number(m[1])).filter((v) => Number.isFinite(v));
   return vals.length ? Math.max(...vals) : null;
 }
 
@@ -429,6 +435,30 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   const cueReports = [];
   const stems = [];
 
+  /* The sheet sets a level per type (impact -10, opening -14, riser -18,
+   * whoosh -22). Those are ratios between types, not a bus position: their own
+   * median distance leaves the bus 14 LU under the narrator, and the owner's
+   * standing target is 10-11. The offset is computed here from the sheet and the
+   * target — the tool sets the bus, the number is not typed in — and it is the
+   * same offset for every cue, so the ratios between types are untouched. A cue
+   * that would cross the safety ceiling is still clamped by it. */
+  const basisPick = pick("cue_target_basis", "loudness");
+  const cueBasis = String(basisPick.value);
+  const sheetLevels = cues.map((c) => Number(c.level_db)).filter((v) => Number.isFinite(v));
+  const sortedLv = [...sheetLevels].sort((a, b) => a - b);
+  const sheetMedianUnder = sortedLv.length ? -sortedLv[Math.floor(sortedLv.length / 2)] : null;
+  const targetPick = pick("bus_median_under_lu", 10.5);
+  const busTargetMedian = Number(targetPick.value);
+  /* level_db is a distance UNDER the narrator (a negative number), so raising the
+   * bus toward the target means adding (sheet distance - target distance). The
+   * first version subtracted them the other way and pushed the bus 3.5 dB further
+   * under instead of 3.5 dB closer: measured median 20.5 LU instead of 10.5. */
+  const busOffset = sheetMedianUnder == null || !Number.isFinite(busTargetMedian) ? 0
+    : +(Math.max(-12, Math.min(12, sheetMedianUnder - busTargetMedian))).toFixed(2);
+  const busOffsetInfo = { sheet_median_under_lu: sheetMedianUnder, target_median_under_lu: busTargetMedian,
+    offset_db: busOffset, cues_with_level: sheetLevels.length };
+  console.log(`[mix] bus offset: sheet median ${sheetMedianUnder} LU under, target ${busTargetMedian} (${targetPick.source}), offset ${busOffset} dB · basis ${cueBasis} (${basisPick.source})`);
+
   for (let i = 0; i < cues.length; i++) {
     const c = cues[i];
     const src = path.join(libDir, c.file);
@@ -450,7 +480,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     const narr = levelIn(voiceSeries, t0, t1);
     const narrSlice = await sliceLevels(voice, t0, dur);
     const srcLv = await sliceLevels(src, 0, dur);
-    const target = (c.level_db ?? levelFor(c.event || c.svg || "transition", dur)) + placement.extra_db;
+    const target = (c.level_db ?? levelFor(c.event || c.svg || "transition", dur)) + placement.extra_db + busOffset;
     const silentWindow = narr.max == null || narr.max <= S.speech_floor_lufs;
     const anchor = silentWindow ? refLevel : narr.max;
     const ceiling = silentWindow ? null : narr.max - S.safety_db;
@@ -463,7 +493,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
      * read as "effects from different rooms". The basis is the cue's momentary
      * maximum, the same 400 ms series the narrator is measured on. */
     const srcMomentary = await momentaryMax(src, 0, dur);
-    const srcBasis = S.cue_target_basis === "peak" ? srcLv.peak : (srcMomentary ?? srcLv.peak);
+    const srcBasis = cueBasis === "peak" ? srcLv.peak : (srcMomentary ?? srcLv.peak);
     const gain = srcBasis == null ? 0 : wantAbs - srcBasis;
 
     const pre = path.join(stemDir, `${String(i).padStart(2, "0")}_pre.wav`);
@@ -475,14 +505,17 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     };
     await buildStem(gain);
     let appliedGain = gain, correction = 0;
-    {
+    /* correct until the built stem measures what the sheet asks for. One pass
+     * was not enough on the loudness basis: the envelope and the ducking move the
+     * measured maximum away from the gain's own arithmetic, and four cues landed
+     * 3 dB short of their target (median 13.5 LU instead of 10.5). */
+    for (let pass = 0; pass < 3; pass++) {
       const gotPeak = await sliceLevels(pre, t0, dur);
-      const got = S.cue_target_basis === "peak" ? gotPeak.peak : (await momentaryMax(pre, t0, dur)) ?? gotPeak.peak;
-      if (got != null && Math.abs(got - wantAbs) > 0.2) {
-        correction = +(wantAbs - got).toFixed(2);
-        appliedGain = +(gain + correction).toFixed(2);
-        await buildStem(appliedGain);
-      }
+      const got = cueBasis === "peak" ? gotPeak.peak : (await momentaryMax(pre, t0, dur)) ?? gotPeak.peak;
+      if (got == null || Math.abs(got - wantAbs) <= 0.2) break;
+      correction = +(correction + (wantAbs - got)).toFixed(2);
+      appliedGain = +(gain + correction).toFixed(2);
+      await buildStem(appliedGain);
     }
 
     // ducking: the approved recording is the sidechain, so the cue is pushed
@@ -521,7 +554,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     cueReports.push({
       index: i, block: c.block ?? null, file: c.file, event: c.event ?? null,
       at: +t0.toFixed(3), duration: +dur.toFixed(3), at_in_sheet: c.at,
-      sheet_level_db: c.level_db ?? null, target_basis: S.cue_target_basis,
+      sheet_level_db: c.level_db ?? null, target_basis: cueBasis,
       source_momentary_max_db: srcMomentary == null ? null : +srcMomentary.toFixed(2),
       target_abs_db: +wantAbs.toFixed(2), achieved_basis_db: null,
       narrator_short_term_max_db: narr.max, narrator_short_term_mean_db: narr.mean == null ? null : +narr.mean.toFixed(2),
@@ -531,7 +564,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
       applied_gain_db: +appliedGain.toFixed(2), gain_correction_db: correction, target_peak_db: +targetAbs.toFixed(2),
       placement, envelope_applied: true, envelope: { ...ENV }, envelope_proof_db: envProof,
       peak_db_before_duck: preLv.peak, peak_db_after_duck: postLv.peak,
-      achieved_basis_db: S.cue_target_basis === "peak" ? preLv.peak : (await momentaryMax(pre, t0, dur)),
+      achieved_basis_db: cueBasis === "peak" ? preLv.peak : (await momentaryMax(pre, t0, dur)),
       rms_db_before_duck: preLv.rms, rms_db_after_duck: postLv.rms, duck_measured_db: duckMeasured,
       band_rms_300_3000_db: band,
       speech_overlap_ms: overlap, in_speech: overlap > 0,
@@ -674,7 +707,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     .sort((a, b) => a - b);
   const medianUnder = underVoice.length ? underVoice[Math.floor(underVoice.length / 2)] : null;
   const cueSpread = {
-    basis: S.cue_target_basis, cues_measured: underVoice.length,
+    basis: cueBasis, cues_measured: underVoice.length,
     under_voice_median_lu: medianUnder,
     under_voice_min_lu: underVoice.length ? underVoice[0] : null,
     under_voice_max_lu: underVoice.length ? underVoice[underVoice.length - 1] : null,
@@ -698,7 +731,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
       clipping_samples: clip.clip, cues: cues.length },
     sfx_bus: { file: path.relative(epDir, busFile), sha256: sha256(busFile),
       max_excess_over_narrator_minus_10_db: maxExcess },
-    cue_balance: cueSpread,
+    cue_balance: { ...cueSpread, ...busOffsetInfo },
     stems: { voice: { file: path.relative(epDir, voiceStem), sha256: sha256(voiceStem) },
       sfx: { file: path.relative(epDir, sfxStem), sha256: sha256(sfxStem) },
       music: musicStem ? { file: path.relative(epDir, musicStem), sha256: sha256(musicStem) } : null,
