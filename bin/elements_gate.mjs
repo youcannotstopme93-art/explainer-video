@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS } from "../engine/elements.js";
+import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS, titleInScript } from "../engine/elements.js";
 import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
 import { MAX_GAP_SECONDS } from "../engine/gate_limits.js";
 
@@ -161,6 +161,15 @@ for (const b of EP.blocks || []) {
        * When the alignment carries unverified tokens at this moment, the title's
        * status is UNVERIFIED with its reason — not FAIL, and never a pass. Only a
        * moment the alignment knows nothing about is a failure. */
+      /* Owner decision 2026-12-31: the block's own script line is the second
+       * witness. A title whose words are in the script but have no exact token
+       * is UNVERIFIED with its reason — the alignment did not confirm the word,
+       * it did not deny it. */
+      if (b.script && titleInScript(b.script, tt.text)) {
+        unverified.push({ block: b.id, title: tt.text, at: +(b.audioStart + Number(tt.in)).toFixed(2),
+          why: "in the block's script; the alignment has no exact token for it — unverified, not absent" });
+        continue;
+      }
       const near = tokens.filter((t) => t.start != null && t.start >= b.audioStart + Number(tt.in) - 0.8
         && t.start <= b.audioStart + Number(tt.in) + 0.8);
       const unv = near.filter((t) => t.status && t.status !== "exact");

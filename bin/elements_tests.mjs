@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS } from "../engine/elements.js";
+import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS, titleInScript, scriptStem } from "../engine/elements.js";
 import { windowStats, madDiff, sameFrame } from "../engine/motion_rule.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -80,7 +80,12 @@ const docGap = Number((RULES_MD.match(/GAP`? \(more than ([0-9.]+) s/) || [])[1]
 ok("docs/RULES.md states the same gap limit", docGap === gapValue, `doc ${docGap} vs ${gapValue}`);
 const CONST = JSON.parse(fs.readFileSync(path.join(HERE, "..", "config", "constitution.json"), "utf8"));
 const CONSV2 = fs.readFileSync(path.join(HERE, "constitution_v2.mjs"), "utf8");
-const unwired = (CONST.rules || []).filter((r) => !String(r.id).startsWith("HUMAN") && !r.check);
+/* the constitution declares a rule's kind in its own field: a human rule is a
+ * judgement a person makes and carries no automated check. Reading the id
+ * prefix missed CREATIVE_REVIEW_INDEPENDENT, which is type "human" by owner
+ * decision of 2026-12-31 and has check: null by design. */
+const unwired = (CONST.rules || []).filter((r) => r.type !== "human" && !String(r.id).startsWith("HUMAN") && !r.check);
+ok("a human rule carries no automated check", (CONST.rules || []).every((r) => r.type !== "human" || !r.check));
 ok("every non-human rule is wired to a check", unwired.length === 0, unwired.map((r) => r.id).join(","));
 const dangling = (CONST.rules || []).filter((r) => r.check && !new RegExp(`(async\\s+)?${r.check}\\s*\\(`).test(CONSV2));
 ok("every named check exists in constitution_v2", dangling.length === 0, dangling.map((r) => `${r.id}:${r.check}`).join(","));
@@ -155,6 +160,18 @@ ok("a sudden jump inside a map window fails", sJump.jumps > 0 && sJump.fail && /
 
 ok("a counter may step without being called a jump", windowStats(moving.map((f, i) => (i === 15 ? frame(200) : f)), "counter", 30).jumps === 0);
 ok("identical bytes are the only repeats", sameFrame(frame(7), frame(7)) && !sameFrame(frame(7), frame(8)) && madDiff(frame(7), frame(9)) === 2);
+
+
+/* ---- the block's script is the title's second witness --------------------
+ * Owner decision 2026-12-31: a title whose words are in the block's script but
+ * have no exact alignment token is UNVERIFIED, not FAIL. These cases fail on
+ * the old gate (which only asked the alignment) and pass now. */
+ok("a title the script carries is not absent", titleInScript("في ١٨ أغسطس سنة ١٥٩٠ نزل راجل", "18 أغسطس"));
+ok("a title the script does not carry is absent", !titleInScript("في ١٨ أغسطس سنة ١٥٩٠ نزل راجل", "كتاب"));
+ok("a leading و does not make a word absent", titleInScript("ومانتيو هو اللي صلّح العلاقة", "مانتيو"));
+ok("the definite article does not make a word absent", titleInScript("الراجل ده اسمه جون وايت", "راجل"));
+ok("Arabic-Indic digits match Western ones", titleInScript("سنة ١٥٨٧ الفكرة اتغيّرت", "1587"));
+ok("a hamza form does not make a word absent", scriptStem("إسبانيا") === scriptStem("اسبانيا"));
 
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });

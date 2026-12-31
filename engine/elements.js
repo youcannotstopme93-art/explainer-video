@@ -985,3 +985,27 @@ export function drawElement(ctx, el, t, env = {}) {
   }
   return true;
 }
+
+/* ---- the title's second witness -----------------------------------------
+ * The alignment is a derived map of the recording: it carries 494 unverified
+ * tokens, so a missing token is not evidence that a word was never spoken.
+ * The block's script line is the independent witness. Comparison is by stem so
+ * that a leading و/ب/ل/ف/ك, the definite article, a hamza form or a digit set
+ * does not turn a spoken word into an absent one. */
+export function scriptStem(word) {
+  let w = String(word || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+  for (const pre of ["\u0648\u0627\u0644", "\u0628\u0627\u0644", "\u0643\u0627\u0644", "\u0641\u0627\u0644", "\u0627\u0644", "\u0648", "\u0628", "\u0644", "\u0641", "\u0643"]) {
+    if (w.length > 3 && w.startsWith(pre)) { w = w.slice(pre.length); break; }
+  }
+  return w;
+}
+export function titleInScript(script, title) {
+  const words = String(script || "").split(/[^\w\u0621-\u064A\u0660-\u0669]+/).filter(Boolean).map(scriptStem);
+  const parts = String(title || "").split(/\s+/).filter(Boolean).map(scriptStem);
+  if (!words.length || !parts.length) return false;
+  const set = new Set(words);
+  return parts.every((p) => set.has(p));
+}
