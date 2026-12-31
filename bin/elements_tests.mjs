@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS, titleInScript, scriptStem } from "../engine/elements.js";
+import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS, titleInScript, scriptStem, stringInSource } from "../engine/elements.js";
 import { windowStats, madDiff, sameFrame } from "../engine/motion_rule.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -172,6 +172,14 @@ ok("a leading و does not make a word absent", titleInScript("ومانتيو ه�
 ok("the definite article does not make a word absent", titleInScript("الراجل ده اسمه جون وايت", "راجل"));
 ok("Arabic-Indic digits match Western ones", titleInScript("سنة ١٥٨٧ الفكرة اتغيّرت", "1587"));
 ok("a hamza form does not make a word absent", scriptStem("إسبانيا") === scriptStem("اسبانيا"));
+
+
+/* ---- a word joined to its particle is the same word ----------------------
+ * The script writes «بـ٣» and the counter shows «3»; «البيوت» and «بيوت» name
+ * the same thing. A gate that calls them different words fails correct work. */
+ok("a number joined to its particle is found", stringInSource("3", "الحكاية بدأت قبل كده بـ٣ سنين"));
+ok("a word with the article is found without it", stringInSource("بيوت", "البيوت مفكوكة"));
+ok("a word that is really absent is still absent", !stringInSource("كتاب", "الحكاية بدأت قبل كده بـ٣ سنين"));
 
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });

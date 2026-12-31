@@ -120,6 +120,18 @@ export const CONTRACTS = {
 export function stringInSource(text, source) {
   const a = normaliseArabic(text).split(" ").filter(Boolean);
   const b = normaliseArabic(source).split(" ").filter(Boolean);
+  /* A word can be written joined to a particle: the script says «بـ٣» where
+   * the screen says «3», and «سنة» where the film says «السنة». Both spellings
+   * name the same thing, so each token is compared by every form it can take. */
+  const forms = (t) => {
+    const out = new Set([t]);
+    if (t.length > 1 && "\u0648\u0628\u0644\u0641\u0643".includes(t[0])) out.add(t.slice(1));
+    if (t.length > 3 && t.startsWith("\u0627\u0644")) out.add(t.slice(2));
+    for (const f of [...out]) {
+      if (f.length > 3 && f.startsWith("\u0627\u0644")) out.add(f.slice(2));
+    }
+    return out;
+  };
   const bare = (t) => {
     let x = t;
     if (x.length > 3 && x.startsWith("\u0648")) x = x.slice(1);        // و prefix
@@ -128,8 +140,9 @@ export function stringInSource(text, source) {
     return x;
   };
   const set = new Set(b.map(bare));
+  for (const t of b) for (const f of forms(t)) set.add(f);
   if (!a.length) return true;
-  if (set.size && a.every((t) => set.has(bare(t)))) return true;
+  if (set.size && a.every((t) => [...forms(t)].some((f) => set.has(f) || set.has(bare(f))))) return true;
   // a short phrase may also appear as a run inside the line
   const bs = b.map(bare);
   for (let i = 0; i + a.length <= bs.length; i++) {
