@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "d4de6363ea5dc0ff46a5839db59204a77f2716c0b4e11b9eea8ad3ae4e930cfd", rules: 83, mandatory: 58, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "f0b378bfe498e84ac4ad3120bb03a0daf0c7fe2dcc02f0513067e5a6f4ca4a39", rules: 84, mandatory: 59, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -112,6 +112,7 @@ export const PINNED_TYPES = {
   MASTER_AUDIO_320K: "mandatory",
   ILLUSTRATION_REQUIRED: "mandatory",
   ELEMENT_DWELL: "mandatory",
+  SUBSCRIBE_AUDIO_CUE: "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1131,6 +1132,42 @@ const CHECKS = {
    * satisfying the requirement. */
   /* The owner's timing rule: an element stays long enough to read its own text
    * and never leaves before its spoken sentence has finished. */
+  /* D14 places the subscribe button at 05:00 and, on a film of ten minutes or
+   * more, at 10:00. Its click has to be audible on the delivered film at those
+   * two moments — measured on the film's own audio, not on the cue sheet. */
+  async check_subscribe_audio(ctx) {
+    const film = ctx.film || (ctx.outDir && fs.existsSync(path.join(ctx.outDir, ctx.episode && ctx.episode.fileName || "episode.mp4"))
+      ? path.join(ctx.outDir, ctx.episode && ctx.episode.fileName || "episode.mp4") : null);
+    if (!film || !fs.existsSync(film)) return { result: "UNVERIFIED", detail: "no film to measure" };
+    const dur = Number(ctx.duration || (ctx.episode && ctx.episode.duration) || 0);
+    /* D14's moments are 300 s and, on a ten-minute film, 600 s. A test may pass
+     * its own moments so the rejection can be proved on a short fixture. */
+    let moments = Array.isArray(ctx.subscribeMoments) ? ctx.subscribeMoments.slice() : [300];
+    if (!Array.isArray(ctx.subscribeMoments) && dur >= 600) moments.push(600);
+    const probe = (t, len) => spawnSync("ffmpeg", ["-v", "error", "-ss", String(t), "-t", String(len), "-i", film, "-f", "s16le", "-ac", "2", "-ar", "48000", "-"], { maxBuffer: 1 << 26 }).stdout;
+    const level = (buf) => {
+      const n = Math.floor(buf.length / 2);
+      if (!n) return null;
+      let peak = 0, sum = 0;
+      for (let i = 0; i < n * 2; i += 2) { const v = Math.abs(buf.readInt16LE(i)); if (v > peak) peak = v; sum += v * v; }
+      const db = (x) => (x > 0 ? 20 * Math.log10(x / 32768) : -99);
+      return { peak: db(peak), rms: db(Math.sqrt(sum / n)) };
+    };
+    const rows = [];
+    for (const t of moments) {
+      const before = level(probe(Math.max(0, t - 1.5), 1.0));
+      const after = level(probe(t, 2.0));
+      if (!before || !after) { rows.push({ t, verdict: "UNVERIFIED", why: "the film's audio could not be read at this point" }); continue; }
+      const rise = +(after.peak - before.rms).toFixed(1);
+      rows.push({ t, verdict: rise >= 8 ? "PASS" : "FAIL", rise, peak: after.peak, background: before.rms });
+    }
+    const bad = rows.filter((r) => r.verdict !== "PASS");
+    const detail = rows.map((r) => `${r.t}s ${r.verdict}${r.rise != null ? ` (peak ${r.peak} dB over ${r.background} dB background = +${r.rise} dB)` : ` (${r.why})`}`).join(" · ");
+    if (!rows.length) return { result: "UNVERIFIED", detail: "no subscribe moment to measure" };
+    if (bad.length) return { result: bad.some((r) => r.verdict === "FAIL") ? "FAIL" : "UNVERIFIED", detail };
+    return { result: "PASS", detail };
+  },
+
   async check_element_dwell(ctx) {
     const { dwellVerdict } = await import("../engine/dwell_rule.js");
     const blocks = (ctx.ep && ctx.ep.blocks) || [];
