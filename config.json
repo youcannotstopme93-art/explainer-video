@@ -34,6 +34,11 @@
    "id": "telegram-attachments",
    "kind": "unavailable",
    "why": "no telegram connector in this environment; attachments arrive through the app chat and land in /downloads"
+  },
+  {
+   "id": "stock-expansion",
+   "kind": "dir",
+   "path": "/downloads/stock_expansion"
   }
  ],
  "sources_note": "Every place an input can arrive from. A source this machine does not have is declared with kind unavailable and a reason, so it is reported as UNIMPORTED instead of vanishing."

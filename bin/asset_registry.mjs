@@ -2,7 +2,7 @@
 //   node bin/asset_registry.mjs [--sources config/sources.json] [--out registry/assets.json] [--report out/asset_census.json]
 import fs from "node:fs";
 import path from "node:path";
-import { importSource, mergeInto, loadRegistry, saveRegistry, completeness, loadSources, cacheFrom } from "../engine/asset_registry.js";
+import { importSource, mergeInto, loadRegistry, saveRegistry, completeness, loadSources, cacheFrom, walk, sha256File, kindOf } from "../engine/asset_registry.js";
 
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
@@ -12,16 +12,46 @@ const srcFile = arg("sources", path.join(SYSTEM, "config.json"));
 const outFile = arg("out", path.join(SYSTEM, "registry", "assets.json"));
 const repFile = arg("report", path.join(SYSTEM, "out", "asset_census.json"));
 
-const sources = loadSources(srcFile, "sources");
+const only = arg("only", null);
+let sources = loadSources(srcFile, "sources");
+/* --only narrows the work, never the record: a declared-unavailable source is
+ * always carried into the registry, so the census can never lose it */
+if (only) sources = sources.filter((s) => s.id === only || s.kind === "unavailable");
 if (!sources.length) { console.error(`no sources declared in ${srcFile} — nothing to import`); process.exit(2); }
 let reg = loadRegistry(outFile);
+const cache = cacheFrom(reg);
 const t0 = Date.now();
+let hashed = 0, skipped = 0;
 for (const s of sources) {
-  const imp = importSource(s, cacheFrom(reg));
-  reg = mergeInto(reg, imp);
-  /* saved after every source: a census cut by the run window keeps what it read */
-  saveRegistry(outFile, reg);
-  console.log(`${imp.status.padEnd(10)} ${imp.id.padEnd(24)} ${String(imp.files.length).padStart(6)} files ${imp.reason ? `— ${imp.reason}` : ""}`);
+  if (s.kind === "unavailable" || !s.path) { reg = mergeInto(reg, importSource(s, cache)); continue; }
+  let st;
+  try { st = fs.statSync(s.path); } catch (e) {
+    reg = mergeInto(reg, importSource(s, cache));
+    console.log(`UNIMPORTED ${s.id.padEnd(24)} — ${reg.sources.find((x) => x.id === s.id).reason}`);
+    continue;
+  }
+  /* hashed in batches, and the registry is saved after each batch: a census larger
+   * than one run window keeps every file it has already read */
+  const list = st.isDirectory() ? walk(s.path) : [s.path];
+  const BATCH = 25;
+  let done = 0, failed = 0;
+  for (let i = 0; i < list.length; i += BATCH) {
+    if (Date.now() - t0 > 80000) { console.log(`  … stopping inside ${s.id} to save progress; run again to continue`); break; }
+    const slice = list.slice(i, i + BATCH).map((f) => {
+      let s2; try { s2 = fs.statSync(f); } catch { return null; }
+      if (!s2.isFile()) return null;
+      const hit = cache.get(f);
+      let sha;
+      if (hit && hit.bytes === s2.size && hit.mtimeMs === s2.mtimeMs) { sha = hit.sha256; skipped++; }
+      else { try { sha = sha256File(f); hashed++; } catch { failed++; return null; } }
+      return { path: f, name: path.basename(f), bytes: s2.size, sha256: sha, kind: kindOf(f), mtimeMs: s2.mtimeMs };
+    }).filter(Boolean);
+    done += slice.length;
+    reg = mergeInto(reg, { id: s.id, path: s.path, status: "IMPORTED", reason: null, files: slice });
+    saveRegistry(outFile, reg);
+    if (Date.now() - t0 > 90000) break;   // leave room to finish this run cleanly
+  }
+  console.log(`${"IMPORTED".padEnd(10)} ${s.id.padEnd(24)} ${String(done).padStart(6)}/${list.length} files${failed ? ` · ${failed} unreadable` : ""}`);
 }
 saveRegistry(outFile, reg);
 const rep = completeness(reg);

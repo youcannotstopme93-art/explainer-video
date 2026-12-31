@@ -113,8 +113,11 @@ export function importSource(src, cache = null) {
  */
 export function mergeInto(registry, imported) {
   const reg = registry && registry.entries ? registry : { version: REGISTRY_VERSION, entries: {}, sources: [] };
+  /* a source imported in batches keeps a running count, not the last batch's */
+  const prev = (reg.sources || []).find((s) => s.id === imported.id);
   reg.sources = (reg.sources || []).filter((s) => s.id !== imported.id);
-  reg.sources.push({ id: imported.id, path: imported.path, status: imported.status, reason: imported.reason, files: imported.files.length });
+  reg.sources.push({ id: imported.id, path: imported.path, status: imported.status, reason: imported.reason,
+    files: (prev && prev.status === "IMPORTED" && imported.status === "IMPORTED" ? prev.files : 0) + imported.files.length });
   for (const f of imported.files) {
     if (!f.sha256) continue;
     const e = reg.entries[f.sha256] || (reg.entries[f.sha256] = {
