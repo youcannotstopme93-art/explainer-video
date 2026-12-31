@@ -782,8 +782,8 @@
       "file": "assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVI; public domain",
       "license": "Public domain",
-      "sha256": "fd59fdc63ecc152879f9f85fab6ce3e1837f4fb7a228ac8aba02d43a79693f03",
-      "crop": "picture area of the scan 3449x5149 (trim (0, 0, 3449, 5149), crop (344, 308, 2966, 4119)); caption band removed",
+      "sha256": "ef35cdaacc5b666806c6d9399f98f70e9ecce779c1867d9f0e1835c4c6854a01",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -866,10 +866,10 @@
      },
      "data": {
       "file": "assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
-      "sha256": "740a7a91825ed01ccb42d3fc1ccc2392baf2c0440ff8617d83ecef0447411e46",
+      "sha256": "4a390045cc95833a4584bdf27fdb2b431af2da0469f5be367004f08f504e789a",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VII; public domain",
       "license": "Public domain",
-      "crop": "picture area of the scan 3460x5149 (trim (0, 0, 3460, 5149), crop (346, 308, 2975, 4119)); caption band removed",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -1070,8 +1070,8 @@
       "file": "assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-II; public domain",
       "license": "Public domain",
-      "sha256": "a9f9264235f745c48f387f90126be13750dbb0fedc7023dfdb88fd1ec4299f58",
-      "crop": "picture area of the scan 3491x5149 (trim (0, 0, 3491, 5149), crop (349, 308, 3002, 4119)); caption band removed",
+      "sha256": "7feb442e26315db9778a55bdff6906687fc44380c359da139eaad5975f62a543",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -1237,8 +1237,8 @@
       "file": "assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVIII; public domain",
       "license": "Public domain",
-      "sha256": "e574c46ea720149c9f880ee2cc4d7ee1651fee44c5d3e2785a58874314edc356",
-      "crop": "picture area of the scan 5552x4468 (trim (0, 0, 5552, 4468), crop (555, 268, 4774, 3574)); caption band removed",
+      "sha256": "753784969a187a32b2972a806e7f0726b868d91c5e74f926af20eddcfc6ec7ae",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -1414,8 +1414,8 @@
       "file": "assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIII; public domain",
       "license": "Public domain",
-      "sha256": "24bf2e3cf41e441e45ed209a88021bc3327b03a326089471b9ea964b1b0e9538",
-      "crop": "picture area of the scan 5233x4453 (trim (0, 0, 5233, 4453), crop (523, 267, 4500, 3562)); caption band removed",
+      "sha256": "945a2c7f92830c012111598e8c199b9d819d4d89bed84713402f02ff1e012f21",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -1587,8 +1587,8 @@
       "file": "assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIV; public domain",
       "license": "Public domain",
-      "sha256": "2e27cca1d52e84688e22d5ac239e7433d212b77765bead0fc72d871dac17f14d",
-      "crop": "picture area of the scan 3449x5149 (trim (0, 0, 3449, 5149), crop (344, 308, 2966, 4119)); caption band removed",
+      "sha256": "dce8e78e59d923eaf7339d540505de1b58171ececac8bd2527df19878b4bf19b",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -1854,8 +1854,8 @@
       "file": "assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXII; public domain",
       "license": "Public domain",
-      "sha256": "5033cdc4bf6609b59c3f250c5e973d456a8e87da016c157a274bcc6740040f0f",
-      "crop": "picture area of the scan 3460x5133 (trim (0, 0, 3460, 5133), crop (346, 307, 2975, 4106)); caption band removed",
+      "sha256": "05354d9be0a7398eaba80cbf7e4ea9c654613494ff76c265c06935792b4fa0a9",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -1933,8 +1933,8 @@
       "file": "assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-I; public domain",
       "license": "Public domain",
-      "sha256": "c2e7945a91b7d9216245f870249ff6b09fce7230e907b211d6fe623043044433",
-      "crop": "picture area of the scan 3491x5149 (trim (0, 0, 3491, 5149), crop (349, 308, 3002, 4119)); caption band removed",
+      "sha256": "5466811e6e69ae6e57e5a82954bc5717578c00d086ca86ad6825b9f79e68adb0",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -2216,8 +2216,8 @@
       "file": "assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXIII; public domain",
       "license": "Public domain",
-      "sha256": "4785b6f7c096a3e0df00aca0b87b4ab600d1c0beced9cce08bbd5d68bfb7e476",
-      "crop": "picture area of the scan 3496x5133 (trim (0, 0, 3496, 5133), crop (349, 307, 3006, 4106)); caption band removed",
+      "sha256": "ecf3eb6578553adf3b036947329fb4e713331920e558f7d4f4201fa304b9160b",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -2295,8 +2295,8 @@
       "file": "assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVII; public domain",
       "license": "Public domain",
-      "sha256": "36b26bd432506f59441e74677a8d3b1f20a302aabe6ed5c0e14d5de94a74aaf2",
-      "crop": "picture area of the scan 3449x5149 (trim (0, 0, 3449, 5149), crop (344, 308, 2966, 4119)); caption band removed",
+      "sha256": "e94969115839329a9d56de98240e528f34d47eb8205c89e2809081ec224497f7",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -2367,8 +2367,8 @@
       "file": "assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIX; public domain",
       "license": "Public domain",
-      "sha256": "56f3b82907dbc14bb534238455b007150befcb528a0989d78ccdee39ece3b2c4",
-      "crop": "picture area of the scan 3501x5149 (trim (0, 0, 3501, 5149), crop (350, 308, 3010, 4119)); caption band removed",
+      "sha256": "a06a60f3f73fe6e8998b6f54cceca8f74194b8df47445cbf73f1716a9697047a",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -2821,10 +2821,10 @@
      },
      "data": {
       "file": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
-      "sha256": "d8d7e219d3ab911fbdc4f2cd43ab337fc86cccf3662a726f37891cc21e1dd287",
+      "sha256": "04bbc80dcbf117575df4b9fe1ce2cdd3842d85ec98dbba22e4fcc094d7ec9dbc",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXI; public domain",
       "license": "Public domain",
-      "crop": "picture area of the scan 3481x5149 (trim (0, 0, 3481, 5149), crop (348, 308, 2993, 4119)); caption band removed",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -2888,8 +2888,8 @@
       "file": "assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-V; public domain",
       "license": "Public domain",
-      "sha256": "cffc8e46a65b6b130729155d8ace58a6c4802770dcd562a9bb7b80f77d368b12",
-      "crop": "picture area of the scan 3491x5149 (trim (0, 0, 3491, 5149), crop (349, 308, 3002, 4119)); caption band removed",
+      "sha256": "6869d510bb799b6ecfd73c54b7882d0d6da8c77b65cc24d4595372fcda2ebfc1",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
@@ -2946,8 +2946,8 @@
       "file": "assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-IX; public domain",
       "license": "Public domain",
-      "sha256": "a7bc03c38d61f43d46efb6e02a50c3f768f18d3478f65377294eab3ecd66e03a",
-      "crop": "picture area of the scan 3465x5149 (trim (0, 0, 3465, 5149), crop (346, 308, 2979, 4119)); caption band removed",
+      "sha256": "6233e11807c1b9717987927edadd909628b7762da5097ff01a976aaa73bc99e0",
+      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
      },
      "anchor": {
