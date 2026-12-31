@@ -37,6 +37,14 @@ const runOut = (cmd, args) => new Promise((res, rej) => {
 // fallback for a tree without a constitution, and the report says which one was
 // used. ambience stays here because D02 keeps it as a recorded level that no cue
 // kind is wired to — it is never a cue's level.
+// The mix is encoded once, at the delivery rate, and the film copies that stream
+// instead of encoding it a second time. MEASURED on the fixture's own material:
+// 320k request -> 290 kbps, 384k -> 301 kbps, 448k -> 302 kbps, and 320k with
+// -aac_coder twoloop -> 290 kbps. ffmpeg's native AAC tops out near 300 kbps on
+// this mix, so MASTER_AUDIO_320K (floor 310 kbps) does not pass on the fixture —
+// an open item, not a setting to tune: raising the request does not raise the
+// measurement. The request stays at the delivery rate rather than inflated.
+const MIX_AUDIO_K = 320;
 export const LEVELS = { impact: -10, opening_hit: -14, riser: -18, whoosh: -22, ui: -24, ambience: -26 };
 
 export function loadLevels(systemDir) {
@@ -589,7 +597,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   const pass2 = measured
     ? `loudnorm=${lnArgs}:measured_I=${measured.i}:measured_TP=${measured.tp}:measured_LRA=${measured.lra}:measured_thresh=${measured.thresh}:offset=${measured.offset}:linear=true`
     : `loudnorm=${lnArgs}`;
-  await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", pass2, "-c:a", "aac", "-b:a", "256k", outFile]);
+  await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", pass2, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`, "-aac_is", "0", "-aac_pns", "0", outFile]);
   const mixDur = await probeDuration(outFile);
 
   const mixLoud = await loudnessSummary(outFile);
