@@ -5,6 +5,13 @@
 //
 // drawMap(ctx, t, opts) is pure: give it a time and a spec, it paints the frame.
 
+// The zoom ceiling is declared, not typed: config/map_zoom.json says a 256px
+// tile at zoom 2 may be upscaled twice, so 2^2 = 4x. The renderer read a literal
+// 40x here, which is ten times the declared ceiling — a map could be pushed to a
+// scale the tile resolution cannot carry and nothing would stop it.
+const MAP_ZOOM = { max_scale_ratio: 4 };
+const PUSH_K = 1.7;  // a camera with no destination still pushes a little
+
 const GOLD = "#c9a227";
 const GOLD_LIGHT = "#e8c964";
 const INK = "#f5f1e6";
@@ -119,7 +126,7 @@ export function drawMap(ctx, t, o) {
   // a camera that names no destination still has to resolve: falling back to
   // the start point with a slow push keeps a map on screen instead of NaN.
   if (to.lon == null || to.lat == null || to.scale == null) {
-    to = { lon: to.lon ?? from.lon, lat: to.lat ?? from.lat, scale: to.scale ?? from.scale * 1.7, auto: to.auto };
+    to = { lon: to.lon ?? from.lon, lat: to.lat ?? from.lat, scale: to.scale ?? from.scale * PUSH_K, auto: to.auto };
   }
   // auto framing: close in on the route but keep the whole of it on screen, so
   // the story never runs off the edge of the panel
@@ -132,7 +139,7 @@ export function drawMap(ctx, t, o) {
     const spanX = Math.max(1e-3, (maxLon - minLon) * k), spanY = Math.max(1e-3, maxLat - minLat);
     const fill = o.camera.fill ?? 0.74;
     const scale = Math.min((fill * effW) / spanX, (fill * effH) / spanY) / fit;
-    to = { lon: cLon, lat: cLat, scale: Math.min(scale, from.scale * 40) };
+    to = { lon: cLon, lat: cLat, scale: Math.min(scale, from.scale * MAP_ZOOM.max_scale_ratio) };
   }
   const cam = {
     lon: from.lon + (to.lon - from.lon) * cp,

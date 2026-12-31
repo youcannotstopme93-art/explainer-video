@@ -85,6 +85,5 @@
   }
  ],
  "materials": [],
- "materialsSource": "projects/roanoke_sample/materials_manifest.json",
- "materialsSourceError": "materialsSource \"projects/roanoke_sample/materials_manifest.json\" is declared but not on disk"
+ "materialsSource": "materials_manifest.json"
 }

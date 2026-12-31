@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "11b295feb2c5ba57e886d14def0f914b6de2b9a9e7431918405c5082ef50e9d0", rules: 85, mandatory: 60, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "cb648053ffef3705b669517fe677049b2e6fa11e93c4d96a926b5cc997b828db", rules: 85, mandatory: 60, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -1174,8 +1174,15 @@ const CHECKS = {
     const ep = ctx.ep || {};
     /* the pool is declared by the episode when it says so; otherwise it is the
      * project's materials source, and only then the default drop folder */
+    /* the pool is where the sources were dropped, not the manifest file that lists them. It is
+     * declared by the episode or by the machine's config.json — never typed into the system code,
+     * which must not carry any one machine's path. */
+    const isDir = (d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } };
+    let machine = {};
+    try { machine = JSON.parse(fs.readFileSync(path.join(ctx.systemDir || ".", "config.json"), "utf8")); } catch {}
     const dirs = Array.isArray(ep.generatedVideoSourceDirs) ? ep.generatedVideoSourceDirs
-      : ep.materialsSource ? [ep.materialsSource] : ["/downloads"];
+      : (ep.materialsSource && isDir(ep.materialsSource)) ? [ep.materialsSource]
+      : Array.isArray(machine.sourceVideoDirs) ? machine.sourceVideoDirs : [];
     const existing = dirs.filter((d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } });
     if (!existing.length) return { result: "UNVERIFIED", detail: `no source folder to scan (${dirs.join(", ")}) — no generated clip could be accounted for` };
     let manifest = null;

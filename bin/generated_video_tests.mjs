@@ -3,7 +3,7 @@
  *   node bin/generated_video_tests.mjs
  *
  * The defect this prevents: three of the owner's six generated clips arrived as
- * video-<hash>.mp4, were never registered (the glob matched /downloads/flow_*.mp4),
+ * video-<hash>.mp4, were never registered (the glob matched only flow_*.mp4),
  * never counted, and the gate said nothing about them.
  *
  * Fixtures are built with ffmpeg in a temp folder: two clips carrying the

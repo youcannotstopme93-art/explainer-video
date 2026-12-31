@@ -1,7 +1,7 @@
 // Is every generated clip in the source pool accounted for?
 //
 // The owner sent six generated clips; the index held three, because registration
-// matched a file NAME (/downloads/flow_*.mp4) instead of the file itself. The
+// matched a file NAME (the flow_*.mp4 glob in the drop folder) instead of the file itself. The
 // coverage report then read 0.0% generated while three generated clips sat on the
 // disk, and nothing in the gate said a word about them.
 //

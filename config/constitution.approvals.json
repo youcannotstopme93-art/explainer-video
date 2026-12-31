@@ -59,6 +59,20 @@
    "at": "2026-12-30T20:42:19+02:00",
    "approved_by": "owner via main — رسالة صاحب القناة 314694734 (2026-12-30)",
    "reason": "v2.16: new mandatory rule PROFESSIONAL_REFERENCE_MAX — 'professional' or 'high level' means the highest reference the owner has seen, not a version that works; it covers maps, tables, timelines, counters, callouts, diagrams and shots. The registry gov/reference_standards.json holds the named reference per type (seeded unset: the owner names them). No existing rule was found that accepts a 'good enough' bar — the numeric floors (1080p, -19 dB) are technical minimums, not aesthetic ones — so nothing was superseded; HUMAN_MATERIAL_FIT is now governed by this rule."
+  },
+  {
+   "sha256": "45072ce42453671907e8912d461c73e0b10baf0cb27b3fe3d2db32cc676562e5",
+   "at": "2026-12-31T06:55:00+02:00",
+   "approved_by": "channel owner (decision 2026-12-31, relayed)",
+   "reason": "GENERATED_VIDEO_ACCOUNTED added (owner order: every generated clip accounted for, none passing silently), and the six owner-decision rules of 2026-12-31 given the scope [\"*\"] the other rules carry — SPEC_SCOPE read their missing scope as a gate failure",
+   "rules": 85
+  },
+  {
+   "sha256": "cb648053ffef3705b669517fe677049b2e6fa11e93c4d96a926b5cc997b828db",
+   "at": "2026-12-31T06:58:00+02:00",
+   "approved_by": "channel owner (decisions 2026-12-31, relayed)",
+   "reason": "GENERATED_VIDEO_ACCOUNTED added; the 2026-12-31 owner-decision rules given scope [\"*\"], approved_at and source, which SPEC_SCOPE requires",
+   "rules": 85
   }
  ]
 }
