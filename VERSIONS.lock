@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-31T10:01:17.678Z",
+  "written_at": "2026-12-31T10:11:30.457Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -47,8 +47,8 @@
       "bytes": 14095
     },
     "engine/block.html": {
-      "sha256": "db45698a6799de6810f6afdfb13bc6ac6e65168d48e254ffb6bcb06588d7d6a9",
-      "bytes": 13419
+      "sha256": "efaf83f049c807aa2ec63f73826f793968ceb75eb5b9643587389e44e2c1892e",
+      "bytes": 13801
     },
     "registry/ASSET_REGISTRY.json": {
       "sha256": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
@@ -159,8 +159,8 @@
       "bytes": 2821
     },
     "engine/elements.js": {
-      "sha256": "1ccf4998e7b3dda6e9b5388695b7d01458e4cd6873645a3be64cc9272532233f",
-      "bytes": 49951
+      "sha256": "c776652fc09930c106d1cf7f461245b4b2d94b264bc037d2a92ca898cbfadc32",
+      "bytes": 52674
     },
     "engine/map.js": {
       "sha256": "504173029f4caf964af784c69792174452436ddad059e50f1deb865cae0d7b20",
@@ -203,8 +203,8 @@
       "bytes": 9465
     },
     "bin/elements_tests.mjs": {
-      "sha256": "f448f3916b5c976a66120926b51faff6f115defee81f0ca86da5b8ff21cb139f",
-      "bytes": 14543
+      "sha256": "d5faa8e55e6c62203bef0ed308d08aa6e3e8d8f2876feb2c7b4b4a87cd4d7dab",
+      "bytes": 15589
     },
     "bin/measure_build.mjs": {
       "sha256": "075e41866bffe0ef6389ad8f0888df21fdc097b80268735b2b5768cdf2d67c27",

@@ -181,6 +181,17 @@ ok("a number joined to its particle is found", stringInSource("3", "الحكاي
 ok("a word with the article is found without it", stringInSource("بيوت", "البيوت مفكوكة"));
 ok("a word that is really absent is still absent", !stringInSource("كتاب", "الحكاية بدأت قبل كده بـ٣ سنين"));
 
+
+/* ---- a still on screen carries its origin -------------------------------
+ * Owner decision 2026-12-31: every element has a recorded origin, archive or
+ * ours. A still with no source, licence or sha is not usable, however good it
+ * looks. These fail before the rule existed. */
+const still = (data) => validateElement({ id: "t.il", type: "illustration", data, source: { line: "x", text: "كلام" }, anchor: { word: "كلام", at: 1 } }, "b01").map((p) => p.why);
+ok("a still with no source is refused", still({ file: "a.jpg", license: "Public domain", sha256: "x" }).some((w) => /no source/.test(w)));
+ok("a still with no licence is refused", still({ file: "a.jpg", source: "British Museum", sha256: "x" }).some((w) => /no licence/.test(w)));
+ok("a still with no sha is refused", still({ file: "a.jpg", source: "British Museum", license: "Public domain" }).some((w) => /no sha256/.test(w)));
+ok("a still with its origin passes", still({ file: "a.jpg", source: "British Museum", license: "Public domain", sha256: "abc" }).length === 0);
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

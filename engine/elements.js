@@ -106,8 +106,8 @@ export const CONTRACTS = {
     /* a scene is the drawing. An element that names a scene needs no shape list,
      * and an element that names neither has nothing to draw. */
     needs: [],
-    anyOf: [["scene"], ["shapes"]],
-    optional: ["viewBox", "pos", "caption", "scene"],
+    anyOf: [["scene"], ["shapes"], ["file"]],
+    optional: ["viewBox", "pos", "caption", "scene", "rect", "file", "source", "license", "sha256"],
     strings: (d) => (d.shapes || []).filter((s) => s.kind === "text").map((s) => s.text)
       .concat([d.caption]).filter(Boolean),
   },
@@ -210,6 +210,13 @@ export function validateElement(el, where = "") {
     const cols = d.columns || [], rows = d.rows || [];
     rows.forEach((r, i) => { if (r.length !== cols.length) push(`table row ${i} has ${r.length} cells, columns say ${cols.length}`); });
     if (d.highlightRow != null && (d.highlightRow < 0 || d.highlightRow >= rows.length)) push(`table highlightRow ${d.highlightRow} is outside 0..${rows.length - 1}`);
+  }
+  /* a picture on screen with no recorded origin is a picture we cannot use:
+   * an archival still carries its file, its source, its licence and its sha. */
+  if (el.type === "illustration" && d.file) {
+    if (!d.source) push("illustration still has no source — a picture with no origin cannot be licensed");
+    if (d.license == null) push("illustration still has no licence");
+    if (!d.sha256) push("illustration still has no sha256 — the file on screen is not the file that was cleared");
   }
   if (el.type === "map") {
     const im = d.imagery || {};
@@ -835,7 +842,7 @@ function drawMapType(ctx, el, t, env) {
   });
 }
 
-function drawIllustration(ctx, el, t, p) {
+function drawIllustration(ctx, el, t, p, env) {
   const d = el.data;
   const pos = d.pos || {};
   const cx = pos.x ?? 960, cy = pos.y ?? 520;
@@ -849,6 +856,48 @@ function drawIllustration(ctx, el, t, p) {
   let capTop = null;   // where the caption band starts, once the drawing is placed
   /* a scene draws the thing itself, before any word: the drawing is chosen by
    * what the element is about, and it builds over its first seconds */
+  /* an archival still is the drawing: a period plate or a photograph, placed in
+   * the element's box with a slow push so it is not a frozen slide. It carries
+   * its source and its licence in its own data — a picture on screen with no
+   * recorded origin is a picture we cannot use. */
+  const loadImg = env && (env.getImage || env.get);
+  if (d.file && loadImg) {
+    const img = loadImg(`/project/${d.file}`);
+    if (img && img.width) {
+      /* a picture that explains takes the frame. A still in a window in the
+       * middle of a plate reads as a badge, and a badge is not a shot. */
+      const box = d.rect || { x: 0, y: 0, w: 1920, h: 1080 };
+      const dur = Math.max(0.001, el.out - el.in);
+      const k = Math.max(0, Math.min(1, (t - el.in) / dur));
+      const zoom = 1 + 0.06 * k;
+      const ar = img.width / img.height, bar = box.w / box.h;
+      let dw = box.w, dh = box.h;
+      if (ar > bar) dh = box.h; else dw = box.w;
+      if (ar > bar) dw = box.h * ar; else dh = box.w / ar;
+      dw *= zoom; dh *= zoom;
+      const dx = box.x + (box.w - dw) / 2, dy = box.y + (box.h - dh) / 2;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+      ctx.globalAlpha = Math.min(1, k * 4 + 0.15);
+      ctx.drawImage(img, dx, dy, dw, dh);
+      /* an engraving is high-contrast detail everywhere, and type set on it
+       * disappears into the lines. The scrim is the plate's own gradient, laid
+       * over the still so the words keep their ground. */
+      ctx.globalAlpha = 1;
+      /* the whole plate sits down a little, so the still belongs to the film's
+       * grade rather than sitting on top of it as a bright rectangle */
+      ctx.fillStyle = "rgba(4,9,15,0.30)";
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      const sc = ctx.createLinearGradient(0, box.y + box.h * 0.42, 0, box.y + box.h);
+      sc.addColorStop(0, "rgba(4,9,15,0)");
+      sc.addColorStop(0.5, "rgba(4,9,15,0.62)");
+      sc.addColorStop(1, "rgba(4,9,15,0.94)");
+      ctx.fillStyle = sc;
+      ctx.fillRect(box.x, box.y + box.h * 0.42, box.w, box.h * 0.58);
+      ctx.restore();
+      return;
+    }
+  }
   const scene = d.scene && SCENES[d.scene];
   if (scene) {
     const dur = Math.max(0.001, el.out - el.in);
@@ -992,7 +1041,7 @@ export function drawElement(ctx, el, t, env = {}) {
     else if (el.type === "timeline") drawTimeline(ctx, el, t, p);
     else if (el.type === "table") drawTable(ctx, el, t, p);
     else if (el.type === "map") drawMapType(ctx, el, t, env);
-    else if (el.type === "illustration") drawIllustration(ctx, el, t, p);
+    else if (el.type === "illustration") drawIllustration(ctx, el, t, p, env);
   } finally {
     ctx.restore();
   }

@@ -221,7 +221,15 @@ window.seekTo=(t)=>{
 };
 await document.fonts.load('700 96px AmiriX');await document.fonts.load('800 78px CairoX');await document.fonts.ready;
 await Promise.all((B.elements||[]).filter(e=>e.svg&&e.svg!=="map").map(loadOne));
-await Promise.all((B.elements||[]).filter(e=>e.type==="map"&&e.data&&e.data.imagery&&e.data.imagery.file)
-  .map(e=>new Promise(res=>{const i=getIm(`/project/${e.data.imagery.file}`); if(i&&i.complete) return res(); if(i){i.onload=()=>res();i.onerror=()=>res();} else res();})));
+/* every raster an element draws is fetched before the first frame: a map's
+ * basemap and an illustration's archival still. Without this the first drawn
+ * frame shows a blank where the picture should be, and a still that never
+ * loads looks exactly like an element that was never placed. */
+const RASTER=[];
+for(const e of (B.elements||[])){
+  const f=e.data&&(e.data.imagery&&e.data.imagery.file||e.data.file);
+  if(f&&(e.type==="map"||e.type==="illustration")) RASTER.push(f);
+}
+await Promise.all(RASTER.map(f=>new Promise(res=>{const i=getIm(`/project/${f}`); if(i&&i.complete) return res(); if(i){i.onload=()=>res();i.onerror=()=>res();} else res();})));
 window.DUR=DUR;window.READY=true;
 </script></body></html>
