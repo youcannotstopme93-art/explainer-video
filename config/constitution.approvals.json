@@ -73,6 +73,13 @@
    "approved_by": "channel owner (decisions 2026-12-31, relayed)",
    "reason": "GENERATED_VIDEO_ACCOUNTED added; the 2026-12-31 owner-decision rules given scope [\"*\"], approved_at and source, which SPEC_SCOPE requires",
    "rules": 85
+  },
+  {
+   "sha256": "133d89286ecb4ca340f96079969c713930a9e02b887fb549340f0f969ef55daa",
+   "at": "2026-12-31T07:05:00+02:00",
+   "approved_by": "channel owner (message 318930485, relayed)",
+   "reason": "two declared rules: generated clips enter the registry on arrival and are used only when bound to a real shot; generated native audio is inspected, recorded, evaluated and allowed in the mix (the old 'never in the mix' rule is cancelled)",
+   "rules": 87
   }
  ]
 }

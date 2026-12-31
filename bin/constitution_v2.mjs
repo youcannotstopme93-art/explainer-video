@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "cb648053ffef3705b669517fe677049b2e6fa11e93c4d96a926b5cc997b828db", rules: 85, mandatory: 60, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "133d89286ecb4ca340f96079969c713930a9e02b887fb549340f0f969ef55daa", rules: 87, mandatory: 62, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -114,6 +114,8 @@ export const PINNED_TYPES = {
   ELEMENT_DWELL: "mandatory",
   SUBSCRIBE_AUDIO_CUE: "mandatory",
   GENERATED_VIDEO_ACCOUNTED: "mandatory",
+  GENERATED_CLIP_REGISTERED_ON_ARRIVAL: "mandatory",
+  GENERATED_NATIVE_AUDIO: "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1208,6 +1210,63 @@ const CHECKS = {
       duration_s: r.dur, creation_time: r.created, sha256: r.sha256, status: r.status, reason: r.reason }));
     const list = clips.map((c) => `${c.name} ${c.w}x${c.h} ${c.fps}fps ${c.duration_s}s ${c.status}${c.reason ? ` (${c.reason})` : ""}`).join(" · ");
     return { ...v, detail: v.detail + (list ? ` — ${list}` : ""), clips };
+  },
+
+  /* Owner decision 2026-12-31: a generated clip is registered when it arrives, and
+   * it is USED only when a shot in the film binds it. Existing in a folder, or being
+   * generated, is not use. */
+  async check_generated_clip_registered(ctx) {
+    const { GEN_VID_PROFILE } = await import("../engine/generated_video_rule.js");
+    const { loadRegistry } = await import("../engine/asset_registry.js");
+    const reg = loadRegistry(path.join(ctx.systemDir || ".", "registry", "assets.json"));
+    const entries = Object.values(reg.entries || {});
+    if (!entries.length) return { result: "UNVERIFIED", detail: "the asset registry holds no entries — run bin/asset_registry.mjs before a build" };
+    const gen = entries.filter((e) => e.kind === "video" && e.media && e.media.h
+      && GEN_VID_PROFILE.fps[0] <= e.media.fps && e.media.fps <= GEN_VID_PROFILE.fps[1]
+      && GEN_VID_PROFILE.heights.includes(e.media.h)
+      && e.media.duration_s >= GEN_VID_PROFILE.durations[0] && e.media.duration_s <= GEN_VID_PROFILE.durations[1]);
+    if (!gen.length) return { result: "UNVERIFIED", detail: "no generated clip in the registry — nothing to account for" };
+    const noSource = gen.filter((e) => !e.sources || !e.sources.length);
+    const noMeta = gen.filter((e) => !e.media || !e.media.creation_time || !e.media.duration_s);
+    /* bound to a shot: the episode's blocks carry shot-level materials naming the sha */
+    const bound = new Set();
+    for (const b of (ctx.ep && ctx.ep.blocks) || [])
+      for (const sh of b.shots || []) if (sh && sh.materialSha256) bound.add(String(sh.materialSha256).toLowerCase());
+    const boundNames = new Set();
+    for (const b of (ctx.ep && ctx.ep.blocks) || [])
+      for (const sh of b.shots || []) if (sh && sh.material) boundNames.add(path.basename(String(sh.material)).toLowerCase());
+    const claimedUsed = gen.filter((e) => bound.has(e.sha256.toLowerCase()) || e.names.some((n) => boundNames.has(n.toLowerCase())));
+    const problems = [];
+    if (noSource.length) problems.push(`${noSource.length} generated clip(s) with no recorded source: ${noSource.map((e) => e.names[0]).join(", ")}`);
+    if (noMeta.length) problems.push(`${noMeta.length} generated clip(s) with no recorded creation time or duration: ${noMeta.map((e) => e.names[0]).join(", ")}`);
+    const declaredUsedOnlyByExistence = gen.filter((e) => e.declared_used && !claimedUsed.includes(e));
+    if (declaredUsedOnlyByExistence.length)
+      problems.push(`${declaredUsedOnlyByExistence.length} clip(s) marked used without a shot binding them: ${declaredUsedOnlyByExistence.map((e) => e.names[0]).join(", ")}`);
+    if (problems.length) return { result: "FAIL", detail: problems.join(" · ") };
+    return { result: "PASS", detail: `${gen.length} generated clip(s) registered with source and metadata; ${claimedUsed.length} bound to a shot in the film` };
+  },
+
+  /* Owner decision 2026-12-31: generated native audio is inspected, recorded with its
+   * own fingerprint and allowed in the mix. Deleting it because it is generated is the
+   * failure this rule exists to catch. */
+  async check_generated_native_audio(ctx) {
+    const { GEN_VID_PROFILE } = await import("../engine/generated_video_rule.js");
+    const { loadRegistry } = await import("../engine/asset_registry.js");
+    const reg = loadRegistry(path.join(ctx.systemDir || ".", "registry", "assets.json"));
+    const gen = Object.values(reg.entries || {}).filter((e) => e.kind === "video" && e.media && e.media.h
+      && GEN_VID_PROFILE.fps[0] <= e.media.fps && e.media.fps <= GEN_VID_PROFILE.fps[1]
+      && GEN_VID_PROFILE.heights.includes(e.media.h));
+    if (!gen.length) return { result: "UNVERIFIED", detail: "no generated clip in the registry — no native audio to inspect" };
+    const uninspected = gen.filter((e) => !e.audio);
+    const silentButUsed = gen.filter((e) => e.audio && e.audio.present === false && e.audio.reason == null);
+    const unrecorded = gen.filter((e) => e.audio && e.audio.present === true && !e.audio.sha256);
+    const problems = [];
+    if (uninspected.length) problems.push(`${uninspected.length} generated clip(s) never inspected for an audio track: ${uninspected.map((e) => e.names[0]).join(", ")}`);
+    if (unrecorded.length) problems.push(`${unrecorded.length} generated clip(s) carry sound with no recorded audio fingerprint: ${unrecorded.map((e) => e.names[0]).join(", ")}`);
+    if (silentButUsed.length) problems.push(`${silentButUsed.length} clip(s) recorded as silent with no reason: ${silentButUsed.map((e) => e.names[0]).join(", ")}`);
+    if (problems.length) return { result: "FAIL", detail: problems.join(" · ") };
+    const withSound = gen.filter((e) => e.audio && e.audio.present === true).length;
+    return { result: "PASS", detail: `${gen.length} generated clip(s) inspected: ${withSound} carry a recorded audio track, ${gen.length - withSound} recorded silent with a reason` };
   },
 
   async check_element_dwell(ctx) {
