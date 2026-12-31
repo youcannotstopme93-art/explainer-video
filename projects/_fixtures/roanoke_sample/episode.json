@@ -563,6 +563,82 @@
       "w": 1200,
       "h": 640
      }
+    },
+    {
+     "id": "b01.map1",
+     "type": "map",
+     "anchor": {
+      "word": "كرواتوان",
+      "at": 335.28
+     },
+     "hold": 6,
+     "in": 35.28,
+     "out": 39.9,
+     "svg": "map",
+     "source": {
+      "line": "the words spoken in this window",
+      "text": "وايت جرّب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رتّب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيراً لقى مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا"
+     },
+     "rect": {
+      "x": 240,
+      "y": 140,
+      "w": 1440,
+      "h": 660
+     },
+     "data": {
+      "panel": {
+       "cx": 960,
+       "cy": 470,
+       "w": 1440,
+       "h": 660
+      },
+      "camera": {
+       "from": {
+        "lon": -75.9,
+        "lat": 35.6,
+        "scale": 9
+       },
+       "to": {
+        "lon": -75.7,
+        "lat": 35.5,
+        "scale": 18
+       }
+      },
+      "markers": [
+       {
+        "lon": -75.9,
+        "lat": 35.6,
+        "label": "رونوك"
+       },
+       {
+        "lon": -75.7,
+        "lat": 35.5,
+        "label": "كرواتوان"
+       }
+      ],
+      "route": [
+       [
+        -75.9,
+        35.6
+       ],
+       [
+        -75.7,
+        35.5
+       ]
+      ],
+      "imagery": {
+       "file": "public/map_virginia1590.jpg",
+       "bounds": {
+        "west": -82,
+        "south": 33,
+        "east": -75,
+        "north": 38
+       },
+       "source": "De Bry, Admiranda narratio (1590), Wellcome Library via Internet Archive",
+       "license": "Public Domain Mark 1.0",
+       "bounds_note": "approximate graticule of the 1590 chart: good enough to place the two markers, not a survey"
+      }
+     }
     }
    ]
   }
@@ -570,6 +646,7 @@
  "materials": [
   {
    "id": "sea_waves_coast_fog__dramatic-rocky-coas",
+   "role": "stock source",
    "src": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
    "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
    "license": "\"Pexels License (free",
@@ -578,6 +655,7 @@
   },
   {
    "id": "ships_boats__mast-on-ship__pexels-119866",
+   "role": "stock source",
    "src": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
    "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
    "license": "\"Pexels License (free",
@@ -586,6 +664,7 @@
   },
   {
    "id": "forest_dark__a-foggy-forest-with-trees-a",
+   "role": "stock source",
    "src": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
    "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
    "license": "\"Pexels License (free",
@@ -594,6 +673,7 @@
   },
   {
    "id": "village_houses__a-barn-with-wooden-fence",
+   "role": "stock source",
    "src": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
    "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
    "license": "\"Pexels License (free",
@@ -602,6 +682,7 @@
   },
   {
    "id": "approved_audio",
+   "role": "approved recording (40 s slice)",
    "src": "/tmp/gfxwork/mix_final.wav",
    "sha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb",
    "license": "owner's own recording",

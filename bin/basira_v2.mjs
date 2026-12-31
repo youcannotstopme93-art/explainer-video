@@ -897,7 +897,14 @@ if (only === "all" || only === "render") {
     fs.rmSync(path.join(FRAMES, b.id), { recursive: true, force: true });
     log(`${b.id}: decoded frames released`);
   }
-  await browser.close(); server.close();
+  // the browser is housekeeping, not part of the film: a close that never
+  // settles must not stop the run before concat, master and mix
+  {
+    const { closeQuietly } = await import("../engine/browser_close.mjs");
+    report.browser_close = await closeQuietly({ browser, server,
+      timeoutMs: Number(process.env.BASIRA_BROWSER_CLOSE_MS || 15000), log });
+    if (report.browser_close.timed_out) log("the render continued without closing the browser");
+  }
   {
     const { collectVideo } = await import("./settings_v2.mjs");
     const snapFile = path.join(OUT, "build_settings.json");
