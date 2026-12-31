@@ -24,6 +24,7 @@ import { resolveEndCard } from "../engine/endcard.mjs";
 import { filmAudioBitrateK, filmAudioArgs } from "../engine/encode_audio.mjs";
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
+import { journalName } from "../engine/gate_journal.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -752,8 +753,11 @@ async function gate(film) {
   const report = await runGate(doc, { ...runCtx,
     // the journal belongs to one film: a checkpoint from a different film would
     // replay that film's answers, and the gate would grade a file it never read
-    gateJournal: path.join(OUT, `gate_pass1_${filmSha.slice(0, 12)}.jsonl`),
-    gateState: path.join(OUT, `gate_pass1_${filmSha.slice(0, 12)}.state.json`) });
+    // the verdict depends on the episode, the constitution and the settings, not
+    // only on the film: a journal named for the film alone replays answers that
+    // were computed against inputs which have since changed
+    gateJournal: path.join(OUT, `${journalName(filmSha, { ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.jsonl`),
+    gateState: path.join(OUT, `${journalName(filmSha, { ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.state.json`) });
   // the report exists before the proof rule is evaluated on the second pass, and
   // it is bound to this run, this film and these settings
   /* Owner decision 2026-12-31: an auditable record of which gate let what through.
