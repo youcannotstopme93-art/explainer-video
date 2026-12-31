@@ -1126,7 +1126,12 @@ const CHECKS = {
     const css = fs.readFileSync(f, "utf8");
     const rules = [...css.matchAll(/\.tt(?:\s*\.num)?\{([^}]*)\}/g)].map((m) => m[1]);
     if (!rules.length) return { result: "UNVERIFIED", detail: "no .tt rule found in block.html" };
-    const boxed = rules.filter((r) => /background\s*:\s*(?!transparent|none)/i.test(r) || /box-shadow\s*:[^;]*(inset)/i.test(r));
+    /* A gradient clipped to the glyphs is a text fill, not a plate behind the
+     * text: D15 draws the gold as background + background-clip:text, and that is
+     * the title's own ink. A real plate is a background that is NOT clipped to
+     * the text. */
+    const clipped = (r) => /background-clip\s*:\s*text/i.test(r);
+    const boxed = rules.filter((r) => !clipped(r) && (/background\s*:\s*(?!transparent|none)/i.test(r) || /box-shadow\s*:[^;]*(inset)/i.test(r)));
     return { result: "MEASURED", detail: boxed.length ? `${boxed.length} title rules carry a plate` : `${rules.length} title rules, no background plate, no inset box` };
   },
 
