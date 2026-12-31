@@ -101,6 +101,13 @@
    "approved_by": "channel owner (messages 319275433 and 319286276, relayed)",
    "reason": "SHOT_MATERIAL_BOUND: every shot carries the sha256 of the asset it came from, and that asset must be in the central registry; a shot with no known asset, or an unindexed asset, fails the gate",
    "rules": 93
+  },
+  {
+   "sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
+   "at": "2026-12-31T08:26:00+02:00",
+   "approved_by": "channel owner (message 319275433, relayed)",
+   "reason": "MATERIALS_MANIFEST_COMPLETE: the system-level manifest must cover every indexed asset, and every asset used in the film must carry a stated licence or be the project's own material; unverified stays unverified",
+   "rules": 94
   }
  ]
 }

@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "fe0f8e7afb30c579b4c39bdba5cc50b813fa1cf3827753b96e5fa08d7459c44d", rules: 93, mandatory: 67, quality: 18, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45", rules: 94, mandatory: 68, quality: 18, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -121,6 +121,7 @@ export const PINNED_TYPES = {
   VISUAL_RHYTHM: "mandatory",
   NEGATIVE_SPACE_AUDIT: "mandatory",
   SHOT_MATERIAL_BOUND: "mandatory",
+  MATERIALS_MANIFEST_COMPLETE: "mandatory",
   CREATIVE_REVIEW_INDEPENDENT: "human",
 };
 
@@ -1369,6 +1370,27 @@ const CHECKS = {
       return { result: "FAIL", detail: parts.join(" · ") };
     }
     return { result: "PASS", detail: `${shots.length} shot(s) in ${blocks.length} block(s), every one bound to an indexed asset` };
+  },
+
+  /* Owner decision 2026-12-31: the system's materials manifest covers every asset,
+   * and nothing used in the film is left without a licence record. */
+  async check_materials_manifest_complete(ctx) {
+    const { loadRegistry } = await import("../engine/asset_registry.js");
+    const sys = ctx.systemDir || ".";
+    const mf = path.join(sys, "data", "materials_manifest.json");
+    if (!fs.existsSync(mf)) return { result: "FAIL", detail: "no data/materials_manifest.json — the system carries no licence record for what it holds (run bin/materials_manifest.mjs)" };
+    let man;
+    try { man = JSON.parse(fs.readFileSync(mf, "utf8")); } catch (e) { return { result: "FAIL", detail: `materials_manifest.json unreadable: ${e.message}` }; }
+    const bySha = new Map((man.materials || []).map((m) => [m.sha256, m]));
+    const reg = loadRegistry(path.join(sys, "data", "asset_registry.json"));
+    const missing = Object.keys(reg.entries || {}).filter((sha) => !bySha.has(sha));
+    if (missing.length) return { result: "FAIL", detail: `${missing.length} indexed asset(s) are absent from the materials manifest (${missing.slice(0, 3).map((s) => s.slice(0, 12)).join(", ")}) — an asset that is not in the manifest has no licence record` };
+    const shots = ((ctx.ep && ctx.ep.blocks) || []).flatMap((b) => b.shots || []);
+    const used = [...new Set(shots.map((s) => String(s.materialSha256 || "").toLowerCase()).filter(Boolean))];
+    const unverified = used.filter((sha) => { const m = bySha.get(sha); return !m || !["STATED", "OWN_OR_DERIVED"].includes(m.licence_status); });
+    if (unverified.length) return { result: "FAIL", detail: `${unverified.length} of ${used.length} asset(s) used in the film have no licence record (${unverified.slice(0, 3).map((s) => s.slice(0, 12)).join(", ")}) — UNVERIFIED is not cleared` };
+    const c = man.counts || {};
+    return { result: "PASS", detail: `${c.total} assets in the manifest (${c.STATED} stated, ${c.OWN_OR_DERIVED} own/derived, ${c.UNVERIFIED} unverified and never counted as cleared) · ${used.length} used in this film, all recorded` };
   },
 
   async check_element_dwell(ctx) {
