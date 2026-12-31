@@ -1,0 +1,307 @@
+{
+ "note": "per-plate audit of the engraved key letters in the picture area; sha256 binds each audit to the exact file on disk",
+ "plates": [
+  {
+   "block": "b02",
+   "file": "assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
+   "sha256": "b09080a73957d967542b07677f7be37bdff367d0850f6182babcfdd70a1449e6",
+   "size": [
+    1569,
+    1697
+   ],
+   "letters": [
+    {
+     "ch": "K",
+     "fate": "carried_out",
+     "asset_xy": [
+      948,
+      476
+     ],
+     "method": "tools/inpaint_strokes.py — the plate's own strokes carried across the letter, no fill, no blur",
+     "verified": "100% crop of the letter and the graded frame; passed by the owner 2026-12-31 13:05"
+    }
+   ],
+   "note": "one key letter, carried out along the hatch; approved method; patch re-measured after the edge-mark trim"
+  },
+  {
+   "block": "b03",
+   "file": "assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
+   "sha256": "9480b8898e068c93d63aa44f9355390e84f06217ad670de89a21fda6364e2e29",
+   "size": [
+    1920,
+    1749
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b04",
+   "file": "assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
+   "sha256": "daf0a5eaff6d2becdfc538e7fea21dc451615cb5868c5595b066f212b3f93d97",
+   "size": [
+    1920,
+    1743
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b06",
+   "file": "assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
+   "sha256": "9f030cf9fa92190650c826d698de23c3cbdabc7162f2e36c92a75609afe1fb87",
+   "size": [
+    1920,
+    1556
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b08",
+   "file": "assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
+   "sha256": "34cb87b1ae24c36385e9ab5ae966288725f2da15778518e7e9a7af562337826c",
+   "size": [
+    1748,
+    1048
+   ],
+   "letters": [
+    {
+     "ch": "latin column",
+     "fate": "out_of_frame_crop",
+     "pre_asset_xy": [
+      30,
+      572
+     ],
+     "pre_asset_size": [
+      1920,
+      1144
+     ],
+     "crop": {
+      "left": 172,
+      "top": 51,
+      "right": 0,
+      "bottom": 0
+     },
+     "method": "crop: the Latin text column sat in the left 8% of the frame"
+    }
+   ],
+   "note": "left edge carried the Latin column; cropped away"
+  },
+  {
+   "block": "b10",
+   "file": "assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
+   "sha256": "fe212b75d8c8830a881d359b9b91e75079e46f1efc513f1795c86e5029f104ab",
+   "size": [
+    1306,
+    1033
+   ],
+   "letters": [
+    {
+     "ch": "latin column",
+     "fate": "out_of_frame_crop",
+     "pre_asset_xy": [
+      300,
+      564
+     ],
+     "pre_asset_size": [
+      1920,
+      1128
+     ],
+     "crop": {
+      "left": 614,
+      "top": 50,
+      "right": 0,
+      "bottom": 0
+     },
+     "method": "crop: the Latin text block sat inside the left 32% of the frame"
+    }
+   ],
+   "note": "Latin text block inside the left third; cropped away"
+  },
+  {
+   "block": "b12",
+   "file": "assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
+   "sha256": "65118573dde9929afe688ec0149b1db1af06349d8b7053aa831bab15b5840a48",
+   "size": [
+    1920,
+    1574
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b15",
+   "file": "assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
+   "sha256": "05354d9be0a7398eaba80cbf7e4ea9c654613494ff76c265c06935792b4fa0a9",
+   "size": [
+    1920,
+    1739
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b16",
+   "file": "assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
+   "sha256": "78b7e897f912ec3fa88c343fdf658bbcd4a245a223ddac047f536939f7289e63",
+   "size": [
+    1920,
+    1591
+   ],
+   "letters": [],
+   "note": "map sheet; place names kept deliberately",
+   "exception": {
+    "reason": "the 1590 Virginia map sheet: the words inside the picture (WEAPEMEOC, Dasamonquepeuc, Trinidae harbor) are the map's own place names, not engraved key letters; the sheet is kept whole as an archival still"
+   }
+  },
+  {
+   "block": "b19",
+   "file": "assets/archive/debry1590_pl-VIII_p066_nobilis-vir__wellcome_plate.jpg",
+   "sha256": "436b0403d4d6d44a7481baa50cf7b30ce7d0a3b698e8dd40522ac6d56800afc2",
+   "size": [
+    1920,
+    1541
+   ],
+   "letters": [
+    {
+     "ch": "plate numeral 8",
+     "fate": "out_of_frame_crop",
+     "pre_asset_xy": [
+      1440,
+      1705
+     ],
+     "pre_asset_size": [
+      1920,
+      1721
+     ],
+     "crop": {
+      "left": 0,
+      "top": 75,
+      "right": 0,
+      "bottom": 38
+     },
+     "method": "crop: the plate numeral printed at the bottom edge"
+    }
+   ],
+   "note": "swapped to the unused pl-VIII; the numeral at the bottom edge cropped away",
+   "swapped_from": "debry1590_pl-XXIII_p104_chief-with-shield__wellcome.jpg"
+  },
+  {
+   "block": "b20",
+   "file": "assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
+   "sha256": "33f94ed5ea1b57b9212b974d8f34297b4269b77e7c26bbffa9028d02eaa8e151",
+   "size": [
+    1633,
+    1758
+   ],
+   "letters": [
+    {
+     "ch": "edge fragments",
+     "fate": "out_of_frame_crop",
+     "pre_asset_xy": [
+      40,
+      960
+     ],
+     "pre_asset_size": [
+      1737,
+      1920
+     ],
+     "crop": {
+      "left": 104,
+      "top": 86,
+      "right": 0,
+      "bottom": 0
+     },
+     "method": "crop: two mark fragments at the left edge"
+    }
+   ],
+   "note": "mark fragments at the left edge; cropped away"
+  },
+  {
+   "block": "b21",
+   "file": "assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
+   "sha256": "50e9566cbac1954ff629167d404f1b432f6d2ebc4139958663790df5a2d05f62",
+   "size": [
+    1655,
+    1802
+   ],
+   "letters": [
+    {
+     "ch": "B",
+     "fate": "out_of_frame_rewindow",
+     "src_xy": [
+      856,
+      1881
+     ],
+     "method": "re-window: the same plate cropped to a letter-free part of the picture"
+    },
+    {
+     "ch": "A",
+     "fate": "out_of_frame_rewindow",
+     "src_xy": [
+      2308,
+      1818
+     ],
+     "method": "re-window: the same plate cropped to a letter-free part of the picture"
+    }
+   ],
+   "note": "two key letters inside the picture; the frame moved to a letter-free part of the same plate",
+   "src_window": {
+    "x0": 1400,
+    "y0": 2059,
+    "x1": 3055,
+    "y1": 3861
+   },
+   "pre_src_window": {
+    "x0": 700,
+    "y0": 772,
+    "x1": 2800,
+    "y1": 2831
+   }
+  },
+  {
+   "block": "b26",
+   "file": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
+   "sha256": "e7be7e59995323735406e07d4088e8c6cfc6a1c9c9d4d918bb390c4e0cbc1552",
+   "size": [
+    1920,
+    1733
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b27",
+   "file": "assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
+   "sha256": "2537ab2df1930661e935713502ff021a7edb6cc2079e3eadd7c2f2f92c530972",
+   "size": [
+    1920,
+    1729
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band; the mark at (0.36,0.77) is shoreline scrub, checked at 4x"
+  },
+  {
+   "block": "b28",
+   "file": "assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
+   "sha256": "e5a2ba28b11820bd64f1e20aad56665dc5b09194baa53d9103d2114a781874b8",
+   "size": [
+    1920,
+    1602
+   ],
+   "letters": [],
+   "note": "no key letter inside the picture band"
+  },
+  {
+   "block": "b31",
+   "file": "assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
+   "sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
+   "size": [
+    1462,
+    1372
+   ],
+   "letters": [],
+   "note": "1917 book illustration, no engraved key letters"
+  }
+ ]
+}

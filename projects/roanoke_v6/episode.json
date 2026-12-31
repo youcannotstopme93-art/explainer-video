@@ -602,9 +602,9 @@
       "file": "assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XX; public domain",
       "license": "Public domain",
-      "sha256": "41291a5e77277b320b1c20011f98a76c9e7e82271dbca4dd065b096fc68532d8",
+      "sha256": "b09080a73957d967542b07677f7be37bdff367d0850f6182babcfdd70a1449e6",
       "crop": "left of the plate (village, paths, people); key letter K carried out along the plate's own strokes",
-      "lettering_note": "engraved key letters removed by inpainting from the plate's own texture (tools/delogo_letters.py)",
+      "lettering_note": "one engraved key letter (K) carried out along the plate's own strokes (tools/inpaint_strokes.py); no fill, no blur",
       "_letter_marks": [
        [
         0.57,
@@ -672,7 +672,8 @@
         0.467,
         0.971
        ]
-      ]
+      ],
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "المكان",
@@ -782,9 +783,10 @@
       "file": "assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVI; public domain",
       "license": "Public domain",
-      "sha256": "ef35cdaacc5b666806c6d9399f98f70e9ecce779c1867d9f0e1835c4c6854a01",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "9480b8898e068c93d63aa44f9355390e84f06217ad670de89a21fda6364e2e29",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "أغلبهم",
@@ -866,11 +868,12 @@
      },
      "data": {
       "file": "assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
-      "sha256": "4a390045cc95833a4584bdf27fdb2b431af2da0469f5be367004f08f504e789a",
+      "sha256": "daf0a5eaff6d2becdfc538e7fea21dc451615cb5868c5595b066f212b3f93d97",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VII; public domain",
       "license": "Public domain",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "بعتت",
@@ -1070,9 +1073,10 @@
       "file": "assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-II; public domain",
       "license": "Public domain",
-      "sha256": "7feb442e26315db9778a55bdff6906687fc44380c359da139eaad5975f62a543",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "9f030cf9fa92190650c826d698de23c3cbdabc7162f2e36c92a75609afe1fb87",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "بعد",
@@ -1237,9 +1241,10 @@
       "file": "assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVIII; public domain",
       "license": "Public domain",
-      "sha256": "753784969a187a32b2972a806e7f0726b868d91c5e74f926af20eddcfc6ec7ae",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "34cb87b1ae24c36385e9ab5ae966288725f2da15778518e7e9a7af562337826c",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "Latin text column at the left edge cropped out; no engraved key letter inside the picture",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "وبعدها",
@@ -1414,9 +1419,10 @@
       "file": "assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIII; public domain",
       "license": "Public domain",
-      "sha256": "945a2c7f92830c012111598e8c199b9d819d4d89bed84713402f02ff1e012f21",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "fe212b75d8c8830a881d359b9b91e75079e46f1efc513f1795c86e5029f104ab",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "Latin text block inside the left third cropped out; no engraved key letter inside the picture",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "فوق",
@@ -1587,9 +1593,10 @@
       "file": "assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIV; public domain",
       "license": "Public domain",
-      "sha256": "dce8e78e59d923eaf7339d540505de1b58171ececac8bd2527df19878b4bf19b",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "65118573dde9929afe688ec0149b1db1af06349d8b7053aa831bab15b5840a48",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "مركب",
@@ -1855,8 +1862,9 @@
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXII; public domain",
       "license": "Public domain",
       "sha256": "05354d9be0a7398eaba80cbf7e4ea9c654613494ff76c265c06935792b4fa0a9",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "مش",
@@ -1933,9 +1941,10 @@
       "file": "assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-I; public domain",
       "license": "Public domain",
-      "sha256": "5466811e6e69ae6e57e5a82954bc5717578c00d086ca86ad6825b9f79e68adb0",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "78b7e897f912ec3fa88c343fdf658bbcd4a245a223ddac047f536939f7289e63",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "علامة",
@@ -2213,12 +2222,14 @@
       "text": "في المكان وواحد معاه سيف وبندقية وده بيخل ي احتمال إن إنجليز عاشوا في المكان أقوى لكن لسه مش كفاية نحدد هويتهم أو نربطهم بمستعمري رونوك وأغرب حاجة القطع دي ظهرت في طبقات أحدث من الفترة دي وده بيفتح احتمال إن القطع دي فضلت مع أصحابها فترة طويلة قبل ما توصل للمكان اللي لقوها فيه سنة ٢٠٢٥ فريق بروفيسور مارك هورتون لقى"
      },
      "data": {
-      "file": "assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
-      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXIII; public domain",
+      "file": "assets/archive/debry1590_pl-VIII_p066_nobilis-vir__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-VIII; public domain",
       "license": "Public domain",
-      "sha256": "ecf3eb6578553adf3b036947329fb4e713331920e558f7d4f4201fa304b9160b",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "436b0403d4d6d44a7481baa50cf7b30ce7d0a3b698e8dd40522ac6d56800afc2",
+      "crop": "plate picture only; printed title, caption and edge printer's numeral out of frame",
+      "lettering_note": "swapped to the unused pl-VIII; the plate numeral at the bottom edge cropped out; no key letter inside the picture",
+      "swapped_from": "pl-XXIII (weapon diagram: key letters B, D, E, F inside the scene)",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "المكان",
@@ -2295,9 +2306,10 @@
       "file": "assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVII; public domain",
       "license": "Public domain",
-      "sha256": "e94969115839329a9d56de98240e528f34d47eb8205c89e2809081ec224497f7",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "33f94ed5ea1b57b9212b974d8f34297b4269b77e7c26bbffa9028d02eaa8e151",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "two mark fragments at the left edge cropped out; no engraved key letter inside the picture",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "القشور",
@@ -2367,9 +2379,10 @@
       "file": "assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIX; public domain",
       "license": "Public domain",
-      "sha256": "a06a60f3f73fe6e8998b6f54cceca8f74194b8df47445cbf73f1716a9697047a",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "50e9566cbac1954ff629167d404f1b432f6d2ebc4139958663790df5a2d05f62",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "two engraved key letters (B and A) sat inside the picture; the frame moved to a letter-free part of the same plate, both letters out of frame",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "علمية",
@@ -2821,11 +2834,12 @@
      },
      "data": {
       "file": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
-      "sha256": "04bbc80dcbf117575df4b9fe1ce2cdd3842d85ec98dbba22e4fcc094d7ec9dbc",
+      "sha256": "e7be7e59995323735406e07d4088e8c6cfc6a1c9c9d4d918bb390c4e0cbc1552",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXI; public domain",
       "license": "Public domain",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "من",
@@ -2888,9 +2902,10 @@
       "file": "assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-V; public domain",
       "license": "Public domain",
-      "sha256": "6869d510bb799b6ecfd73c54b7882d0d6da8c77b65cc24d4595372fcda2ebfc1",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "2537ab2df1930661e935713502ff021a7edb6cc2079e3eadd7c2f2f92c530972",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "no engraved key letter inside the picture; the small mark at (0.36,0.77) is shoreline scrub, checked at 4x",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "جون",
@@ -2946,9 +2961,10 @@
       "file": "assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
       "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-IX; public domain",
       "license": "Public domain",
-      "sha256": "6233e11807c1b9717987927edadd909628b7762da5097ff01a976aaa73bc99e0",
-      "crop": "plate picture band; printed title, caption, Latin column and edge printer's marks out of frame",
-      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed"
+      "sha256": "e5a2ba28b11820bd64f1e20aad56665dc5b09194baa53d9103d2114a781874b8",
+      "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
+      "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "سنة",
@@ -3203,7 +3219,8 @@
       "source": "Roanoke Island, 1917 book illustration — Wikimedia Commons, public domain",
       "license": "Public domain",
       "sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
-      "crop": "framed from the plate original 1874x1595: margin letters removed (74,143,1536,1515)"
+      "crop": "framed from the plate original 1874x1595: margin letters removed (74,143,1536,1515)",
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
      },
      "anchor": {
       "word": "وبيجمع",
