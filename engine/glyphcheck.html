@@ -53,8 +53,15 @@ window.checkTitles = async (titles) => {
       if (ink > 0 && Math.abs(ink - notdef) <= Math.max(2, notdef * 0.06)) tofu.push(ch);
     }
     const whole = inkWidth(text, font);
+    /* The isolated sum must include the spaces. A space adds its advance to the
+     * shaped run but zero ink on its own, so a two-word title compared its whole
+     * width (letters + space) against letters alone and could never look
+     * narrower. "عن أرض" is 5 letters across two words: it was reported as
+     * unconnected while the film draws it connected. */
+    c.font = font;
+    const spaceAdvance = c.measureText(" ").width;
     let sum = 0;
-    for (const ch of Array.from(text)) sum += inkWidth(ch, font);
+    for (const ch of Array.from(text)) sum += /\s/.test(ch) ? spaceAdvance : inkWidth(ch, font);
     const letters = Array.from(text).filter((ch) => /[\u0621-\u064A]/.test(ch));
     // short words like "جون" barely narrow when shaped, so only judge runs of 5+ letters
     const connected = letters.length >= 5 ? whole < sum * 0.995 : true;

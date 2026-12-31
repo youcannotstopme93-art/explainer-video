@@ -886,7 +886,9 @@ const CHECKS = {
     let offset = 0;
     for (const b of blocks) {
       for (const e of b.elements || [])
-        if (e.svg === "map")
+        // V6 elements declare type:"map"; the older episodes used svg:"map".
+        // Reading only svg made the rule say "no map element" over four maps.
+        if (e.svg === "map" || e.type === "map")
           maps.push({ block: b.id, from: offset + e.in, to: offset + e.out, panel: (e.map && e.map.panel) || MAP_PANEL_DEFAULT });
       offset += b.seconds || 0;
     }
@@ -1458,7 +1460,9 @@ const CHECKS = {
     const blocks = (ctx.ep && ctx.ep.blocks) || [];
     const els = blocks.flatMap((b) => (b.elements || []).map((e) => ({ b, e })));
     if (!els.length) return { result: "UNVERIFIED", detail: "no elements in the episode" };
-    const tokens = (ctx.align && ctx.align.tokens) || [];
+    // ctx.align was never set by any caller, so every element was unmapped
+    // against an empty token list. The alignment the build loads is ctx.words.
+    const tokens = (ctx.align && ctx.align.tokens) || ctx.words || [];
     const bad = [], unmapped = [];
     for (const { b, e } of els) {
       const v = dwellVerdict(e, b.audioStart, tokens);
@@ -1519,7 +1523,11 @@ const CHECKS = {
     const cueFile = path.join(ctx.outDir, "sfx-cues.json");
     const mixFile = path.join(ctx.outDir, "mix.m4a");
     if (!fs.existsSync(cueFile)) return { result: "UNVERIFIED", detail: "no cue sheet" };
-    const cues = JSON.parse(fs.readFileSync(cueFile, "utf8"));
+    // the approved sheet is an object with a cues array; an older sheet is a
+    // bare array. Reading only the array crashed the check (cues.map is not a
+    // function) instead of measuring anything.
+    const rawCues = JSON.parse(fs.readFileSync(cueFile, "utf8"));
+    const cues = Array.isArray(rawCues) ? rawCues : (rawCues.cues || []);
     if (!fs.existsSync(mixFile)) return { result: "FAIL", detail: `cue sheet has ${cues.length} cues but out/mix.m4a does not exist — nothing was mixed` };
     const probe = await new Promise((res) => {
       const p2 = spawn("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name,channels", "-of", "csv=p=0", mixFile]);

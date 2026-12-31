@@ -645,15 +645,25 @@ async function gate(film) {
   // The real alignment is the acoustic source: the cue sheet and the alignment
   // review both read it. The gate read the older words_aligned.json, so it
   // timed titles against a different set of word times than the sheet did.
-  const wFile = [path.join(epDir, "words_aligned_real_20261229.json"), path.join(epDir, "words_aligned.json")]
-    .find((q) => fs.existsSync(q)) || path.join(epDir, "words_aligned.json");
+  /* The alignment on disk may be the forced one (words_aligned_forced_*.json).
+   * A hard-coded pair missed it, so the gate ran with no words at all and
+   * TITLE_SYNC, BLOCK_BOUNDARIES and the dwell sentence check all reported
+   * "no alignment" while the file sat in the project. The newest match wins. */
+  const wCandidates = fs.readdirSync(epDir).filter((f) => /^words_aligned.*\.json$/i.test(f))
+    .map((f) => ({ f: path.join(epDir, f), m: fs.statSync(path.join(epDir, f)).mtimeMs }))
+    .sort((a, b) => b.m - a.m);
+  const wFile = wCandidates.length ? wCandidates[0].f : path.join(epDir, "words_aligned.json");
   if (fs.existsSync(wFile)) {
     try {
       const w = JSON.parse(fs.readFileSync(wFile, "utf8"));
       // the real alignment file writes w / s / e, not word / start: reading only
       // the long names left every word undefined, and TITLE_SYNC could never run
-      words = (w.words || w).map((x) => ({ start: x.start ?? x.start_s ?? x.s, end: x.end ?? x.e,
-        text: x.word ?? x.text ?? x.w }));
+      /* the forced alignment writes {tokens:[{text,start,end,status}]}; an older
+       * sheet writes a bare array. Reading only .words crashed and left the gate
+       * with no words at all. */
+      const arrW = Array.isArray(w) ? w : (w.words || w.tokens || []);
+      words = arrW.map((x) => ({ start: x.start ?? x.start_s ?? x.s, end: x.end ?? x.e,
+        text: x.word ?? x.text ?? x.w, status: x.status })).filter((x) => x.text);
     } catch { words = null; }
   }
 
@@ -722,6 +732,25 @@ async function gate(film) {
       try { blocksForGate = (JSON.parse(fs.readFileSync(prevLog, "utf8")).blocks || []).map((b) => ({ ...b })); } catch {}
     }
   }
+  /* A batch run rewrites build_log.json with its own blocks only, so the gate
+   * saw one block and called the other 30 unrendered while 93 chunks were on
+   * disk. blocks_done.json is the durable record of every block that rendered;
+   * the report is the union of the two. */
+  try {
+    const doneFile = path.join(OUT, "blocks_done.json");
+    if (fs.existsSync(doneFile)) {
+      const done = JSON.parse(fs.readFileSync(doneFile, "utf8"));
+      const have = new Set(blocksForGate.map((b) => b.id));
+      for (const [id, v] of Object.entries(done)) {
+        if (have.has(id)) continue;
+        const decl = (EP.blocks || []).find((x) => x.id === id) || {};
+        blocksForGate.push({ id, status: "ok", chunks: v.chunks, seconds: decl.seconds,
+          rendered_seconds: decl.seconds, started_at: v.at, log: `out/logs/${id}.ffmpeg.log`,
+          carried_from: "blocks_done.json" });
+      }
+    }
+  } catch {}
+  blocksForGate.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   if (renderReport) renderReport.blocks = blocksForGate; else renderReport = { blocks: blocksForGate };
   // only a complete measurement is cached: caching a failed or half-run title
   // layer would make the next window skip the check and report nothing

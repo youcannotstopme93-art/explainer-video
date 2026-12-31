@@ -142,8 +142,8 @@
   {
    "id": "b17_plate",
    "kind": "video",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-view-of-pirate-ship-at-sea__pexels-34324656.mp4",
-   "sha256": "94c96c4cf94531c04d83e5ee05f1ef7e284645980198bcf05d0eb0be662838db",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+   "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
    "role": "block plate",
    "license_status": "STATED"
   },
@@ -214,8 +214,8 @@
   {
    "id": "b26_plate",
    "kind": "video",
-   "path": "/downloads/stock_expansion/05_old_wood/old_wood__historical-log-house-surrounded-by-trees__pexels-27682644.mp4",
-   "sha256": "d713bca842f8e76287c2d844cb97b261107ed78873fb9e099b44cb2e7b3ff4c0",
+   "path": "/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+   "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
    "role": "block plate",
    "license_status": "STATED"
   },
@@ -597,8 +597,8 @@
      "id": "b02.il",
      "type": "illustration",
      "in": 0.71,
-     "out": 18.71,
-     "hold": 18,
+     "out": 24.55,
+     "hold": 23.84,
      "source": {
       "line": "archive: debry_engraving_village-of-secotan_1590__commons.jpg",
       "text": "قايل لهم حاجة قبل ما يمشي لو سبتوا المكان ده اكتبوا اسم المكان اللي رحتوه ولو مشيتوا غصب عنكم ارسموا صليب فوق الاسم لقى الاسم وملقاش الصليب والراجل ده اسمه جون وايت وكان حاكم المستعمرة والكلمة دي كانت آخر رسالة سابوها وراهم المستعمرة دي ما كانتش معسكر جيش كانوا حوالي ١١٥ واحد فيهم ستات وأطفال وناس جاية تبدأ حياة مش تحارب يعني"
@@ -1494,8 +1494,8 @@
    "seconds": 30,
    "audioStart": 300,
    "audioEnd": 330,
-   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
-   "plateSha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+   "plateSha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
    "srcFps": 25,
    "titles": [
     {
@@ -2043,8 +2043,8 @@
    "seconds": 30,
    "audioStart": 480,
    "audioEnd": 510,
-   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
-   "plateSha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+   "plateSha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
    "srcFps": 30,
    "titles": [
     {
@@ -2726,8 +2726,8 @@
    "seconds": 30,
    "audioStart": 690,
    "audioEnd": 720,
-   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__serene-wooden-boat-on-open-sea-under-clear-sky__pexels-32143478.mp4",
-   "plateSha256": "9d68217a28c36d4ef6557c483ef377fc22ca9bb2ddfcf0da00c90a885517f563",
+   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+   "plateSha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
    "srcFps": 25,
    "titles": [
     {
@@ -2839,8 +2839,8 @@
    "seconds": 30,
    "audioStart": 720,
    "audioEnd": 750,
-   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__historical-log-house-surrounded-by-trees__pexels-27682644.mp4",
-   "plateSha256": "d713bca842f8e76287c2d844cb97b261107ed78873fb9e099b44cb2e7b3ff4c0",
+   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__a-farmhouse-in-a-foggy-area__pexels-10433812.mp4",
+   "plateSha256": "2bdd1058772c6084aad76aba6e072169132812f178d9538bd053a92ec6757294",
    "srcFps": 25,
    "titles": [
     {
@@ -2927,8 +2927,8 @@
    "seconds": 30,
    "audioStart": 750,
    "audioEnd": 780,
-   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__historical-log-house-surrounded-by-trees__pexels-27682644.mp4",
-   "plateSha256": "d",
+   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+   "plateSha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
    "srcFps": 25,
    "titles": [
     {
@@ -3030,8 +3030,8 @@
      "id": "b27.il",
      "type": "illustration",
      "in": 0.956,
-     "out": 18.956,
-     "hold": 18,
+     "out": 19.79,
+     "hold": 18.834,
      "source": {
       "line": "archive: debry_engraving_old-man-in-winter-clothes_1590__commons.jpg",
       "text": "المستعمرة القديمة جون سميث سمع عن قرى فيها ناس لابسين هدوم إنجليزي وعلى خريطة اترسمت سنة ١٦٠٨ فيه ملاحظة هنا فيه ٤ رجالة لابسين جم من رونوك سميث نفسه كان أسير عند زعيم كبير هناك وسمع منه إن فيه ناس لابسين هدوم إنجليزي وده كلام من مصدر تاني مش من الخريطة وبعدها"
@@ -3095,8 +3095,8 @@
      "id": "b28.il",
      "type": "illustration",
      "in": 2.126,
-     "out": 20.126,
-     "hold": 18,
+     "out": 27.0,
+     "hold": 24.874,
      "source": {
       "line": "archive: debry_engraving_algonkin-ritual-02_1590__commons.jpg",
       "text": "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية"
@@ -3129,8 +3129,8 @@
    "seconds": 30,
    "audioStart": 840,
    "audioEnd": 870,
-   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__rustic-stone-cottage-in-lush-green-setting__pexels-39528896.mp4",
-   "plateSha256": "15169d17da3bdcde6a9157bb109829866b26f56a1899cad095d3823548dad776",
+   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+   "plateSha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
    "srcFps": 25,
    "titles": [
     {
@@ -3343,8 +3343,8 @@
    "seconds": 20.8,
    "audioStart": 900,
    "audioEnd": 920.8,
-   "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
-   "plateSha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
+   "plate": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+   "plateSha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
    "srcFps": 25,
    "titles": [
     {
@@ -3397,5 +3397,73 @@
    "plateNote": "replaced: the compass clip carries machined brass gears and a modern window. This clip is an old map and a book by candlelight, checked at 30% and 70%."
   }
  ],
- "endCard": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4"
+ "endCard": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+ "unusedGenerated": [
+  {
+   "name": "flow_01_island_aerial-957f2230.mp4",
+   "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+   "bytes": 5425430,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "flow_02_arrival-7b62b85a.mp4",
+   "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+   "bytes": 3137748,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "flow_03_settlement-bd5a9c46.mp4",
+   "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+   "bytes": 4927639,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-37130f7f.mp4",
+   "sha256": "b4222fa5b79a1df027d4b621df018cfde81e55dcdf2e88ea6bc4a4f4c9472393",
+   "bytes": 9780897,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-473cf4ea.mp4",
+   "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+   "bytes": 2637070,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-713faf2b.mp4",
+   "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+   "bytes": 4432997,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-8c99e4f8.mp4",
+   "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+   "bytes": 2438399,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-8f04c265.mp4",
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "bytes": 3662483,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-d0565560.mp4",
+   "sha256": "0c75781ff515c1beaa5191570c6557d8825498ef439ad00faadd1b26d027a0ee",
+   "bytes": 6191852,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-e0557356.mp4",
+   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+   "bytes": 2656341,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  },
+  {
+   "name": "video-e98d4c72.mp4",
+   "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+   "bytes": 2961159,
+   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
+  }
+ ]
 }

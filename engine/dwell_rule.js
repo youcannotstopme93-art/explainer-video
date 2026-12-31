@@ -33,11 +33,18 @@ const norm = (s) => String(s || "")
   .replace(/[^\p{L}\p{N}\s]/gu, " ")
   .replace(/\s+/g, " ").trim();
 
+/* Bookkeeping keys are not on screen. An element's data carries the plate's
+ * file name, its licence sentence, its hash and the crop description; counting
+ * those as "its own text" asked a picture to stay 41 s on screen to be read.
+ * Only the text the element draws counts. */
+const NOT_DRAWN = /^(file|files|path|paths|src|source|license|licence|sha256|sha|hash|crop|cropped|note|notes|reason|credit|credits|url|link|attribution|desc|description|role|id|kind|type|mime|bytes|size|at|from|to|panel|style|font|color|colour)$|_note$/i;
+
 export function stringsOf(el) {
   const out = [];
   const walk = (x, key) => {
+    if (key && NOT_DRAWN.test(key)) return;
     if (typeof x === "string") out.push(x);
-    else if (Array.isArray(x)) x.forEach((y) => walk(y));
+    else if (Array.isArray(x)) x.forEach((y) => walk(y, key));
     else if (x && typeof x === "object") for (const k of Object.keys(x)) walk(x[k], k);
   };
   walk((el && el.data) || {});
