@@ -263,125 +263,125 @@
   {
    "id": "b02_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_village-of-secotan_1590__commons.jpg",
-   "sha256": "0d3a43a27af13b0c43bd764d8aa0e7c5275bf4d5d163fc80faa4813196bb64ac",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
+   "sha256": "dec7cdde4eae23c646aecb336b02e5ae6de8bd6b451c12f21c49ce6eca1a1c86",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XX; public domain"
   },
   {
    "id": "b03_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-meal_1590__commons.jpg",
-   "sha256": "d1f7c464459839c6762fbdf357488ca4852da5f97e8ceb05a28e0cd30563daa8",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
+   "sha256": "9f6da41e9a5b1e535ccf0743dddadce915ae20d08483df82ef2ce6eba4292063",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVI; public domain"
   },
   {
    "id": "b06_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_chief-of-virginia_1590__commons.jpg",
-   "sha256": "c832b82686b6a22ea3dcbd37580c15502e7b87bc6ce4409001652e9a23258499",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
+   "sha256": "343f662e49c0d94694024f8bc92317358f8eb0a2a775844ef6356604ca18d0d4",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-II; public domain"
   },
   {
    "id": "b08_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_burning-of-aquascogoc_1590__commons.jpg",
-   "sha256": "403361d879b90e40dcf6ac19db99c7608aeb799fce562d1a053f53878bbd5fbf",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
+   "sha256": "7e230589eefb8079baa2f0c937cce15559fc11be094b33bebe2499d5ca7d4a70",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVIII; public domain"
   },
   {
    "id": "b10_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-build-boats_1590__commons.jpg",
-   "sha256": "7697f8f34b3d5f2c29d2739db8eb45fc1d0885d3a6116aaa7a8835a3758d0624",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
+   "sha256": "6cfddfb245d63eff50f4783324967822e9c08c056081a9009e632e80a8819344",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIII; public domain"
   },
   {
    "id": "b12_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_indians-fishing_1590__commons.jpg",
-   "sha256": "a58e5cf57c6018342bedb188072e1a86b5015e23fc6a33e0c6d600d7cddabf3c",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
+   "sha256": "26f06fae00feb661e11aa7931edbb0e08b5716eaae174f7c37721b7529967912",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIV; public domain"
   },
   {
    "id": "b15_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-dress-02_1590__commons.jpg",
-   "sha256": "6341f3c8cdd0d54814274e319d31a742f3488468ddac8ce2e21afd4f9923d15b",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
+   "sha256": "33feed7d515ecfff8e078daae118afeac1e8e20d4e25837ff8cc23b5f01beb29",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXII; public domain"
   },
   {
    "id": "b16_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-fishing_1590__commons.jpg",
-   "sha256": "09da512bbd93898ddc0f74eed20a17933901559391f494ad6a312644a2591983",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
+   "sha256": "fe58aeb84500aca33c3fc54ccd2f07b3713d7ea9d6227ff1e3d7b0199c214a37",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-I; public domain"
   },
   {
    "id": "b19_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_a-chiefe-herowan_1590__commons.jpg",
-   "sha256": "98b8808b8be39a7601308db4f1ce055cf946ce4be5be00575c8a5fc2c8c332f3",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
+   "sha256": "eb8144c9a71107b7d37ac3913c6940df2791f328bc955a4bd7071ac9e22fbac4",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXIII; public domain"
   },
   {
    "id": "b20_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-cook-their-fish_1590__commons.jpg",
-   "sha256": "9847ab11c8cbc526a4816b4e2f0e93d8c0c36325390f5dbe3dd137735eed342a",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
+   "sha256": "59f182dffc942d772339e9463c7157981ee6fb83c098cca9bde47edc0486ae06",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVII; public domain"
   },
   {
    "id": "b21_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_native-woman-dasamonquepeio_1590__commons.jpg",
-   "sha256": "223a9a38af49274ade8fab8e89e3ececba8320b3fc021ba6478991b97860c7ee",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
+   "sha256": "d08533875b23f90deb4b071f3579fdd49a4c1813ae23d179434b8a01b62a24fc",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIX; public domain"
   },
   {
    "id": "b27_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_old-man-in-winter-clothes_1590__commons.jpg",
-   "sha256": "bfbc9862d01f5231e791baef0266fb2af91ffe90ede1c3546af529de7207adcb",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
+   "sha256": "5577f90e4536b7daacfe054933024ef2a191c05474112e967aa60315dd47d006",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-V; public domain"
   },
   {
    "id": "b28_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-ritual-02_1590__commons.jpg",
-   "sha256": "30d1614f8a4ba220aea932892e6e1c950debb8fc75f7ec4cb35852aaa2fcb4bc",
+   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
+   "sha256": "7c7598e68a5fd3f9204a1a52b0dd9e17ca255f10ed213041728f8677bbbc1bd6",
    "role": "element still",
    "license_status": "STATED",
-   "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain"
+   "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-IX; public domain"
   },
   {
    "id": "b31_still",
    "kind": "image",
-   "path": "projects/roanoke_v6/assets/archive/roanoke-island-1917_book-illustration__commons.jpg",
-   "sha256": "c62060ec57348323f0ea902a9b077a520adf8247cded3c63ec3739c5b0e34aba",
+   "path": "projects/roanoke_v6/assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
+   "sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
    "role": "element still",
    "license_status": "STATED",
    "source": "Roanoke Island, 1917 book illustration — Wikimedia Commons, public domain"
@@ -614,10 +614,11 @@
       "text": "قايل لهم حاجة قبل ما يمشي لو سبتوا المكان ده اكتبوا اسم المكان اللي رحتوه ولو مشيتوا غصب عنكم ارسموا صليب فوق الاسم لقى الاسم وملقاش الصليب والراجل ده اسمه جون وايت وكان حاكم المستعمرة والكلمة دي كانت آخر رسالة سابوها وراهم المستعمرة دي ما كانتش معسكر جيش كانوا حوالي ١١٥ واحد فيهم ستات وأطفال وناس جاية تبدأ حياة مش تحارب يعني"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_village-of-secotan_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XX; public domain",
       "license": "Public domain",
-      "sha256": "0d3a43a27af13b0c43bd764d8aa0e7c5275bf4d5d163fc80faa4813196bb64ac"
+      "sha256": "dec7cdde4eae23c646aecb336b02e5ae6de8bd6b451c12f21c49ce6eca1a1c86",
+      "crop": "framed to the engraving, margin and key letters out of frame (583,617,2698,4428 of 3647x5149)"
      },
      "anchor": {
       "word": "المكان",
@@ -724,10 +725,11 @@
       "text": "زي عيلة كبيرة سابت بيتها وراحت أرض فاضية تعيش ناس تبني وتزرع وواحدة تول د أغلبهم من لندن ناس عاديين وبيحلموا بأرض تبقى ملكهم وفي نفس الوقت إنجلترا كانت متخانقة مع إسبانيا إسبانيا كانت ماسكة مستعمرات كبيرة في العالم الجديد والدهب والفضة اللي عندها كانوا بيزو دوا قوتها وإنجلترا"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_algonkin-meal_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVI; public domain",
       "license": "Public domain",
-      "sha256": "d1f7c464459839c6762fbdf357488ca4852da5f97e8ceb05a28e0cd30563daa8"
+      "sha256": "9f6da41e9a5b1e535ccf0743dddadce915ae20d08483df82ef2ce6eba4292063",
+      "crop": "framed to the engraving, margin and key letters out of frame (551,617,2552,4428 of 3449x5149)"
      },
      "anchor": {
       "word": "أغلبهم",
@@ -1020,10 +1022,11 @@
       "text": "على بعد حوالي ١٤٥ كيلومتر شمال والمشروع اسمه الرسمي كان مدينة رالي يعني مستعمرة بحاكم ومجلس وقوانين حاجة تفضل بس الرحلة ما وصلتش لآخرها المركب وقفت عند رونوك تسأل عن الـ١٥ واحد ملقوش حد بس لقوا عضم ووايت افتكر إنه واحد منهم وهنا الملاح سايمون فيرنانديز قال كلمة واحدة مش هكم ل قال"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_chief-of-virginia_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-II; public domain",
       "license": "Public domain",
-      "sha256": "c832b82686b6a22ea3dcbd37580c15502e7b87bc6ce4409001652e9a23258499"
+      "sha256": "343f662e49c0d94694024f8bc92317358f8eb0a2a775844ef6356604ca18d0d4",
+      "crop": "framed to the engraving, margin and key letters out of frame (558,617,2583,4428 of 3491x5149)"
      },
      "anchor": {
       "word": "بعد",
@@ -1185,10 +1188,11 @@
       "text": "البيوت وبعدها بأيام واحد منهم اسمه جورج هاو اتقتل وهو بيدور على أكل ووايت رد بعت رجالة يهجموا على القرية اللي جنبهم بس ضربوا القرية الغلط ضربوا ناس كانوا أصحابهم وبعد اللي حصل مانتيو هو اللي صل ح العلاقة معاهم تاني وقبل كل ده واحد من القبيلة الصديقة كان بيحكي لهم إن زعيم تاني جمع قبائل وهجم على الـ١٥ واحد اللي سابهم المعسكر القديم يعني الرسالة كانت"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_burning-of-aquascogoc_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVIII; public domain",
       "license": "Public domain",
-      "sha256": "403361d879b90e40dcf6ac19db99c7608aeb799fce562d1a053f53878bbd5fbf"
+      "sha256": "7e230589eefb8079baa2f0c937cce15559fc11be094b33bebe2499d5ca7d4a70",
+      "crop": "framed to the engraving, margin and key letters out of frame (888,536,4108,3842 of 5552x4468)"
      },
      "anchor": {
       "word": "وبعدها",
@@ -1360,10 +1364,11 @@
       "text": "في خطر صليب فوق الاسم وهو كتب إنهم كانوا مستعدين يتحركوا حوالي ٨٠ كيلومتر جو ه البر يعني فكرة إنهم يسيبوا الجزيرة كانت على الطاولة قبل ما يمشي وفي ٢٧ أغسطس وايت مشي ساب بنته وحفيدته والبنت عندها حوالي ٩ أيام بس اللي كان مستنيه في إنجلترا حاجة تانية خالص رجع والباب اتقفل في وشه إنجلترا كانت داخلة حرب مع إسبانيا"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_how-they-build-boats_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIII; public domain",
       "license": "Public domain",
-      "sha256": "7697f8f34b3d5f2c29d2739db8eb45fc1d0885d3a6116aaa7a8835a3758d0624"
+      "sha256": "6cfddfb245d63eff50f4783324967822e9c08c056081a9009e632e80a8819344",
+      "crop": "framed to the engraving, margin and key letters out of frame (837,534,3872,3829 of 5233x4453)"
      },
      "anchor": {
       "word": "فوق",
@@ -1531,10 +1536,11 @@
       "text": "جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيرا لقى مركب تمش يه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا افتكروا إن فيه ناس مستنية الصبح المراكب ضربت مدافع عشان الصوت يوصل للمستعمرة لو فيه حد"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_indians-fishing_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIV; public domain",
       "license": "Public domain",
-      "sha256": "a58e5cf57c6018342bedb188072e1a86b5015e23fc6a33e0c6d600d7cddabf3c"
+      "sha256": "26f06fae00feb661e11aa7931edbb0e08b5716eaae174f7c37721b7529967912",
+      "crop": "framed to the engraving, margin and key letters out of frame (551,617,2552,4428 of 3449x5149)"
      },
      "anchor": {
       "word": "مركب",
@@ -1796,10 +1802,11 @@
       "text": "الحاجات اللي مش هتتشال والمراكب مش موجودة ولا المدافع الصغيرة اللي كان سايبها معاهم ولقوا حوالي ٥ صناديق مدفونة مفتوحة ٣ منهم بتوع وايت نفسه كتبه مقطوعة من الجلد براويز صوره وخرايطه مسو سة من المطر ودرعه صدأ ووايت افتكر إن السكان الأصليين اللي بينهم وبين الإنجليز عداوة هما اللي عملوا كده وإنهم استغلوا غياب"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_algonkin-dress-02_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXII; public domain",
       "license": "Public domain",
-      "sha256": "6341f3c8cdd0d54814274e319d31a742f3488468ddac8ce2e21afd4f9923d15b"
+      "sha256": "33feed7d515ecfff8e078daae118afeac1e8e20d4e25837ff8cc23b5f01beb29",
+      "crop": "framed to the engraving, margin and key letters out of frame (553,615,2560,4414 of 3460x5133)"
      },
      "anchor": {
       "word": "مش",
@@ -1873,10 +1880,11 @@
       "text": "لأنه لقى علامة إنهم كانوا عايشين وقت ما مشيوا وكان فاضل ليلة واحدة بس وكان ممكن وايت يوصل للإجابة اللي مستنيها بقاله ٣ سنين الصبح كانوا هيحاولوا يروحوا كرواتوان لكن البحر كان له رأي تاني بس لما رفعوا المرساة الحبل اتقطع خسروا مرساة تانية والتيار بدأ يزق ها ناحية الشاطئ رموا مرساة تالتة والجو وحش والمية خلصت فضل معاهم حبل واحد ومرساة"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_algonkin-fishing_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-I; public domain",
       "license": "Public domain",
-      "sha256": "09da512bbd93898ddc0f74eed20a17933901559391f494ad6a312644a2591983"
+      "sha256": "fe58aeb84500aca33c3fc54ccd2f07b3713d7ea9d6227ff1e3d7b0199c214a37",
+      "crop": "framed to the engraving, margin and key letters out of frame (558,617,2583,4428 of 3491x5149)"
      },
      "anchor": {
       "word": "علامة",
@@ -2154,10 +2162,11 @@
       "text": "في المكان وواحد معاه سيف وبندقية وده بيخل ي احتمال إن إنجليز عاشوا في المكان أقوى لكن لسه مش كفاية نحدد هويتهم أو نربطهم بمستعمري رونوك وأغرب حاجة القطع دي ظهرت في طبقات أحدث من الفترة دي وده بيفتح احتمال إن القطع دي فضلت مع أصحابها فترة طويلة قبل ما توصل للمكان اللي لقوها فيه سنة ٢٠٢٥ فريق بروفيسور مارك هورتون لقى"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_a-chiefe-herowan_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XXIII; public domain",
       "license": "Public domain",
-      "sha256": "98b8808b8be39a7601308db4f1ce055cf946ce4be5be00575c8a5fc2c8c332f3"
+      "sha256": "eb8144c9a71107b7d37ac3913c6940df2791f328bc955a4bd7071ac9e22fbac4",
+      "crop": "framed to the engraving, margin and key letters out of frame (559,615,2587,4414 of 3496x5133)"
      },
      "anchor": {
       "word": "المكان",
@@ -2231,10 +2240,11 @@
       "text": "تحت كومة قشور محار القشور دي زي النشارة اللي بتقع على الأرض لما حد ينشر خشب بس دي حديد سخن بيتخبط بالمطرقة وبيتناثر منه حتت صغيرة وهو شايف إن ده يلم ح إن بعض الإنجليز عاشوا وسط الكرواتوان ومارسوا معاهم حرفة زي الحدادة لكن ده استنتاج من الأدلة اللي معاهم مش حقيقة محسومة وفيه بروفيسور تاني تشارلز إيوين بيقول مش كفاية"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_how-they-cook-their-fish_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XVII; public domain",
       "license": "Public domain",
-      "sha256": "9847ab11c8cbc526a4816b4e2f0e93d8c0c36325390f5dbe3dd137735eed342a"
+      "sha256": "59f182dffc942d772339e9463c7157981ee6fb83c098cca9bde47edc0486ae06",
+      "crop": "framed to the engraving, margin and key letters out of frame (551,617,2552,4428 of 3449x5149)"
      },
      "anchor": {
       "word": "القشور",
@@ -2301,10 +2311,11 @@
       "text": "لسه ما اتنشرش في مجلة علمية يعني دليل قوي بس مش دليل قاطع وفيه حاجة كمان بتصع ب الحكاية القبيلة اللي على الجزيرة دي لما الإنجليز جم أول مرة ما كانوش متحمسين للتجارة معاهم والجزيرة نفسها صغيرة وفقيرة وجماعة بحجم ١١٥ واحد مش سهل تعيش عليها فالسؤال مش بس راحوا هناك السؤال كمان قدروا يعيشوا"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_native-woman-dasamonquepeio_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-XIX; public domain",
       "license": "Public domain",
-      "sha256": "223a9a38af49274ade8fab8e89e3ececba8320b3fc021ba6478991b97860c7ee"
+      "sha256": "d08533875b23f90deb4b071f3579fdd49a4c1813ae23d179434b8a01b62a24fc",
+      "crop": "framed to the engraving, margin and key letters out of frame (560,617,2590,4428 of 3501x5149)"
      },
      "anchor": {
       "word": "علمية",
@@ -2830,10 +2841,11 @@
       "text": "المستعمرة القديمة جون سميث سمع عن قرى فيها ناس لابسين هدوم إنجليزي وعلى خريطة اترسمت سنة ١٦٠٨ فيه ملاحظة هنا فيه ٤ رجالة لابسين جم من رونوك سميث نفسه كان أسير عند زعيم كبير هناك وسمع منه إن فيه ناس لابسين هدوم إنجليزي وده كلام من مصدر تاني مش من الخريطة وبعدها"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_old-man-in-winter-clothes_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-V; public domain",
       "license": "Public domain",
-      "sha256": "bfbc9862d01f5231e791baef0266fb2af91ffe90ede1c3546af529de7207adcb"
+      "sha256": "5577f90e4536b7daacfe054933024ef2a191c05474112e967aa60315dd47d006",
+      "crop": "framed to the engraving, margin and key letters out of frame (558,617,2583,4428 of 3491x5149)"
      },
      "anchor": {
       "word": "جون",
@@ -2886,10 +2898,11 @@
       "text": "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية"
      },
      "data": {
-      "file": "assets/archive/debry_engraving_algonkin-ritual-02_1590__commons.jpg",
-      "source": "Theodor de Bry after John White, A briefe and true report of the new found land of Virginia (1590) — Wikimedia Commons / British Museum, public domain",
+      "file": "assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
+      "source": "Wellcome Collection, London — Theodor de Bry after John White, America (1590), plate pl-IX; public domain",
       "license": "Public domain",
-      "sha256": "30d1614f8a4ba220aea932892e6e1c950debb8fc75f7ec4cb35852aaa2fcb4bc"
+      "sha256": "7c7598e68a5fd3f9204a1a52b0dd9e17ca255f10ed213041728f8677bbbc1bd6",
+      "crop": "framed to the engraving, margin and key letters out of frame (554,617,2564,4428 of 3465x5149)"
      },
      "anchor": {
       "word": "سنة",
@@ -3140,10 +3153,11 @@
       "text": "وبيجمع أبحاث مجموعة من الباحثين ومن الاتجاهات اللي بتناقشها إن المستعمرين ممكن يكونوا اتفرقوا على أكتر من مكان بدل ما يختفوا كلهم مرة واحدة وده يفس ر حاجة مهمة إن كل دليل بيلاقوه دلوقتي بيلاقوه في مكان مختلف والكلمة اللي سابوها كانت إجابة إحنا"
      },
      "data": {
-      "file": "assets/archive/roanoke-island-1917_book-illustration__commons.jpg",
+      "file": "assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
       "source": "Roanoke Island, 1917 book illustration — Wikimedia Commons, public domain",
       "license": "Public domain",
-      "sha256": "c62060ec57348323f0ea902a9b077a520adf8247cded3c63ec3739c5b0e34aba"
+      "sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
+      "crop": "framed from the plate original 1874x1595: margin letters removed (74,143,1536,1515)"
      },
      "anchor": {
       "word": "وبيجمع",
