@@ -863,10 +863,19 @@ function drawIllustration(ctx, el, t, p, env) {
   const pos = d.pos || {};
   const cx = pos.x ?? 960, cy = pos.y ?? 520;
   const w = d.width ?? 900, h = d.height ?? 560;
-  const vb = d.viewBox || [1000, 600];
+  /* viewBox is written either as [w,h] — the engine's own form — or in SVG's
+   * four-number form [minX,minY,w,h]. Reading the four-number form as [w,h]
+   * divided by zero and turned every coordinate into NaN, which reached the
+   * canvas as "non-finite value" and failed two whole blocks three times each
+   * with no clue which element did it. Both forms scale now. */
+  const vbRaw = d.viewBox || [1000, 600];
+  const vb4 = vbRaw.length === 4 ? vbRaw : null;
+  const vb = vb4 ? [vb4[2], vb4[3]] : vbRaw;
+  if (!(vb[0] > 0) || !(vb[1] > 0)) throw new Error(`illustration viewBox has no size: ${JSON.stringify(vbRaw)}`);
   const sx = w / vb[0], sy = h / vb[1];
   const s = Math.min(sx, sy);
-  const ox = cx - (vb[0] * s) / 2, oy = cy - (vb[1] * s) / 2;
+  const ox = cx - (vb[0] * s) / 2 - (vb4 ? vb4[0] * s : 0);
+  const oy = cy - (vb[1] * s) / 2 - (vb4 ? vb4[1] * s : 0);
   const T = (x, y) => [ox + x * s, oy + y * s];
   const shapes = d.shapes || [];
   let capTop = null;   // where the caption band starts, once the drawing is placed
@@ -1073,6 +1082,11 @@ export function drawElement(ctx, el, t, env = {}) {
     else if (el.type === "table") drawTable(ctx, el, t, p);
     else if (el.type === "map") drawMapType(ctx, el, t, env);
     else if (el.type === "illustration") drawIllustration(ctx, el, t, p, env);
+  } catch (e) {
+    /* a draw that throws must name the element it threw on: the page reports
+     * "non-finite value" with no idea which of the 33 elements did it, and the
+     * block just fails three times. */
+    throw new Error(`element ${el.id || el.type} (${el.type}) at ${t.toFixed(3)}s: ${e.message} :: ${String(e.stack||"").split("\n").slice(1,4).join(" | ")}`);
   } finally {
     ctx.restore();
   }
