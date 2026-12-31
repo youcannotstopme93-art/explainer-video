@@ -32,7 +32,10 @@ for (const s of sources) {
   }
   /* hashed in batches, and the registry is saved after each batch: a census larger
    * than one run window keeps every file it has already read */
-  const list = st.isDirectory() ? walk(s.path) : [s.path];
+  const stats = { excluded: 0 };
+  const cfgAll = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+  const excludes = Array.isArray(cfgAll.source_excludes && cfgAll.source_excludes.names) ? cfgAll.source_excludes.names : [];
+  const list = st.isDirectory() ? walk(s.path, [], new Set(), excludes, stats) : [s.path];
   const BATCH = 25;
   let done = 0, failed = 0;
   for (let i = 0; i < list.length; i += BATCH) {
@@ -47,7 +50,7 @@ for (const s of sources) {
       return { path: f, name: path.basename(f), bytes: s2.size, sha256: sha, kind: kindOf(f), mtimeMs: s2.mtimeMs };
     }).filter(Boolean);
     done += slice.length;
-    reg = mergeInto(reg, { id: s.id, path: s.path, status: "IMPORTED", reason: null, files: slice });
+    reg = mergeInto(reg, { id: s.id, path: s.path, status: "IMPORTED", reason: null, files: slice, total: list.length, processed: done, excluded: stats.excluded });
     saveRegistry(outFile, reg);
     if (Date.now() - t0 > 90000) break;   // leave room to finish this run cleanly
   }

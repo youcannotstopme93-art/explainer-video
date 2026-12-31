@@ -2083,7 +2083,8 @@
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/assets/subscribe_button_approved-66cb9768.mp4",
     "/downloads/subscribe_button_approved-66cb9768.mp4",
-    "/workspace/roanoke_ep/ASSETS_EPISODE/subscribe_button_approved-66cb9768.mp4"
+    "/workspace/roanoke_ep/ASSETS_EPISODE/subscribe_button_approved-66cb9768.mp4",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/subscribe_button_approved-66cb9768.mp4"
    ],
    "sources": [
     "downloads",
@@ -2106,6 +2107,10 @@
      "mtimeMs": 1798089606038.9487
     },
     "/workspace/roanoke_ep/ASSETS_EPISODE/subscribe_button_approved-66cb9768.mp4": {
+     "bytes": 75924,
+     "mtimeMs": 1798089606038.9487
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/subscribe_button_approved-66cb9768.mp4": {
      "bytes": 75924,
      "mtimeMs": 1798089606038.9487
     }
@@ -2135,7 +2140,8 @@
     "/downloads/BASIRA_BACKUP_20261227/audio/music.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/roanoke_full_record_music_v1-a76adc68.mp3",
     "/downloads/roanoke_full_record_music_v1-a76adc68.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/audio/music.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/audio/music.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/music.mp3"
    ],
    "sources": [
     "downloads",
@@ -2164,6 +2170,10 @@
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/audio/music.mp3": {
      "bytes": 14733741,
      "mtimeMs": 1798139955277.2715
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/music.mp3": {
+     "bytes": 14733741,
+     "mtimeMs": 1798139955277.2715
     }
    }
   },
@@ -2172,13 +2182,15 @@
    "bytes": 115904,
    "kind": "audio",
    "names": [
-    "1143.mp3"
+    "1143.mp3",
+    "sfx_1143.mp3"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx/1143.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx_fixed_assets/1143.mp3",
     "/downloads/work/sfx/1143.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/1143.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/1143.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_1143.mp3"
    ],
    "sources": [
     "downloads",
@@ -2207,6 +2219,10 @@
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/1143.mp3": {
      "bytes": 115904,
      "mtimeMs": 1798077742458.2517
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_1143.mp3": {
+     "bytes": 115904,
+     "mtimeMs": 1798077742458.2517
     }
    }
   },
@@ -2215,13 +2231,15 @@
    "bytes": 44574,
    "kind": "audio",
    "names": [
-    "1492.mp3"
+    "1492.mp3",
+    "sfx_1492.mp3"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx/1492.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx_fixed_assets/1492.mp3",
     "/downloads/work/sfx/1492.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/1492.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/1492.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_1492.mp3"
    ],
    "sources": [
     "downloads",
@@ -2250,6 +2268,10 @@
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/1492.mp3": {
      "bytes": 44574,
      "mtimeMs": 1798077742358.668
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_1492.mp3": {
+     "bytes": 44574,
+     "mtimeMs": 1798077742358.668
     }
    }
   },
@@ -2258,13 +2280,15 @@
    "bytes": 12213,
    "kind": "audio",
    "names": [
-    "2182.mp3"
+    "2182.mp3",
+    "sfx_2182.mp3"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx/2182.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx_fixed_assets/2182.mp3",
     "/downloads/work/sfx/2182.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/2182.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/2182.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_2182.mp3"
    ],
    "sources": [
     "downloads",
@@ -2293,6 +2317,10 @@
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/2182.mp3": {
      "bytes": 12213,
      "mtimeMs": 1798077742489.948
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_2182.mp3": {
+     "bytes": 12213,
+     "mtimeMs": 1798077742489.948
     }
    }
   },
@@ -2301,13 +2329,15 @@
    "bytes": 111276,
    "kind": "audio",
    "names": [
-    "498.mp3"
+    "498.mp3",
+    "sfx_498.mp3"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx/498.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx_fixed_assets/498.mp3",
     "/downloads/work/sfx/498.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/498.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/498.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_498.mp3"
    ],
    "sources": [
     "downloads",
@@ -2336,6 +2366,10 @@
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/498.mp3": {
      "bytes": 111276,
      "mtimeMs": 1798077742423.777
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_498.mp3": {
+     "bytes": 111276,
+     "mtimeMs": 1798077742423.777
     }
    }
   },
@@ -2344,13 +2378,15 @@
    "bytes": 225505,
    "kind": "audio",
    "names": [
-    "788.mp3"
+    "788.mp3",
+    "sfx_788.mp3"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx/788.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx_fixed_assets/788.mp3",
     "/downloads/work/sfx/788.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/788.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/788.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_788.mp3"
    ],
    "sources": [
     "downloads",
@@ -2379,6 +2415,10 @@
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/788.mp3": {
      "bytes": 225505,
      "mtimeMs": 1798077742315.1606
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_788.mp3": {
+     "bytes": 225505,
+     "mtimeMs": 1798077742315.1606
     }
    }
   },
@@ -2387,13 +2427,15 @@
    "bytes": 82884,
    "kind": "audio",
    "names": [
-    "790.mp3"
+    "790.mp3",
+    "sfx_790.mp3"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx/790.mp3",
     "/downloads/BASIRA_BACKUP_20261227/audio/sfx_fixed_assets/790.mp3",
     "/downloads/work/sfx/790.mp3",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/790.mp3"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/790.mp3",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_790.mp3"
    ],
    "sources": [
     "downloads",
@@ -2420,6 +2462,10 @@
      "mtimeMs": 1798077742391.3738
     },
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/sfx/790.mp3": {
+     "bytes": 82884,
+     "mtimeMs": 1798077742391.3738
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/sfx_790.mp3": {
      "bytes": 82884,
      "mtimeMs": 1798077742391.3738
     }
@@ -4894,7 +4940,118 @@
     "element-629.png",
     "element-630.png",
     "element-631.png",
-    "element-632.png"
+    "element-632.png",
+    "element-023.png",
+    "element-024.png",
+    "element-025.png",
+    "element-026.png",
+    "element-027.png",
+    "element-028.png",
+    "element-029.png",
+    "element-030.png",
+    "element-031.png",
+    "element-032.png",
+    "element-033.png",
+    "element-034.png",
+    "element-035.png",
+    "element-036.png",
+    "element-037.png",
+    "element-038.png",
+    "element-039.png",
+    "element-040.png",
+    "element-041.png",
+    "element-042.png",
+    "element-043.png",
+    "element-044.png",
+    "element-045.png",
+    "element-046.png",
+    "element-047.png",
+    "element-048.png",
+    "element-049.png",
+    "element-050.png",
+    "element-051.png",
+    "element-052.png",
+    "element-053.png",
+    "element-054.png",
+    "element-055.png",
+    "element-056.png",
+    "element-057.png",
+    "element-058.png",
+    "element-059.png",
+    "element-060.png",
+    "element-069.png",
+    "element-070.png",
+    "element-071.png",
+    "element-072.png",
+    "element-073.png",
+    "element-074.png",
+    "element-075.png",
+    "element-076.png",
+    "element-077.png",
+    "element-078.png",
+    "element-079.png",
+    "element-080.png",
+    "element-081.png",
+    "element-082.png",
+    "element-083.png",
+    "element-084.png",
+    "element-085.png",
+    "element-086.png",
+    "element-087.png",
+    "element-088.png",
+    "element-089.png",
+    "element-090.png",
+    "element-091.png",
+    "element-092.png",
+    "element-093.png",
+    "element-094.png",
+    "element-095.png",
+    "element-096.png",
+    "element-097.png",
+    "element-098.png",
+    "element-099.png",
+    "element-100.png",
+    "element-101.png",
+    "element-102.png",
+    "element-103.png",
+    "element-104.png",
+    "element-105.png",
+    "element-106.png",
+    "element-107.png",
+    "element-108.png",
+    "element-109.png",
+    "element-110.png",
+    "element-111.png",
+    "element-112.png",
+    "element-294.png",
+    "element-295.png",
+    "element-296.png",
+    "element-297.png",
+    "element-298.png",
+    "element-299.png",
+    "element-300.png",
+    "element-301.png",
+    "element-302.png",
+    "element-303.png",
+    "element-304.png",
+    "element-305.png",
+    "element-306.png",
+    "element-307.png",
+    "element-308.png",
+    "element-309.png",
+    "element-310.png",
+    "element-311.png",
+    "element-312.png",
+    "element-313.png",
+    "element-314.png",
+    "element-315.png",
+    "element-316.png",
+    "element-317.png",
+    "element-318.png",
+    "element-319.png",
+    "element-320.png",
+    "element-321.png",
+    "element-322.png"
    ],
    "paths": [
     "/downloads/BASIRA_BACKUP_20261227/layers/b01_layer_r018/element-000.png",
@@ -5224,10 +5381,186 @@
     "/downloads/BASIRA_BACKUP_20261227/layers/b10_layer_r001/element-629.png",
     "/downloads/BASIRA_BACKUP_20261227/layers/b10_layer_r001/element-630.png",
     "/downloads/BASIRA_BACKUP_20261227/layers/b10_layer_r001/element-631.png",
-    "/downloads/BASIRA_BACKUP_20261227/layers/b10_layer_r001/element-632.png"
+    "/downloads/BASIRA_BACKUP_20261227/layers/b10_layer_r001/element-632.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-000.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-001.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-002.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-003.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-004.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-005.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-006.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-007.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-008.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-009.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-010.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-011.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-012.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-013.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-014.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-015.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-016.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-017.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-018.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-019.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-020.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-021.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-022.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-023.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-024.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-025.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-026.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-027.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-028.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-029.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-030.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-031.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-032.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-033.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-034.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-035.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-036.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-037.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-038.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-039.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-040.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-041.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-042.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-043.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-044.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-045.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-046.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-047.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-048.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-049.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-050.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-051.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-052.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-053.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-054.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-055.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-056.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-057.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-058.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-059.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-060.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-061.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-062.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-063.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-064.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-065.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-066.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-067.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-068.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-069.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-070.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-071.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-072.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-073.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-074.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-075.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-076.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-077.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-078.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-079.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-080.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-081.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-082.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-083.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-084.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-085.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-086.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-087.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-088.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-089.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-090.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-091.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-092.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-093.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-094.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-095.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-096.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-097.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-098.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-099.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-100.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-101.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-102.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-103.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-104.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-105.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-106.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-107.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-108.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-109.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-110.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-111.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-112.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-261.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-262.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-263.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-264.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-265.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-266.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-267.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-268.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-269.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-270.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-271.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-272.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-273.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-274.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-275.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-276.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-277.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-278.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-279.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-280.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-281.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-282.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-283.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-284.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-285.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-286.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-287.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-288.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-289.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-290.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-291.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-292.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-293.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-294.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-295.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-296.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-297.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-298.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-299.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-300.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-301.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-302.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-303.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-304.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-305.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-306.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-307.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-308.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-309.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-310.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-311.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-312.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-313.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-314.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-315.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-316.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-317.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-318.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-319.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-320.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-321.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-322.png"
    ],
    "sources": [
-    "downloads"
+    "downloads",
+    "episode-project"
    ],
    "media": null,
    "path_meta": {
@@ -6542,6 +6875,706 @@
     "/downloads/BASIRA_BACKUP_20261227/layers/b10_layer_r001/element-632.png": {
      "bytes": 89528,
      "mtimeMs": 1798341989720.4536
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-000.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465064.2598
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-001.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465065.6096
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-002.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465066.923
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-003.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465068.1772
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-004.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465069.4739
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-005.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465070.6782
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-006.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465071.9568
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-007.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465073.1885
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-008.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465074.3984
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-009.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465075.5552
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-010.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465076.6729
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-011.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465077.9321
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-012.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465079.0288
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-013.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465080.1316
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-014.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465081.2302
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-015.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465082.351
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-016.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465083.5044
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-017.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465084.6143
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-018.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465085.81
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-019.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465086.8813
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-020.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465088.0366
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-021.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465089.2085
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-022.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465090.4368
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-023.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465091.5498
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-024.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465092.6023
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-025.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465093.8118
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-026.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465094.9731
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-027.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465096.1848
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-028.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465097.334
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-029.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465098.5503
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-030.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465099.7769
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-031.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465101.004
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-032.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465102.1853
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-033.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465103.3738
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-034.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465104.6619
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-035.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465105.822
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-036.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465107.0317
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-037.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465108.1848
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-038.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465109.3972
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-039.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465110.5886
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-040.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465111.7126
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-041.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465112.8914
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-042.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465114.1309
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-043.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465115.2344
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-044.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465116.272
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-045.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465117.4783
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-046.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465118.657
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-047.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465119.8145
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-048.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465121.018
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-049.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465122.1873
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-050.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465123.3735
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-051.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465124.4326
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-052.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465125.638
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-053.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465126.9167
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-054.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465128.1191
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-055.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465129.3462
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-056.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465130.5454
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-057.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465131.6892
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-058.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465132.8188
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-059.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465133.9043
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-060.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465135.0845
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-061.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465136.1924
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-062.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465137.3071
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-063.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465138.39
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-064.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465139.5654
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-065.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465140.7166
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-066.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465141.822
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-067.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465143.0596
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-068.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465144.2332
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-069.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465145.4744
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-070.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465146.679
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-071.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465147.842
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-072.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465149.1404
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-073.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465150.3225
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-074.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465151.4846
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-075.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465152.5867
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-076.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465153.8208
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-077.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465154.8633
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-078.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465156.0764
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-079.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465157.2185
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-080.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465158.3699
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-081.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465159.5505
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-082.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465160.666
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-083.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465161.8127
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-084.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465163.0413
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-085.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465164.149
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-086.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465165.3245
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-087.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465166.5564
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-088.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465167.8076
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-089.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465169.167
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-090.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465170.503
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-091.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465171.6414
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-092.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465172.807
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-093.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465174.0042
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-094.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465175.1504
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-095.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465176.2852
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-096.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465177.5017
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-097.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465178.7356
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-098.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465179.9824
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-099.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465181.1965
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-100.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465182.5225
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-101.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465183.7532
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-102.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465184.8828
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-103.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465186.1492
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-104.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465187.347
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-105.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465188.46
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-106.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465189.725
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-107.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465190.9636
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-108.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465192.1309
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-109.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465193.3472
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-110.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465194.5894
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-111.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465195.6702
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-112.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465196.825
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-261.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465570.1492
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-262.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465571.4355
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-263.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465572.7449
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-264.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465573.9106
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-265.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465575.2031
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-266.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465576.4097
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-267.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465577.6414
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-268.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465578.8552
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-269.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465580.1497
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-270.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465581.386
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-271.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465582.5776
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-272.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465583.77
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-273.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465585.0198
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-274.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465586.2466
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-275.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465587.467
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-276.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465588.709
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-277.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465589.964
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-278.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465591.2214
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-279.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465592.428
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-280.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465593.6863
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-281.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465594.9802
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-282.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465596.2627
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-283.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465597.45
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-284.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465598.6545
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-285.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465599.8965
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-286.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465601.116
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-287.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465602.426
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-288.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465603.5854
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-289.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465604.8135
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-290.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465606.1013
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-291.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465607.3076
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-292.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465608.5056
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-293.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465609.816
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-294.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465611.0737
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-295.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465612.2822
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-296.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465613.5833
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-297.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465614.7935
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-298.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465615.9612
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-299.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465617.1655
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-300.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465618.3958
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-301.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465619.5579
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-302.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465620.7046
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-303.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465621.9883
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-304.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465623.2266
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-305.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465624.5474
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-306.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465625.8352
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-307.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465627.0972
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-308.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465628.3745
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-309.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465629.701
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-310.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465630.869
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-311.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465632.0884
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-312.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465633.3367
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-313.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465634.6045
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-314.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465635.8086
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-315.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465636.9712
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-316.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465638.1487
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-317.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465639.367
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-318.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465640.5042
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-319.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465641.742
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-320.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465642.978
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-321.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465644.214
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-322.png": {
+     "bytes": 89528,
+     "mtimeMs": 1798278465645.4705
     }
    }
   },
@@ -45699,16 +46732,22 @@
     "ROANOKE_STATE.md"
    ],
    "paths": [
-    "/downloads/ROANOKE_STATE.md"
+    "/downloads/ROANOKE_STATE.md",
+    "/workspace/roanoke_ep/ROANOKE_STATE.md"
    ],
    "sources": [
-    "downloads"
+    "downloads",
+    "episode-project"
    ],
    "media": null,
    "path_meta": {
     "/downloads/ROANOKE_STATE.md": {
      "bytes": 9380,
      "mtimeMs": 1798442637626.5588
+    },
+    "/workspace/roanoke_ep/ROANOKE_STATE.md": {
+     "bytes": 9380,
+     "mtimeMs": 1798442637615.4697
     }
    }
   },
@@ -46872,19 +47911,26 @@
    "bytes": 4212,
    "kind": "text",
    "names": [
-    "SYSTEM_md_roanoke_20261227.md"
+    "SYSTEM_md_roanoke_20261227.md",
+    "SYSTEM.md"
    ],
    "paths": [
-    "/downloads/SYSTEM_md_roanoke_20261227.md"
+    "/downloads/SYSTEM_md_roanoke_20261227.md",
+    "/workspace/roanoke_ep/SYSTEM.md"
    ],
    "sources": [
-    "downloads"
+    "downloads",
+    "episode-project"
    ],
    "media": null,
    "path_meta": {
     "/downloads/SYSTEM_md_roanoke_20261227.md": {
      "bytes": 4212,
      "mtimeMs": 1798441367894.5928
+    },
+    "/workspace/roanoke_ep/SYSTEM.md": {
+     "bytes": 4212,
+     "mtimeMs": 1798194145980.1614
     }
    }
   },
@@ -47631,19 +48677,26 @@
    "bytes": 3852,
    "kind": "json",
    "names": [
-    "TITLE_WINDOW_OVERLAPS_20261226_r1.json"
+    "TITLE_WINDOW_OVERLAPS_20261226_r1.json",
+    "TITLE_WINDOW_OVERLAPS.json"
    ],
    "paths": [
-    "/downloads/TITLE_WINDOW_OVERLAPS_20261226_r1.json"
+    "/downloads/TITLE_WINDOW_OVERLAPS_20261226_r1.json",
+    "/workspace/roanoke_ep/TITLE_WINDOW_OVERLAPS.json"
    ],
    "sources": [
-    "downloads"
+    "downloads",
+    "episode-project"
    ],
    "media": null,
    "path_meta": {
     "/downloads/TITLE_WINDOW_OVERLAPS_20261226_r1.json": {
      "bytes": 3852,
      "mtimeMs": 1798315097416.0767
+    },
+    "/workspace/roanoke_ep/TITLE_WINDOW_OVERLAPS.json": {
+     "bytes": 3852,
+     "mtimeMs": 1798315097405.2905
     }
    }
   },
@@ -54479,7 +55532,8 @@
    "paths": [
     "/downloads/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
     "/workspace/roanoke_ep/ASSETS_EPISODE/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/assets/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/assets/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4"
    ],
    "sources": [
     "downloads",
@@ -54502,6 +55556,10 @@
      "mtimeMs": 1798370797640.8533
     },
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/assets/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4": {
+     "bytes": 10338318,
+     "mtimeMs": 1798370797640.8533
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4": {
      "bytes": 10338318,
      "mtimeMs": 1798370797640.8533
     }
@@ -73192,19 +74250,26 @@
    "bytes": 12457,
    "kind": "json",
    "names": [
-    "sfx-cues-approved-29.json"
+    "sfx-cues-approved-29.json",
+    "sfx-cues.json"
    ],
    "paths": [
-    "/downloads/sfx-cues-approved-29.json"
+    "/downloads/sfx-cues-approved-29.json",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/sfx-cues.json"
    ],
    "sources": [
-    "downloads"
+    "downloads",
+    "episode-project"
    ],
    "media": null,
    "path_meta": {
     "/downloads/sfx-cues-approved-29.json": {
      "bytes": 12457,
      "mtimeMs": 1798525107600.4775
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/sfx-cues.json": {
+     "bytes": 12457,
+     "mtimeMs": 1798520512337.599
     }
    }
   },
@@ -87935,7 +89000,8 @@
     "logo130.png"
    ],
    "paths": [
-    "/workspace/roanoke_ep/ASSETS_EPISODE/logo130.png"
+    "/workspace/roanoke_ep/ASSETS_EPISODE/logo130.png",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/logo130.png"
    ],
    "sources": [
     "episode-project"
@@ -87943,6 +89009,10 @@
    "media": null,
    "path_meta": {
     "/workspace/roanoke_ep/ASSETS_EPISODE/logo130.png": {
+     "bytes": 35445,
+     "mtimeMs": 1798107779609.2473
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/logo130.png": {
      "bytes": 35445,
      "mtimeMs": 1798107779609.2473
     }
@@ -88439,7 +89509,8 @@
     "words_aligned.json"
    ],
    "paths": [
-    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/timing/words_aligned.json"
+    "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/timing/words_aligned.json",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/words_aligned.json"
    ],
    "sources": [
     "episode-project"
@@ -88447,6 +89518,10 @@
    "media": null,
    "path_meta": {
     "/workspace/roanoke_ep/BUNDLE_FOR_NEW_ENGINE_20261228/timing/words_aligned.json": {
+     "bytes": 104402,
+     "mtimeMs": 1798430889036.4133
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/words_aligned.json": {
      "bytes": 104402,
      "mtimeMs": 1798430889036.4133
     }
@@ -89221,7 +90296,8 @@
     "TITLES_PER_BLOCK.json"
    ],
    "paths": [
-    "/workspace/roanoke_ep/ROANOKE_PROJECT/TITLES_PER_BLOCK.json"
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/TITLES_PER_BLOCK.json",
+    "/workspace/roanoke_ep/TITLES_PER_BLOCK.json"
    ],
    "sources": [
     "episode-project"
@@ -89229,6 +90305,10 @@
    "media": null,
    "path_meta": {
     "/workspace/roanoke_ep/ROANOKE_PROJECT/TITLES_PER_BLOCK.json": {
+     "bytes": 38743,
+     "mtimeMs": 1798433215321.2776
+    },
+    "/workspace/roanoke_ep/TITLES_PER_BLOCK.json": {
      "bytes": 38743,
      "mtimeMs": 1798433215321.2776
     }
@@ -95485,10 +96565,12 @@
    "bytes": 9503,
    "kind": "json",
    "names": [
-    "sfx-cues.json"
+    "sfx-cues.json",
+    "sfx-cues.superseded.json"
    ],
    "paths": [
-    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/sfx-cues.json"
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/out/sfx-cues.json",
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/sfx-cues.superseded.json"
    ],
    "sources": [
     "episode-project"
@@ -95498,6 +96580,10 @@
     "/workspace/roanoke_ep/ROANOKE_PROJECT/out/sfx-cues.json": {
      "bytes": 9503,
      "mtimeMs": 1798441915910.8677
+    },
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/sfx-cues.superseded.json": {
+     "bytes": 9503,
+     "mtimeMs": 1798520512264.006
     }
    }
   },
@@ -105355,6 +106441,3837 @@
      "mtimeMs": 1798695759450.0159
     }
    }
+  },
+  "6fb61e9865a9af903523fda0ed67a263f7d624c2b8c26060e1763ae1b4e6ab34": {
+   "sha256": "6fb61e9865a9af903523fda0ed67a263f7d624c2b8c26060e1763ae1b4e6ab34",
+   "bytes": 15893154,
+   "kind": "video",
+   "names": [
+    "b08_bg_cfr.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b08_bg_cfr.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b08_bg_cfr.mp4": {
+     "bytes": 15893154,
+     "mtimeMs": 1798156690624.2483
+    }
+   }
+  },
+  "bfc95281a6dde259302323a8c6b1142afa810ca312e0e99a1fea57b8e361924a": {
+   "sha256": "bfc95281a6dde259302323a8c6b1142afa810ca312e0e99a1fea57b8e361924a",
+   "bytes": 37619345,
+   "kind": "video",
+   "names": [
+    "b09_bg_v013.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b09_bg_v013.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b09_bg_v013.mp4": {
+     "bytes": 37619345,
+     "mtimeMs": 1798179929565.5508
+    }
+   }
+  },
+  "08b7e2fdd6d4bbaf218787d251d761b0cf1aa3269a9d2dfc75282857581d223a": {
+   "sha256": "08b7e2fdd6d4bbaf218787d251d761b0cf1aa3269a9d2dfc75282857581d223a",
+   "bytes": 40455051,
+   "kind": "video",
+   "names": [
+    "b10_bg_v008.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b10_bg_v008.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b10_bg_v008.mp4": {
+     "bytes": 40455051,
+     "mtimeMs": 1798186062553.484
+    }
+   }
+  },
+  "b7ce37b71c19f1641e71473410be6a740b51da7ebbdf6d472f025726eac9d9a4": {
+   "sha256": "b7ce37b71c19f1641e71473410be6a740b51da7ebbdf6d472f025726eac9d9a4",
+   "bytes": 23126343,
+   "kind": "video",
+   "names": [
+    "b11_bg_v006.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b11_bg_v006.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b11_bg_v006.mp4": {
+     "bytes": 23126343,
+     "mtimeMs": 1798191222580.7974
+    }
+   }
+  },
+  "ea62df875b6c96f89db67d7dc5bdf6f861ea7020e1009d70ecdfed1902806b7b": {
+   "sha256": "ea62df875b6c96f89db67d7dc5bdf6f861ea7020e1009d70ecdfed1902806b7b",
+   "bytes": 27059696,
+   "kind": "video",
+   "names": [
+    "b12_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b12_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b12_bg_v001.mp4": {
+     "bytes": 27059696,
+     "mtimeMs": 1798268244220.362
+    }
+   }
+  },
+  "1d59680fc98505f1f631d564780761f2eb0e8c5def231f61eb642c026878b08f": {
+   "sha256": "1d59680fc98505f1f631d564780761f2eb0e8c5def231f61eb642c026878b08f",
+   "bytes": 28419689,
+   "kind": "video",
+   "names": [
+    "b13_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b13_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b13_bg_v001.mp4": {
+     "bytes": 28419689,
+     "mtimeMs": 1798268289753.1633
+    }
+   }
+  },
+  "a573cd7ef26b590c213ebd1c2d6670411128703922adda07f6b4aaebddd62dbc": {
+   "sha256": "a573cd7ef26b590c213ebd1c2d6670411128703922adda07f6b4aaebddd62dbc",
+   "bytes": 31858811,
+   "kind": "video",
+   "names": [
+    "b14_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b14_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b14_bg_v001.mp4": {
+     "bytes": 31858811,
+     "mtimeMs": 1798268624319.5571
+    }
+   }
+  },
+  "2f488730772a43a4df91afb46d317e2eb87155cb9f134493e6dd0827f366d8be": {
+   "sha256": "2f488730772a43a4df91afb46d317e2eb87155cb9f134493e6dd0827f366d8be",
+   "bytes": 30770593,
+   "kind": "video",
+   "names": [
+    "b15_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b15_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b15_bg_v001.mp4": {
+     "bytes": 30770593,
+     "mtimeMs": 1798269528185.3933
+    }
+   }
+  },
+  "26c37175d32a312a7dc530ba7f3967614893202f62b45a3b6238c41fef4850d1": {
+   "sha256": "26c37175d32a312a7dc530ba7f3967614893202f62b45a3b6238c41fef4850d1",
+   "bytes": 27757426,
+   "kind": "video",
+   "names": [
+    "b16_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b16_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b16_bg_v001.mp4": {
+     "bytes": 27757426,
+     "mtimeMs": 1798270224457.935
+    }
+   }
+  },
+  "d835a52a66128cc6488d63c6117f7c976c3dda5e887db429fa2f08796e60dada": {
+   "sha256": "d835a52a66128cc6488d63c6117f7c976c3dda5e887db429fa2f08796e60dada",
+   "bytes": 30132841,
+   "kind": "video",
+   "names": [
+    "b17_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b17_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b17_bg_v001.mp4": {
+     "bytes": 30132841,
+     "mtimeMs": 1798270710820.0479
+    }
+   }
+  },
+  "37aa3d7689dc671b8f5a817f8ff5f66c77cf2de7d3a81ef22741608a573556ef": {
+   "sha256": "37aa3d7689dc671b8f5a817f8ff5f66c77cf2de7d3a81ef22741608a573556ef",
+   "bytes": 30382964,
+   "kind": "video",
+   "names": [
+    "b18_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b18_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b18_bg_v001.mp4": {
+     "bytes": 30382964,
+     "mtimeMs": 1798271153116.027
+    }
+   }
+  },
+  "a83da7342b2ae4bd54f8cb60a9eec1975dc8d76b43ec4403d8e6a7c15b52b223": {
+   "sha256": "a83da7342b2ae4bd54f8cb60a9eec1975dc8d76b43ec4403d8e6a7c15b52b223",
+   "bytes": 36799146,
+   "kind": "video",
+   "names": [
+    "b19_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b19_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b19_bg_v001.mp4": {
+     "bytes": 36799146,
+     "mtimeMs": 1798271771846.8518
+    }
+   }
+  },
+  "60657e83a707dc3420b96defd302b8e763b33b127a0e78a13b31e9d6b1304f7d": {
+   "sha256": "60657e83a707dc3420b96defd302b8e763b33b127a0e78a13b31e9d6b1304f7d",
+   "bytes": 26565266,
+   "kind": "video",
+   "names": [
+    "b20_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b20_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b20_bg_v001.mp4": {
+     "bytes": 26565266,
+     "mtimeMs": 1798272530746.1772
+    }
+   }
+  },
+  "84698c1b82cae708cb773f14c7564a902e89e05f7ae53e24ca18ee1564f9d0b7": {
+   "sha256": "84698c1b82cae708cb773f14c7564a902e89e05f7ae53e24ca18ee1564f9d0b7",
+   "bytes": 34635999,
+   "kind": "video",
+   "names": [
+    "b21_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b21_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b21_bg_v001.mp4": {
+     "bytes": 34635999,
+     "mtimeMs": 1798272955056.2817
+    }
+   }
+  },
+  "a626a122a7c51a3abb2a7d0bd1f17d39a8b3ca219dd170d21a477abe68e1e577": {
+   "sha256": "a626a122a7c51a3abb2a7d0bd1f17d39a8b3ca219dd170d21a477abe68e1e577",
+   "bytes": 28330418,
+   "kind": "video",
+   "names": [
+    "b22_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b22_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b22_bg_v001.mp4": {
+     "bytes": 28330418,
+     "mtimeMs": 1798273486817.0679
+    }
+   }
+  },
+  "f77e6e64fc87016d46f972cb1d5e973afad57b2365ac39e22e9a69e4b6f9ac29": {
+   "sha256": "f77e6e64fc87016d46f972cb1d5e973afad57b2365ac39e22e9a69e4b6f9ac29",
+   "bytes": 34026177,
+   "kind": "video",
+   "names": [
+    "b23_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b23_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b23_bg_v001.mp4": {
+     "bytes": 34026177,
+     "mtimeMs": 1798273952204.6882
+    }
+   }
+  },
+  "b710cde5635d8e19831e17a9d54c2407826bfd7948fba8f65b7f0baeebeea73a": {
+   "sha256": "b710cde5635d8e19831e17a9d54c2407826bfd7948fba8f65b7f0baeebeea73a",
+   "bytes": 27446582,
+   "kind": "video",
+   "names": [
+    "b24_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b24_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b24_bg_v001.mp4": {
+     "bytes": 27446582,
+     "mtimeMs": 1798274506037.4558
+    }
+   }
+  },
+  "efe68230d9d0938386271732df62c2d32184973ec41392e5fdacc47f9d747387": {
+   "sha256": "efe68230d9d0938386271732df62c2d32184973ec41392e5fdacc47f9d747387",
+   "bytes": 29906313,
+   "kind": "video",
+   "names": [
+    "b25_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b25_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b25_bg_v001.mp4": {
+     "bytes": 29906313,
+     "mtimeMs": 1798274966996.1719
+    }
+   }
+  },
+  "90146dc04d52cce59ae8f6b00557bf248b09583a0aa1e5aa867035fd0079297e": {
+   "sha256": "90146dc04d52cce59ae8f6b00557bf248b09583a0aa1e5aa867035fd0079297e",
+   "bytes": 29552964,
+   "kind": "video",
+   "names": [
+    "b26_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b26_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b26_bg_v001.mp4": {
+     "bytes": 29552964,
+     "mtimeMs": 1798275483432.633
+    }
+   }
+  },
+  "3c2acc9b5e42f671f8c555f16dc6aa1a9d58f7d30e4ccad53f471a34284fd4e7": {
+   "sha256": "3c2acc9b5e42f671f8c555f16dc6aa1a9d58f7d30e4ccad53f471a34284fd4e7",
+   "bytes": 30007808,
+   "kind": "video",
+   "names": [
+    "b27_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b27_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b27_bg_v001.mp4": {
+     "bytes": 30007808,
+     "mtimeMs": 1798277348844.8848
+    }
+   }
+  },
+  "17a623fc0ce238b6330fe590d63c2bf12a1724cb4801fa7c4d76f9c74b793df6": {
+   "sha256": "17a623fc0ce238b6330fe590d63c2bf12a1724cb4801fa7c4d76f9c74b793df6",
+   "bytes": 88622172,
+   "kind": "video",
+   "names": [
+    "b28_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b28_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b28_bg_v001.mp4": {
+     "bytes": 88622172,
+     "mtimeMs": 1798282473240.0593
+    }
+   }
+  },
+  "7bd613a489f0db484fa218d5bc29323ca712775b3bda3dda63b8f1317ff41f97": {
+   "sha256": "7bd613a489f0db484fa218d5bc29323ca712775b3bda3dda63b8f1317ff41f97",
+   "bytes": 61318434,
+   "kind": "video",
+   "names": [
+    "b29_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b29_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b29_bg_v001.mp4": {
+     "bytes": 61318434,
+     "mtimeMs": 1798279219299.244
+    }
+   }
+  },
+  "16cae62cc94930f6eeee9835caac55559431a90a81fda1490c6f2208cb1444d3": {
+   "sha256": "16cae62cc94930f6eeee9835caac55559431a90a81fda1490c6f2208cb1444d3",
+   "bytes": 75956982,
+   "kind": "video",
+   "names": [
+    "b29_bg_v002.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b29_bg_v002.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b29_bg_v002.mp4": {
+     "bytes": 75956982,
+     "mtimeMs": 1798594555253.941
+    }
+   }
+  },
+  "ef74f260467cb578bf4320e5d8b3d27d862339d8a23bb05dffc9e6d60c9d8e0d": {
+   "sha256": "ef74f260467cb578bf4320e5d8b3d27d862339d8a23bb05dffc9e6d60c9d8e0d",
+   "bytes": 64045771,
+   "kind": "video",
+   "names": [
+    "b30_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b30_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b30_bg_v001.mp4": {
+     "bytes": 64045771,
+     "mtimeMs": 1798279954149.6433
+    }
+   }
+  },
+  "bb1e9f54f210c11307945698f8304887f0af9980989924729d8279866338ab78": {
+   "sha256": "bb1e9f54f210c11307945698f8304887f0af9980989924729d8279866338ab78",
+   "bytes": 94054680,
+   "kind": "video",
+   "names": [
+    "b30_bg_v002.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b30_bg_v002.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 30,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b30_bg_v002.mp4": {
+     "bytes": 94054680,
+     "mtimeMs": 1798594678607.8643
+    }
+   }
+  },
+  "882f431c43c0d958a121993e7a07e319357b9ca4bbfb31e79eaee46ac5497f23": {
+   "sha256": "882f431c43c0d958a121993e7a07e319357b9ca4bbfb31e79eaee46ac5497f23",
+   "bytes": 54957590,
+   "kind": "video",
+   "names": [
+    "b31_bg_v001.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b31_bg_v001.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 20.8,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b31_bg_v001.mp4": {
+     "bytes": 54957590,
+     "mtimeMs": 1798286195518.889
+    }
+   }
+  },
+  "d33660d60bda612aff21911c194fbd3b91df3b7cca3d0c86ed4aafd3417d6f5e": {
+   "sha256": "d33660d60bda612aff21911c194fbd3b91df3b7cca3d0c86ed4aafd3417d6f5e",
+   "bytes": 44551350,
+   "kind": "video",
+   "names": [
+    "b31_bg_v002.mp4"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b31_bg_v002.mp4"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 25,
+    "duration_s": 20.8,
+    "creation_time": null
+   },
+   "path_meta": {
+    "/workspace/roanoke_ep/ROANOKE_PROJECT/public/b31_bg_v002.mp4": {
+     "bytes": 44551350,
+     "mtimeMs": 1798594706136.8672
+    }
+   }
+  },
+  "77d390aca03d4c262c36b1ea81f58b52bc72e064b78cc19d85edc5e243a575fe": {
+   "sha256": "77d390aca03d4c262c36b1ea81f58b52bc72e064b78cc19d85edc5e243a575fe",
+   "bytes": 726,
+   "kind": "json",
+   "names": [
+    "RUNTIME_PIN_v2.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/RUNTIME_PIN_v2.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/RUNTIME_PIN_v2.json": {
+     "bytes": 726,
+     "mtimeMs": 1798429688243.274
+    }
+   }
+  },
+  "0fbb1654dd4b292fb7d1e23da0400fe903e058f8031c9482e048fdd612fbecb7": {
+   "sha256": "0fbb1654dd4b292fb7d1e23da0400fe903e058f8031c9482e048fdd612fbecb7",
+   "bytes": 28272,
+   "kind": "json",
+   "names": [
+    "SHARED_DEPS.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/SHARED_DEPS.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/SHARED_DEPS.json": {
+     "bytes": 28272,
+     "mtimeMs": 1798428736084.9521
+    }
+   }
+  },
+  "034d0e29fff519dad8e56d7ebaf3ec144a0ada2cd76157bf73bca17f25fe8580": {
+   "sha256": "034d0e29fff519dad8e56d7ebaf3ec144a0ada2cd76157bf73bca17f25fe8580",
+   "bytes": 3043,
+   "kind": "text",
+   "names": [
+    "SHOT_BINDING_PLAN_B10_20261227.md"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/SHOT_BINDING_PLAN_B10_20261227.md"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/SHOT_BINDING_PLAN_B10_20261227.md": {
+     "bytes": 3043,
+     "mtimeMs": 1798353721647.015
+    }
+   }
+  },
+  "07fb2c2dd8e7df31870dd79443a41791dad7113dde19420477982ad9c6b13a41": {
+   "sha256": "07fb2c2dd8e7df31870dd79443a41791dad7113dde19420477982ad9c6b13a41",
+   "bytes": 270738,
+   "kind": "json",
+   "names": [
+    "SNAPSHOT_MANIFEST.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/SNAPSHOT_MANIFEST.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/SNAPSHOT_MANIFEST.json": {
+     "bytes": 270738,
+     "mtimeMs": 1798426541215.8044
+    }
+   }
+  },
+  "4d6ec6202fe9214a10794d238895760942e390448b363f46caa9be27ecd4c848": {
+   "sha256": "4d6ec6202fe9214a10794d238895760942e390448b363f46caa9be27ecd4c848",
+   "bytes": 340290,
+   "kind": "text",
+   "names": [
+    "STATE.md"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/STATE.md"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/STATE.md": {
+     "bytes": 340290,
+     "mtimeMs": 1798319515264.9644
+    }
+   }
+  },
+  "953cdde4820f2b17ada46c92eb9b0d2cd73205871a4d6493a6d021de529781bc": {
+   "sha256": "953cdde4820f2b17ada46c92eb9b0d2cd73205871a4d6493a6d021de529781bc",
+   "bytes": 39887,
+   "kind": "json",
+   "names": [
+    "STOCK_POOL_v2.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/STOCK_POOL_v2.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/STOCK_POOL_v2.json": {
+     "bytes": 39887,
+     "mtimeMs": 1798348999171.0762
+    }
+   }
+  },
+  "eb3c6e606c05173eb7da04ef8d3da1386637a2a71805ec9544cef00317658012": {
+   "sha256": "eb3c6e606c05173eb7da04ef8d3da1386637a2a71805ec9544cef00317658012",
+   "bytes": 7411,
+   "kind": "text",
+   "names": [
+    "TITLE_FIX_PROPOSAL_20261227.md"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/TITLE_FIX_PROPOSAL_20261227.md"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/TITLE_FIX_PROPOSAL_20261227.md": {
+     "bytes": 7411,
+     "mtimeMs": 1798354877815.2815
+    }
+   }
+  },
+  "f45857cd530ddb3b3556de3d7a6b773a3ebd9eb77a421b9601f267b699c30d81": {
+   "sha256": "f45857cd530ddb3b3556de3d7a6b773a3ebd9eb77a421b9601f267b699c30d81",
+   "bytes": 13290,
+   "kind": "json",
+   "names": [
+    "TITLE_OVERLAP_CONSEQUENCE.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/TITLE_OVERLAP_CONSEQUENCE.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/TITLE_OVERLAP_CONSEQUENCE.json": {
+     "bytes": 13290,
+     "mtimeMs": 1798315132085.6282
+    }
+   }
+  },
+  "4934ed7de7e60629ade9e0217adec1396cf7cac300eae679c9fb3a6023cc3e3b": {
+   "sha256": "4934ed7de7e60629ade9e0217adec1396cf7cac300eae679c9fb3a6023cc3e3b",
+   "bytes": 1866,
+   "kind": "text",
+   "names": [
+    "VERIFICATION_PLAN_drawing.md"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/VERIFICATION_PLAN_drawing.md"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/VERIFICATION_PLAN_drawing.md": {
+     "bytes": 1866,
+     "mtimeMs": 1798249747782.1326
+    }
+   }
+  },
+  "0d9bc0d12eb44d871c14d8d67c5d835779727f55175ab4818c5d0f4c43e4eefb": {
+   "sha256": "0d9bc0d12eb44d871c14d8d67c5d835779727f55175ab4818c5d0f4c43e4eefb",
+   "bytes": 2301,
+   "kind": "json",
+   "names": [
+    "VILLAGE_STROKE_MEASUREMENT.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/VILLAGE_STROKE_MEASUREMENT.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/VILLAGE_STROKE_MEASUREMENT.json": {
+     "bytes": 2301,
+     "mtimeMs": 1798258614699.4165
+    }
+   }
+  },
+  "2cd5c353dcd2f995e48128264f1a561a4ffd22adbdf5cb195fe1e92932d10df8": {
+   "sha256": "2cd5c353dcd2f995e48128264f1a561a4ffd22adbdf5cb195fe1e92932d10df8",
+   "bytes": 5537,
+   "kind": "unknown",
+   "names": [
+    "assemble.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/assemble.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/assemble.cpython-310.pyc": {
+     "bytes": 5537,
+     "mtimeMs": 1798425940331.643
+    }
+   }
+  },
+  "f337b33b7452fcc06e7133459b7019ca40d128b9cde74fb9d7f7879e97794f60": {
+   "sha256": "f337b33b7452fcc06e7133459b7019ca40d128b9cde74fb9d7f7879e97794f60",
+   "bytes": 7659,
+   "kind": "unknown",
+   "names": [
+    "attempts_log.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/attempts_log.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/attempts_log.cpython-310.pyc": {
+     "bytes": 7659,
+     "mtimeMs": 1798311647242.5017
+    }
+   }
+  },
+  "185137b453c6dcdff72fc7fdc548352bbf77c8632141e4f9889b17b46b54d986": {
+   "sha256": "185137b453c6dcdff72fc7fdc548352bbf77c8632141e4f9889b17b46b54d986",
+   "bytes": 8270,
+   "kind": "unknown",
+   "names": [
+    "button_check_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/button_check_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/button_check_v2.cpython-310.pyc": {
+     "bytes": 8270,
+     "mtimeMs": 1798345511039.8384
+    }
+   }
+  },
+  "d3a2d74b825784f6cfc0f1b2c928046993a0217e171e14eac9d2f38043975ca4": {
+   "sha256": "d3a2d74b825784f6cfc0f1b2c928046993a0217e171e14eac9d2f38043975ca4",
+   "bytes": 6007,
+   "kind": "unknown",
+   "names": [
+    "drift_check.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/drift_check.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/drift_check.cpython-310.pyc": {
+     "bytes": 6007,
+     "mtimeMs": 1798205405632.9119
+    }
+   }
+  },
+  "86bbf18a0f14ccfd70b04cf18bcd2f767aa1612287ae3549be3c654c256f5bc7": {
+   "sha256": "86bbf18a0f14ccfd70b04cf18bcd2f767aa1612287ae3549be3c654c256f5bc7",
+   "bytes": 5300,
+   "kind": "unknown",
+   "names": [
+    "episode_gate.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/episode_gate.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/episode_gate.cpython-310.pyc": {
+     "bytes": 5300,
+     "mtimeMs": 1798425494036.7295
+    }
+   }
+  },
+  "faea040e78ed8e601de1e713f637ffbb898aae9c683ad7354a879dab48fca218": {
+   "sha256": "faea040e78ed8e601de1e713f637ffbb898aae9c683ad7354a879dab48fca218",
+   "bytes": 8133,
+   "kind": "unknown",
+   "names": [
+    "fingerprint.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/fingerprint.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/fingerprint.cpython-310.pyc": {
+     "bytes": 8133,
+     "mtimeMs": 1798205241882.7754
+    }
+   }
+  },
+  "37fc231164aee7a3aaef628207a349a1e27508e1d5ee443eff3d6ca99ba77ca0": {
+   "sha256": "37fc231164aee7a3aaef628207a349a1e27508e1d5ee443eff3d6ca99ba77ca0",
+   "bytes": 5295,
+   "kind": "unknown",
+   "names": [
+    "gap_M.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/gap_M.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/gap_M.cpython-310.pyc": {
+     "bytes": 5295,
+     "mtimeMs": 1798428432946.9739
+    }
+   }
+  },
+  "232f29396173ab6f408c2d0257855bae24c0cc6782db798d62cd9c30120da57a": {
+   "sha256": "232f29396173ab6f408c2d0257855bae24c0cc6782db798d62cd9c30120da57a",
+   "bytes": 98199,
+   "kind": "unknown",
+   "names": [
+    "gate.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/gate.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/gate.cpython-310.pyc": {
+     "bytes": 98199,
+     "mtimeMs": 1798328195967.9775
+    }
+   }
+  },
+  "10c0ab18b10573ef236e012e6ad2adf9ab7d2062c380482071354bee78cccc9a": {
+   "sha256": "10c0ab18b10573ef236e012e6ad2adf9ab7d2062c380482071354bee78cccc9a",
+   "bytes": 155607,
+   "kind": "unknown",
+   "names": [
+    "gate_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/gate_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/gate_v2.cpython-310.pyc": {
+     "bytes": 155607,
+     "mtimeMs": 1798429666115.7034
+    }
+   }
+  },
+  "1877ee6df72ca5cfd81251b597f38f97834a12f897cf8c7854555f54c740d87c": {
+   "sha256": "1877ee6df72ca5cfd81251b597f38f97834a12f897cf8c7854555f54c740d87c",
+   "bytes": 3001,
+   "kind": "unknown",
+   "names": [
+    "gen_item_corpus.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/gen_item_corpus.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/gen_item_corpus.cpython-310.pyc": {
+     "bytes": 3001,
+     "mtimeMs": 1798363679395.8545
+    }
+   }
+  },
+  "063c13199fd99bbc048b0f0f1578fdc152082b181195285d3b1a64ee6c7c1d90": {
+   "sha256": "063c13199fd99bbc048b0f0f1578fdc152082b181195285d3b1a64ee6c7c1d90",
+   "bytes": 3012,
+   "kind": "unknown",
+   "names": [
+    "layer_diff.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/layer_diff.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/layer_diff.cpython-310.pyc": {
+     "bytes": 3012,
+     "mtimeMs": 1798310147134.3494
+    }
+   }
+  },
+  "cefc76fc6071721b146324354ed38d10722cd4f28c640572e67b507731821113": {
+   "sha256": "cefc76fc6071721b146324354ed38d10722cd4f28c640572e67b507731821113",
+   "bytes": 4357,
+   "kind": "unknown",
+   "names": [
+    "map_prov_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/map_prov_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/map_prov_v2.cpython-310.pyc": {
+     "bytes": 4357,
+     "mtimeMs": 1798345510906.5068
+    }
+   }
+  },
+  "f7a7a2f880be95cbca54882e952a9d702cf873d95b346236f84244634e51f7ec": {
+   "sha256": "f7a7a2f880be95cbca54882e952a9d702cf873d95b346236f84244634e51f7ec",
+   "bytes": 4009,
+   "kind": "unknown",
+   "names": [
+    "match_context_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/match_context_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/match_context_v2.cpython-310.pyc": {
+     "bytes": 4009,
+     "mtimeMs": 1798348741222.1956
+    }
+   }
+  },
+  "aabee6af54bcfaf82e91f639819903d63a6375e575ca4a6b041e4cdcde040f33": {
+   "sha256": "aabee6af54bcfaf82e91f639819903d63a6375e575ca4a6b041e4cdcde040f33",
+   "bytes": 9553,
+   "kind": "unknown",
+   "names": [
+    "prove_object.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/prove_object.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/prove_object.cpython-310.pyc": {
+     "bytes": 9553,
+     "mtimeMs": 1798202376542.6836
+    }
+   }
+  },
+  "c3b723cd48e4e7e2abe66804fed064f52f162b768d735b153b755d25aab7edb3": {
+   "sha256": "c3b723cd48e4e7e2abe66804fed064f52f162b768d735b153b755d25aab7edb3",
+   "bytes": 4954,
+   "kind": "unknown",
+   "names": [
+    "quality_report.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/quality_report.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/quality_report.cpython-310.pyc": {
+     "bytes": 4954,
+     "mtimeMs": 1798194054657.3357
+    }
+   }
+  },
+  "e29916952b11294cd304dbbacfc559a1a5899b0a5e51e8f63704cdb75e968e9a": {
+   "sha256": "e29916952b11294cd304dbbacfc559a1a5899b0a5e51e8f63704cdb75e968e9a",
+   "bytes": 1876,
+   "kind": "unknown",
+   "names": [
+    "refmetrics.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/refmetrics.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/refmetrics.cpython-310.pyc": {
+     "bytes": 1876,
+     "mtimeMs": 1798194003657.4294
+    }
+   }
+  },
+  "8bec189393200908656347f68a3e28018b3c121a8d1e0c715f9494516041ba9f": {
+   "sha256": "8bec189393200908656347f68a3e28018b3c121a8d1e0c715f9494516041ba9f",
+   "bytes": 6833,
+   "kind": "unknown",
+   "names": [
+    "register.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/register.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/register.cpython-310.pyc": {
+     "bytes": 6833,
+     "mtimeMs": 1798196561213.8674
+    }
+   }
+  },
+  "bcbd12946d96079802c73b15539b3320b2190edf14a3c7548c53b4b7f7df9add": {
+   "sha256": "bcbd12946d96079802c73b15539b3320b2190edf14a3c7548c53b4b7f7df9add",
+   "bytes": 14568,
+   "kind": "unknown",
+   "names": [
+    "run_item_cases.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/run_item_cases.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/run_item_cases.cpython-310.pyc": {
+     "bytes": 14568,
+     "mtimeMs": 1798257664346.0972
+    }
+   }
+  },
+  "4db02e8a23be63bae1bcbfbbfec68dc5c9fed533a2a6a66d9efa0e1aecb27bf1": {
+   "sha256": "4db02e8a23be63bae1bcbfbbfec68dc5c9fed533a2a6a66d9efa0e1aecb27bf1",
+   "bytes": 6169,
+   "kind": "unknown",
+   "names": [
+    "run_layout.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/run_layout.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/run_layout.cpython-310.pyc": {
+     "bytes": 6169,
+     "mtimeMs": 1798420949325.8892
+    }
+   }
+  },
+  "7548924acf8eaeb3a337eb8f4a8720eeb1dfeda926f18eb0776a7bdccfd4abf1": {
+   "sha256": "7548924acf8eaeb3a337eb8f4a8720eeb1dfeda926f18eb0776a7bdccfd4abf1",
+   "bytes": 16464,
+   "kind": "unknown",
+   "names": [
+    "run_rejection_cases.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/run_rejection_cases.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/run_rejection_cases.cpython-310.pyc": {
+     "bytes": 16464,
+     "mtimeMs": 1798254366914.9011
+    }
+   }
+  },
+  "75adb503078d3e82c684e78ee9ef4002e47ce200bb76e481e53584c5b84569ea": {
+   "sha256": "75adb503078d3e82c684e78ee9ef4002e47ce200bb76e481e53584c5b84569ea",
+   "bytes": 8936,
+   "kind": "unknown",
+   "names": [
+    "shape_compare.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/shape_compare.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/shape_compare.cpython-310.pyc": {
+     "bytes": 8936,
+     "mtimeMs": 1798199981162.1594
+    }
+   }
+  },
+  "4522a127cb182aace0d29d15c740c12aa6e4c900b8fd2ab9938fc91823b98ad5": {
+   "sha256": "4522a127cb182aace0d29d15c740c12aa6e4c900b8fd2ab9938fc91823b98ad5",
+   "bytes": 5956,
+   "kind": "unknown",
+   "names": [
+    "shot_check_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/shot_check_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/shot_check_v2.cpython-310.pyc": {
+     "bytes": 5956,
+     "mtimeMs": 1798343759030.8708
+    }
+   }
+  },
+  "aadfc8f6b10941d329c6f929f3467daa99ea076dd020bcf3dc19a2d6668890aa": {
+   "sha256": "aadfc8f6b10941d329c6f929f3467daa99ea076dd020bcf3dc19a2d6668890aa",
+   "bytes": 4359,
+   "kind": "unknown",
+   "names": [
+    "shot_sentence_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/shot_sentence_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/shot_sentence_v2.cpython-310.pyc": {
+     "bytes": 4359,
+     "mtimeMs": 1798343787710.3713
+    }
+   }
+  },
+  "3a437ab31edc58a03f1d2171b7828f3fb5c451e00f6f1632dd32e151226c6def": {
+   "sha256": "3a437ab31edc58a03f1d2171b7828f3fb5c451e00f6f1632dd32e151226c6def",
+   "bytes": 14218,
+   "kind": "unknown",
+   "names": [
+    "source_class_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/source_class_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/source_class_v2.cpython-310.pyc": {
+     "bytes": 14218,
+     "mtimeMs": 1798343787696.692
+    }
+   }
+  },
+  "acbeacdaa051568421a00eaca540a567ed0cb72221f8ac82aa3317bf1e9b9c8b": {
+   "sha256": "acbeacdaa051568421a00eaca540a567ed0cb72221f8ac82aa3317bf1e9b9c8b",
+   "bytes": 5041,
+   "kind": "unknown",
+   "names": [
+    "test_title_gate_four_cases.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/test_title_gate_four_cases.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/test_title_gate_four_cases.cpython-310.pyc": {
+     "bytes": 5041,
+     "mtimeMs": 1798309272557.021
+    }
+   }
+  },
+  "ef7dfc353f4e8cf21788aa90e68da3bdd922cfbeeca273a98ee0621740870173": {
+   "sha256": "ef7dfc353f4e8cf21788aa90e68da3bdd922cfbeeca273a98ee0621740870173",
+   "bytes": 1737,
+   "kind": "unknown",
+   "names": [
+    "title_gap.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_gap.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_gap.cpython-310.pyc": {
+     "bytes": 1737,
+     "mtimeMs": 1798203889126.5786
+    }
+   }
+  },
+  "2673166e1df2e63e1bc05ea1d2f18235acfcfd043136c53ea7aeb2c4f8dfe550": {
+   "sha256": "2673166e1df2e63e1bc05ea1d2f18235acfcfd043136c53ea7aeb2c4f8dfe550",
+   "bytes": 2664,
+   "kind": "unknown",
+   "names": [
+    "title_gap_measure.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_gap_measure.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_gap_measure.cpython-310.pyc": {
+     "bytes": 2664,
+     "mtimeMs": 1798244075638.002
+    }
+   }
+  },
+  "28edabf35eab4e1958dc222c1cdb59f8b33a81a72eeeea872f768d70ecb8ea5c": {
+   "sha256": "28edabf35eab4e1958dc222c1cdb59f8b33a81a72eeeea872f768d70ecb8ea5c",
+   "bytes": 5245,
+   "kind": "unknown",
+   "names": [
+    "title_gate.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_gate.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_gate.cpython-310.pyc": {
+     "bytes": 5245,
+     "mtimeMs": 1798311053905.7932
+    }
+   }
+  },
+  "55e74146be9ec77d3c9bb767377103080e6aa3330ac5d0fc36a195c478e8e1c2": {
+   "sha256": "55e74146be9ec77d3c9bb767377103080e6aa3330ac5d0fc36a195c478e8e1c2",
+   "bytes": 9332,
+   "kind": "unknown",
+   "names": [
+    "title_identity_gate.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_identity_gate.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_identity_gate.cpython-310.pyc": {
+     "bytes": 9332,
+     "mtimeMs": 1798421033874.8862
+    }
+   }
+  },
+  "abd63eb2eb3ac91a06bbb55fb19cb9df6c545a2f3cee6d0ee51b7e4afd14eed1": {
+   "sha256": "abd63eb2eb3ac91a06bbb55fb19cb9df6c545a2f3cee6d0ee51b7e4afd14eed1",
+   "bytes": 13611,
+   "kind": "unknown",
+   "names": [
+    "title_rules.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_rules.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_rules.cpython-310.pyc": {
+     "bytes": 13611,
+     "mtimeMs": 1798326771540.9312
+    }
+   }
+  },
+  "f560dd5499bd92581c736a91859c2de8d20a0f8dcf840ff715896ec171de7d70": {
+   "sha256": "f560dd5499bd92581c736a91859c2de8d20a0f8dcf840ff715896ec171de7d70",
+   "bytes": 13617,
+   "kind": "unknown",
+   "names": [
+    "title_rules_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_rules_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_rules_v2.cpython-310.pyc": {
+     "bytes": 13617,
+     "mtimeMs": 1798345510279.0037
+    }
+   }
+  },
+  "1f46f3edef1f7da537e4fd5b7955e8737ee974b6c8383a791c5a941303cabef0": {
+   "sha256": "1f46f3edef1f7da537e4fd5b7955e8737ee974b6c8383a791c5a941303cabef0",
+   "bytes": 13617,
+   "kind": "unknown",
+   "names": [
+    "title_rules_v3.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_rules_v3.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_rules_v3.cpython-310.pyc": {
+     "bytes": 13617,
+     "mtimeMs": 1798389607650.5137
+    }
+   }
+  },
+  "5fbb4ac05d23127e592144f902f5c84feb9a906164dec81a9ff5b18e32dff93f": {
+   "sha256": "5fbb4ac05d23127e592144f902f5c84feb9a906164dec81a9ff5b18e32dff93f",
+   "bytes": 12768,
+   "kind": "unknown",
+   "names": [
+    "title_timing_compile_v2.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_timing_compile_v2.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_timing_compile_v2.cpython-310.pyc": {
+     "bytes": 12768,
+     "mtimeMs": 1798316559139.7014
+    }
+   }
+  },
+  "2098abdb7bbd2f1f1ba3818d5895197fde8e25b7821bd38d0cbc3981effd81f7": {
+   "sha256": "2098abdb7bbd2f1f1ba3818d5895197fde8e25b7821bd38d0cbc3981effd81f7",
+   "bytes": 12102,
+   "kind": "unknown",
+   "names": [
+    "title_timing_compile_v3.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/title_timing_compile_v3.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/title_timing_compile_v3.cpython-310.pyc": {
+     "bytes": 12102,
+     "mtimeMs": 1798316614055.4563
+    }
+   }
+  },
+  "d65c9df9215c67075cceed86e2cc38d8cd549c9c9e30455de2e23f5a6437fd06": {
+   "sha256": "d65c9df9215c67075cceed86e2cc38d8cd549c9c9e30455de2e23f5a6437fd06",
+   "bytes": 40197,
+   "kind": "unknown",
+   "names": [
+    "verify_film.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/verify_film.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/verify_film.cpython-310.pyc": {
+     "bytes": 40197,
+     "mtimeMs": 1798426675956.7969
+    }
+   }
+  },
+  "141684cb48922bd8f82ef777f760da3fff57faf1b798266d706ed8d178ef2c86": {
+   "sha256": "141684cb48922bd8f82ef777f760da3fff57faf1b798266d706ed8d178ef2c86",
+   "bytes": 15801,
+   "kind": "unknown",
+   "names": [
+    "verify_film_v3.cpython-310.pyc"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/__pycache__/verify_film_v3.cpython-310.pyc"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/__pycache__/verify_film_v3.cpython-310.pyc": {
+     "bytes": 15801,
+     "mtimeMs": 1798371354525.6863
+    }
+   }
+  },
+  "430935c38688f9c43e89604dc4e4c5a8056302223aa2da6c345c73623bac922e": {
+   "sha256": "430935c38688f9c43e89604dc4e4c5a8056302223aa2da6c345c73623bac922e",
+   "bytes": 4360,
+   "kind": "unknown",
+   "names": [
+    "acquire_clips.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/acquire_clips.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/acquire_clips.py": {
+     "bytes": 4360,
+     "mtimeMs": 1798343043237.7717
+    }
+   }
+  },
+  "1c099e66bf64b570402fc4ca1677e517e895a314bc2e53526d929a7bcd1d6fc2": {
+   "sha256": "1c099e66bf64b570402fc4ca1677e517e895a314bc2e53526d929a7bcd1d6fc2",
+   "bytes": 1284,
+   "kind": "unknown",
+   "names": [
+    "add_b02.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/add_b02.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/add_b02.py": {
+     "bytes": 1284,
+     "mtimeMs": 1798203276673.2344
+    }
+   }
+  },
+  "5c950a3be80c2e65f3e397ad3cab3f1582226283d19982aacc41f0a53c4b11b5": {
+   "sha256": "5c950a3be80c2e65f3e397ad3cab3f1582226283d19982aacc41f0a53c4b11b5",
+   "bytes": 3262,
+   "kind": "unknown",
+   "names": [
+    "add_item48.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/add_item48.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/add_item48.py": {
+     "bytes": 3262,
+     "mtimeMs": 1798343540384.332
+    }
+   }
+  },
+  "a3cf58cf44e06113d07c4657c85c0cc16d3e9af7935216ebcd6436a6d242354c": {
+   "sha256": "a3cf58cf44e06113d07c4657c85c0cc16d3e9af7935216ebcd6436a6d242354c",
+   "bytes": 2644,
+   "kind": "unknown",
+   "names": [
+    "add_item52.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/add_item52.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/add_item52.py": {
+     "bytes": 2644,
+     "mtimeMs": 1798343779900.759
+    }
+   }
+  },
+  "44c77362f1f2664f0c9650f4e8cfdb4002665a9035569da683d9a4f974ac87e9": {
+   "sha256": "44c77362f1f2664f0c9650f4e8cfdb4002665a9035569da683d9a4f974ac87e9",
+   "bytes": 5879,
+   "kind": "unknown",
+   "names": [
+    "add_items_49_51.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/add_items_49_51.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/add_items_49_51.py": {
+     "bytes": 5879,
+     "mtimeMs": 1798343662686.7146
+    }
+   }
+  },
+  "4a320f3edd1caa4c5c2c7f6f6ab4dd597d757e6f3f49e10ee33f440e3246910c": {
+   "sha256": "4a320f3edd1caa4c5c2c7f6f6ab4dd597d757e6f3f49e10ee33f440e3246910c",
+   "bytes": 7170,
+   "kind": "unknown",
+   "names": [
+    "add_three_rules.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/add_three_rules.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/add_three_rules.py": {
+     "bytes": 7170,
+     "mtimeMs": 1798319403036.5583
+    }
+   }
+  },
+  "9fcd9f2def163fa9a2d6606617fbc307a142d3c3f8027ba488b46b8f18f99385": {
+   "sha256": "9fcd9f2def163fa9a2d6606617fbc307a142d3c3f8027ba488b46b8f18f99385",
+   "bytes": 2518,
+   "kind": "unknown",
+   "names": [
+    "align_full.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/align_full.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/align_full.py": {
+     "bytes": 2518,
+     "mtimeMs": 1798088982770.2708
+    }
+   }
+  },
+  "b7f9175555f667c59ecaab379a35a73fe46d49c89a2e42556ec1780617f5cad0": {
+   "sha256": "b7f9175555f667c59ecaab379a35a73fe46d49c89a2e42556ec1780617f5cad0",
+   "bytes": 501,
+   "kind": "unknown",
+   "names": [
+    "alpha_scan_b07.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/alpha_scan_b07.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/alpha_scan_b07.py": {
+     "bytes": 501,
+     "mtimeMs": 1798315052488.334
+    }
+   }
+  },
+  "d2c12bf769a8c431dcb314ed6f43993993a59f7c40bd95209f78201367c26cd7": {
+   "sha256": "d2c12bf769a8c431dcb314ed6f43993993a59f7c40bd95209f78201367c26cd7",
+   "bytes": 3353,
+   "kind": "unknown",
+   "names": [
+    "anchor.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/anchor.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/anchor.py": {
+     "bytes": 3353,
+     "mtimeMs": 1798421705357.122
+    }
+   }
+  },
+  "7dba2837a36b03dbeb27cdbc5178140a47ff0c91c025dae89af2a9aea07b818b": {
+   "sha256": "7dba2837a36b03dbeb27cdbc5178140a47ff0c91c025dae89af2a9aea07b818b",
+   "bytes": 2020,
+   "kind": "unknown",
+   "names": [
+    "append_state.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/append_state.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/append_state.py": {
+     "bytes": 2020,
+     "mtimeMs": 1798312309465.3083
+    }
+   }
+  },
+  "d9db650cd6b29aff786cab41df9458a8092edebcc86e7a50ca0cdac0a1fc5e42": {
+   "sha256": "d9db650cd6b29aff786cab41df9458a8092edebcc86e7a50ca0cdac0a1fc5e42",
+   "bytes": 2587,
+   "kind": "unknown",
+   "names": [
+    "apply_c3_b07b08.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/apply_c3_b07b08.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/apply_c3_b07b08.py": {
+     "bytes": 2587,
+     "mtimeMs": 1798317175863.861
+    }
+   }
+  },
+  "161292461423c8050aa29ab2a74e2f8ba59452d950f3583ec1b790f54e49c31f": {
+   "sha256": "161292461423c8050aa29ab2a74e2f8ba59452d950f3583ec1b790f54e49c31f",
+   "bytes": 3271,
+   "kind": "unknown",
+   "names": [
+    "apply_central_53.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/apply_central_53.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/apply_central_53.py": {
+     "bytes": 3271,
+     "mtimeMs": 1798363678252.8567
+    }
+   }
+  },
+  "382d439eb2718590f60ca993216940e15812e50b09c30eb93617900fd59897e4": {
+   "sha256": "382d439eb2718590f60ca993216940e15812e50b09c30eb93617900fd59897e4",
+   "bytes": 3258,
+   "kind": "unknown",
+   "names": [
+    "apply_item13_chain.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/apply_item13_chain.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/apply_item13_chain.py": {
+     "bytes": 3258,
+     "mtimeMs": 1798377573756.2354
+    }
+   }
+  },
+  "657a135dd0e6476a51bbef47edb4464668b9ff4c5a00e4dbd65af0d6401df48c": {
+   "sha256": "657a135dd0e6476a51bbef47edb4464668b9ff4c5a00e4dbd65af0d6401df48c",
+   "bytes": 3348,
+   "kind": "unknown",
+   "names": [
+    "apply_step_8_9.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/apply_step_8_9.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/apply_step_8_9.py": {
+     "bytes": 3348,
+     "mtimeMs": 1798363700534.052
+    }
+   }
+  },
+  "dd0231edfa7e9bf2974e52c902184f623b569eba171d6017f867054713241866": {
+   "sha256": "dd0231edfa7e9bf2974e52c902184f623b569eba171d6017f867054713241866",
+   "bytes": 5505,
+   "kind": "unknown",
+   "names": [
+    "apply_steps_4_7.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/apply_steps_4_7.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/apply_steps_4_7.py": {
+     "bytes": 5505,
+     "mtimeMs": 1798363693363.1716
+    }
+   }
+  },
+  "2a26a7994e9a2e8f40ab6038c4f06e22a6ac3d54a6bf2ff36b52e66d6860eb13": {
+   "sha256": "2a26a7994e9a2e8f40ab6038c4f06e22a6ac3d54a6bf2ff36b52e66d6860eb13",
+   "bytes": 3324,
+   "kind": "unknown",
+   "names": [
+    "apply_title_timing.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/apply_title_timing.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/apply_title_timing.py": {
+     "bytes": 3324,
+     "mtimeMs": 1798307957753.1394
+    }
+   }
+  },
+  "ffc5359f76786e79a3aa4cac82613824fd01d4725105bbfa3a504fc8ecc793b2": {
+   "sha256": "ffc5359f76786e79a3aa4cac82613824fd01d4725105bbfa3a504fc8ecc793b2",
+   "bytes": 98108,
+   "kind": "json",
+   "names": [
+    "REJECTION_CASES_before_assembly_cases_20261226_1802.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/REJECTION_CASES_before_assembly_cases_20261226_1802.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/REJECTION_CASES_before_assembly_cases_20261226_1802.json": {
+     "bytes": 98108,
+     "mtimeMs": 1798300953883.7588
+    }
+   }
+  },
+  "eb4bbbe555547362994786e716e59a3a744d6f7b54ae09cadef7b3c3b0f3289b": {
+   "sha256": "eb4bbbe555547362994786e716e59a3a744d6f7b54ae09cadef7b3c3b0f3289b",
+   "bytes": 93075,
+   "kind": "json",
+   "names": [
+    "REJECTION_CASES_before_rerun_1523.json"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/REJECTION_CASES_before_rerun_1523.json"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/REJECTION_CASES_before_rerun_1523.json": {
+     "bytes": 93075,
+     "mtimeMs": 1798291314255.1707
+    }
+   }
+  },
+  "0f1f5bf62e95228a5821018e1241d289facfa2342c3056bafe1fcefeb142ee93": {
+   "sha256": "0f1f5bf62e95228a5821018e1241d289facfa2342c3056bafe1fcefeb142ee93",
+   "bytes": 1491,
+   "kind": "unknown",
+   "names": [
+    "assert_frames_before_b31_frames.py"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/assert_frames_before_b31_frames.py"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/assert_frames_before_b31_frames.py": {
+     "bytes": 1491,
+     "mtimeMs": 1798285868794.9524
+    }
+   }
+  },
+  "87b285c5f0a8e3c99dad6a260a4acff5df7eb2501bdefdc8d369c652ef898bbf": {
+   "sha256": "87b285c5f0a8e3c99dad6a260a4acff5df7eb2501bdefdc8d369c652ef898bbf",
+   "bytes": 108701,
+   "kind": "image",
+   "names": [
+    "element-113.png",
+    "element-323.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-113.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-323.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-113.png": {
+     "bytes": 108701,
+     "mtimeMs": 1798278465198.0598
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-323.png": {
+     "bytes": 108701,
+     "mtimeMs": 1798278465646.7615
+    }
+   }
+  },
+  "cf11c83e17225101edaa344a3adfcef33e14d69623b393d6208e37fb9211cfbb": {
+   "sha256": "cf11c83e17225101edaa344a3adfcef33e14d69623b393d6208e37fb9211cfbb",
+   "bytes": 1103458,
+   "kind": "image",
+   "names": [
+    "element-114.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-114.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-114.png": {
+     "bytes": 1103458,
+     "mtimeMs": 1798278465199.9133
+    }
+   }
+  },
+  "261afca6cc85acb119578aa2e2c8d4bb9043a5bab453fd2250fa0069f67db80f": {
+   "sha256": "261afca6cc85acb119578aa2e2c8d4bb9043a5bab453fd2250fa0069f67db80f",
+   "bytes": 1176109,
+   "kind": "image",
+   "names": [
+    "element-115.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-115.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-115.png": {
+     "bytes": 1176109,
+     "mtimeMs": 1798278465201.8274
+    }
+   }
+  },
+  "7b66c643334cb86687b8ebb5b2f50890fd297a8d97838b04afe08e4ad2707542": {
+   "sha256": "7b66c643334cb86687b8ebb5b2f50890fd297a8d97838b04afe08e4ad2707542",
+   "bytes": 1220901,
+   "kind": "image",
+   "names": [
+    "element-116.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-116.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-116.png": {
+     "bytes": 1220901,
+     "mtimeMs": 1798278465203.769
+    }
+   }
+  },
+  "b723f05aee6d2254ad69ff7eddde446251965697de09b592af8ed629dc07e4c1": {
+   "sha256": "b723f05aee6d2254ad69ff7eddde446251965697de09b592af8ed629dc07e4c1",
+   "bytes": 1212652,
+   "kind": "image",
+   "names": [
+    "element-117.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-117.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-117.png": {
+     "bytes": 1212652,
+     "mtimeMs": 1798278465205.6777
+    }
+   }
+  },
+  "2134afeef97b095159c077eb79bb346c407cb7460f6338aad145d5ad46085ea4": {
+   "sha256": "2134afeef97b095159c077eb79bb346c407cb7460f6338aad145d5ad46085ea4",
+   "bytes": 1214307,
+   "kind": "image",
+   "names": [
+    "element-118.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-118.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-118.png": {
+     "bytes": 1214307,
+     "mtimeMs": 1798278465207.619
+    }
+   }
+  },
+  "3c0dddd846f3628832d54e90184b8e99a2af2627af6fd4d3bcfe557a89553cfd": {
+   "sha256": "3c0dddd846f3628832d54e90184b8e99a2af2627af6fd4d3bcfe557a89553cfd",
+   "bytes": 1211988,
+   "kind": "image",
+   "names": [
+    "element-119.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-119.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-119.png": {
+     "bytes": 1211988,
+     "mtimeMs": 1798278465209.5212
+    }
+   }
+  },
+  "340a46d78657c2ddd02428a0ff1ee09289cbc1736702349edb7600050a9501f2": {
+   "sha256": "340a46d78657c2ddd02428a0ff1ee09289cbc1736702349edb7600050a9501f2",
+   "bytes": 1211779,
+   "kind": "image",
+   "names": [
+    "element-120.png",
+    "element-121.png",
+    "element-122.png",
+    "element-123.png",
+    "element-124.png",
+    "element-125.png",
+    "element-126.png",
+    "element-127.png",
+    "element-128.png",
+    "element-129.png",
+    "element-130.png",
+    "element-131.png",
+    "element-132.png",
+    "element-133.png",
+    "element-134.png",
+    "element-135.png",
+    "element-136.png",
+    "element-137.png",
+    "element-138.png",
+    "element-139.png",
+    "element-140.png",
+    "element-141.png",
+    "element-142.png",
+    "element-143.png",
+    "element-144.png",
+    "element-145.png",
+    "element-146.png",
+    "element-147.png",
+    "element-148.png",
+    "element-149.png",
+    "element-150.png",
+    "element-151.png",
+    "element-152.png",
+    "element-153.png",
+    "element-154.png",
+    "element-155.png",
+    "element-156.png",
+    "element-157.png",
+    "element-158.png",
+    "element-159.png",
+    "element-160.png",
+    "element-161.png",
+    "element-162.png",
+    "element-163.png",
+    "element-164.png",
+    "element-165.png",
+    "element-166.png",
+    "element-167.png",
+    "element-168.png",
+    "element-169.png",
+    "element-170.png",
+    "element-171.png",
+    "element-172.png",
+    "element-173.png",
+    "element-174.png",
+    "element-175.png",
+    "element-176.png",
+    "element-177.png",
+    "element-178.png",
+    "element-179.png",
+    "element-180.png",
+    "element-181.png",
+    "element-182.png",
+    "element-183.png",
+    "element-184.png",
+    "element-185.png",
+    "element-186.png",
+    "element-187.png",
+    "element-188.png",
+    "element-189.png",
+    "element-190.png",
+    "element-191.png",
+    "element-192.png",
+    "element-193.png",
+    "element-194.png",
+    "element-195.png",
+    "element-196.png",
+    "element-197.png",
+    "element-198.png",
+    "element-199.png",
+    "element-200.png",
+    "element-201.png",
+    "element-202.png",
+    "element-203.png",
+    "element-204.png",
+    "element-205.png",
+    "element-206.png",
+    "element-207.png",
+    "element-208.png",
+    "element-209.png",
+    "element-210.png",
+    "element-211.png",
+    "element-212.png",
+    "element-213.png",
+    "element-214.png",
+    "element-215.png",
+    "element-216.png",
+    "element-217.png",
+    "element-218.png",
+    "element-219.png",
+    "element-220.png",
+    "element-221.png",
+    "element-222.png",
+    "element-223.png",
+    "element-224.png",
+    "element-225.png",
+    "element-226.png",
+    "element-227.png",
+    "element-228.png",
+    "element-229.png",
+    "element-230.png",
+    "element-231.png",
+    "element-232.png",
+    "element-233.png",
+    "element-234.png",
+    "element-235.png",
+    "element-236.png",
+    "element-237.png",
+    "element-238.png",
+    "element-239.png",
+    "element-240.png",
+    "element-241.png",
+    "element-242.png",
+    "element-243.png",
+    "element-244.png",
+    "element-245.png",
+    "element-246.png",
+    "element-247.png",
+    "element-248.png",
+    "element-249.png",
+    "element-250.png",
+    "element-251.png",
+    "element-252.png",
+    "element-253.png",
+    "element-254.png",
+    "element-255.png",
+    "element-256.png",
+    "element-257.png",
+    "element-258.png",
+    "element-259.png",
+    "element-260.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-120.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-121.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-122.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-123.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-124.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-125.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-126.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-127.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-128.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-129.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-130.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-131.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-132.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-133.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-134.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-135.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-136.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-137.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-138.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-139.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-140.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-141.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-142.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-143.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-144.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-145.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-146.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-147.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-148.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-149.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-150.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-151.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-152.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-153.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-154.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-155.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-156.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-157.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-158.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-159.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-160.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-161.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-162.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-163.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-164.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-165.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-166.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-167.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-168.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-169.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-170.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-171.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-172.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-173.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-174.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-175.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-176.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-177.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-178.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-179.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-180.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-181.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-182.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-183.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-184.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-185.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-186.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-187.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-188.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-189.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-190.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-191.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-192.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-193.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-194.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-195.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-196.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-197.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-198.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-199.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-200.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-201.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-202.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-203.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-204.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-205.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-206.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-207.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-208.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-209.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-210.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-211.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-212.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-213.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-214.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-215.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-216.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-217.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-218.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-219.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-220.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-221.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-222.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-223.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-224.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-225.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-226.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-227.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-228.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-229.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-230.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-231.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-232.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-233.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-234.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-235.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-236.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-237.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-238.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-239.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-240.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-241.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-242.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-243.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-244.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-245.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-246.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-247.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-248.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-249.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-250.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-251.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-252.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-253.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-254.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-255.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-256.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-257.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-258.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-259.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-260.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-120.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465211.4224
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-121.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465213.4482
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-122.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465215.4136
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-123.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465217.2952
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-124.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465219.2217
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-125.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465221.1323
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-126.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465223.146
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-127.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465225.139
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-128.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465227.0872
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-129.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465228.992
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-130.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465230.9817
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-131.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465232.8716
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-132.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465234.6868
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-133.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465236.5437
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-134.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465238.5093
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-135.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465240.4993
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-136.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465242.4585
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-137.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465244.5586
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-138.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465246.4583
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-139.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465248.4985
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-140.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465250.4417
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-141.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465252.441
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-142.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465254.5374
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-143.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465256.679
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-144.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465258.6616
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-145.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465260.7058
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-146.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465262.6753
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-147.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465264.6716
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-148.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465266.5635
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-149.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465268.4717
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-150.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465270.4175
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-151.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465272.3323
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-152.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465274.033
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-153.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465275.984
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-154.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465277.9185
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-155.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465279.869
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-156.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465281.8503
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-157.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465283.7773
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-158.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465285.7124
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-159.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465287.678
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-160.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465289.6526
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-161.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465291.8242
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-162.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465293.7798
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-163.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465295.8047
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-164.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465297.9932
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-165.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465300.0989
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-166.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465302.2175
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-167.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465304.1548
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-168.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465306.0227
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-169.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465308.134
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-170.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465310.1848
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-171.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465312.1921
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-172.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465314.154
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-173.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465316.1511
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-174.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465318.1045
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-175.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465320.035
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-176.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465322.0725
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-177.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465324.1514
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-178.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465326.1973
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-179.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465328.1052
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-180.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465330.166
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-181.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465332.1765
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-182.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465334.3723
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-183.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465336.884
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-184.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465339.4192
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-185.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465342.0977
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-186.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465346.1047
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-187.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465348.4673
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-188.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465350.6257
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-189.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465352.6836
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-190.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465355.1362
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-191.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465357.228
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-192.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465359.3157
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-193.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465362.8533
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-194.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465365.0361
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-195.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465367.191
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-196.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465369.2058
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-197.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465372.397
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-198.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465374.5037
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-199.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465376.638
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-200.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465378.703
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-201.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465380.888
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-202.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465382.9868
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-203.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465387.502
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-204.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465390.382
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-205.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465393.6023
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-206.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465397.6125
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-207.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465405.2283
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-208.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465409.7383
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-209.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465416.4343
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-210.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465418.8171
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-211.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465423.7075
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-212.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465428.278
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-213.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465430.529
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-214.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465434.6846
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-215.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465437.219
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-216.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465441.2925
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-217.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465447.4836
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-218.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465449.7876
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-219.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465453.7268
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-220.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465455.8242
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-221.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465460.2412
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-222.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465465.9226
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-223.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465468.2622
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-224.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465471.7737
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-225.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465474.09
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-226.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465478.131
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-227.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465480.1597
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-228.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465482.2495
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-229.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465484.9407
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-230.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465486.9463
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-231.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465488.9148
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-232.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465490.9634
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-233.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465492.924
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-234.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465495.0696
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-235.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465496.9792
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-236.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465500.064
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-237.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465502.1448
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-238.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465504.0562
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-239.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465506.028
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-240.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465508.1487
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-241.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465510.0945
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-242.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465512.15
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-243.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465514.0872
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-244.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465516.066
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-245.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465518.0957
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-246.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465521.0535
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-247.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465523.0994
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-248.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465528.4187
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-249.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465533.7324
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-250.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465538.7188
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-251.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465540.7615
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-252.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465544.0833
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-253.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465547.0525
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-254.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465549.5208
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-255.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465553.8423
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-256.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465555.9414
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-257.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465560.5186
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-258.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465562.6003
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-259.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465565.738
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-260.png": {
+     "bytes": 1211779,
+     "mtimeMs": 1798278465568.8667
+    }
+   }
+  },
+  "42674b78084ed0215d01b92aa9b99977fb2a3ca6cbc31b4a4c56ce10fa66794b": {
+   "sha256": "42674b78084ed0215d01b92aa9b99977fb2a3ca6cbc31b4a4c56ce10fa66794b",
+   "bytes": 116772,
+   "kind": "image",
+   "names": [
+    "element-324.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-324.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-324.png": {
+     "bytes": 116772,
+     "mtimeMs": 1798278465647.974
+    }
+   }
+  },
+  "4be30c3c34f92a39a0528d3efb784dd1754c59987ebf5dde4eb9623b57e575d6": {
+   "sha256": "4be30c3c34f92a39a0528d3efb784dd1754c59987ebf5dde4eb9623b57e575d6",
+   "bytes": 1401404,
+   "kind": "image",
+   "names": [
+    "element-325.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-325.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-325.png": {
+     "bytes": 1401404,
+     "mtimeMs": 1798278465650.1404
+    }
+   }
+  },
+  "40d429e239d10b21331097c1dd317a61de86a5efab9dd9da52be508e50c5a3a5": {
+   "sha256": "40d429e239d10b21331097c1dd317a61de86a5efab9dd9da52be508e50c5a3a5",
+   "bytes": 1426485,
+   "kind": "image",
+   "names": [
+    "element-326.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-326.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-326.png": {
+     "bytes": 1426485,
+     "mtimeMs": 1798278465654.8809
+    }
+   }
+  },
+  "cae736b91fafe575ee8bc1bb0bd887b9ecd92c0094b2fcf1c095ca3d154939bf": {
+   "sha256": "cae736b91fafe575ee8bc1bb0bd887b9ecd92c0094b2fcf1c095ca3d154939bf",
+   "bytes": 1435970,
+   "kind": "image",
+   "names": [
+    "element-327.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-327.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-327.png": {
+     "bytes": 1435970,
+     "mtimeMs": 1798278465657.2344
+    }
+   }
+  },
+  "a677bfb320b31029a94f5c85c266ae4eaf038f32760f85476e7bd7dbd4204fbd": {
+   "sha256": "a677bfb320b31029a94f5c85c266ae4eaf038f32760f85476e7bd7dbd4204fbd",
+   "bytes": 1437969,
+   "kind": "image",
+   "names": [
+    "element-328.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-328.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-328.png": {
+     "bytes": 1437969,
+     "mtimeMs": 1798278465662.1924
+    }
+   }
+  },
+  "f051c2b59c604495b2416184e152bd055f7b65ed75eedac9a73c9c9a843b47cc": {
+   "sha256": "f051c2b59c604495b2416184e152bd055f7b65ed75eedac9a73c9c9a843b47cc",
+   "bytes": 1436170,
+   "kind": "image",
+   "names": [
+    "element-329.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-329.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-329.png": {
+     "bytes": 1436170,
+     "mtimeMs": 1798278465664.5437
+    }
+   }
+  },
+  "1baf7c8ec24da6bf5ea8bcd0e36ecf41bfa820518e971c5ade3124ad934dd87e": {
+   "sha256": "1baf7c8ec24da6bf5ea8bcd0e36ecf41bfa820518e971c5ade3124ad934dd87e",
+   "bytes": 1434812,
+   "kind": "image",
+   "names": [
+    "element-330.png",
+    "element-331.png",
+    "element-332.png",
+    "element-333.png",
+    "element-334.png",
+    "element-335.png",
+    "element-336.png",
+    "element-337.png",
+    "element-338.png",
+    "element-339.png",
+    "element-340.png",
+    "element-341.png",
+    "element-342.png",
+    "element-343.png",
+    "element-344.png",
+    "element-345.png",
+    "element-346.png",
+    "element-347.png",
+    "element-348.png",
+    "element-349.png",
+    "element-350.png",
+    "element-351.png",
+    "element-352.png",
+    "element-353.png",
+    "element-354.png",
+    "element-355.png",
+    "element-356.png",
+    "element-357.png",
+    "element-358.png",
+    "element-359.png",
+    "element-360.png",
+    "element-361.png",
+    "element-362.png",
+    "element-363.png",
+    "element-364.png",
+    "element-365.png",
+    "element-366.png",
+    "element-367.png",
+    "element-368.png",
+    "element-369.png",
+    "element-370.png",
+    "element-371.png",
+    "element-372.png",
+    "element-373.png",
+    "element-374.png",
+    "element-375.png",
+    "element-376.png",
+    "element-377.png",
+    "element-378.png",
+    "element-379.png",
+    "element-380.png",
+    "element-381.png",
+    "element-382.png",
+    "element-383.png",
+    "element-384.png",
+    "element-385.png",
+    "element-386.png",
+    "element-387.png",
+    "element-388.png",
+    "element-389.png",
+    "element-390.png",
+    "element-391.png",
+    "element-392.png",
+    "element-393.png",
+    "element-394.png",
+    "element-395.png",
+    "element-396.png",
+    "element-397.png",
+    "element-398.png",
+    "element-399.png",
+    "element-400.png",
+    "element-401.png",
+    "element-402.png",
+    "element-403.png",
+    "element-404.png",
+    "element-405.png",
+    "element-406.png",
+    "element-407.png",
+    "element-408.png",
+    "element-409.png",
+    "element-410.png",
+    "element-411.png",
+    "element-412.png",
+    "element-413.png",
+    "element-414.png",
+    "element-415.png",
+    "element-416.png",
+    "element-417.png",
+    "element-418.png",
+    "element-419.png",
+    "element-420.png",
+    "element-421.png",
+    "element-422.png",
+    "element-423.png",
+    "element-424.png",
+    "element-425.png",
+    "element-426.png"
+   ],
+   "paths": [
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-330.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-331.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-332.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-333.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-334.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-335.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-336.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-337.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-338.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-339.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-340.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-341.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-342.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-343.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-344.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-345.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-346.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-347.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-348.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-349.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-350.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-351.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-352.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-353.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-354.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-355.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-356.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-357.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-358.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-359.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-360.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-361.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-362.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-363.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-364.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-365.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-366.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-367.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-368.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-369.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-370.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-371.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-372.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-373.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-374.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-375.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-376.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-377.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-378.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-379.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-380.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-381.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-382.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-383.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-384.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-385.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-386.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-387.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-388.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-389.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-390.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-391.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-392.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-393.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-394.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-395.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-396.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-397.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-398.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-399.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-400.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-401.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-402.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-403.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-404.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-405.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-406.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-407.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-408.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-409.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-410.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-411.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-412.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-413.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-414.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-415.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-416.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-417.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-418.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-419.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-420.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-421.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-422.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-423.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-424.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-425.png",
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-426.png"
+   ],
+   "sources": [
+    "episode-project"
+   ],
+   "media": null,
+   "path_meta": {
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-330.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465669.4846
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-331.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465671.6272
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-332.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465676.9612
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-333.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465679.6504
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-334.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465683.851
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-335.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465689.48
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-336.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465692.1182
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-337.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465694.5913
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-338.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465700.2236
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-339.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465703.9077
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-340.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465707.544
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-341.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465709.8857
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-342.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465712.8303
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-343.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465716.946
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-344.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465719.4514
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-345.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465721.998
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-346.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465724.3435
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-347.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465726.7104
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-348.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465729.321
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-349.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465731.6797
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-350.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465737.9111
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-351.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465740.0496
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-352.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465743.249
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-353.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465746.558
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-354.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465750.1807
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-355.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465752.4111
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-356.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465755.8596
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-357.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465758.1204
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-358.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465761.6768
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-359.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465763.8967
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-360.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465766.2607
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-361.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465769.6985
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-362.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465773.138
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-363.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465776.4512
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-364.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465778.7378
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-365.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465781.994
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-366.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465785.3005
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-367.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465788.6304
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-368.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465790.7134
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-369.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465792.8657
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-370.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465795.2314
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-371.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465797.5042
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-372.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465799.8467
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-373.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465803.2334
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-374.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465806.419
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-375.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465808.6284
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-376.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465810.8223
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-377.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465814.0933
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-378.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465816.451
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-379.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465818.8545
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-380.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465821.0955
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-381.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465824.4575
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-382.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465826.6128
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-383.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465829.918
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-384.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465832.0938
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-385.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465834.3147
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-386.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465837.5505
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-387.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465839.891
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-388.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465844.8564
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-389.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465849.3716
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-390.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465853.4573
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-391.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465857.886
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-392.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465862.4949
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-393.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465867.7817
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-394.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465873.4683
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-395.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465876.4102
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-396.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465879.1323
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-397.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465882.4253
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-398.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465884.9688
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-399.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465887.4314
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-400.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465889.889
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-401.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465892.3904
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-402.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465894.8193
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-403.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465897.4937
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-404.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465899.814
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-405.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465902.7212
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-406.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465905.1277
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-407.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465907.5303
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-408.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465909.9897
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-409.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465912.1758
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-410.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465914.577
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-411.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465916.75
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-412.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465919.1062
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-413.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465921.2422
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-414.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465923.3962
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-415.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465925.7944
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-416.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465928.327
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-417.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465930.5356
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-418.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465932.8372
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-419.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465934.973
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-420.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465937.0295
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-421.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465939.1323
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-422.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465941.3813
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-423.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465943.6064
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-424.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465946.3362
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-425.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465948.4673
+    },
+    "/workspace/roanoke_ep/archive/b28_layer_r001_dup_r002attempt/element-426.png": {
+     "bytes": 1434812,
+     "mtimeMs": 1798278465950.59
+    }
+   }
   }
  },
  "sources": [
@@ -105373,26 +110290,28 @@
    "files": 5642
   },
   {
+   "id": "stock-expansion",
+   "path": "/downloads/stock_expansion",
+   "status": "IMPORTED",
+   "reason": null,
+   "files": 55
+  },
+  {
    "id": "episode-project",
    "path": "/workspace/roanoke_ep",
    "status": "IMPORTED",
    "reason": null,
-   "files": 3100
+   "files": 4657,
+   "processed": 1425
   },
   {
    "id": "telegram-attachments",
    "path": null,
    "status": "UNIMPORTED",
    "reason": "no telegram connector in this environment; attachments arrive through the app chat and land in /downloads",
-   "files": 0
-  },
-  {
-   "id": "stock-expansion",
-   "path": "/downloads/stock_expansion",
-   "status": "IMPORTED",
-   "reason": null,
-   "files": 55
+   "files": 0,
+   "processed": 0
   }
  ],
- "updated_at": "2026-12-31T05:42:59.340Z"
+ "updated_at": "2026-12-31T05:48:51.935Z"
 }

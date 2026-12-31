@@ -43,5 +43,20 @@
    "why": "the folder is not on this machine; only the library manifest (CSV, 55 rows, 1688.1 s) arrived with the stock agent, so the clips are recorded from the manifest and marked UNIMPORTED until the files are copied here"
   }
  ],
- "sources_note": "Every place an input can arrive from. A source this machine does not have is declared with kind unavailable and a reason, so it is reported as UNIMPORTED instead of vanishing."
+ "sources_note": "Every place an input can arrive from. A source this machine does not have is declared with kind unavailable and a reason, so it is reported as UNIMPORTED instead of vanishing.",
+ "source_excludes": {
+  "note": "Derived render layers, caches and VCS internals are not inputs. The exclusion is declared here, counted per source and printed in the census — a path excluded is reported, never dropped silently.",
+  "names": [
+   "node_modules",
+   ".git",
+   "__pycache__",
+   ".cache",
+   "layers",
+   "cache",
+   "gate_runs",
+   "title_identity_cache",
+   ".venv",
+   "dist"
+  ]
+ }
 }

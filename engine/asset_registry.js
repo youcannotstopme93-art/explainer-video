@@ -61,7 +61,9 @@ export function probeMedia(file, kind) {
 }
 
 /** every file under a directory, at any depth, without following a loop */
-export function walk(dir, out = [], seen = new Set()) {
+export function walk(dir, out = [], seen = new Set(), excludes = null, stats = null) {
+  if (stats == null) stats = { excluded: 0 };
+  const skip = (name) => excludes && excludes.includes(name);
   let real;
   try { real = fs.realpathSync(dir); } catch { return out; }
   if (seen.has(real)) return out;
@@ -70,7 +72,8 @@ export function walk(dir, out = [], seen = new Set()) {
   try { names = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
   for (const e of names) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, out, seen);
+    if (skip(e.name)) { stats.excluded += 1; continue; }
+    if (e.isDirectory()) walk(p, out, seen, excludes, stats);
     else if (e.isFile()) out.push(p);
   }
   return out;
@@ -116,8 +119,12 @@ export function mergeInto(registry, imported) {
   /* a source imported in batches keeps a running count, not the last batch's */
   const prev = (reg.sources || []).find((s) => s.id === imported.id);
   reg.sources = (reg.sources || []).filter((s) => s.id !== imported.id);
+  /* a source imported in batches reports the size of the source and how far it got,
+   * not a sum that grows every time a batch is re-read */
+  const processed = imported.processed != null ? imported.processed
+    : (prev && prev.status === "IMPORTED" && imported.status === "IMPORTED" ? (prev.processed || 0) : 0) + imported.files.length;
   reg.sources.push({ id: imported.id, path: imported.path, status: imported.status, reason: imported.reason,
-    files: (prev && prev.status === "IMPORTED" && imported.status === "IMPORTED" ? prev.files : 0) + imported.files.length });
+    files: imported.total != null ? imported.total : (prev ? prev.files : imported.files.length), processed });
   for (const f of imported.files) {
     if (!f.sha256) continue;
     const e = reg.entries[f.sha256] || (reg.entries[f.sha256] = {
