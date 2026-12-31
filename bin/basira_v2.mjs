@@ -106,17 +106,30 @@ async function frames(block) {
   fs.mkdirSync(dir, { recursive: true });
   const have = fs.readdirSync(dir).filter((f) => f.startsWith("f_")).length;
   const need = Math.ceil(block.seconds * (block.srcFps || 25));
-  if (have >= need) return need;
+  /* the plate is a stock clip of seven to ten seconds and a block is thirty:
+   * decoding the plate once gave ten seconds of picture and twenty of nothing,
+   * and the film was black behind every element and every title past ten
+   * seconds. The plate now loops to fill the block, and the count that goes to
+   * the page is the number of frames on disk, never the number we asked for —
+   * a page told 900 frames against 250 on disk asks for a file that is not
+   * there and draws nothing at all. */
+  if (have >= need) return have;
   // decoding is the longest silent step in a run: it says how much is left, so a
   // working render cannot be mistaken for a stalled one
   log(`${block.id}: decoding ${need} frames from ${block.plate}${have ? ` (${have} already there)` : ""}`);
   const plate = path.resolve(epDir, block.plate);
   if (!fs.existsSync(plate)) throw new Error(`plate missing: ${block.plate}`);
-  await run("ffmpeg", ["-v", "error", "-y", "-i", plate,
+  await run("ffmpeg", ["-v", "error", "-y", "-stream_loop", "-1", "-i", plate,
+    "-frames:v", String(need),
     "-vf", `fps=${block.srcFps || 25},scale=${W}:${H}:flags=lanczos`,
     "-q:v", "3", path.join(dir, "f_%04d.jpg")]);
   block.frameCount = fs.readdirSync(dir).filter((f) => f.startsWith("f_")).length;
   log(`${block.id}: ${block.frameCount} frames decoded`);
+  /* a plate that stops short of the block is a black tail, and a black tail is
+   * not something the render may discover for itself: it fails here, before a
+   * frame is spent, with the two numbers that disagree. */
+  if (block.frameCount < need)
+    throw new Error(`${block.id}: ${block.frameCount} frames decoded for a ${block.seconds}s block at ${block.srcFps || 25} fps, ${need} needed — the plate does not cover the block`);
   return block.frameCount;
 }
 

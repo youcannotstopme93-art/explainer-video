@@ -116,6 +116,20 @@ else
   printf 'SKIPPED plate_lettering: bin/plate_letters_tests.py is not in this tree\n'
 fi
 
+step "13. black chunks: a black chunk fails, a picture chunk passes"
+if [ -f bin/chunk_black_tests.mjs ]; then
+  if node bin/chunk_black_tests.mjs; then ok chunk_black; else bad chunk_black "the black check could not tell a black chunk from a picture"; fi
+else
+  printf 'SKIPPED chunk_black: bin/chunk_black_tests.mjs is not in this tree\n'
+fi
+
+step "14. plate coverage: a short plate fills the block, a missing plate fails"
+if [ -f bin/frames_cover_tests.mjs ]; then
+  if node bin/frames_cover_tests.mjs; then ok frames_cover; else bad frames_cover "a plate shorter than its block was not made to cover it"; fi
+else
+  printf 'SKIPPED frames_cover: bin/frames_cover_tests.mjs is not in this tree\n'
+fi
+
 rm -rf "$TMP"
 printf '\n===== SUMMARY =====\n'
 if [ "$FAILED" -eq 0 ]; then echo "ALL PASS"; exit 0; else echo "$FAILED STEP(S) FAILED"; exit 1; fi
