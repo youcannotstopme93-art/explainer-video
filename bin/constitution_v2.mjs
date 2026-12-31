@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "ff3863adad9aa96ca093ee9a22bbbf33a707a452ff082945fa0540b000c8d2e1", rules: 82, mandatory: 57, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "d4de6363ea5dc0ff46a5839db59204a77f2716c0b4e11b9eea8ad3ae4e930cfd", rules: 83, mandatory: 58, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -111,6 +111,7 @@ export const PINNED_TYPES = {
   GRAPHIC_MOTION_NO_STUTTER: "mandatory",
   MASTER_AUDIO_320K: "mandatory",
   ILLUSTRATION_REQUIRED: "mandatory",
+  ELEMENT_DWELL: "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1128,6 +1129,27 @@ const CHECKS = {
    * needs its label written next to it has failed — and an episode that carries
    * none is a FAIL on this rule, never a PASS. Deleting a drawing is not
    * satisfying the requirement. */
+  /* The owner's timing rule: an element stays long enough to read its own text
+   * and never leaves before its spoken sentence has finished. */
+  async check_element_dwell(ctx) {
+    const { dwellVerdict } = await import("../engine/dwell_rule.js");
+    const blocks = (ctx.ep && ctx.ep.blocks) || [];
+    const els = blocks.flatMap((b) => (b.elements || []).map((e) => ({ b, e })));
+    if (!els.length) return { result: "UNVERIFIED", detail: "no elements in the episode" };
+    const tokens = (ctx.align && ctx.align.tokens) || [];
+    const bad = [], unmapped = [];
+    for (const { b, e } of els) {
+      const v = dwellVerdict(e, b.audioStart, tokens);
+      if (v.sentence === "unmapped") unmapped.push(e.id);
+      for (const p of v.problems) bad.push(p);
+    }
+    const short = bad.filter((p) => p.kind === "TOO_SHORT").length;
+    const cut = bad.filter((p) => p.kind === "CUT_BEFORE_SENTENCE").length;
+    const detail = `${els.length} elements · ${short} shorter than their reading time · ${cut} leave before their spoken sentence ends · ${unmapped.length} sentence(s) not found in the alignment`;
+    if (bad.length) return { result: "FAIL", detail: `${detail} — ${bad.slice(0, 3).map((p) => p.detail).join(" · ")}` };
+    return { result: "PASS", detail };
+  },
+
   async check_illustration_required(ctx) {
     const els = (ctx.ep && ctx.ep.blocks ? ctx.ep.blocks : []).flatMap((b) => b.elements || []);
     const ill = els.filter((e) => e.type === "illustration");

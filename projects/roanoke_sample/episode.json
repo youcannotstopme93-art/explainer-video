@@ -4,7 +4,7 @@
  "width": 1920,
  "height": 1080,
  "approvedAudio": "public/music.mp3",
- "approvedAudioSha256": "8bf955383413479c9e82eaabe8a5b6d6068d344b073ea5e0d49ee76f9c60615b",
+ "approvedAudioSha256": "5132671f56462e026d3e2dce0570135915e6f502e9e44e6df4c7d01b42c52e03",
  "motionPerMinute": 8,
  "videoBitrateK": 18000,
  "fileName": "episode.mp4",
@@ -13,62 +13,75 @@
   {
    "id": "b01",
    "plate": "public/sample_plate.mp4",
-   "plateSha256": "8bf955383413479c9e82eaabe8a5b6d6068d344b073ea5e0d49ee76f9c60615b",
-   "seconds": 4,
-   "srcFps": 30,
-   "audioStart": 0,
-   "audioEnd": 4,
-   "frameCount": 120,
+   "plateSha256": "7c4791e766ab89481aeb7ed1dd9e7c2a2fdcaa02e37da89b5a47bfb0c5e36a74",
+   "seconds": 10,
+   "srcFps": 25,
+   "audioStart": 910.8,
+   "audioEnd": 920.8,
+   "frameCount": 250,
    "shots": [
     {
      "in": 0,
-     "out": 4
+     "out": 10
     }
    ],
    "titles": [
     {
-     "text": "رونوك",
-     "gold": "على الخريطة",
-     "in": 0.6,
-     "out": 2.6,
-     "source": "sample",
+     "text": "وده يفسّر",
+     "gold": "حاجة مهمة إن",
+     "in": 0.5,
+     "out": 4.307,
+     "source": "titles_full.json",
      "rect": {
-      "x": 760,
-      "y": 800,
-      "w": 400,
-      "h": 180
+      "x": 770,
+      "y": 798,
+      "w": 381,
+      "h": 186
      },
      "lines": [
       {
-       "x": 760,
-       "y": 800,
-       "w": 400,
-       "h": 120
+       "x": 770,
+       "y": 798,
+       "w": 381,
+       "h": 135
+      },
+      {
+       "x": 824,
+       "y": 924,
+       "w": 271,
+       "h": 60
+      }
+     ]
+    },
+    {
+     "text": "إحنا بس",
+     "gold": "لسه مش عارفين",
+     "in": 8.02,
+     "out": 9.85,
+     "source": "titles_full.json",
+     "rect": {
+      "x": 801,
+      "y": 798,
+      "w": 318,
+      "h": 186
+     },
+     "lines": [
+      {
+       "x": 801,
+       "y": 798,
+       "w": 318,
+       "h": 135
+      },
+      {
+       "x": 813,
+       "y": 924,
+       "w": 295,
+       "h": 60
       }
      ]
     }
    ],
-   "elements": [
-    {
-     "id": "b01.e1",
-     "type": "counter",
-     "anchor": {
-      "word": "115",
-      "at": 1.6
-     },
-     "hold": 1.4,
-     "source": {
-      "line": "sample:1",
-      "text": "كانوا 115 واحد"
-     },
-     "data": {
-      "value": "115",
-      "label": "واحد"
-     },
-     "in": 1.6,
-     "out": 3
-    }
-   ]
+   "elements": []
   }
  ],
  "materials": [],
