@@ -23,6 +23,7 @@ import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.
 import { resolveEndCard } from "../engine/endcard.mjs";
 import { filmAudioBitrateK, filmAudioArgs } from "../engine/encode_audio.mjs";
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
+import { normaliseMaterials } from "../engine/materials.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -57,7 +58,7 @@ const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"))
     }
     try {
       const raw = JSON.parse(fs.readFileSync(mf, "utf8"));
-      EP.materials = Array.isArray(raw) ? raw : raw.materials || [];
+      EP.materials = normaliseMaterials(Array.isArray(raw) ? raw : raw.materials || []);
       EP.materialsSource = rel;
     } catch (e) {
       EP.materialsSourceError = `materialsSource "${rel}" is unreadable: ${e.message}`;
