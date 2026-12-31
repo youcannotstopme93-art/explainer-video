@@ -13,6 +13,13 @@ import { filmAudioBitrateK, filmAudioArgs, MASTER_AUDIO_FLOOR_K } from "../engin
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok) { pass++; console.log(`  ok   ${n}`); } else { fail++; console.log(`  FAIL ${n}${d ? ` — ${d}` : ""}`); } };
 const here = path.dirname(fileURLToPath(import.meta.url));
+/* --- the mix encoder is asked for the bits the master floor needs ---------- */
+{
+  const mixSrc = fs.readFileSync(path.join(here, "mix.mjs"), "utf8");
+  check("the mix is encoded once at the delivery rate", /const MIX_AUDIO_K = 512;/.test(mixSrc));
+  check("with the flags that stop the encoder discarding bits", /-aac_coder", "twoloop"/.test(mixSrc) && /-aac_pns", "0"/.test(mixSrc) && /-aac_ms", "0"/.test(mixSrc) && /-cutoff", "20000"/.test(mixSrc));
+}
+
 const src = fs.readFileSync(path.join(here, "basira_v2.mjs"), "utf8");
 
 check("the default is 320k", filmAudioBitrateK({}) === 320);

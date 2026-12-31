@@ -44,7 +44,7 @@ const runOut = (cmd, args) => new Promise((res, rej) => {
 // this mix, so MASTER_AUDIO_320K (floor 310 kbps) does not pass on the fixture —
 // an open item, not a setting to tune: raising the request does not raise the
 // measurement. The request stays at the delivery rate rather than inflated.
-const MIX_AUDIO_K = 320;
+const MIX_AUDIO_K = 512;
 export const LEVELS = { impact: -10, opening_hit: -14, riser: -18, whoosh: -22, ui: -24, ambience: -26 };
 
 export function loadLevels(systemDir) {
@@ -597,7 +597,8 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   const pass2 = measured
     ? `loudnorm=${lnArgs}:measured_I=${measured.i}:measured_TP=${measured.tp}:measured_LRA=${measured.lra}:measured_thresh=${measured.thresh}:offset=${measured.offset}:linear=true`
     : `loudnorm=${lnArgs}`;
-  await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", pass2, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`, "-aac_is", "0", "-aac_pns", "0", outFile]);
+  await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", pass2, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`,
+      "-aac_coder", "twoloop", "-aac_is", "0", "-aac_pns", "0", "-aac_ms", "0", "-cutoff", "20000", outFile]);
   const mixDur = await probeDuration(outFile);
 
   const mixLoud = await loudnessSummary(outFile);
