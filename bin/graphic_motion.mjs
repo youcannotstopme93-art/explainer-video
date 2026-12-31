@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * graphic_motion — the film may not stutter inside a graphic's own window.
+ * graphic_motion — the film may not stutter inside a graphic's own window, and a
+ * map's camera may not stand still.
  *
  *   node bin/graphic_motion.mjs --film <film.mp4> --episode <episode.json> [--json] [--limit N]
  *
@@ -14,8 +15,21 @@
  * the block's: a block can be still while no graphic is on screen, and calling
  * that a stutter would be a false alarm.
  *
- * Frames are decoded once per block at 480x270 grey and compared with the frame
- * before them; a mean absolute difference under THRESH is the same picture.
+ * Two measurements, because they answer two different questions:
+ *
+ *   identical — the frame's bytes are the frame before it. This is a repeated
+ *               frame, the stutter. It must be zero.
+ *   travel    — the difference between the window's first and last frame. A
+ *               camera that pans or zooms slowly can move less per frame than
+ *               the eye resolves at 480x270, so a per-frame threshold calls a
+ *               slow pan a stutter. That was this tool's first bug: THRESH 0.05
+ *               grey levels flagged 375 clean frames in one film. Travel asks
+ *               the question the rule is actually about: did the camera go
+ *               anywhere? A map that does not travel 2 grey levels across its
+ *               own window is a still image with a caption, and that is a
+ *               defect, not a stutter.
+ *
+ * Frames are decoded once per block at 480x270 grey.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,7 +42,11 @@ const FILM = path.resolve(opt("film"));
 const EPISODE = path.resolve(opt("episode"));
 const LIMIT = Number(opt("limit", "0"));
 const JSONOUT = args.includes("--json");
-const THRESH = 0.05;
+/* a frame counts as standing still (reported, not failed) below this */
+const STILL = 0.02;
+/* a map's camera has to move at least this much between the window's first and
+ * last frame to read as a camera and not as a still */
+const MAP_TRAVEL = 2.0;
 if (!FILM || !EPISODE || !fs.existsSync(FILM) || !fs.existsSync(EPISODE)) {
   console.error("usage: graphic_motion --film <film.mp4> --episode <episode.json> [--json] [--limit N]");
   process.exit(2);
@@ -60,45 +78,59 @@ const diff = (a, b) => {
   for (let i = 0; i < a.length; i += 7) { let v = a[i] - b[i]; if (v < 0) v = -v; s += v; n++; }
   return s / n;
 };
+const same = (a, b) => {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+};
 
 const rows = [];
 const blocks = LIMIT ? EP.blocks.slice(0, LIMIT) : EP.blocks;
 for (const b of blocks) {
   if (!(b.elements || []).length) continue;
   const frames = framesOf(b.audioStart, b.seconds);
-  const d = [];
-  for (let i = 1; i < frames.length; i++) d.push(diff(frames[i - 1], frames[i]));
+  const d = [], ident = [];
+  for (let i = 1; i < frames.length; i++) { ident.push(same(frames[i - 1], frames[i])); d.push(diff(frames[i - 1], frames[i])); }
   for (const e of b.elements) {
     const k0 = Math.max(0, Math.round(e.in * FPS) - 1);
     const k1 = Math.min(d.length, Math.round(e.out * FPS));
-    const win = d.slice(k0, k1);
-    if (!win.length) continue;
-    let dup = 0, run = 0, longest = 0;
-    for (const x of win) { if (x < THRESH) { dup++; run++; longest = Math.max(longest, run); } else run = 0; }
+    if (k1 <= k0) continue;
+    const win = d.slice(k0, k1), idw = ident.slice(k0, k1);
+    const wf = frames.slice(k0, k1 + 1);
+    let dup = 0, run = 0, longest = 0, still = 0;
+    for (let i = 0; i < win.length; i++) {
+      if (idw[i]) { dup++; run++; longest = Math.max(longest, run); } else run = 0;
+      if (win[i] < STILL) still++;
+    }
+    const travel = diff(wf[0], wf[wf.length - 1]);
     const mean = win.reduce((a, x) => a + x, 0) / win.length;
     const sd = Math.sqrt(win.reduce((a, x) => a + (x - mean) ** 2, 0) / win.length);
+    const frozen = e.type === "map" && travel < MAP_TRAVEL;
     rows.push({ block: b.id, element: e.id, type: e.type, in: e.in, out: e.out,
-      frames: win.length + 1, dup, longest_run: longest,
-      mean: +mean.toFixed(2), sd: +sd.toFixed(2), max: +Math.max(...win).toFixed(2) });
+      frames: wf.length, identical: dup, longest_run: longest, still,
+      travel: +travel.toFixed(2), mean: +mean.toFixed(2), sd: +sd.toFixed(2), max: +Math.max(...win).toFixed(2),
+      fail: dup > 0 || frozen, why: dup > 0 ? "repeated frame" : frozen ? "map camera does not travel" : "" });
   }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
 
-const fails = rows.filter((r) => r.dup > 0);
+const fails = rows.filter((r) => r.fail);
 const summary = {
   rule: "GRAPHIC_MOTION_NO_STUTTER",
   film: FILM, fps: FPS, elements: rows.length,
-  elements_with_duplicates: fails.length,
   frames_measured: rows.reduce((a, r) => a + r.frames, 0),
-  duplicate_frames: rows.reduce((a, r) => a + r.dup, 0),
-  worst: rows.slice().sort((a, c) => c.dup - a.dup).slice(0, 5),
+  identical_frames: rows.reduce((a, r) => a + r.identical, 0),
+  still_frames_below_0_02: rows.reduce((a, r) => a + r.still, 0),
+  map_travel_min: Math.min(...rows.filter((r) => r.type === "map").map((r) => r.travel)),
+  failed_elements: fails.length,
+  worst: rows.slice().sort((a, c) => c.identical - a.identical || a.travel - c.travel).slice(0, 5),
   result: fails.length ? "FAIL" : "PASS",
 };
 if (JSONOUT) console.log(JSON.stringify({ summary, rows }, null, 1));
 else {
   console.log(`GRAPHIC_MOTION_NO_STUTTER — ${summary.result}`);
-  console.log(`film ${FILM} · ${FPS} fps · ${summary.elements} element windows · ${summary.frames_measured} frames measured · ${summary.duplicate_frames} repeated`);
-  for (const r of rows.slice().sort((a, c) => c.dup - a.dup).slice(0, 12))
-    console.log(`  ${r.block} ${r.element.padEnd(9)} ${r.type.padEnd(12)} ${r.in.toFixed(2)}-${r.out.toFixed(2)}  dup ${r.dup}/${r.frames}  longest run ${r.longest_run}  mean ${r.mean} sd ${r.sd} max ${r.max}`);
+  console.log(`film ${FILM} · ${FPS} fps · ${summary.elements} element windows · ${summary.frames_measured} frames · ${summary.identical_frames} repeated frames · ${summary.still_frames_below_0_02} frames still (<0.02 grey) · min map travel ${summary.map_travel_min}`);
+  for (const r of rows.slice().sort((a, c) => (c.fail - a.fail) || c.identical - a.identical || a.travel - c.travel).slice(0, 12))
+    console.log(`  ${r.fail ? "FAIL" : "ok  "} ${r.block} ${r.element.padEnd(11)} ${r.type.padEnd(10)} ${r.in.toFixed(2)}-${r.out.toFixed(2)}  identical ${r.identical}/${r.frames}  run ${r.longest_run}  travel ${r.travel}  still ${r.still}  ${r.why}`);
 }
 process.exit(fails.length ? 1 : 0);

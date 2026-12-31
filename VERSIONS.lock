@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-31T00:03:45.760Z",
+  "written_at": "2026-12-31T00:44:49.199Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -209,6 +209,10 @@
     "bin/measure_build.mjs": {
       "sha256": "075e41866bffe0ef6389ad8f0888df21fdc097b80268735b2b5768cdf2d67c27",
       "bytes": 6787
+    },
+    "bin/graphic_motion.mjs": {
+      "sha256": "febcecc7ca9abd15d322bb7fc7e63e3ae683a2e44cbe798715a7ccdf7db4fbc4",
+      "bytes": 7125
     },
     "data/roanoke_elements/MANIFEST.json": {
       "sha256": "4eea3a0a878687c8593d6e10a16a407683279f4958130ca3568fb8528ca925f3",
