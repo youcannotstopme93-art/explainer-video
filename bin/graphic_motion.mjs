@@ -82,9 +82,16 @@ const same = (a, b) => {
 
 const rows = [];
 const blocks = LIMIT ? EP.blocks.slice(0, LIMIT) : EP.blocks;
+/* The film starts at zero. A block's audioStart is a position in the approved
+ * recording (300 s on this fixture), not in the film, so seeking the film to it
+ * found no frames at all: the tool then reported "0 element windows" and the rule
+ * could never pass, on a film that has six animated elements. */
+let filmOffset = 0;
 for (const b of blocks) {
+  const at = filmOffset;
+  filmOffset += Number(b.seconds) || 0;
   if (!(b.elements || []).length) continue;
-  const frames = framesOf(b.audioStart, b.seconds);
+  const frames = framesOf(at, b.seconds);
   for (const e of b.elements) {
     const k0 = Math.max(0, Math.round(e.in * FPS) - 1);
     const k1 = Math.min(frames.length - 1, Math.round(e.out * FPS));
