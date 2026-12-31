@@ -1,0 +1,21 @@
+{
+ "note": "Owner confirmations, recorded as the owner's own evidence — never as a system measurement. A confirmation settles the item it names, for the film it names, and carries the date and the message it came in.",
+ "confirmations": [
+  {
+   "id": "OC-2026-12-31-01",
+   "at": "2026-12-31T10:59:00+02:00",
+   "rule": "SUBSCRIBE_AUDIO_CUE",
+   "settles": "the subscribe buttons' sound is not a defect in the delivered film",
+   "film": "episode_v5_av_320k.mp4",
+   "owner_words": "صوت الزرارين عند 5:00 و10:00 موجود وواضح فى الفيلم النهائى، وهو راجع الموضعين بنفسه",
+   "owner_message": "320484178",
+   "relayed_by": "main",
+   "scope": "the delivered film's subscribe-button audio at 5:00 and 10:00, reviewed by the owner himself; not a measurement and not a pass computed by the system",
+   "does_not_cover": [
+    "any other film or version",
+    "the end card's own sound, which stays an open defect",
+    "the button's shape, position or timing"
+   ]
+  }
+ ]
+}
