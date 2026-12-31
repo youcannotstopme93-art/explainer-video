@@ -1,0 +1,14 @@
+{
+ "entries": [
+  {
+   "name": "plate.mp4",
+   "path": "public/plate.mp4",
+   "sha256": "b240842cd1fd9490ed6ea6adfc16adfe17ae76d8329cb30265f376b106bf8a1b"
+  },
+  {
+   "name": "music.mp3",
+   "path": "public/music.mp3",
+   "sha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb"
+  }
+ ]
+}

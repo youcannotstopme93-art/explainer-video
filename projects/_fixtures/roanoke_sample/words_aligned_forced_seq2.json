@@ -1,133 +1,85 @@
 {
  "tokens": [
   {
-   "text": "وده",
+   "text": "وايت",
    "spoken": [
-    "وده"
+    "وايت"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 0.5,
-   "end": 0.88,
-   "conf": 0.284,
-   "asr_word": " وده",
+   "sentence": 67,
+   "start": 300.07,
+   "end": 300.47,
+   "conf": 0.434,
+   "asr_word": " وايت",
    "status": "low_confidence"
   },
   {
-   "text": "يفسّر",
+   "text": "جرّب",
    "spoken": [
-    "يفسر"
+    "جرب"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 0.88,
-   "end": 1.24,
-   "conf": 0.468,
-   "asr_word": " يفسّر",
+   "sentence": 67,
+   "start": 300.47,
+   "end": 300.83,
+   "conf": 0.358,
+   "asr_word": " جرّب",
    "status": "low_confidence"
   },
   {
-   "text": "حاجة",
+   "text": "سنة",
    "spoken": [
-    "حاجه"
+    "سنه"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 1.24,
-   "end": 1.5,
-   "conf": 0.943,
-   "asr_word": " حاجة",
+   "sentence": 67,
+   "start": 300.83,
+   "end": 301.05,
+   "conf": 0.843,
+   "asr_word": " سنة",
    "status": "exact"
   },
   {
-   "text": "مهمة",
+   "text": "١٥٨٨",
    "spoken": [
-    "مهمه"
+    "الف",
+    "وخمسميه",
+    "وتمانيه",
+    "وتمانين"
    ],
-   "kind": "word",
-   "sentence": 207,
-   "start": 1.5,
-   "end": 2.26,
-   "conf": 0.965,
-   "asr_word": " مهمة",
+   "expanded_from": "1588",
+   "kind": "number",
+   "sentence": 67,
+   "start": 301.05,
+   "end": 302.23,
+   "conf": 0.642,
+   "asr_word": " ١٥٨٨",
    "status": "exact"
   },
   {
-   "text": "إن",
+   "text": "بسفينتين",
    "spoken": [
-    "ان"
+    "بسفينتين"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 2.26,
-   "end": 2.5,
-   "conf": 0.322,
-   "asr_word": " إن",
-   "status": "low_confidence"
-  },
-  {
-   "text": "كل",
-   "spoken": [
-    "كل"
-   ],
-   "kind": "word",
-   "sentence": 207,
-   "start": 2.5,
-   "end": 2.8,
-   "conf": 0.927,
-   "asr_word": " كل",
+   "sentence": 67,
+   "start": 302.23,
+   "end": 302.97,
+   "conf": 0.739,
+   "asr_word": " بسفينتين",
    "status": "exact"
   },
   {
-   "text": "دليل",
+   "text": "صغيرين",
    "spoken": [
-    "دليل"
+    "صغيرين"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 2.8,
-   "end": 3.2,
-   "conf": 0.934,
-   "asr_word": " دليل",
-   "status": "exact"
-  },
-  {
-   "text": "بيلاقوه",
-   "spoken": [
-    "بيلاقوه"
-   ],
-   "kind": "word",
-   "sentence": 207,
-   "start": 3.2,
-   "end": 3.58,
-   "conf": 0.379,
-   "asr_word": " بيلاقوه",
-   "status": "low_confidence"
-  },
-  {
-   "text": "دلوقتي",
-   "spoken": [
-    "دلوقتي"
-   ],
-   "kind": "word",
-   "sentence": 207,
-   "start": 3.58,
-   "end": 4.04,
-   "conf": 0.906,
-   "asr_word": " دلوقتي",
-   "status": "exact"
-  },
-  {
-   "text": "بيلاقوه",
-   "spoken": [
-    "بيلاقوه"
-   ],
-   "kind": "word",
-   "sentence": 207,
-   "start": 4.04,
-   "end": 4.72,
-   "conf": 0.778,
-   "asr_word": " بيلاقوه",
+   "sentence": 67,
+   "start": 302.97,
+   "end": 303.49,
+   "conf": 0.842,
+   "asr_word": " صغيرين",
    "status": "exact"
   },
   {
@@ -136,11 +88,278 @@
     "في"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 4.72,
-   "end": 4.76,
-   "conf": 0.166,
+   "sentence": 68,
+   "start": 303.49,
+   "end": 303.93,
+   "conf": 0.546,
    "asr_word": " في",
+   "status": "exact"
+  },
+  {
+   "text": "الطريق",
+   "spoken": [
+    "الطريق"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 303.93,
+   "end": 304.31,
+   "conf": 0.975,
+   "asr_word": " الطريق",
+   "status": "exact"
+  },
+  {
+   "text": "قراصنة",
+   "spoken": [
+    "قراصنه"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 304.31,
+   "end": 304.71,
+   "conf": 0.481,
+   "asr_word": " قراصنة",
+   "status": "low_confidence"
+  },
+  {
+   "text": "هجموا",
+   "spoken": [
+    "هجموا"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 304.71,
+   "end": 305.01,
+   "conf": 0.72,
+   "asr_word": " هجموا",
+   "status": "exact"
+  },
+  {
+   "text": "عليهم",
+   "spoken": [
+    "عليهم"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 305.01,
+   "end": 305.39,
+   "conf": 0.978,
+   "asr_word": " عليهم",
+   "status": "exact"
+  },
+  {
+   "text": "وقتلوا",
+   "spoken": [
+    "وقتلوا"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 305.39,
+   "end": 305.93,
+   "conf": 0.697,
+   "asr_word": " وقتلوا",
+   "status": "exact"
+  },
+  {
+   "text": "ناس",
+   "spoken": [
+    "ناس"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 305.93,
+   "end": 306.09,
+   "conf": 0.744,
+   "asr_word": " ناس",
+   "status": "exact"
+  },
+  {
+   "text": "من",
+   "spoken": [
+    "من"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 306.09,
+   "end": 306.19,
+   "conf": 0.996,
+   "asr_word": " من",
+   "status": "exact"
+  },
+  {
+   "text": "الطاقم",
+   "spoken": [
+    "الطاقم"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 306.19,
+   "end": 306.69,
+   "conf": 0.902,
+   "asr_word": " الطاقم",
+   "status": "exact"
+  },
+  {
+   "text": "وسرقوا",
+   "spoken": [
+    "وسرقوا"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 306.69,
+   "end": 307.15,
+   "conf": 0.576,
+   "asr_word": " وسرقوا",
+   "status": "exact"
+  },
+  {
+   "text": "الأكل",
+   "spoken": [
+    "الاكل"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 307.15,
+   "end": 307.47,
+   "conf": 0.711,
+   "asr_word": " الأكل",
+   "status": "exact"
+  },
+  {
+   "text": "ورجعوا",
+   "spoken": [
+    "ورجعوا"
+   ],
+   "kind": "word",
+   "sentence": 68,
+   "start": 307.47,
+   "end": 308.53,
+   "conf": 0.753,
+   "asr_word": " ورجعوا",
+   "status": "exact"
+  },
+  {
+   "text": "سنة",
+   "spoken": [
+    "سنه"
+   ],
+   "kind": "word",
+   "sentence": 69,
+   "start": 308.53,
+   "end": 308.97,
+   "conf": 0.919,
+   "asr_word": " سنة",
+   "status": "exact"
+  },
+  {
+   "text": "١٥٨٩",
+   "spoken": [
+    "الف",
+    "وخمسميه",
+    "وتسعه",
+    "وتمانين"
+   ],
+   "expanded_from": "1589",
+   "kind": "number",
+   "sentence": 69,
+   "start": 308.97,
+   "end": 309.85,
+   "conf": 0.794,
+   "asr_word": " ١٥٨٩",
+   "status": "exact"
+  },
+  {
+   "text": "مفيش",
+   "spoken": [
+    "مفيش"
+   ],
+   "kind": "word",
+   "sentence": 69,
+   "start": 309.85,
+   "end": 310.75,
+   "conf": 0.662,
+   "asr_word": " مفيش",
+   "status": "exact"
+  },
+  {
+   "text": "سفن",
+   "spoken": [
+    "سفن"
+   ],
+   "kind": "word",
+   "sentence": 69,
+   "start": 310.81,
+   "end": 311.07,
+   "conf": 0.335,
+   "asr_word": " سفن",
+   "status": "low_confidence"
+  },
+  {
+   "text": "وفي",
+   "spoken": [
+    "وفي"
+   ],
+   "kind": "word",
+   "sentence": 70,
+   "start": 311.07,
+   "end": 311.69,
+   "conf": 0.584,
+   "asr_word": " وفي",
+   "status": "exact"
+  },
+  {
+   "text": "١٥٩٠",
+   "spoken": [
+    "الف",
+    "وخمسميه",
+    "وتسعين"
+   ],
+   "expanded_from": "1590",
+   "kind": "number",
+   "sentence": 70,
+   "start": 311.69,
+   "end": 312.71,
+   "conf": 0.611,
+   "asr_word": " ١٥٩٠",
+   "status": "exact"
+  },
+  {
+   "text": "رالي",
+   "spoken": [
+    "رالي"
+   ],
+   "kind": "word",
+   "sentence": 70,
+   "start": 312.71,
+   "end": 313.51,
+   "conf": 0.8,
+   "asr_word": " رالي",
+   "status": "exact"
+  },
+  {
+   "text": "رتّب",
+   "spoken": [
+    "رتب"
+   ],
+   "kind": "word",
+   "sentence": 70,
+   "start": 313.51,
+   "end": 313.85,
+   "conf": 0.384,
+   "asr_word": " رتّب",
+   "status": "low_confidence"
+  },
+  {
+   "text": "له",
+   "spoken": [
+    "له"
+   ],
+   "kind": "word",
+   "sentence": 70,
+   "start": 313.85,
+   "end": 313.93,
+   "conf": 0.176,
+   "asr_word": " له",
    "status": "low_confidence"
   },
   {
@@ -149,169 +368,720 @@
     "مكان"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 4.76,
-   "end": 4.9,
-   "conf": 0.972,
+   "sentence": 70,
+   "start": 313.93,
+   "end": 314.19,
+   "conf": 0.901,
    "asr_word": " مكان",
    "status": "exact"
   },
   {
-   "text": "مختلف",
+   "text": "في",
    "spoken": [
-    "مختلف"
+    "في"
    ],
    "kind": "word",
-   "sentence": 207,
-   "start": 4.9,
-   "end": 5.36,
-   "conf": 0.991,
-   "asr_word": " مختلف",
+   "sentence": 70,
+   "start": 314.19,
+   "end": 314.37,
+   "conf": 0.718,
+   "asr_word": " في",
    "status": "exact"
   },
   {
-   "text": "والكلمة",
+   "text": "أسطول",
    "spoken": [
-    "والكلمه"
+    "اسطول"
    ],
    "kind": "word",
-   "sentence": 208,
-   "start": 5.36,
-   "end": 6.42,
-   "conf": 0.817,
-   "asr_word": " والكلمة",
+   "sentence": 70,
+   "start": 314.37,
+   "end": 314.65,
+   "conf": 0.788,
+   "asr_word": " أسطول",
    "status": "exact"
   },
   {
-   "text": "اللي",
+   "text": "أكبر",
    "spoken": [
-    "اللي"
+    "اكبر"
    ],
    "kind": "word",
-   "sentence": 208,
-   "start": 6.42,
-   "end": 6.54,
-   "conf": 0.922,
-   "asr_word": " اللي",
+   "sentence": 70,
+   "start": 314.65,
+   "end": 315.05,
+   "conf": 0.974,
+   "asr_word": " أكبر",
    "status": "exact"
   },
   {
-   "text": "سابوها",
+   "text": "رايح",
    "spoken": [
-    "سابوها"
+    "رايح"
    ],
    "kind": "word",
-   "sentence": 208,
-   "start": 6.54,
-   "end": 6.98,
-   "conf": 0.695,
-   "asr_word": " سابوها",
+   "sentence": 70,
+   "start": 315.05,
+   "end": 315.49,
+   "conf": 0.749,
+   "asr_word": " رايح",
    "status": "exact"
   },
   {
-   "text": "كانت",
+   "text": "الكاريبي",
    "spoken": [
-    "كانت"
+    "الكاريبي"
    ],
    "kind": "word",
-   "sentence": 208,
-   "start": 6.98,
-   "end": 7.4,
-   "conf": 0.948,
-   "asr_word": " كانت",
+   "sentence": 70,
+   "start": 315.49,
+   "end": 315.91,
+   "conf": 0.505,
+   "asr_word": " الكاريبي",
    "status": "exact"
   },
   {
-   "text": "إجابة",
+   "text": "وايت",
    "spoken": [
-    "اجابه"
+    "وايت"
    ],
    "kind": "word",
-   "sentence": 208,
-   "start": 7.4,
-   "end": 8.02,
-   "conf": 0.808,
-   "asr_word": " إجابة",
-   "status": "exact"
-  },
-  {
-   "text": "إحنا",
-   "spoken": [
-    "احنا"
-   ],
-   "kind": "word",
-   "sentence": 209,
-   "start": 8.02,
-   "end": 8.36,
-   "conf": 0.916,
-   "asr_word": " إحنا",
-   "status": "exact"
-  },
-  {
-   "text": "بس",
-   "spoken": [
-    "بس"
-   ],
-   "kind": "word",
-   "sentence": 209,
-   "start": 8.06,
-   "end": 8.56,
-   "conf": 0.242,
-   "asr_word": " بس",
+   "sentence": 71,
+   "start": 315.91,
+   "end": 316.65,
+   "conf": 0.386,
+   "asr_word": " وايت",
    "status": "low_confidence"
   },
   {
-   "text": "لسه",
+   "text": "كان",
    "spoken": [
-    "لسه"
+    "كان"
    ],
    "kind": "word",
-   "sentence": 209,
-   "start": 8.56,
-   "end": 8.86,
-   "conf": 0.224,
-   "asr_word": " لسه",
+   "sentence": 71,
+   "start": 316.65,
+   "end": 316.81,
+   "conf": 0.89,
+   "asr_word": " كان",
+   "status": "exact"
+  },
+  {
+   "text": "على",
+   "spoken": [
+    "علي"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 316.81,
+   "end": 316.97,
+   "conf": 0.979,
+   "asr_word": " على",
+   "status": "exact"
+  },
+  {
+   "text": "مركب",
+   "spoken": [
+    "مركب"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 316.97,
+   "end": 317.27,
+   "conf": 0.965,
+   "asr_word": " مركب",
+   "status": "exact"
+  },
+  {
+   "text": "اسمها",
+   "spoken": [
+    "اسمها"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 317.27,
+   "end": 317.69,
+   "conf": 0.965,
+   "asr_word": " اسمها",
+   "status": "exact"
+  },
+  {
+   "text": "هوبويل",
+   "spoken": [
+    "هوبويل"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 317.69,
+   "end": 318.23,
+   "conf": 0.526,
+   "asr_word": " هوبويل",
+   "status": "exact"
+  },
+  {
+   "text": "وكان",
+   "spoken": [
+    "وكان"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 318.23,
+   "end": 318.87,
+   "conf": 0.945,
+   "asr_word": " وكان",
+   "status": "exact"
+  },
+  {
+   "text": "معاهم",
+   "spoken": [
+    "معاهم"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 318.87,
+   "end": 319.23,
+   "conf": 0.48,
+   "asr_word": " معاهم",
    "status": "low_confidence"
   },
   {
-   "text": "مش",
+   "text": "في",
    "spoken": [
-    "مش"
+    "في"
    ],
    "kind": "word",
-   "sentence": 209,
-   "start": 8.86,
-   "end": 8.94,
-   "conf": 0.534,
-   "asr_word": " مش",
+   "sentence": 71,
+   "start": 319.23,
+   "end": 319.29,
+   "conf": 0.938,
+   "asr_word": " في",
    "status": "exact"
   },
   {
-   "text": "عارفين",
+   "text": "الأسطول",
    "spoken": [
-    "عارفين"
+    "الاسطول"
    ],
    "kind": "word",
-   "sentence": 209,
-   "start": 8.94,
-   "end": 9.28,
-   "conf": 0.801,
-   "asr_word": " عارفين",
+   "sentence": 71,
+   "start": 319.29,
+   "end": 319.73,
+   "conf": 0.934,
+   "asr_word": " الأسطول",
    "status": "exact"
   },
   {
-   "text": "نقراها",
+   "text": "جون",
    "spoken": [
-    "نقراها"
+    "جون"
    ],
    "kind": "word",
-   "sentence": 209,
-   "start": 9.28,
-   "end": 9.68,
-   "conf": 0.739,
-   "asr_word": " نقراها",
+   "sentence": 71,
+   "start": 319.73,
+   "end": 320.21,
+   "conf": 0.682,
+   "asr_word": " جون",
+   "status": "exact"
+  },
+  {
+   "text": "إيفانجليست",
+   "spoken": [
+    "ايفانجليست"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 320.21,
+   "end": 320.85,
+   "conf": 0.462,
+   "asr_word": " إيفانجليست",
+   "status": "low_confidence"
+  },
+  {
+   "text": "وليتل",
+   "spoken": [
+    "وليتل"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 320.85,
+   "end": 321.31,
+   "conf": 0.397,
+   "asr_word": " وليتل",
+   "status": "low_confidence"
+  },
+  {
+   "text": "جون",
+   "spoken": [
+    "جون"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 321.31,
+   "end": 321.57,
+   "conf": 0.939,
+   "asr_word": " جون",
+   "status": "exact"
+  },
+  {
+   "text": "ومونلايت",
+   "spoken": [
+    "ومونلايت"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 321.57,
+   "end": 322.33,
+   "conf": 0.499,
+   "asr_word": " ومونلايت",
+   "status": "low_confidence"
+  },
+  {
+   "text": "وكونكلود",
+   "spoken": [
+    "وكونكلود"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 322.33,
+   "end": 322.95,
+   "conf": 0.404,
+   "asr_word": " وكونكلود",
+   "status": "low_confidence"
+  },
+  {
+   "text": "وقوارب",
+   "spoken": [
+    "وقوارب"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 322.95,
+   "end": 323.57,
+   "conf": 0.631,
+   "asr_word": " وقوارب",
+   "status": "exact"
+  },
+  {
+   "text": "صغيرة",
+   "spoken": [
+    "صغيره"
+   ],
+   "kind": "word",
+   "sentence": 71,
+   "start": 323.57,
+   "end": 323.95,
+   "conf": 0.882,
+   "asr_word": " صغيرة",
+   "status": "exact"
+  },
+  {
+   "text": "يعني",
+   "spoken": [
+    "يعني"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 323.95,
+   "end": 325,
+   "conf": 0.96,
+   "asr_word": " يعني",
+   "status": "exact"
+  },
+  {
+   "text": "٣",
+   "spoken": [
+    "تلاته"
+   ],
+   "expanded_from": "3",
+   "kind": "number",
+   "sentence": 72,
+   "start": 324.7,
+   "end": 325.26,
+   "conf": 0.008,
+   "asr_word": " ٣",
+   "status": "low_confidence"
+  },
+  {
+   "text": "سنين",
+   "spoken": [
+    "سنين"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 325.26,
+   "end": 325.68,
+   "conf": 0.529,
+   "asr_word": " سنين",
+   "status": "exact"
+  },
+  {
+   "text": "كاملة",
+   "spoken": [
+    "كامله"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 325.68,
+   "end": 326.1,
+   "conf": 0.436,
+   "asr_word": " كاملة",
+   "status": "low_confidence"
+  },
+  {
+   "text": "والمستعمرة",
+   "spoken": [
+    "والمستعمره"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 326.1,
+   "end": 326.88,
+   "conf": 0.448,
+   "asr_word": " والمستعمرة",
+   "status": "low_confidence"
+  },
+  {
+   "text": "قاعدة",
+   "spoken": [
+    "قاعده"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 326.88,
+   "end": 327.18,
+   "conf": 0.475,
+   "asr_word": " قاعدة",
+   "status": "low_confidence"
+  },
+  {
+   "text": "لوحدها",
+   "spoken": [
+    "لوحدها"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 327.18,
+   "end": 327.64,
+   "conf": 0.69,
+   "asr_word": " لوحدها",
+   "status": "exact"
+  },
+  {
+   "text": "من",
+   "spoken": [
+    "من"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 327.64,
+   "end": 328,
+   "conf": 0.952,
+   "asr_word": " من",
+   "status": "exact"
+  },
+  {
+   "text": "غير",
+   "spoken": [
+    "غير"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 328,
+   "end": 328.22,
+   "conf": 0.971,
+   "asr_word": " غير",
+   "status": "exact"
+  },
+  {
+   "text": "حد",
+   "spoken": [
+    "حد"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 328.22,
+   "end": 328.44,
+   "conf": 0.728,
+   "asr_word": " حد",
+   "status": "exact"
+  },
+  {
+   "text": "يجيلهم",
+   "spoken": [
+    "يجيلهم"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 328.44,
+   "end": 328.86,
+   "conf": 0.747,
+   "asr_word": " يجيلهم",
+   "status": "exact"
+  },
+  {
+   "text": "ومن",
+   "spoken": [
+    "ومن"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 328.86,
+   "end": 329.06,
+   "conf": 0.932,
+   "asr_word": " ومن",
+   "status": "exact"
+  },
+  {
+   "text": "غير",
+   "spoken": [
+    "غير"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 329.06,
+   "end": 329.28,
+   "conf": 0.989,
+   "asr_word": " غير",
+   "status": "exact"
+  },
+  {
+   "text": "رسالة",
+   "spoken": [
+    "رساله"
+   ],
+   "kind": "word",
+   "sentence": 72,
+   "start": 329.28,
+   "end": 330.18,
+   "conf": 0.968,
+   "asr_word": " رسالة",
+   "status": "exact"
+  },
+  {
+   "text": "وأخيراً",
+   "spoken": [
+    "واخيرا"
+   ],
+   "kind": "word",
+   "sentence": 73,
+   "start": 330.18,
+   "end": 331.1,
+   "conf": 0.657,
+   "asr_word": " وأخيراً",
+   "status": "exact"
+  },
+  {
+   "text": "لقى",
+   "spoken": [
+    "لقي"
+   ],
+   "kind": "word",
+   "sentence": 73,
+   "start": 331.1,
+   "end": 331.28,
+   "conf": 0.149,
+   "asr_word": " لقى",
+   "status": "low_confidence"
+  },
+  {
+   "text": "مركب",
+   "spoken": [
+    "مركب"
+   ],
+   "kind": "word",
+   "sentence": 73,
+   "start": 331.28,
+   "end": 331.54,
+   "conf": 0.833,
+   "asr_word": " مركب",
+   "status": "exact"
+  },
+  {
+   "text": "تمشّيه",
+   "spoken": [
+    "تمشيه"
+   ],
+   "kind": "word",
+   "sentence": 73,
+   "start": 331.54,
+   "end": 332.58,
+   "conf": 0.506,
+   "asr_word": " تمشّيه",
+   "status": "exact"
+  },
+  {
+   "text": "١٢",
+   "spoken": [
+    "اتناشر"
+   ],
+   "expanded_from": "12",
+   "kind": "number",
+   "sentence": 74,
+   "start": 332.58,
+   "end": 332.84,
+   "conf": 0.603,
+   "asr_word": " ١٢",
+   "status": "exact"
+  },
+  {
+   "text": "أغسطس",
+   "spoken": [
+    "اغسطس"
+   ],
+   "kind": "word",
+   "sentence": 74,
+   "start": 332.84,
+   "end": 333.34,
+   "conf": 0.481,
+   "asr_word": " أغسطس",
+   "status": "low_confidence"
+  },
+  {
+   "text": "١٥٩٠",
+   "spoken": [
+    "الف",
+    "وخمسميه",
+    "وتسعين"
+   ],
+   "expanded_from": "1590",
+   "kind": "number",
+   "sentence": 74,
+   "start": 333.34,
+   "end": 334.38,
+   "conf": 0.648,
+   "asr_word": " ١٥٩٠",
+   "status": "exact"
+  },
+  {
+   "text": "وقفوا",
+   "spoken": [
+    "وقفوا"
+   ],
+   "kind": "word",
+   "sentence": 74,
+   "start": 334.38,
+   "end": 335.16,
+   "conf": 0.705,
+   "asr_word": " وقفوا",
+   "status": "exact"
+  },
+  {
+   "text": "عند",
+   "spoken": [
+    "عند"
+   ],
+   "kind": "word",
+   "sentence": 74,
+   "start": 335.16,
+   "end": 335.28,
+   "conf": 0.288,
+   "asr_word": " عند",
+   "status": "low_confidence"
+  },
+  {
+   "text": "كرواتوان",
+   "spoken": [
+    "كرواتوان"
+   ],
+   "kind": "word",
+   "sentence": 74,
+   "start": 335.28,
+   "end": 335.86,
+   "conf": 0.738,
+   "asr_word": " كرواتوان",
+   "status": "exact"
+  },
+  {
+   "text": "١٥",
+   "spoken": [
+    "خمستاشر"
+   ],
+   "expanded_from": "15",
+   "kind": "number",
+   "sentence": 75,
+   "start": 335.86,
+   "end": 336.8,
+   "conf": 0.694,
+   "asr_word": " ١٥",
+   "status": "exact"
+  },
+  {
+   "text": "أغسطس",
+   "spoken": [
+    "اغسطس"
+   ],
+   "kind": "word",
+   "sentence": 75,
+   "start": 336.8,
+   "end": 337.96,
+   "conf": 0.91,
+   "asr_word": " أغسطس",
+   "status": "exact"
+  },
+  {
+   "text": "شافوا",
+   "spoken": [
+    "شافوا"
+   ],
+   "kind": "word",
+   "sentence": 75,
+   "start": 337.96,
+   "end": 338.42,
+   "conf": 0.268,
+   "asr_word": " شافوا",
+   "status": "low_confidence"
+  },
+  {
+   "text": "دخان",
+   "spoken": [
+    "دخان"
+   ],
+   "kind": "word",
+   "sentence": 75,
+   "start": 338.42,
+   "end": 338.76,
+   "conf": 0.503,
+   "asr_word": " دخان",
+   "status": "exact"
+  },
+  {
+   "text": "على",
+   "spoken": [
+    "علي"
+   ],
+   "kind": "word",
+   "sentence": 75,
+   "start": 338.76,
+   "end": 338.9,
+   "conf": 0.123,
+   "asr_word": " على",
+   "status": "low_confidence"
+  },
+  {
+   "text": "رونوك",
+   "spoken": [
+    "رونوك"
+   ],
+   "kind": "word",
+   "sentence": 75,
+   "start": 338.9,
+   "end": 339.5,
+   "conf": 0.638,
+   "asr_word": " رونوك",
+   "status": "exact"
+  },
+  {
+   "text": "فرحوا",
+   "spoken": [
+    "فرحوا"
+   ],
+   "kind": "word",
+   "sentence": 76,
+   "start": 339.5,
+   "end": 340.46,
+   "conf": 0.729,
+   "asr_word": " فرحوا",
    "status": "exact"
   }
- ],
- "source": "slice of words_aligned_forced_seq2.json, 910.8-920.8 s, rebased to 0"
+ ]
 }

@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-31T06:38:48.974Z",
+ "block_count": 1,
+ "blocks": [
+  {
+   "block": "b01",
+   "checks": {
+    "map": {
+     "verdict": "absent-not-needed",
+     "why": "the fixture carries no place change; the map rule is exercised by its own test"
+    },
+    "illustration": {
+     "verdict": "present",
+     "why": "a ship the narration names"
+    },
+    "motion_variety": {
+     "verdict": "present",
+     "why": "twelve cuts across four plates"
+    },
+    "transition": {
+     "verdict": "present",
+     "why": "hard cuts at 18/min"
+    },
+    "rhythm": {
+     "verdict": "present",
+     "why": "18 cuts/min against a floor of 16"
+    },
+    "still_period": {
+     "verdict": "present",
+     "why": "no static stretch longer than one shot"
+    }
+   }
+  }
+ ]
+}

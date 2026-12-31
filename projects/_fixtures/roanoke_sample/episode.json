@@ -1,90 +1,612 @@
 {
  "id": "roanoke_sample",
+ "fixture": true,
  "fps": 30,
  "width": 1920,
  "height": 1080,
  "approvedAudio": "public/music.mp3",
- "approvedAudioSha256": "5132671f56462e026d3e2dce0570135915e6f502e9e44e6df4c7d01b42c52e03",
- "motionPerMinute": 8,
+ "approvedAudioSha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb",
+ "motionPerMinute": 18,
  "videoBitrateK": 18000,
  "fileName": "episode.mp4",
- "grade": true,
+ "grade": {
+  "id": "basira_navy"
+ },
+ "endCardSeconds": 3.008,
+ "endcards": {
+  "files": [
+   {
+    "path": "public/endcard.mp4",
+    "sha256": "07ab211deae9f4856a1f6634e56ea931f24b1d0faa95c58ce3384381424c58bd",
+    "audio": "anullsrc",
+    "audioSha256": "07ab211deae9f4856a1f6634e56ea931f24b1d0faa95c58ce3384381424c58bd"
+   }
+  ],
+  "used": "public/endcard.mp4"
+ },
+ "subscribe": {
+  "file": "public/subscribe_button.mp4",
+  "sha256": null,
+  "at": [
+   5
+  ]
+ },
+ "materialsSource": "materials_manifest.json",
+ "referenceAssets": [
+  {
+   "path": "public/plate.mp4",
+   "sha256": "b240842cd1fd9490ed6ea6adfc16adfe17ae76d8329cb30265f376b106bf8a1b"
+  },
+  {
+   "path": "public/music.mp3",
+   "sha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb"
+  }
+ ],
  "blocks": [
   {
    "id": "b01",
-   "plate": "public/sample_plate.mp4",
-   "plateSha256": "7c4791e766ab89481aeb7ed1dd9e7c2a2fdcaa02e37da89b5a47bfb0c5e36a74",
-   "seconds": 10,
-   "srcFps": 25,
-   "audioStart": 910.8,
-   "audioEnd": 920.8,
-   "frameCount": 250,
+   "plate": "public/plate.mp4",
+   "plateSha256": "b240842cd1fd9490ed6ea6adfc16adfe17ae76d8329cb30265f376b106bf8a1b",
+   "seconds": 40,
+   "srcFps": 30,
+   "audioStart": 300,
+   "audioEnd": 340,
+   "frameCount": 1200,
    "shots": [
     {
      "in": 0,
-     "out": 10
+     "out": 3.33,
+     "materialSha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+     "material": "sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+     "materialAt": 0.5
+    },
+    {
+     "in": 3.33,
+     "out": 6.67,
+     "materialSha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+     "material": "sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+     "materialAt": 2.080555555555555
+    },
+    {
+     "in": 6.67,
+     "out": 10,
+     "materialSha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+     "material": "sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+     "materialAt": 3.66111111111111
+    },
+    {
+     "in": 10,
+     "out": 13.33,
+     "materialSha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+     "material": "ships_boats__mast-on-ship__pexels-11986678.mp4",
+     "materialAt": 0.5
+    },
+    {
+     "in": 13.33,
+     "out": 16.67,
+     "materialSha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+     "material": "ships_boats__mast-on-ship__pexels-11986678.mp4",
+     "materialAt": 25.91111122222222
+    },
+    {
+     "in": 16.67,
+     "out": 20,
+     "materialSha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+     "material": "ships_boats__mast-on-ship__pexels-11986678.mp4",
+     "materialAt": 51.32222244444444
+    },
+    {
+     "in": 20,
+     "out": 23.33,
+     "materialSha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+     "material": "forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+     "materialAt": 0.5
+    },
+    {
+     "in": 23.33,
+     "out": 26.67,
+     "materialSha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+     "material": "forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+     "materialAt": 2.525555555555555
+    },
+    {
+     "in": 26.67,
+     "out": 30,
+     "materialSha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+     "material": "forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+     "materialAt": 4.55111111111111
+    },
+    {
+     "in": 30,
+     "out": 33.33,
+     "materialSha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "material": "village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "materialAt": 0.5
+    },
+    {
+     "in": 33.33,
+     "out": 36.67,
+     "materialSha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "material": "village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "materialAt": 27.734444555555555
+    },
+    {
+     "in": 36.67,
+     "out": 40,
+     "materialSha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "material": "village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "materialAt": 54.96888911111111
     }
    ],
    "titles": [
     {
-     "text": "وده يفسّر",
-     "gold": "حاجة مهمة إن",
-     "in": 0.5,
-     "out": 4.307,
-     "source": "titles_full.json",
+     "text": "سنة 1588",
+     "gold": "وايت جرّب",
+     "in": 0.95,
+     "out": 3.96,
+     "source": "words_aligned.json",
      "rect": {
-      "x": 770,
-      "y": 798,
-      "w": 381,
-      "h": 186
+      "x": 739,
+      "y": 767,
+      "w": 441,
+      "h": 221
      },
      "lines": [
       {
-       "x": 770,
-       "y": 798,
-       "w": 381,
-       "h": 135
+       "x": 739,
+       "y": 767,
+       "w": 213,
+       "h": 168
       },
       {
-       "x": 824,
-       "y": 924,
-       "w": 271,
-       "h": 60
+       "x": 952,
+       "y": 767,
+       "w": 228,
+       "h": 168
+      },
+      {
+       "x": 858,
+       "y": 916,
+       "w": 204,
+       "h": 72
       }
      ]
     },
     {
-     "text": "إحنا بس",
-     "gold": "لسه مش عارفين",
-     "in": 8.02,
-     "out": 9.85,
-     "source": "titles_full.json",
+     "text": "قراصنة",
+     "gold": "هجموا عليهم",
+     "in": 4.21,
+     "out": 7.51,
+     "source": "words_aligned.json",
      "rect": {
-      "x": 801,
-      "y": 798,
-      "w": 318,
-      "h": 186
+      "x": 779,
+      "y": 767,
+      "w": 362,
+      "h": 221
      },
      "lines": [
       {
-       "x": 801,
-       "y": 798,
-       "w": 318,
-       "h": 135
+       "x": 779,
+       "y": 767,
+       "w": 362,
+       "h": 168
       },
       {
-       "x": 813,
-       "y": 924,
-       "w": 295,
-       "h": 60
+       "x": 802,
+       "y": 916,
+       "w": 316,
+       "h": 72
+      }
+     ]
+    },
+    {
+     "text": "3 سنين",
+     "gold": "كاملة",
+     "in": 25.16,
+     "out": 28.46,
+     "source": "words_aligned.json",
+     "rect": {
+      "x": 789,
+      "y": 767,
+      "w": 342,
+      "h": 221
+     },
+     "lines": [
+      {
+       "x": 789,
+       "y": 767,
+       "w": 286,
+       "h": 168
+      },
+      {
+       "x": 1075,
+       "y": 767,
+       "w": 56,
+       "h": 168
+      },
+      {
+       "x": 892,
+       "y": 916,
+       "w": 136,
+       "h": 72
+      }
+     ]
+    },
+    {
+     "text": "كرواتوان",
+     "gold": "1590",
+     "in": 35.18,
+     "out": 38.48,
+     "source": "words_aligned.json",
+     "rect": {
+      "x": 734,
+      "y": 767,
+      "w": 452,
+      "h": 221
+     },
+     "lines": [
+      {
+       "x": 734,
+       "y": 767,
+       "w": 452,
+       "h": 168
+      },
+      {
+       "x": 912,
+       "y": 916,
+       "w": 96,
+       "h": 72
       }
      ]
     }
    ],
-   "elements": []
+   "elements": [
+    {
+     "id": "b01.e1",
+     "type": "counter",
+     "anchor": {
+      "word": "١٥٨٨",
+      "at": 301.05
+     },
+     "hold": 4,
+     "source": {
+      "line": "the words spoken in this window",
+      "text": "وايت جرّب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رتّب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيراً لقى مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا"
+     },
+     "data": {
+      "value": "1588",
+      "countUp": true
+     },
+     "in": 1.05,
+     "out": 5.05,
+     "rect": {
+      "x": 603,
+      "y": 272,
+      "w": 714,
+      "h": 398
+     }
+    },
+    {
+     "id": "b01.e2",
+     "type": "illustration",
+     "anchor": {
+      "word": "بسفينتين",
+      "at": 302.23
+     },
+     "hold": 5,
+     "source": {
+      "line": "the words spoken in this window",
+      "text": "وايت جرّب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رتّب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيراً لقى مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "shapes": [
+       {
+        "kind": "line",
+        "x1": 40,
+        "y1": 230,
+        "x2": 360,
+        "y2": 230,
+        "width": 4
+       },
+       {
+        "kind": "poly",
+        "points": [
+         [
+          120,
+          230
+         ],
+         [
+          120,
+          110
+         ],
+         [
+          240,
+          150
+         ],
+         [
+          240,
+          230
+         ]
+        ],
+        "fill": "gold"
+       },
+       {
+        "kind": "line",
+        "x1": 180,
+        "y1": 110,
+        "x2": 180,
+        "y2": 40,
+        "width": 5
+       },
+       {
+        "kind": "poly",
+        "points": [
+         [
+          180,
+          40
+         ],
+         [
+          180,
+          100
+         ],
+         [
+          250,
+          70
+         ]
+        ],
+        "fill": "gold"
+       },
+       {
+        "kind": "poly",
+        "points": [
+         [
+          270,
+          230
+         ],
+         [
+          270,
+          140
+         ],
+         [
+          350,
+          170
+         ],
+         [
+          350,
+          230
+         ]
+        ],
+        "fill": "gold"
+       }
+      ],
+      "caption": "سفينتين"
+     },
+     "in": 2.23,
+     "out": 7.23,
+     "rect": {
+      "x": 360,
+      "y": 200,
+      "w": 1200,
+      "h": 640
+     }
+    },
+    {
+     "id": "b01.x1",
+     "type": "illustration",
+     "anchor": {
+      "word": "رالي",
+      "at": 312.71
+     },
+     "hold": 7,
+     "source": {
+      "line": "the words spoken in this window",
+      "text": "وايت جرّب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رتّب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيراً لقى مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "shapes": [
+       {
+        "kind": "circle",
+        "cx": 200,
+        "cy": 150,
+        "r": 90,
+        "stroke": "gold",
+        "width": 5
+       },
+       {
+        "kind": "line",
+        "x1": 110,
+        "y1": 150,
+        "x2": 290,
+        "y2": 150,
+        "width": 4
+       },
+       {
+        "kind": "line",
+        "x1": 200,
+        "y1": 60,
+        "x2": 200,
+        "y2": 240,
+        "width": 4
+       }
+      ],
+      "caption": null
+     },
+     "in": 12.71,
+     "out": 19.71,
+     "rect": {
+      "x": 360,
+      "y": 200,
+      "w": 1200,
+      "h": 640
+     }
+    },
+    {
+     "id": "b01.x2",
+     "type": "illustration",
+     "anchor": {
+      "word": "إيفانجليست",
+      "at": 320.21
+     },
+     "hold": 7,
+     "source": {
+      "line": "the words spoken in this window",
+      "text": "وايت جرّب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رتّب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيراً لقى مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "shapes": [
+       {
+        "kind": "circle",
+        "cx": 200,
+        "cy": 150,
+        "r": 90,
+        "stroke": "gold",
+        "width": 5
+       },
+       {
+        "kind": "line",
+        "x1": 110,
+        "y1": 150,
+        "x2": 290,
+        "y2": 150,
+        "width": 4
+       },
+       {
+        "kind": "line",
+        "x1": 200,
+        "y1": 60,
+        "x2": 200,
+        "y2": 240,
+        "width": 4
+       }
+      ],
+      "caption": null
+     },
+     "in": 20.21,
+     "out": 27.21,
+     "rect": {
+      "x": 360,
+      "y": 200,
+      "w": 1200,
+      "h": 640
+     }
+    },
+    {
+     "id": "b01.x3",
+     "type": "illustration",
+     "anchor": {
+      "word": "غير",
+      "at": 328
+     },
+     "hold": 7,
+     "source": {
+      "line": "the words spoken in this window",
+      "text": "وايت جرّب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رتّب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل جون ومونلايت وكونكلود وقوارب صغيرة يعني ٣ سنين كاملة والمستعمرة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة وأخيراً لقى مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند كرواتوان ١٥ أغسطس شافوا دخان على رونوك فرحوا"
+     },
+     "data": {
+      "viewBox": [
+       0,
+       0,
+       400,
+       300
+      ],
+      "shapes": [
+       {
+        "kind": "circle",
+        "cx": 200,
+        "cy": 150,
+        "r": 90,
+        "stroke": "gold",
+        "width": 5
+       },
+       {
+        "kind": "line",
+        "x1": 110,
+        "y1": 150,
+        "x2": 290,
+        "y2": 150,
+        "width": 4
+       },
+       {
+        "kind": "line",
+        "x1": 200,
+        "y1": 60,
+        "x2": 200,
+        "y2": 240,
+        "width": 4
+       }
+      ],
+      "caption": null
+     },
+     "in": 28,
+     "out": 35,
+     "rect": {
+      "x": 360,
+      "y": 200,
+      "w": 1200,
+      "h": 640
+     }
+    }
+   ]
   }
  ],
- "materials": [],
- "materialsSource": "materials_manifest.json",
- "fixture": true
+ "materials": [
+  {
+   "id": "sea_waves_coast_fog__dramatic-rocky-coas",
+   "src": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+   "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/4888684/"
+  },
+  {
+   "id": "ships_boats__mast-on-ship__pexels-119866",
+   "src": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+   "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/11986678/"
+  },
+  {
+   "id": "forest_dark__a-foggy-forest-with-trees-a",
+   "src": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+   "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/17428163/"
+  },
+  {
+   "id": "village_houses__a-barn-with-wooden-fence",
+   "src": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/15295580/"
+  },
+  {
+   "id": "approved_audio",
+   "src": "/tmp/gfxwork/mix_final.wav",
+   "sha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb",
+   "license": "owner's own recording",
+   "license_status": "OWN_OR_DERIVED",
+   "link": null
+  }
+ ]
 }

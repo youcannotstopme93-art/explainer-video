@@ -1,72 +1,51 @@
 {
-  "materials": [],
-  "note": "sample project: synthetic plate, no third-party material",
-  "unused_generated": [
-    {
-      "name": "flow_01_island_aerial-957f2230.mp4",
-      "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
-      "bytes": 5425430,
-      "w": 1280,
-      "h": 720,
-      "fps": 24,
-      "duration_s": 5.034667,
-      "creation_time": "2026-12-24T03:42:50.000000Z",
-      "reason": "not used in this 10 s reference film — declared so it cannot pass silently"
-    },
-    {
-      "name": "flow_02_arrival-7b62b85a.mp4",
-      "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
-      "bytes": 3137748,
-      "w": 1280,
-      "h": 720,
-      "fps": 24,
-      "duration_s": 5.034667,
-      "creation_time": "2026-12-24T03:42:50.000000Z",
-      "reason": "not used in this 10 s reference film — declared so it cannot pass silently"
-    },
-    {
-      "name": "flow_03_settlement-bd5a9c46.mp4",
-      "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
-      "bytes": 4927639,
-      "w": 1280,
-      "h": 720,
-      "fps": 24,
-      "duration_s": 5.034667,
-      "creation_time": "2026-12-24T03:42:50.000000Z",
-      "reason": "not used in this 10 s reference film — declared so it cannot pass silently"
-    },
-    {
-      "name": "video-713faf2b.mp4",
-      "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
-      "bytes": 4432997,
-      "w": 1280,
-      "h": 720,
-      "fps": 24,
-      "duration_s": 5.034667,
-      "creation_time": "2026-12-27T18:01:20.000000Z",
-      "reason": "not used in this 10 s reference film — declared so it cannot pass silently"
-    },
-    {
-      "name": "video-8f04c265.mp4",
-      "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
-      "bytes": 3662483,
-      "w": 1280,
-      "h": 720,
-      "fps": 24,
-      "duration_s": 5.034667,
-      "creation_time": "2026-12-27T18:01:20.000000Z",
-      "reason": "not used in this 10 s reference film — declared so it cannot pass silently"
-    },
-    {
-      "name": "video-e98d4c72.mp4",
-      "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
-      "bytes": 2961159,
-      "w": 1280,
-      "h": 720,
-      "fps": 24,
-      "duration_s": 5.034667,
-      "creation_time": "2026-12-27T18:01:21.000000Z",
-      "reason": "not used in this 10 s reference film — declared so it cannot pass silently"
-    }
-  ]
+ "note": "the fixture's own materials",
+ "materials": [
+  {
+   "id": "sea_waves_coast_fog__dramatic-rocky-coas",
+   "role": "stock source",
+   "src": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+   "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/4888684/"
+  },
+  {
+   "id": "ships_boats__mast-on-ship__pexels-119866",
+   "role": "stock source",
+   "src": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+   "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/11986678/"
+  },
+  {
+   "id": "forest_dark__a-foggy-forest-with-trees-a",
+   "role": "stock source",
+   "src": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+   "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/17428163/"
+  },
+  {
+   "id": "village_houses__a-barn-with-wooden-fence",
+   "role": "stock source",
+   "src": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+   "license": "\"Pexels License (free",
+   "license_status": "STATED",
+   "link": "https://www.pexels.com/video/15295580/"
+  },
+  {
+   "id": "approved_audio",
+   "role": "approved recording (40 s slice)",
+   "src": "/tmp/gfxwork/mix_final.wav",
+   "sha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb",
+   "license": "owner's own recording",
+   "license_status": "OWN_OR_DERIVED",
+   "link": null
+  }
+ ],
+ "unused_generated": []
 }

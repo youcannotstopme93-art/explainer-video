@@ -1,0 +1,13 @@
+{
+ "fixture": true,
+ "approved_at": "2026-12-31T08:00:00+02:00",
+ "approved_by": "fixture — not production",
+ "approval_ref": "projects/_fixtures/ scope decision, owner message 318939646",
+ "shots": [
+  {
+   "block": "b01",
+   "shot": "twelve cuts from four licensed clips",
+   "plan": "sea, ship, forest, village"
+  }
+ ]
+}
