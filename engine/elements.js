@@ -910,6 +910,21 @@ function drawIllustration(ctx, el, t, p, env) {
       sc.addColorStop(1, "rgba(4,9,15,0.94)");
       ctx.fillStyle = sc;
       ctx.fillRect(box.x, box.y + box.h * 0.42, box.w, box.h * 0.58);
+      /* A period plate can carry a name in another alphabet, and a name the
+       * viewer cannot read is a word on screen with nobody to explain it. When
+       * the element names its place, the place is written on the plate in the
+       * film's own language, in the title layer's gold, low on the frame where
+       * the scrim is darkest — the same voice as every other word the film
+       * draws. The caption is a string like any other: the gate holds it to the
+       * script line or to the words the block actually speaks. */
+      if (d.caption) {
+        const a = clamp01((t - el.in) / 0.6);
+        const size = Math.round(Math.min(box.h * 0.052, box.w * 0.045));
+        const cy2 = box.y + box.h * 0.86;
+        const wCap = Math.min(box.w * 0.5, String(d.caption).length * size * 0.62);
+        rule(ctx, box.x + box.w / 2, cy2 - size * 1.45, wCap, a);
+        goldText(ctx, d.caption, box.x + box.w / 2, cy2, { size, alpha: a });
+      }
       ctx.restore();
       return;
     }

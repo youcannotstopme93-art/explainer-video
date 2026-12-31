@@ -1944,7 +1944,9 @@
       "sha256": "78b7e897f912ec3fa88c343fdf658bbcd4a245a223ddac047f536939f7289e63",
       "crop": "plate picture only; printed title, caption, Latin column, edge printer's marks out of frame",
       "lettering_note": "the engraved key letters are part of the 1590 plate; the caption band and the Latin column are cropped out, letters drawn inside the scene cannot be removed",
-      "lettering_audit": "projects/roanoke_v6/plate_letters.json"
+      "lettering_audit": "projects/roanoke_v6/plate_letters.json",
+      "caption": "كرواتوان",
+      "caption_note": "Arabic label on the plate itself: the 1590 map sheet carries Latin place names, and a viewer seeing them alone is shown words nobody explains. The word is the place the block speaks (spoken in b16)."
      },
      "anchor": {
       "word": "علامة",
