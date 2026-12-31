@@ -607,10 +607,25 @@ function drawRasterMap(ctx, el, t, env) {
    * map window (b12), all at the start. A camera that starts moving on frame one
    * cannot produce a repeated frame. */
   const cp = Math.max(0, Math.min(1, p));
-  const clon = from.lon + (to.lon - from.lon) * cp;
-  const clat = from.lat + (to.lat - from.lat) * cp;
-  const scale = from.scale + (to.scale - from.scale) * cp;      // screen px per degree of longitude
+  let clon = from.lon + (to.lon - from.lon) * cp;
+  let clat = from.lat + (to.lat - from.lat) * cp;
+  /* the camera never opens a window wider than the picture: below this scale
+   * the raster would have to be stretched or the panel filled, and both show as
+   * a seam down the frame. The camera is pulled back in instead. */
+  const mN = merc(b.north), mS = merc(b.south);
+  const sMin = Math.max(P.w / Math.max(1e-6, b.east - b.west), (P.h / Math.max(1e-6, mN - mS)) * (Math.PI / 180));
+  const scale = Math.max(from.scale + (to.scale - from.scale) * cp, sMin);   // screen px per degree of longitude
   const kRad = (scale * 180) / Math.PI;                          // screen px per radian
+  /* the camera stops at the edge of the picture instead of running past it: the
+   * window is shifted until it sits inside the raster, so a pan cannot open a
+   * band of bare plate along an edge. A window wider than the raster is centred
+   * and the remainder is filled from the picture's own edge, not with a colour. */
+  const halfW = P.w / 2 / scale, halfH = P.h / 2 / kRad;
+  const loLon = b.west + halfW, hiLon = b.east - halfW;
+  clon = loLon <= hiLon ? Math.min(Math.max(clon, loLon), hiLon) : (b.west + b.east) / 2;
+  const mLo = merc(b.south) + halfH, mHi = merc(b.north) - halfH;
+  const mc = merc(clat);
+  clat = invMerc(mLo <= mHi ? Math.min(Math.max(mc, mLo), mHi) : (mLo + mHi) / 2);
 
   const halfLon = P.w / 2 / scale;
   const mTop = merc(clat) + P.h / 2 / kRad, mBot = merc(clat) - P.h / 2 / kRad;
@@ -650,8 +665,19 @@ function drawRasterMap(ctx, el, t, env) {
   ctx.fillStyle = "#0b1c2b";
   ctx.fillRect(x0, y0, P.w, P.h);
   if (cs1 > cs0 + 1 && cy1 > cy0 + 1) {
-    ctx.drawImage(img, cs0, cy0, cs1 - cs0, cy1 - cy0,
-      x0 + (cs0 - wx0) * kx, y0 + (cy0 - wy0) * ky, (cs1 - cs0) * kx, (cy1 - cy0) * ky);
+    const dxr = x0 + (cs0 - wx0) * kx, dyr = y0 + (cy0 - wy0) * ky;
+    const dwr = (cs1 - cs0) * kx, dhr = (cy1 - cy0) * ky;
+    ctx.drawImage(img, cs0, cy0, cs1 - cs0, cy1 - cy0, dxr, dyr, dwr, dhr);
+    /* whatever is left of the panel is painted with the picture's own edge
+     * stretched, so a window wider than the raster ends in water that matches
+     * the water beside it instead of a band of a different colour */
+    const edge = (sx, sy, sw, sh, dx, dy, dw, dh) => {
+      if (dw > 0.5 && dh > 0.5) ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    };
+    if (dxr > x0) edge(cs0, cy0, 1, cy1 - cy0, x0, dyr, dxr - x0, dhr);
+    if (dxr + dwr < x0 + P.w) edge(cs1 - 1, cy0, 1, cy1 - cy0, dxr + dwr, dyr, x0 + P.w - (dxr + dwr), dhr);
+    if (dyr > y0) edge(cs0, cy0, cs1 - cs0, 1, dxr, y0, dwr, dyr - y0);
+    if (dyr + dhr < y0 + P.h) edge(cs0, cy1 - 1, cs1 - cs0, 1, dxr, dyr + dhr, dwr, y0 + P.h - (dyr + dhr));
   }
   // the sea/land read: a soft scrim so the gold type sits on quiet ground
   const g = ctx.createRadialGradient(P.cx, P.cy, Math.min(P.w, P.h) * 0.25, P.cx, P.cy, Math.max(P.w, P.h) * 0.62);
