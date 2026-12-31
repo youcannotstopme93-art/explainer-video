@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "61a74e9799e6bbba9bcea778f6d757117e3bcebbcb3b303975d80d413e664f60", rules: 81, mandatory: 56, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "ff3863adad9aa96ca093ee9a22bbbf33a707a452ff082945fa0540b000c8d2e1", rules: 82, mandatory: 57, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -108,6 +108,9 @@ export const PINNED_TYPES = {
   "NO_EPISODE_ABSOLUTE_PATHS": "mandatory",
   "DUPLICATE_MATERIAL": "mandatory",
   "MIX_GATE": "mandatory",
+  GRAPHIC_MOTION_NO_STUTTER: "mandatory",
+  MASTER_AUDIO_320K: "mandatory",
+  ILLUSTRATION_REQUIRED: "mandatory",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1119,6 +1122,20 @@ const CHECKS = {
   },
 
   /* ---------- quality targets: measured, never invented ---------- */
+
+  /* The owner's correction (2026-12-31): zero illustrations is not an
+   * achievement. A drawing has to embody the thing itself — a drawing that
+   * needs its label written next to it has failed — and an episode that carries
+   * none is a FAIL on this rule, never a PASS. Deleting a drawing is not
+   * satisfying the requirement. */
+  async check_illustration_required(ctx) {
+    const els = (ctx.ep && ctx.ep.blocks ? ctx.ep.blocks : []).flatMap((b) => b.elements || []);
+    const ill = els.filter((e) => e.type === "illustration");
+    const withScene = ill.filter((e) => e.data && (e.data.scene || (e.data.shapes || []).length));
+    if (!ill.length) return { result: "FAIL", detail: "0 illustrations in the episode — the requirement is not met by their absence" };
+    if (!withScene.length) return { result: "FAIL", detail: `${ill.length} illustration element(s), none carries a scene or shapes to draw` };
+    return { result: "PASS", detail: `${withScene.length} illustration(s) drawn from a scene or shapes; each must be recognised without its label` };
+  },
 
   async check_no_text_box(ctx) {
     const f = path.join(ctx.systemDir, "engine", "block.html");

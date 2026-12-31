@@ -1,0 +1,77 @@
+{
+ "id": "roanoke_sample",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "approvedAudio": "public/music.mp3",
+ "approvedAudioSha256": "8bf955383413479c9e82eaabe8a5b6d6068d344b073ea5e0d49ee76f9c60615b",
+ "motionPerMinute": 8,
+ "videoBitrateK": 18000,
+ "fileName": "episode.mp4",
+ "grade": true,
+ "blocks": [
+  {
+   "id": "b01",
+   "plate": "public/sample_plate.mp4",
+   "plateSha256": "8bf955383413479c9e82eaabe8a5b6d6068d344b073ea5e0d49ee76f9c60615b",
+   "seconds": 4,
+   "srcFps": 30,
+   "audioStart": 0,
+   "audioEnd": 4,
+   "frameCount": 120,
+   "shots": [
+    {
+     "in": 0,
+     "out": 4
+    }
+   ],
+   "titles": [
+    {
+     "text": "رونوك",
+     "gold": "على الخريطة",
+     "in": 0.6,
+     "out": 2.6,
+     "source": "sample",
+     "rect": {
+      "x": 760,
+      "y": 800,
+      "w": 400,
+      "h": 180
+     },
+     "lines": [
+      {
+       "x": 760,
+       "y": 800,
+       "w": 400,
+       "h": 120
+      }
+     ]
+    }
+   ],
+   "elements": [
+    {
+     "id": "b01.e1",
+     "type": "counter",
+     "anchor": {
+      "word": "115",
+      "at": 1.6
+     },
+     "hold": 1.4,
+     "source": {
+      "line": "sample:1",
+      "text": "كانوا 115 واحد"
+     },
+     "data": {
+      "value": "115",
+      "label": "واحد"
+     },
+     "in": 1.6,
+     "out": 3
+    }
+   ]
+  }
+ ],
+ "materials": [],
+ "materialsSource": "projects/roanoke_sample/materials_manifest.json",
+ "materialsSourceError": "materialsSource \"projects/roanoke_sample/materials_manifest.json\" is declared but not on disk"
+}

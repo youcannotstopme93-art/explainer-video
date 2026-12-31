@@ -1,0 +1,53 @@
+{
+ "tokens": [
+  {
+   "text": "رونوك",
+   "start": 0.6,
+   "end": 0.95,
+   "kind": "word",
+   "status": "exact",
+   "conf": 1
+  },
+  {
+   "text": "على",
+   "start": 1.0,
+   "end": 1.35,
+   "kind": "word",
+   "status": "exact",
+   "conf": 1
+  },
+  {
+   "text": "الخريطة",
+   "start": 1.2,
+   "end": 1.55,
+   "kind": "word",
+   "status": "exact",
+   "conf": 1
+  },
+  {
+   "text": "كانوا",
+   "start": 1.4,
+   "end": 1.75,
+   "kind": "word",
+   "status": "exact",
+   "conf": 1
+  },
+  {
+   "text": "115",
+   "start": 1.6,
+   "end": 1.95,
+   "kind": "word",
+   "status": "exact",
+   "conf": 1
+  },
+  {
+   "text": "واحد",
+   "start": 1.9,
+   "end": 2.25,
+   "kind": "word",
+   "status": "exact",
+   "conf": 1
+  }
+ ],
+ "source": "sample project alignment"
+}
