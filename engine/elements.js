@@ -18,6 +18,10 @@
 
 import { SCENES } from "./shapes.js";
 export const TYPES = ["map", "table", "comparison", "timeline", "counter", "illustration"];
+/* Approved assets are not drawn types: nothing of ours is drawn and no string of
+ * ours reaches the screen, so they sit outside TYPES (whose six are the drawn
+ * forms the tests cover) and carry their own contracts. */
+export const ASSET_TYPES = ["subscribe_button"];
 
 /* ---- the channel's one voice -------------------------------------------- */
 export const FONT = "LemonadaX";
@@ -85,6 +89,18 @@ export const CONTRACTS = {
     strings: (d) => (d.markers || []).map((m) => m.label)
       .concat((d.labels || []).map((l) => l.text)).filter(Boolean),
   },
+  /* The subscribe overlay is an approved asset, not a drawing of ours: its
+   * artwork and its two words (Subscribe / Subscribed) come from the file, so
+   * there is no data block to fill and no string of ours to check. It is placed
+   * at a fixed time from the approved spec, not on a spoken word, which is why
+   * the gate skips OFF_WORD for it. */
+  subscribe_button: {
+    what: "the approved subscribe overlay, drawn as a keyed asset",
+    needs: [],
+    optional: ["asset", "at", "liftPx"],
+    strings: () => [],
+    assetOnly: true,
+  },
   illustration: {
     what: "a drawing of the thing itself: a scene from the library, or listed shapes",
     /* a scene is the drawing. An element that names a scene needs no shape list,
@@ -134,10 +150,16 @@ export function validateElement(el, where = "") {
   const bad = [];
   const push = (why) => bad.push({ where, id: el && el.id, why });
   if (!el || typeof el !== "object") { push("element is not an object"); return bad; }
-  if (!el.type) { push("no type — every element declares one of " + TYPES.join("/")); return bad; }
+  if (!el.type) { push("no type — every element declares one of " + TYPES.concat(ASSET_TYPES).join("/")); return bad; }
   const c = CONTRACTS[el.type];
   if (!c) { push(`unknown type: ${el.type}`); return bad; }
   const d = el.data;
+  /* an assetOnly type is an approved file on screen: nothing of ours is drawn
+   * and nothing of ours is written, so there is no data block to require. */
+  if (c.assetOnly && (d == null || typeof d !== "object")) {
+    if (!el.source || !el.source.text) push("no source.text — an element with no script line has no value to show");
+    return bad;
+  }
   if (!d || typeof d !== "object") { push(`${el.type} with no data block`); return bad; }
 
   for (const k of c.needs) {

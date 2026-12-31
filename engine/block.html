@@ -84,6 +84,15 @@ let SUBKEY=null;
 if(subEls.length){
   try{ SUBKEY=await (await fetch('/project/out/subscribe_button/key.json')).json(); }catch(e){ SUBKEY=null; }
 }
+/* every frame of the overlay is fetched before the block starts drawing: the
+ * renderer captures each frame the instant it seeks, so an image that is still
+ * loading is a frame with no button on it. Measured on a rendered block: the
+ * button first appeared at 2.2 s instead of 0.0 s. */
+if(subEls.length&&SUBKEY){
+  const jobs=[];
+  for(let k=1;k<=SUBKEY.frames;k++) jobs.push(new Promise((res)=>{const im=getIm(`/project/out/subscribe_button/f_${pad(k)}.png`); if(im.complete) return res(true); im.onload=()=>res(true); im.onerror=()=>res(false);}));
+  await Promise.race([Promise.all(jobs), new Promise((r)=>setTimeout(r,4000))]);
+}
 const subFrame=(el,t)=>{
   if(!SUBKEY) return null;
   const dt=t-el.time;

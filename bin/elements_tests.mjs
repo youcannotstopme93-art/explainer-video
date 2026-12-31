@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, TYPES, elementBox } from "../engine/elements.js";
+import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS } from "../engine/elements.js";
 import { windowStats, madDiff, sameFrame } from "../engine/motion_rule.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -42,6 +42,15 @@ ok("map without imagery source rejected", validateElement({ ...good.map, data: {
 ok("illustration with unknown shape rejected", validateElement({ ...good.illustration, data: { shapes: [{ kind: "spiral" }] } }).some((p) => /unknown kind/.test(p.why)));
 ok("stringsOf reads only from data", stringsOf(good.counter).join("|") === "115|أقل من");
 ok("every type has a box", TYPES.every((t) => { const b = elementBox(good[t]); return b && b.w > 0 && b.h > 0; }));
+
+/* ---- approved assets: on screen, but not drawn and not written by us ----- */
+const sub = { id: "t.sub", type: "subscribe_button", subscribe_button: true, time: 0, in: 0, out: 2.958,
+              source: { line: "subscribe", text: "subscribe" }, anchor: { word: "subscribe", at: 0 } };
+ok("approved asset type is known", ASSET_TYPES.includes("subscribe_button") && !!CONTRACTS.subscribe_button);
+ok("approved asset needs no data block", validateElement(sub).length === 0, JSON.stringify(validateElement(sub)));
+ok("approved asset still needs its source line", validateElement({ ...sub, source: undefined }).some((p) => /source/.test(p.why)));
+ok("approved asset is exempt from the word anchor", !!CONTRACTS.subscribe_button.assetOnly);
+ok("asset types are outside the six drawn types", !TYPES.includes("subscribe_button"));
 
 /* ---- the gate, on real project dirs ------------------------------------- */
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "elements-tests-"));

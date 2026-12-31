@@ -20,7 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES } from "../engine/elements.js";
+import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS } from "../engine/elements.js";
 import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
 
 const args = process.argv.slice(2);
@@ -96,6 +96,9 @@ for (const b of EP.blocks || []) {
       const n = norm(t.text);
       return n === w || (w.length >= 3 && (n.includes(w) || w.includes(n)));
     });
+    /* an approved asset is placed at a fixed time by the spec it was approved
+     * in; it does not enter on a spoken word, so there is no word to be off. */
+    if (CONTRACTS[el.type] && CONTRACTS[el.type].assetOnly) continue;
     if (!matches.length) { fail("OFF_WORD", b.id, el.id || "?", `anchor "${el.anchor.word}" is not in the alignment for ${b.audioStart}-${b.audioEnd}`, null); continue; }
     // a word can repeat inside one block: the anchor's absolute time is what
     // says which occurrence this element serves, so it has to be a real boundary
