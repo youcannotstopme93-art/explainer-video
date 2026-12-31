@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Refuse a change to the approved title shape.
  *
- * The owner approved the shape from the b01 frames: gold rule, white line above,
- * gold word below, with the sizes and spacing measured on those frames. This
+ * D15_TITLE_GOLD_ONLY (owner, 2026-12-31) retired the white line: a title is
+ * gold and nothing else. The gold rule keeps the geometry approved from the b01
+ * frames; the text is gold, and any white ink is a failure. This
  * test reads engine/block.html and fails if the markup order, the title sizes,
  * the rule, the gaps or the font family drift from the approved values.
  *
@@ -39,7 +40,9 @@ const APPROVED = {
   "rule thickness": [/\.tt \.r\{[^}]*height:\s*([\d.]+)px/, String(rule.height_px)],
   "gold gradient start": [/\.tt \.r\{[^}]*linear-gradient\(90deg,(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[0])],
   "gold gradient end": [/\.tt \.r\{[^}]*linear-gradient\(90deg,#[0-9a-f]{6},(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[1])],
-  "white colour": [/\.tt\{[^}]*color:(#[0-9a-f]{3,6})/, String(spec.colour && spec.colour.white)],
+  // D15: the text is the gold gradient, never a flat white fill.
+  "gold text gradient start": [/\.tt\{[^}]*linear-gradient\(90deg,(#[0-9a-f]{6})/, String(spec.colour && spec.colour.gold && spec.colour.gold[0])],
+  "gold text gradient end": [/\.tt\{[^}]*linear-gradient\(90deg,#[0-9a-f]{6},(#[0-9a-f]{6})/, String(spec.colour && spec.colour.gold && spec.colour.gold[1])],
   // The spec does not fix these. They are recorded here as unsupported by
   // title_spec v1.1: they are the values the live file carries, and nothing in
   // the approved spec says they must be these numbers. They are NOT locked.
@@ -52,15 +55,19 @@ for (const [what, [re, want]] of Object.entries(APPROVED)) {
   if (m[1] !== want) problems.push(`${what}: ${m[1]} — approved ${want}`);
 }
 
-// The order: rule, then white, then gold, in the markup that builds the title.
+// D15: the rule comes first, then the gold line. There is no white line to order
+// against any more — and white ink anywhere in the title rule is a failure.
 const markupLine = (css.split("\n").find((l) => l.includes("d.innerHTML")) || "").trim();
 if (!markupLine) problems.push("title markup not found");
 else {
   const s = markupLine;
-  const ir = s.indexOf('class="r"'), iw = s.indexOf('class="w"'), ig = s.indexOf('class="g"');
-  if (!(ir >= 0 && iw >= 0 && ig >= 0)) problems.push("title markup is missing one of r/w/g");
-  else if (!(ir < iw && iw < ig)) problems.push("title order is not rule → white → gold");
+  const ir = s.indexOf('class="r"'), iw = s.indexOf('class="w"');
+  if (!(ir >= 0 && iw >= 0)) problems.push("title markup is missing the rule or the text line");
+  else if (!(ir < iw)) problems.push("title order is not rule → gold line");
 }
+const ttRule = (css.match(/\.tt\{[^}]*\}/) || [""])[0];
+if (/#fff\b|#ffffff|\bcolor:\s*white\b/.test(ttRule)) problems.push("white ink is back in the title rule — D15 cancelled it permanently");
+if (!/background-clip:text/.test(ttRule)) problems.push("the title text is not drawn as the gold gradient");
 
 // The rejected per-line split must not come back: one opacity for the block.
 if (/goldIn|goldOut/.test(css)) problems.push("per-line opacity split is back (goldIn/goldOut) — that shape was rejected");
@@ -70,4 +77,4 @@ if (problems.length) {
   for (const p of problems) console.error(`   ${p}`);
   process.exit(1);
 }
-console.log(`PASS: title shape matches the approved frames — ${Object.keys(APPROVED).length} values, order rule→white→gold, no per-line split`);
+console.log(`PASS: title shape is D15 gold-only — ${Object.keys(APPROVED).length} values checked, order rule→gold, no white ink, no per-line split`);
