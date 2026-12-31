@@ -107,12 +107,16 @@ async function frames(block) {
   const have = fs.readdirSync(dir).filter((f) => f.startsWith("f_")).length;
   const need = Math.ceil(block.seconds * (block.srcFps || 25));
   if (have >= need) return need;
+  // decoding is the longest silent step in a run: it says how much is left, so a
+  // working render cannot be mistaken for a stalled one
+  log(`${block.id}: decoding ${need} frames from ${block.plate}${have ? ` (${have} already there)` : ""}`);
   const plate = path.resolve(epDir, block.plate);
   if (!fs.existsSync(plate)) throw new Error(`plate missing: ${block.plate}`);
   await run("ffmpeg", ["-v", "error", "-y", "-i", plate,
     "-vf", `fps=${block.srcFps || 25},scale=${W}:${H}:flags=lanczos`,
     "-q:v", "3", path.join(dir, "f_%04d.jpg")]);
   block.frameCount = fs.readdirSync(dir).filter((f) => f.startsWith("f_")).length;
+  log(`${block.id}: ${block.frameCount} frames decoded`);
   return block.frameCount;
 }
 
