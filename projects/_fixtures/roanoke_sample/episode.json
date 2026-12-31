@@ -7,7 +7,7 @@
  "approvedAudio": "public/music.mp3",
  "approvedAudioSha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb",
  "motionPerMinute": 18,
- "videoBitrateK": 18000,
+ "videoBitrateK": 4000,
  "fileName": "episode.mp4",
  "grade": {
   "id": "basira_navy"
@@ -26,7 +26,7 @@
  },
  "subscribe": {
   "file": "public/subscribe_button.mp4",
-  "sha256": null,
+  "sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
   "at": [
    5
   ]

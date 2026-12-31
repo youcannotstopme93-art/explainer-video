@@ -1543,6 +1543,19 @@ const CHECKS = {
   // the cue sheet is what actually reaches the mix: a library nobody plays is
   // not evidence. Missing or empty cue sheet is a FAIL, not a pass.
   async check_sfx_sourced(ctx) {
+    /* SCOPE: the approved cue sheet is the PRODUCTION film's sheet. A reference
+     * fixture is not production and has no owner-approved sheet of its own, so the
+     * rule is scoped out for it under the same two guards as SHOT_LIST_APPROVED:
+     * the project sits under projects/_fixtures/ AND declares "fixture": true. */
+    {
+      const fixturesRoot = path.resolve(ctx.systemDir || ".", "projects", "_fixtures");
+      const rel = path.relative(fixturesRoot, path.resolve(ctx.epDir || "."));
+      const underFixtures = Boolean(rel) && !rel.startsWith("..") && !path.isAbsolute(rel);
+      if (ctx.ep && ctx.ep.fixture === true && underFixtures)
+        return { result: "EXEMPT_FIXTURE", detail: "reference fixture under projects/_fixtures/ — the approved cue sheet belongs to the production film, and no owner-approved sheet exists for a fixture" };
+      if (ctx.ep && ctx.ep.fixture === true && !underFixtures)
+        return { result: "FAIL", detail: "episode declares \"fixture\": true outside projects/_fixtures/ — the fixture exemption covers the fixture path only" };
+    }
 
     // The sheet itself is locked: the project's sfx-cues.json must be the one
     // the owner approved, byte for byte. A regenerated sheet is a different

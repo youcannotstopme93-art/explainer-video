@@ -16,9 +16,12 @@ import { spawnSync } from "node:child_process";
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const EP = path.join(SYSTEM, "projects", "_fixtures", "roanoke_sample");
 const PUB = path.join(EP, "public");
-const STOCK = "/downloads/stock_expansion";
-const MIX = "/tmp/gfxwork/mix_final.wav";
-const WORDS = "/tmp/mapshot/words_aligned_forced_seq2.json";
+/* paths come from the machine config, never typed into the system code */
+const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const dirOf = (id) => (CFG.sources || []).find((x) => x.id === id).path;
+const STOCK = dirOf("stock-expansion");
+const MIX = process.env.BASIRA_FIXTURE_AUDIO || path.join(dirOf("delivered-film-out"), "out", "recording_audio.wav");
+const WORDS = process.env.BASIRA_FIXTURE_WORDS || path.join(dirOf("delivered-film-out"), "words_aligned_forced_seq2.json");
 const AUDIO_START = 300.0, SECONDS = 40, FPS = 30;
 
 const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
