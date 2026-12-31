@@ -37,7 +37,10 @@ for (const s of sources) {
   const excludes = Array.isArray(cfgAll.source_excludes && cfgAll.source_excludes.names) ? cfgAll.source_excludes.names : [];
   const list = st.isDirectory() ? walk(s.path, [], new Set(), excludes, stats) : [s.path];
   const BATCH = 25;
-  let done = 0, failed = 0;
+  /* how much of this source the registry already holds: counted from the registry's
+   * own paths, so it never goes backwards between runs */
+  const held = (root) => Object.values(reg.entries).filter((e) => (e.paths || []).some((p2) => p2 === root || p2.startsWith(root.endsWith("/") ? root : root + "/"))).length;
+  let done = held(s.path), failed = 0;
   for (let i = 0; i < list.length; i += BATCH) {
     if (Date.now() - t0 > 80000) { console.log(`  … stopping inside ${s.id} to save progress; run again to continue`); break; }
     const slice = list.slice(i, i + BATCH).map((f) => {
@@ -49,7 +52,7 @@ for (const s of sources) {
       else { try { sha = sha256File(f); hashed++; } catch { failed++; return null; } }
       return { path: f, name: path.basename(f), bytes: s2.size, sha256: sha, kind: kindOf(f), mtimeMs: s2.mtimeMs };
     }).filter(Boolean);
-    done += slice.length;
+    done = held(s.path);
     reg = mergeInto(reg, { id: s.id, path: s.path, status: "IMPORTED", reason: null, files: slice, total: list.length, processed: done, excluded: stats.excluded });
     saveRegistry(outFile, reg);
     if (Date.now() - t0 > 90000) break;   // leave room to finish this run cleanly
