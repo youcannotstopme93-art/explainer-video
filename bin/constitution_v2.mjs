@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "268fa503237dfefa0a0cbbcbc17d7cb4d545a5562fbeb4d2579fdfaa6414c936", rules: 79, mandatory: 54, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "61a74e9799e6bbba9bcea778f6d757117e3bcebbcb3b303975d80d413e664f60", rules: 81, mandatory: 56, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -1981,6 +1981,24 @@ const CHECKS = {
     const worst = (rows || []).filter((x) => x.dup > 0).sort((a, c) => c.dup - a.dup).slice(0, 4)
       .map((x) => `${x.block}.${x.element} ${x.dup}/${x.frames}`).join(" · ");
     return { result: "FAIL", detail: `${s.duplicate_frames ?? "?"} repeated frames inside element windows (${s.elements_with_duplicates ?? "?"} elements)${worst ? " — worst: " + worst : ""}` };
+  },
+
+  /* The owner agreed aac 320k for every master; this episode shipped 192k.
+   * The measurement is the container's own audio stream bitrate, read from the
+   * file that would be delivered. */
+  async check_master_audio_320k(ctx) {
+    const film = ctx.film || (ctx.outDir && fs.existsSync(path.join(ctx.outDir, ctx.episode && ctx.episode.fileName || "episode.mp4"))
+      ? path.join(ctx.outDir, ctx.episode && ctx.episode.fileName || "episode.mp4") : null);
+    if (!film || !fs.existsSync(film)) return { result: "UNVERIFIED", detail: "no film to measure" };
+    const r = spawnSync("ffprobe", ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=bit_rate,codec_name,sample_rate,channels", "-of", "json", film], { encoding: "utf8" });
+    if (r.status !== 0) return { result: "UNVERIFIED", detail: "ffprobe could not read the audio stream" };
+    let st = null;
+    try { st = (JSON.parse(r.stdout).streams || [])[0]; } catch { /* unreadable */ }
+    if (!st) return { result: "FAIL", detail: "the master carries no audio stream" };
+    const bps = Number(st.bit_rate);
+    if (!Number.isFinite(bps) || bps <= 0) return { result: "UNVERIFIED", detail: "the container reports no audio bitrate" };
+    if (bps < 310000) return { result: "FAIL", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} — a 320k master measures about 315 kbps` };
+    return { result: "PASS", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} ${st.sample_rate} Hz ${st.channels} ch` };
   },
 
   async check_safe_area_10(ctx) {

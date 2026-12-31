@@ -1541,6 +1541,13 @@
    "approved_at": "2026-12-30",
    "source": "رسالة صاحب القناة 314694734 عبر Main — 2026-12-30",
    "approved_at_note": "أمر مباشر من صاحب القناة، رسالة 314694734"
+  },
+  {
+   "id": "MASTER_AUDIO_320K",
+   "type": "mandatory",
+   "section": "قرار صاحب القناة ٢٠٢٦-١٢-٣١ — الصوت",
+   "text": "كل ماستر لازم صوته aac 320k. الفحص بيقيس bit_rate بتاع تراك الصوت فى الملف النهائى ويرفض أى ماستر تحت 310 kbps — لأن ترميز 320k بيقيس حوالى 315 kbps وترميز 192k بيقيس حوالى 200 kbps. الحد فى engine/audio_rule.js.",
+   "check": "check_master_audio_320k"
   }
  ],
  "type_decisions": [
