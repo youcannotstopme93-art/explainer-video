@@ -211,7 +211,21 @@ for (const b of EP.blocks || []) {
     }
   }
 
-  /* ---- 6 · Arabic-Indic digits ---- */
+  /* ---- 6 · the plate was looked at ---- */
+  /* A stock clip can carry the present day into a 1587 story: a modern apartment
+   * block on the far shore, a marina, a cottage with hanging baskets. Nothing in
+   * the pipeline can see that, so the block records the review it was given, and
+   * a plate that still carries a modern element is a reject until it is replaced
+   * or cropped — not a note somebody can forget. */
+  {
+    const rv = b.plateReview;
+    if (!rv || !rv.verdict) fail("PLATE_REVIEW", b.id, "plate", "the plate carries no visual review: nobody has looked at it for modern elements", null);
+    else if (!["clean", "modern_element"].includes(rv.verdict)) fail("PLATE_REVIEW", b.id, "plate", `unknown plate review verdict "${rv.verdict}"`, null);
+    else if (rv.verdict === "modern_element") fail("PLATE_REVIEW", b.id, "plate", `the plate carries a modern element and has not been replaced or cropped — ${rv.note || "no note"}`, null);
+    else if (!rv.note) fail("PLATE_REVIEW", b.id, "plate", "the plate review has no note saying what was looked at", null);
+  }
+
+  /* ---- 7 · Arabic-Indic digits ---- */
   const ar = /[\u0660-\u0669\u06F0-\u06F9]/;
   for (const tt of b.titles || []) {
     const s = `${tt.text || ""} ${tt.gold || ""}`;
