@@ -405,8 +405,8 @@
      "source": "episode.ts"
     },
     {
-     "text": "لقى",
-     "gold": "البيوت",
+     "text": "البيوت",
+     "gold": "لقى",
      "in": 7.82,
      "out": 9.29,
      "source": "episode.ts"
@@ -539,15 +539,15 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "ارسموا",
-     "gold": "صليب",
+     "text": "صليب",
+     "gold": "ارسموا",
      "in": 5.04,
      "out": 7.68,
      "source": "episode.ts"
     },
     {
-     "text": "ملقاش",
-     "gold": "الصليب",
+     "text": "الصليب",
+     "gold": "ملقاش",
      "in": 7.74,
      "out": 8.54,
      "source": "episode.ts"
@@ -1208,8 +1208,8 @@
      "source": "episode.ts"
     },
     {
-     "text": "اتولدت",
-     "gold": "فيرجينيا دير",
+     "text": "فيرجينيا دير",
+     "gold": "اتولدت",
      "in": 18.74,
      "out": 19.759,
      "source": "episode.ts"
@@ -1833,8 +1833,8 @@
      "source": "episode.ts"
     },
     {
-     "text": "رجعوا",
-     "gold": "إنجلترا",
+     "text": "إنجلترا",
+     "gold": "رجعوا",
      "in": 28.3,
      "out": 29.95,
      "source": "episode.ts"
