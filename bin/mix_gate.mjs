@@ -58,7 +58,7 @@ async function loudness(file) {
   const i = /I:\s*(-?[\d.]+)\s*LUFS/.exec(tail);
   const pk = /Peak:\s*(-?[\d.]+)\s*dBFS/.exec(tail);
   const mv = /max_volume:\s*(-?[\d.]+|-inf)\s*dB/.exec(err);
-  if (!i || !pk) throw new Error(`could not read loudness from ${path.basename(file)}`);
+  if (!i || !pk) throw new Error(`could not read loudness from ${path.basename(file)} (ffmpeg said: ${err.slice(-200).replace(/\s+/g, " ")})`);
   return { lufs: parseFloat(i[1]), peak: parseFloat(pk[1]), sample_peak: mv ? parseFloat(mv[1]) : null };
 }
 
@@ -126,9 +126,35 @@ if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
   let maxExcess = -999, maxExcessAt = 0, longestRun = 0, longestRunAt = 0, over10 = 0;
   let speechWin = 0, coveredWin = 0;
   let words = null;
-  try { words = JSON.parse(fs.readFileSync(path.resolve(epDir, opt("words", "words_aligned_real_20261229.json")), "utf8")); } catch {}
-  const wl = words ? (words.words || words) : [];
-  const isSpeech = (t) => wl.some((w) => w.start != null && t >= w.start - 0.05 && t <= (w.end ?? w.start + 0.4) + 0.05);
+  /* The alignment file is not a date: a project's alignment may be named for the
+   * day it was made. A hardcoded default measured 0 s of speech on a project whose
+   * alignment existed under another name, and the tool then reported "speech
+   * coverage 0%" — a measurement that says the bus never covers the voice, when in
+   * fact the speech was never located. */
+  let wordsPath = opt("words", null);
+  if (!wordsPath) {
+    const ep = (() => { try { return JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8")); } catch { return {}; } })();
+    if (ep.words) wordsPath = ep.words;
+  }
+  if (!wordsPath) {
+    const found = (() => { try { return fs.readdirSync(epDir).filter((f) => /^words_aligned.*\.json$/.test(f)).sort(); } catch { return []; } })();
+    if (found.length) wordsPath = found[found.length - 1];
+  }
+  if (!wordsPath) wordsPath = "words_aligned_real_20261229.json";
+  try { words = JSON.parse(fs.readFileSync(path.resolve(epDir, wordsPath), "utf8")); } catch { words = null; }
+  // an alignment file may be a bare list, {words:[...]} or {segments:[...]}
+  const wl = Array.isArray(words) ? words
+    : Array.isArray(words && words.words) ? words.words
+    : Array.isArray(words && words.segments) ? words.segments
+    : Array.isArray(words && words.tokens) ? words.tokens
+    : [];
+  /* The alignment keeps the recording's clock; the film starts where the block's
+   * audio starts. Comparing film time with recording time found no speech at all on
+   * a film whose alignment begins at 300 s, and the tool reported "speech coverage
+   * 0%" — a measurement failure dressed as a pass. */
+  const epForOffset = (() => { try { return JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8")); } catch { return {}; } })();
+  const offset = Number(((epForOffset.blocks || [])[0] || {}).audioStart) || 0;
+  const isSpeech = (t) => wl.some((w) => w.start != null && (t + offset) >= w.start - 0.05 && (t + offset) <= (w.end ?? w.start + 0.4) + 0.05);
 
   let run = 0;
   for (let k = 0; k < ev.length; k++) {
@@ -191,7 +217,10 @@ if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
   results.longest_sustained_at_s = +longestRunAt.toFixed(2);
   results.windows_over_10db = over10;
   results.speech_time_s = +(speechWin * winMs / 1000).toFixed(1);
-  results.speech_coverage_pct = speechWin ? +(100 * coveredWin / speechWin).toFixed(2) : 0;
+  // no located speech is not "0% covered": it is a measurement that did not happen
+  results.speech_measured = wl.length > 0;
+  results.speech_source = wl.length ? wordsPath : null;
+  results.speech_coverage_pct = speechWin ? +(100 * coveredWin / speechWin).toFixed(2) : null;
 
   if (over10 > 0) failures.push(`${over10} window(s) above +${LIMITS.instant_max_db} dB over the voice (any duration fails)`);
   if (longestRun * winMs > LIMITS.instant_window_ms && maxExcess > LIMITS.sustained_max_db) {
@@ -206,7 +235,7 @@ if (results.bus_under_voice_lu > LIMITS.bus_max_under_lu)
     if (best > LIMITS.sustained_max_db)
       failures.push(`sustained exceedance of +${best.toFixed(1)} dB lasting more than ${LIMITS.instant_window_ms} ms (max +${LIMITS.sustained_max_db})`);
   }
-  if (results.speech_coverage_pct > LIMITS.speech_coverage_max_pct)
+  if (results.speech_coverage_pct != null && results.speech_coverage_pct > LIMITS.speech_coverage_max_pct)
     failures.push(`the bus masks the voice for ${results.speech_coverage_pct}% of speech time (max ${LIMITS.speech_coverage_max_pct}%)`);
 }
 
