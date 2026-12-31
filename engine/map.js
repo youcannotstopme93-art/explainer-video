@@ -117,7 +117,19 @@ export function drawMap(ctx, t, o) {
   const cp = Math.max(0, Math.min(1, p));
   // a bounded panel: the map lives inside a rectangle, never over the whole
   // frame, with a soft local scrim under it so the plate darkens only there
-  const P = o.panel || null;
+  /* A panel may be declared as a rectangle (x, y, w, h) or with its centre
+   * (cx, cy). Reading cx from a rectangle gave NaN, and the soft pool under the
+   * chart then called createRadialGradient with a non-finite value, which threw
+   * and killed the whole chunk — the render stopped on the map's last five
+   * seconds for three attempts in a row. */
+  const P = o.panel ? (() => {
+    const q = o.panel;
+    const w = Number(q.w), h = Number(q.h);
+    const x = Number(q.x ?? q.x0 ?? 0), y = Number(q.y ?? q.y0 ?? 0);
+    return { ...q, x0: x, y0: y, x1: x + w, y1: y + h, w, h,
+      cx: Number.isFinite(Number(q.cx)) ? Number(q.cx) : x + w / 2,
+      cy: Number.isFinite(Number(q.cy)) ? Number(q.cy) : y + h / 2 };
+  })() : null;
   const fit = P ? P.h / 1080 : 1;
   const effW = P ? P.w : 1920, effH = P ? P.h : 1080;
 
@@ -182,6 +194,10 @@ export function drawMap(ctx, t, o) {
     ctx.save();
     const gx = P.cx, gy = P.cy;
     const gr = Math.max(P.w, P.h) * 0.60;
+    // a geometry that cannot be drawn is skipped, never thrown: one bad number
+    // must not cost the film a chunk
+    const drawable = [gx, gy, gr, Math.min(P.w, P.h) * 0.12].every((v) => Number.isFinite(v)) && gr > 0;
+    if (!drawable) { ctx.restore(); return; }
     const g = ctx.createRadialGradient(gx, gy, Math.min(P.w, P.h) * 0.12, gx, gy, gr);
     g.addColorStop(0, `rgba(4,10,17,${0.40 * fade})`);
     g.addColorStop(0.55, `rgba(4,10,17,${0.28 * fade})`);
