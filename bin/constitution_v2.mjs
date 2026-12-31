@@ -27,7 +27,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "958ec78fd5186021d7b50d62475fe69b639b68831ce4231153d66bb6979265fb", rules: 89, mandatory: 64, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "20a8fc45840bc77f5ebf05294aca29db4605d5bc356cf2de8f09dcf9355f9cc2", rules: 92, mandatory: 66, quality: 18, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -118,6 +118,9 @@ export const PINNED_TYPES = {
   GENERATED_NATIVE_AUDIO: "mandatory",
   DELIVERY_HASH_LOCK: "mandatory",
   GATE_AUDIT_LOG: "mandatory",
+  VISUAL_RHYTHM: "mandatory",
+  NEGATIVE_SPACE_AUDIT: "mandatory",
+  CREATIVE_REVIEW_INDEPENDENT: "human",
 };
 
 // The rule file may not quietly change shape: every id must keep its type, the
@@ -1296,6 +1299,56 @@ const CHECKS = {
     if (filmSha && last.film_sha256 !== filmSha)
       return { result: "FAIL", detail: `the newest audit entry is for ${last.film_sha256.slice(0, 12)}, not the film being judged (${filmSha.slice(0, 12)})` };
     return { result: "PASS", detail: `${rows.length} audit entries · newest: ${path.basename(last.film)} ${last.film_sha256.slice(0, 12)} · ${last.command} · exit ${last.exit_code} · ${last.result} · allowed by ${last.allowed_by}` };
+  },
+
+  /* Owner decision 2026-12-31: rhythm is part of acceptance, not a later improvement. */
+  async check_visual_rhythm(ctx) {
+    const blocks = (ctx.ep && ctx.ep.blocks) || [];
+    const shots = blocks.reduce((a, b) => a + ((b.shots || []).length || 0), 0);
+    const dur = Number(ctx.duration || blocks.reduce((a, b) => a + Number(b.seconds || 0), 0) || 0);
+    if (!dur) return { result: "UNVERIFIED", detail: "the film has no measured duration — the rhythm cannot be counted" };
+    const perMin = +(shots / (dur / 60)).toFixed(1);
+    const floor = 16;
+    /* the first minute is held to the opening standard, 28 cuts/min */
+    let firstShots = 0, acc = 0;
+    for (const b of blocks) {
+      const s = Number(b.seconds || 0);
+      const sh = (b.shots || []).length;
+      if (acc + s <= 60) { firstShots += sh; acc += s; }
+      else { firstShots += Math.round(sh * ((60 - acc) / s)); break; }
+    }
+    const firstMin = +(firstShots / Math.min(1, dur / 60)).toFixed(1);
+    const detail = `${shots} cuts over ${dur.toFixed(1)}s = ${perMin}/min (floor ${floor}) · first minute ${firstMin}/min (target 28–40)`;
+    if (perMin < floor) return { result: "FAIL", detail: `${detail} — the film is cut slower than the approved pace, and a clean but visually thin film is rejected` };
+    if (dur >= 60 && firstMin < 28) return { result: "FAIL", detail: `${detail} — the opening minute is below the approved 28–40 cuts` };
+    return { result: "PASS", detail };
+  },
+
+  /* Owner decision 2026-12-31: the negative-space question, block by block, as a
+   * permanent check — what should be there and is not. */
+  async check_negative_space(ctx) {
+    const f = path.join(ctx.epDir || ".", "negative_space_audit.json");
+    if (!fs.existsSync(f)) return { result: "FAIL", detail: "no negative_space_audit.json — the question «what should be there and is not» was never asked, block by block" };
+    let d;
+    try { d = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return { result: "FAIL", detail: `negative_space_audit.json unreadable: ${e.message}` }; }
+    const blocks = (ctx.ep && ctx.ep.blocks) || [];
+    const audited = new Map((d.blocks || []).map((b) => [b.block, b]));
+    const missing = blocks.filter((b) => !audited.has(b.id)).map((b) => b.id);
+    if (missing.length) return { result: "FAIL", detail: `${missing.length} block(s) never audited for what is missing: ${missing.slice(0, 5).join(", ")}` };
+    const CATS = ["map", "illustration", "motion_variety", "transition", "rhythm", "still_period"];
+    const gaps = [], unevidenced = [];
+    for (const b of blocks) {
+      const a = audited.get(b.id) || {};
+      for (const c of CATS) {
+        const v = (a.checks || {})[c];
+        if (!v || !v.verdict) { unevidenced.push(`${b.id}.${c}`); continue; }
+        if (v.verdict === "absent-needed") gaps.push(`${b.id}.${c}${v.why ? ` (${v.why})` : ""}`);
+        else if (!["present", "absent-not-needed"].includes(v.verdict)) unevidenced.push(`${b.id}.${c}=${v.verdict}`);
+      }
+    }
+    if (unevidenced.length) return { result: "FAIL", detail: `${unevidenced.length} audited item(s) carry no verdict: ${unevidenced.slice(0, 5).join(", ")}` };
+    if (gaps.length) return { result: "FAIL", detail: `${gaps.length} thing(s) the story needs and the film does not have: ${gaps.slice(0, 5).join(" · ")}` };
+    return { result: "PASS", detail: `${blocks.length} blocks audited across ${CATS.length} categories; nothing the story needs is missing` };
   },
 
   async check_element_dwell(ctx) {

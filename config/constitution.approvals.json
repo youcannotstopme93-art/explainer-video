@@ -87,6 +87,13 @@
    "approved_by": "channel owner (message 319275433, relayed)",
    "reason": "DELIVERY_HASH_LOCK (what is delivered must be the exact bytes that passed) and GATE_AUDIT_LOG (an auditable record of which gate let what through, with command, exit code and who allowed it)",
    "rules": 89
+  },
+  {
+   "sha256": "20a8fc45840bc77f5ebf05294aca29db4605d5bc356cf2de8f09dcf9355f9cc2",
+   "at": "2026-12-31T08:13:00+02:00",
+   "approved_by": "channel owner (message 319286276, relayed)",
+   "reason": "creative acceptance standard: VISUAL_RHYTHM (16 cuts/min floor, 28-40 in the first minute), NEGATIVE_SPACE_AUDIT (what should be there and is not, block by block, as a permanent gate check) and CREATIVE_REVIEW_INDEPENDENT (a third review judging pleasure and boredom, separate from the builder and from the technical review)",
+   "rules": 92
   }
  ]
 }
