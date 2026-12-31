@@ -38,8 +38,14 @@ ok("an unmapped sentence is reported as unmapped", v4.sentence === "unmapped");
 
 /* 5: the reading rule scales with the text and has hard bounds */
 ok("reading time grows with the text", readingSeconds("كلمة ".repeat(5)) < readingSeconds("كلمة ".repeat(12)), `${readingSeconds("كلمة ".repeat(5))} vs ${readingSeconds("كلمة ".repeat(12))}`);
-ok("reading time never drops below the floor", readingSeconds("أ") >= 1.2);
-ok("reading time never exceeds the ceiling", readingSeconds("x".repeat(400)) <= 6.0);
+/* Owner decision 2026-12-31 (320654791): no fixed minimum and no fixed maximum.
+ * The reading time is a rate — 0.09 s per glyph plus a 0.5 s settling beat — and an
+ * element must cover its own reading time and the whole of the sentence it
+ * explains. These two replace the old floor and ceiling checks, which the owner
+ * removed: they are the same property measured without a house number. */
+ok("the reading time is the rate itself, with no floor", Math.abs(readingSeconds("أ") - (0.09 + 0.5)) < 1e-9);
+ok("and no ceiling: a long text reads long", readingSeconds("x".repeat(400)) > 6.0);
+ok("and it scales with the text", readingSeconds("x".repeat(40)) > readingSeconds("x".repeat(4)));
 
 console.log(JSON.stringify({ pass, fail }));
 process.exit(fail ? 1 : 0);

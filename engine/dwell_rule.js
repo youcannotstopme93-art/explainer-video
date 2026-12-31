@@ -18,8 +18,12 @@
  */
 export const GLYPH_SECONDS = 0.09;
 export const SETTLE_SECONDS = 0.5;
-export const MIN_DWELL = 1.2;
-export const MAX_DWELL = 6.0;
+/* Owner decision 2026-12-31 (320654791): no fixed minimum or maximum for any
+ * element. An element stays as long as it needs to be understood and read, and it
+ * stays until the end of the sentence it explains. The reading time below is a
+ * rate, not a bound: it says how long this text takes to read, and the element
+ * must cover it — nothing clamps it to a house number. */
+export const GLYPH_SECONDS_PER_CHAR = 0.09;
 
 const norm = (s) => String(s || "")
   .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
@@ -42,7 +46,7 @@ export function stringsOf(el) {
 
 export function readingSeconds(text) {
   const n = String(text || "").replace(/\s+/g, "").length;
-  return Math.min(MAX_DWELL, Math.max(MIN_DWELL, n * GLYPH_SECONDS + SETTLE_SECONDS));
+  return n * GLYPH_SECONDS + SETTLE_SECONDS;
 }
 
 export function sentenceEnd(el, tokens) {

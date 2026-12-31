@@ -118,6 +118,16 @@
    "previous_sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
    "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
    "rules": 94
+  },
+  {
+   "sha256": "6588b34baaa96291b7d63c1db0e4a85ec9d969e0613f9292712be023c869d845",
+   "at": "2026-12-31T11:39:36+02:00",
+   "approved_by": "channel owner (message 320654791 — relayed)",
+   "reason": "TWO RULE CHANGES BY OWNER DECISION: VISUAL_RHYTHM is a quality rule now — the pace is a recorded measurement plus a signal and CREATIVE_REVIEW_INDEPENDENT decides, no automatic rejection; ELEMENT_DWELL loses its fixed minimum and maximum and keeps only 'covers its sentence plus its reading time'. No rule's text changed (rule_text_digest identical to the previous approval).",
+   "source_only": false,
+   "previous_sha256": "d4f820526f4ff1ae12decfea2d39a1f0e55ed24a5c55f5cad2ecb578b05b46da",
+   "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
+   "rules": 94
   }
  ]
 }

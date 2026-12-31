@@ -1341,25 +1341,43 @@ const CHECKS = {
   },
 
   /* Owner decision 2026-12-31: rhythm is part of acceptance, not a later improvement. */
+  /* Owner decision 2026-12-31 (320654791): the pace is a recorded measurement and
+   * a signal, not an automatic rejection. The reference is 28-40 pieces a minute in
+   * the first minute and about 16 after it; a film below that is reported with its
+   * numbers, and CREATIVE_REVIEW_INDEPENDENT decides. A clean but visually thin film
+   * is still not acceptable — but the judgement is not made by a threshold here.
+   *
+   * Measured on the picture when there is a film, because a design's shot list is
+   * not the film: V5's project declares no shots at all and was cut at 11.3 a minute
+   * on screen. */
   async check_visual_rhythm(ctx) {
     const blocks = (ctx.ep && ctx.ep.blocks) || [];
-    const shots = blocks.reduce((a, b) => a + ((b.shots || []).length || 0), 0);
     const dur = Number(ctx.duration || blocks.reduce((a, b) => a + Number(b.seconds || 0), 0) || 0);
     if (!dur) return { result: "UNVERIFIED", detail: "the film has no measured duration — the rhythm cannot be counted" };
-    const perMin = +(shots / (dur / 60)).toFixed(1);
-    const floor = 16;
-    /* the first minute is held to the opening standard, 28 cuts/min */
-    let firstShots = 0, acc = 0;
-    for (const b of blocks) {
-      const s = Number(b.seconds || 0);
-      const sh = (b.shots || []).length;
-      if (acc + s <= 60) { firstShots += sh; acc += s; }
-      else { firstShots += Math.round(sh * ((60 - acc) / s)); break; }
+    let cuts = null, source = "the design's shot list";
+    const film = ctx.film && fs.existsSync(ctx.film) ? ctx.film : null;
+    if (film) {
+      const r = spawnSync("ffmpeg", ["-nostats", "-i", film, "-vf", "scale=320:-2,select='gt(scene,0.15)',showinfo", "-an", "-f", "null", "-"],
+        { encoding: "utf8", maxBuffer: 1 << 26, timeout: 180000 });
+      const found = (String(r.stderr).match(/pts_time:/g) || []).length;
+      if (r.status === 0) { cuts = found; source = "scene cuts on the picture (threshold 0.15)"; }
     }
-    const firstMin = +(firstShots / Math.min(1, dur / 60)).toFixed(1);
-    const detail = `${shots} cuts over ${dur.toFixed(1)}s = ${perMin}/min (floor ${floor}) · first minute ${firstMin}/min (target 28–40)`;
-    if (perMin < floor) return { result: "FAIL", detail: `${detail} — the film is cut slower than the approved pace, and a clean but visually thin film is rejected` };
-    if (dur >= 60 && firstMin < 28) return { result: "FAIL", detail: `${detail} — the opening minute is below the approved 28–40 cuts` };
+    if (cuts == null) {
+      cuts = blocks.reduce((a, b) => a + ((b.shots || []).length || 0), 0);
+      if (!cuts) return { result: "UNVERIFIED", detail: "no film to measure and no shots declared — the pace is unknown" };
+    }
+    const perMin = +(cuts / (dur / 60)).toFixed(1);
+    let firstCuts = null;
+    if (film) {
+      const r = spawnSync("ffmpeg", ["-nostats", "-t", "60", "-i", film, "-vf", "scale=320:-2,select='gt(scene,0.15)',showinfo", "-an", "-f", "null", "-"],
+        { encoding: "utf8", maxBuffer: 1 << 26, timeout: 120000 });
+      if (r.status === 0) firstCuts = (String(r.stderr).match(/pts_time:/g) || []).length;
+    }
+    const signal = [];
+    if (perMin < 16) signal.push(`${perMin}/min is below the reference pace of about 16`);
+    if (firstCuts != null && dur >= 60 && firstCuts < 28) signal.push(`the first minute is ${firstCuts} pieces, below the reference 28-40`);
+    const detail = `${cuts} pieces over ${dur.toFixed(1)}s = ${perMin}/min${firstCuts != null ? ` · first minute ${firstCuts}` : ""} · measured from ${source}`
+      + (signal.length ? ` · SIGNAL for CREATIVE_REVIEW_INDEPENDENT: ${signal.join("; ")} — a reference, not a rejection` : " · at or above the reference pace");
     return { result: "PASS", detail };
   },
 
