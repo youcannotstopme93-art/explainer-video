@@ -39,8 +39,8 @@
   },
   {
    "id": "approved_audio",
-   "role": "approved recording (40 s slice)",
-   "src": "/tmp/gfxwork/mix_final.wav",
+   "role": "approved recording",
+   "src": "public/music.mp3",
    "sha256": "70f8d60b4a7c43cd5f2fd20370eecad8a078e4b681e8e87b6f6e5025766933eb",
    "license": "owner's own recording",
    "license_status": "OWN_OR_DERIVED",

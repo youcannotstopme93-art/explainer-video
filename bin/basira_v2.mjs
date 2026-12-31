@@ -22,6 +22,7 @@ import { spawnSync } from "node:child_process";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
 import { resolveEndCard } from "../engine/endcard.mjs";
 import { filmAudioBitrateK, filmAudioArgs } from "../engine/encode_audio.mjs";
+import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -850,7 +851,7 @@ let carriedBlocks = [];
   if (fs.existsSync(prevLog)) {
     try {
       const prev = JSON.parse(fs.readFileSync(prevLog, "utf8"));
-      if (Array.isArray(prev.blocks) && prev.blocks.length) { report.blocks = prev.blocks; carriedBlocks = prev.blocks; }
+      carriedBlocks = carriedBlocksFrom(prev);
       if (prev.failed) report.failed = prev.failed;
     } catch {}
   }

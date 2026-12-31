@@ -651,7 +651,9 @@
    "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
    "license": "\"Pexels License (free",
    "license_status": "STATED",
-   "link": "https://www.pexels.com/video/4888684/"
+   "link": "https://www.pexels.com/video/4888684/",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4"
   },
   {
    "id": "ships_boats__mast-on-ship__pexels-119866",
@@ -660,7 +662,9 @@
    "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
    "license": "\"Pexels License (free",
    "license_status": "STATED",
-   "link": "https://www.pexels.com/video/11986678/"
+   "link": "https://www.pexels.com/video/11986678/",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4"
   },
   {
    "id": "forest_dark__a-foggy-forest-with-trees-a",
@@ -669,7 +673,9 @@
    "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
    "license": "\"Pexels License (free",
    "license_status": "STATED",
-   "link": "https://www.pexels.com/video/17428163/"
+   "link": "https://www.pexels.com/video/17428163/",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4"
   },
   {
    "id": "village_houses__a-barn-with-wooden-fence",
@@ -678,7 +684,9 @@
    "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
    "license": "\"Pexels License (free",
    "license_status": "STATED",
-   "link": "https://www.pexels.com/video/15295580/"
+   "link": "https://www.pexels.com/video/15295580/",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4"
   },
   {
    "id": "approved_audio",
