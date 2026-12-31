@@ -90,19 +90,26 @@
    "bytes": 309236,
    "kind": "image",
    "names": [
-    "03_cook_fish_1590-32b3339d.jpg"
+    "03_cook_fish_1590-32b3339d.jpg",
+    "debry_engraving_how-they-cook-their-fish_1590__commons.jpg"
    ],
    "paths": [
-    "/downloads/03_cook_fish_1590-32b3339d.jpg"
+    "/downloads/03_cook_fish_1590-32b3339d.jpg",
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_how-they-cook-their-fish_1590__commons.jpg"
    ],
    "sources": [
-    "downloads"
+    "downloads",
+    "archive-roanoke"
    ],
    "media": null,
    "path_meta": {
     "/downloads/03_cook_fish_1590-32b3339d.jpg": {
      "bytes": 309236,
      "mtimeMs": 1798082979034.9255
+    },
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_how-they-cook-their-fish_1590__commons.jpg": {
+     "bytes": 309236,
+     "mtimeMs": 1798696259558.0159
     }
    }
   },
@@ -110272,6 +110279,1056 @@
      "mtimeMs": 1798278465950.59
     }
    }
+  },
+  "cd4a5fe3aca2c56f3e45336944ac5b8b0fc84ca9ceacec5e0dff153aa32c320d": {
+   "sha256": "cd4a5fe3aca2c56f3e45336944ac5b8b0fc84ca9ceacec5e0dff153aa32c320d",
+   "bytes": 1027023,
+   "kind": "image",
+   "names": [
+    "croatoan-roanoke_coast-watch-1979_cc0__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/documents_period/croatoan-roanoke_coast-watch-1979_cc0__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/documents_period/croatoan-roanoke_coast-watch-1979_cc0__commons.jpg": {
+     "bytes": 1027023,
+     "mtimeMs": 1798696250866.0159
+    }
+   }
+  },
+  "c62060ec57348323f0ea902a9b077a520adf8247cded3c63ec3739c5b0e34aba": {
+   "sha256": "c62060ec57348323f0ea902a9b077a520adf8247cded3c63ec3739c5b0e34aba",
+   "bytes": 641104,
+   "kind": "image",
+   "names": [
+    "roanoke-island-1917_book-illustration__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/documents_period/roanoke-island-1917_book-illustration__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/documents_period/roanoke-island-1917_book-illustration__commons.jpg": {
+     "bytes": 641104,
+     "mtimeMs": 1798696144238.0159
+    }
+   }
+  },
+  "98b8808b8be39a7601308db4f1ce055cf946ce4be5be00575c8a5fc2c8c332f3": {
+   "sha256": "98b8808b8be39a7601308db4f1ce055cf946ce4be5be00575c8a5fc2c8c332f3",
+   "bytes": 360924,
+   "kind": "image",
+   "names": [
+    "debry_engraving_a-chiefe-herowan_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_a-chiefe-herowan_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_a-chiefe-herowan_1590__commons.jpg": {
+     "bytes": 360924,
+     "mtimeMs": 1798696145478.0159
+    }
+   }
+  },
+  "6341f3c8cdd0d54814274e319d31a742f3488468ddac8ce2e21afd4f9923d15b": {
+   "sha256": "6341f3c8cdd0d54814274e319d31a742f3488468ddac8ce2e21afd4f9923d15b",
+   "bytes": 1545514,
+   "kind": "image",
+   "names": [
+    "debry_engraving_algonkin-dress-02_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-dress-02_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-dress-02_1590__commons.jpg": {
+     "bytes": 1545514,
+     "mtimeMs": 1798696137166.0159
+    }
+   }
+  },
+  "d59171b6510e1fea4ab5f48a3689a5c8f1a35d0b9c7990ad7d8c6c7aa04c8b91": {
+   "sha256": "d59171b6510e1fea4ab5f48a3689a5c8f1a35d0b9c7990ad7d8c6c7aa04c8b91",
+   "bytes": 1967462,
+   "kind": "image",
+   "names": [
+    "debry_engraving_algonkin-dress-03_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-dress-03_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-dress-03_1590__commons.jpg": {
+     "bytes": 1967462,
+     "mtimeMs": 1798696137286.0159
+    }
+   }
+  },
+  "09da512bbd93898ddc0f74eed20a17933901559391f494ad6a312644a2591983": {
+   "sha256": "09da512bbd93898ddc0f74eed20a17933901559391f494ad6a312644a2591983",
+   "bytes": 1792492,
+   "kind": "image",
+   "names": [
+    "debry_engraving_algonkin-fishing_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-fishing_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-fishing_1590__commons.jpg": {
+     "bytes": 1792492,
+     "mtimeMs": 1798696137390.0159
+    }
+   }
+  },
+  "d1f7c464459839c6762fbdf357488ca4852da5f97e8ceb05a28e0cd30563daa8": {
+   "sha256": "d1f7c464459839c6762fbdf357488ca4852da5f97e8ceb05a28e0cd30563daa8",
+   "bytes": 1611043,
+   "kind": "image",
+   "names": [
+    "debry_engraving_algonkin-meal_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-meal_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-meal_1590__commons.jpg": {
+     "bytes": 1611043,
+     "mtimeMs": 1798696150430.0159
+    }
+   }
+  },
+  "30d1614f8a4ba220aea932892e6e1c950debb8fc75f7ec4cb35852aaa2fcb4bc": {
+   "sha256": "30d1614f8a4ba220aea932892e6e1c950debb8fc75f7ec4cb35852aaa2fcb4bc",
+   "bytes": 291164,
+   "kind": "image",
+   "names": [
+    "debry_engraving_algonkin-ritual-02_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-ritual-02_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-ritual-02_1590__commons.jpg": {
+     "bytes": 291164,
+     "mtimeMs": 1798696137586.0159
+    }
+   }
+  },
+  "c29f0b8cd18e2ca8165c8b3f7acaf9bf827d0859692f7ecdd51aaef3f01a0405": {
+   "sha256": "c29f0b8cd18e2ca8165c8b3f7acaf9bf827d0859692f7ecdd51aaef3f01a0405",
+   "bytes": 3229312,
+   "kind": "image",
+   "names": [
+    "debry_engraving_algonkin-village_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-village_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_algonkin-village_1590__commons.jpg": {
+     "bytes": 3229312,
+     "mtimeMs": 1798696137770.0159
+    }
+   }
+  },
+  "403361d879b90e40dcf6ac19db99c7608aeb799fce562d1a053f53878bbd5fbf": {
+   "sha256": "403361d879b90e40dcf6ac19db99c7608aeb799fce562d1a053f53878bbd5fbf",
+   "bytes": 967430,
+   "kind": "image",
+   "names": [
+    "debry_engraving_burning-of-aquascogoc_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_burning-of-aquascogoc_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_burning-of-aquascogoc_1590__commons.jpg": {
+     "bytes": 967430,
+     "mtimeMs": 1798696255250.0159
+    }
+   }
+  },
+  "c832b82686b6a22ea3dcbd37580c15502e7b87bc6ce4409001652e9a23258499": {
+   "sha256": "c832b82686b6a22ea3dcbd37580c15502e7b87bc6ce4409001652e9a23258499",
+   "bytes": 199709,
+   "kind": "image",
+   "names": [
+    "debry_engraving_chief-of-virginia_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_chief-of-virginia_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_chief-of-virginia_1590__commons.jpg": {
+     "bytes": 199709,
+     "mtimeMs": 1798696155338.0159
+    }
+   }
+  },
+  "7697f8f34b3d5f2c29d2739db8eb45fc1d0885d3a6116aaa7a8835a3758d0624": {
+   "sha256": "7697f8f34b3d5f2c29d2739db8eb45fc1d0885d3a6116aaa7a8835a3758d0624",
+   "bytes": 557750,
+   "kind": "image",
+   "names": [
+    "debry_engraving_how-they-build-boats_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_how-they-build-boats_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_how-they-build-boats_1590__commons.jpg": {
+     "bytes": 557750,
+     "mtimeMs": 1798696156582.0159
+    }
+   }
+  },
+  "a58e5cf57c6018342bedb188072e1a86b5015e23fc6a33e0c6d600d7cddabf3c": {
+   "sha256": "a58e5cf57c6018342bedb188072e1a86b5015e23fc6a33e0c6d600d7cddabf3c",
+   "bytes": 292655,
+   "kind": "image",
+   "names": [
+    "debry_engraving_indians-fishing_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_indians-fishing_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_indians-fishing_1590__commons.jpg": {
+     "bytes": 292655,
+     "mtimeMs": 1798696159042.0159
+    }
+   }
+  },
+  "223a9a38af49274ade8fab8e89e3ececba8320b3fc021ba6478991b97860c7ee": {
+   "sha256": "223a9a38af49274ade8fab8e89e3ececba8320b3fc021ba6478991b97860c7ee",
+   "bytes": 197307,
+   "kind": "image",
+   "names": [
+    "debry_engraving_native-woman-dasamonquepeio_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_native-woman-dasamonquepeio_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_native-woman-dasamonquepeio_1590__commons.jpg": {
+     "bytes": 197307,
+     "mtimeMs": 1798696263842.0159
+    }
+   }
+  },
+  "bfbc9862d01f5231e791baef0266fb2af91ffe90ede1c3546af529de7207adcb": {
+   "sha256": "bfbc9862d01f5231e791baef0266fb2af91ffe90ede1c3546af529de7207adcb",
+   "bytes": 273491,
+   "kind": "image",
+   "names": [
+    "debry_engraving_old-man-in-winter-clothes_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_old-man-in-winter-clothes_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_old-man-in-winter-clothes_1590__commons.jpg": {
+     "bytes": 273491,
+     "mtimeMs": 1798696268154.0159
+    }
+   }
+  },
+  "b94da2b8b34f502f5ebbfb3e7cc7c7f60f1bef771eef806f05aa69428e2caae2": {
+   "sha256": "b94da2b8b34f502f5ebbfb3e7cc7c7f60f1bef771eef806f05aa69428e2caae2",
+   "bytes": 518956,
+   "kind": "image",
+   "names": [
+    "debry_engraving_praying-around-the-fire_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_praying-around-the-fire_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_praying-around-the-fire_1590__commons.jpg": {
+     "bytes": 518956,
+     "mtimeMs": 1798696272534.0159
+    }
+   }
+  },
+  "0d3a43a27af13b0c43bd764d8aa0e7c5275bf4d5d163fc80faa4813196bb64ac": {
+   "sha256": "0d3a43a27af13b0c43bd764d8aa0e7c5275bf4d5d163fc80faa4813196bb64ac",
+   "bytes": 134140,
+   "kind": "image",
+   "names": [
+    "debry_engraving_village-of-secotan_1590__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_village-of-secotan_1590__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry/debry_engraving_village-of-secotan_1590__commons.jpg": {
+     "bytes": 134140,
+     "mtimeMs": 1798696276794.0159
+    }
+   }
+  },
+  "f5ad9a47d8ea24f9de9cde65af267294c2561fc8cd97de2dc50ca7421904d64d": {
+   "sha256": "f5ad9a47d8ea24f9de9cde65af267294c2561fc8cd97de2dc50ca7421904d64d",
+   "bytes": 2312344,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-IIII_p058_nobiles-matronae__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-IIII_p058_nobiles-matronae__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-IIII_p058_nobiles-matronae__wellcome.jpg": {
+     "bytes": 2312344,
+     "mtimeMs": 1798696992102.0159
+    }
+   }
+  },
+  "0c2534a433e9f17b96c003f19c4b918c0b1e3a17350777abfdf7bc8529dd441c": {
+   "sha256": "0c2534a433e9f17b96c003f19c4b918c0b1e3a17350777abfdf7bc8529dd441c",
+   "bytes": 2623999,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-II_p056_weroans-two-chiefs__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-II_p056_weroans-two-chiefs__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-II_p056_weroans-two-chiefs__wellcome.jpg": {
+     "bytes": 2623999,
+     "mtimeMs": 1798696994798.0159
+    }
+   }
+  },
+  "6d0082d3574b1680747ca939e140bffebc784043a7265404e2ccc0e900c1450d": {
+   "sha256": "6d0082d3574b1680747ca939e140bffebc784043a7265404e2ccc0e900c1450d",
+   "bytes": 2391998,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-IX_p068_senis-senior__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-IX_p068_senis-senior__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-IX_p068_senis-senior__wellcome.jpg": {
+     "bytes": 2391998,
+     "mtimeMs": 1798696997602.0159
+    }
+   }
+  },
+  "cbb1344a0fcf9b240c9a620f1290073f76b0b9d3a2b210d9cf50c20be57c3ca2": {
+   "sha256": "cbb1344a0fcf9b240c9a620f1290073f76b0b9d3a2b210d9cf50c20be57c3ca2",
+   "bytes": 2587982,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome.jpg": {
+     "bytes": 2587982,
+     "mtimeMs": 1798697001190.0159
+    }
+   }
+  },
+  "dde0bfaf46b60ebb8613b0aecfeb804df4eebaaee16ac6c75abc0b62aa8dc083": {
+   "sha256": "dde0bfaf46b60ebb8613b0aecfeb804df4eebaaee16ac6c75abc0b62aa8dc083",
+   "bytes": 2411986,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-VIII_p066_nobilis-vir__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-VIII_p066_nobilis-vir__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-VIII_p066_nobilis-vir__wellcome.jpg": {
+     "bytes": 2411986,
+     "mtimeMs": 1798697003902.0159
+    }
+   }
+  },
+  "e1b3c04a81c99149ecabd0484909af9968f8edbe8d546f3f58ada042e5ea06dc": {
+   "sha256": "e1b3c04a81c99149ecabd0484909af9968f8edbe8d546f3f58ada042e5ea06dc",
+   "bytes": 2420383,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-VII_p064_primus-nobilis__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-VII_p064_primus-nobilis__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-VII_p064_primus-nobilis__wellcome.jpg": {
+     "bytes": 2420383,
+     "mtimeMs": 1798697006646.0159
+    }
+   }
+  },
+  "0fab799854fe8e561fb2c6ce23be0841ac49aadd1d0fc2cf362205d8e2e2b725": {
+   "sha256": "0fab799854fe8e561fb2c6ce23be0841ac49aadd1d0fc2cf362205d8e2e2b725",
+   "bytes": 2344920,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-VI_p062_nobilis-virginis__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-VI_p062_nobilis-virginis__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-VI_p062_nobilis-virginis__wellcome.jpg": {
+     "bytes": 2344920,
+     "mtimeMs": 1798697009358.0159
+    }
+   }
+  },
+  "4ecf97377e4dd8b43e5025cddff50b044ed7b144bcc7fcc555623673ce7ce7de": {
+   "sha256": "4ecf97377e4dd8b43e5025cddff50b044ed7b144bcc7fcc555623673ce7ce7de",
+   "bytes": 2270240,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-V_p060_nobilis__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-V_p060_nobilis__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-V_p060_nobilis__wellcome.jpg": {
+     "bytes": 2270240,
+     "mtimeMs": 1798697012094.0159
+    }
+   }
+  },
+  "ce5b12a580a3d92ae235f717ef56683d2fa61e1dc437d4ea8cc3cfcc465b43b6": {
+   "sha256": "ce5b12a580a3d92ae235f717ef56683d2fa61e1dc437d4ea8cc3cfcc465b43b6",
+   "bytes": 2274862,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XIII_p076_fishing-and-boats__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XIII_p076_fishing-and-boats__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XIII_p076_fishing-and-boats__wellcome.jpg": {
+     "bytes": 2274862,
+     "mtimeMs": 1798697015994.0159
+    }
+   }
+  },
+  "a1a98e0792b9d0e4d9867f85f0936f7f663374f0cbaa038a678d52c60a38e52c": {
+   "sha256": "a1a98e0792b9d0e4d9867f85f0936f7f663374f0cbaa038a678d52c60a38e52c",
+   "bytes": 2716234,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XII_p074_ludus__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XII_p074_ludus__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XII_p074_ludus__wellcome.jpg": {
+     "bytes": 2716234,
+     "mtimeMs": 1798697024566.0159
+    }
+   }
+  },
+  "bb6bbf6b18ec0e8cbe6511a2636a09af7a7017e84290f8f3179472103a15e539": {
+   "sha256": "bb6bbf6b18ec0e8cbe6511a2636a09af7a7017e84290f8f3179472103a15e539",
+   "bytes": 2505834,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XIV_p078_crematio__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XIV_p078_crematio__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XIV_p078_crematio__wellcome.jpg": {
+     "bytes": 2505834,
+     "mtimeMs": 1798697027250.0159
+    }
+   }
+  },
+  "b2c29d5c8c19b0bf88697c16301b4a466eb387d21470be769d3a8177476f207c": {
+   "sha256": "b2c29d5c8c19b0bf88697c16301b4a466eb387d21470be769d3a8177476f207c",
+   "bytes": 3676451,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome.jpg": {
+     "bytes": 3676451,
+     "mtimeMs": 1798697030054.0159
+    }
+   }
+  },
+  "63c6aa5dfe9239dba566cfe9f7970d6545f1788e80e57ec4a672bcf42dc17d4b": {
+   "sha256": "63c6aa5dfe9239dba566cfe9f7970d6545f1788e80e57ec4a672bcf42dc17d4b",
+   "bytes": 2469953,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XI_p072_prodigium__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XI_p072_prodigium__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XI_p072_prodigium__wellcome.jpg": {
+     "bytes": 2469953,
+     "mtimeMs": 1798697032814.0159
+    }
+   }
+  },
+  "5df50ad204ab59dd8d024a0f368173eb469f5826ce404855f9d3238b90617430": {
+   "sha256": "5df50ad204ab59dd8d024a0f368173eb469f5826ce404855f9d3238b90617430",
+   "bytes": 2789427,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XVIII_p088_village-attack__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XVIII_p088_village-attack__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XVIII_p088_village-attack__wellcome.jpg": {
+     "bytes": 2789427,
+     "mtimeMs": 1798697041542.0159
+    }
+   }
+  },
+  "5f27bae813b7795f7b3fa8e7d4ba3d6b5b994ad7dc02e386c594e57c6969d521": {
+   "sha256": "5f27bae813b7795f7b3fa8e7d4ba3d6b5b994ad7dc02e386c594e57c6969d521",
+   "bytes": 2840514,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XVII_p086_conjuring-ritual__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XVII_p086_conjuring-ritual__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XVII_p086_conjuring-ritual__wellcome.jpg": {
+     "bytes": 2840514,
+     "mtimeMs": 1798697044298.0159
+    }
+   }
+  },
+  "da7beba968e9a10916154611184c9e5c27c799150cca9b12be8f1e77e15aef2f": {
+   "sha256": "da7beba968e9a10916154611184c9e5c27c799150cca9b12be8f1e77e15aef2f",
+   "bytes": 2362135,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XVI_p082_convivium-meal__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XVI_p082_convivium-meal__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XVI_p082_convivium-meal__wellcome.jpg": {
+     "bytes": 2362135,
+     "mtimeMs": 1798697047050.0159
+    }
+   }
+  },
+  "b06363140ed663e03c9751ba73e4cb908012116bf9afc902fb7c1fa9f9f0af95": {
+   "sha256": "b06363140ed663e03c9751ba73e4cb908012116bf9afc902fb7c1fa9f9f0af95",
+   "bytes": 2586361,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XV_p080_funeris__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XV_p080_funeris__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XV_p080_funeris__wellcome.jpg": {
+     "bytes": 2586361,
+     "mtimeMs": 1798697049822.0159
+    }
+   }
+  },
+  "6b3f4ce1238c9b022557e7d051562343f53bfa3e462f85bf428b42ea0880d2e9": {
+   "sha256": "6b3f4ce1238c9b022557e7d051562343f53bfa3e462f85bf428b42ea0880d2e9",
+   "bytes": 2239863,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XXIII_p104_chief-with-shield__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XXIII_p104_chief-with-shield__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XXIII_p104_chief-with-shield__wellcome.jpg": {
+     "bytes": 2239863,
+     "mtimeMs": 1798697058250.0159
+    }
+   }
+  },
+  "b2587124b09f516e6eb692dc36bb371ba2f40e820f6bd8905f38e51bbe1654b6": {
+   "sha256": "b2587124b09f516e6eb692dc36bb371ba2f40e820f6bd8905f38e51bbe1654b6",
+   "bytes": 3676484,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XXII_p102_structure__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XXII_p102_structure__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XXII_p102_structure__wellcome.jpg": {
+     "bytes": 3676484,
+     "mtimeMs": 1798697068622.0159
+    }
+   }
+  },
+  "adff4a6f3f8524bb810d277ef9ae490759935a084bf332f67533baff7a64ece3": {
+   "sha256": "adff4a6f3f8524bb810d277ef9ae490759935a084bf332f67533baff7a64ece3",
+   "bytes": 2774987,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XXI_p098_idolorum-temple__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XXI_p098_idolorum-temple__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XXI_p098_idolorum-temple__wellcome.jpg": {
+     "bytes": 2774987,
+     "mtimeMs": 1798697071502.0159
+    }
+   }
+  },
+  "79c73fd9b4ff3e395ffc7ed77725eb6591996ff6af98f713af20844bcb917593": {
+   "sha256": "79c73fd9b4ff3e395ffc7ed77725eb6591996ff6af98f713af20844bcb917593",
+   "bytes": 3751839,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-XX_p096_secotan-village__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XX_p096_secotan-village__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-XX_p096_secotan-village__wellcome.jpg": {
+     "bytes": 3751839,
+     "mtimeMs": 1798697074366.0159
+    }
+   }
+  },
+  "bc7b545b39d30157bddfb5c10acf33b2acd4154a11f5177bef7791eb6a4d8652": {
+   "sha256": "bc7b545b39d30157bddfb5c10acf33b2acd4154a11f5177bef7791eb6a4d8652",
+   "bytes": 2116542,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-X_p070_virorum-dance__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-X_p070_virorum-dance__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-X_p070_virorum-dance__wellcome.jpg": {
+     "bytes": 2116542,
+     "mtimeMs": 1798697313186.0159
+    }
+   }
+  },
+  "0d993c1b105d23313866e33c8e798c842d05205b2c630a84b403ec4e7dcbc36f": {
+   "sha256": "0d993c1b105d23313866e33c8e798c842d05205b2c630a84b403ec4e7dcbc36f",
+   "bytes": 2261737,
+   "kind": "image",
+   "names": [
+    "debry1590_pl-map_p052_virginia-map__wellcome.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-map_p052_virginia-map__wellcome.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/engravings_debry_1590_wellcome/debry1590_pl-map_p052_virginia-map__wellcome.jpg": {
+     "bytes": 2261737,
+     "mtimeMs": 1798697323558.0159
+    }
+   }
+  },
+  "729ac5593861713bc1e7a53b9ee6db74e99d5b87d40686fff7878272eb2bb5e5": {
+   "sha256": "729ac5593861713bc1e7a53b9ee6db74e99d5b87d40686fff7878272eb2bb5e5",
+   "bytes": 468606,
+   "kind": "image",
+   "names": [
+    "map_indian-localities-early-english-names__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/maps/map_indian-localities-early-english-names__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/maps/map_indian-localities-early-english-names__commons.jpg": {
+     "bytes": 468606,
+     "mtimeMs": 1798696281162.0159
+    }
+   }
+  },
+  "fb88970975b3cdaca0fc292dc510d4a0e355f59af4a20b24634f9384ecfb6928": {
+   "sha256": "fb88970975b3cdaca0fc292dc510d4a0e355f59af4a20b24634f9384ecfb6928",
+   "bytes": 3484612,
+   "kind": "image",
+   "names": [
+    "map_virginia-1590_debry-white__loc-g3880-1590-w4.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/maps/map_virginia-1590_debry-white__loc-g3880-1590-w4.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/maps/map_virginia-1590_debry-white__loc-g3880-1590-w4.jpg": {
+     "bytes": 3484612,
+     "mtimeMs": 1798696167646.0159
+    }
+   }
+  },
+  "09d7cf58d5f8afe05651dbe1a497c1cf8c288a41aeeea8a797afff1c70e869de": {
+   "sha256": "09d7cf58d5f8afe05651dbe1a497c1cf8c288a41aeeea8a797afff1c70e869de",
+   "bytes": 1169644,
+   "kind": "image",
+   "names": [
+    "map_zuniga-1608_ashe-1908-reproduction__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/maps/map_zuniga-1608_ashe-1908-reproduction__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/maps/map_zuniga-1608_ashe-1908-reproduction__commons.jpg": {
+     "bytes": 1169644,
+     "mtimeMs": 1798696285534.0159
+    }
+   }
+  },
+  "69489fe28c4c9d86c9491432c9d3071d6526a4ec3a50fd3555cee0ed6962f424": {
+   "sha256": "69489fe28c4c9d86c9491432c9d3071d6526a4ec3a50fd3555cee0ed6962f424",
+   "bytes": 27932,
+   "kind": "image",
+   "names": [
+    "nasa_iss013-e-7005_roanoke-island-from-space__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/maps/nasa_iss013-e-7005_roanoke-island-from-space__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/maps/nasa_iss013-e-7005_roanoke-island-from-space__commons.jpg": {
+     "bytes": 27932,
+     "mtimeMs": 1798696648182.0159
+    }
+   }
+  },
+  "eb77e9a34ea1c285d347e18e37d54d5410cd9ef014daa9315ed7f3d13320da8e": {
+   "sha256": "eb77e9a34ea1c285d347e18e37d54d5410cd9ef014daa9315ed7f3d13320da8e",
+   "bytes": 762295,
+   "kind": "image",
+   "names": [
+    "fort-raleigh_archaeological-dig_2009__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_archaeological-dig_2009__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_archaeological-dig_2009__commons.jpg": {
+     "bytes": 762295,
+     "mtimeMs": 1798696654526.0159
+    }
+   }
+  },
+  "aa4327848d6e1f06c85c21016fd74d5c61e8c4722a903ba2e18303bc01dda84a": {
+   "sha256": "aa4327848d6e1f06c85c21016fd74d5c61e8c4722a903ba2e18303bc01dda84a",
+   "bytes": 1511537,
+   "kind": "image",
+   "names": [
+    "fort-raleigh_artists-reconstruction__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_artists-reconstruction__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_artists-reconstruction__commons.jpg": {
+     "bytes": 1511537,
+     "mtimeMs": 1798696904894.0159
+    }
+   }
+  },
+  "dd49f5537776a12a2ac63c2225298d92fb2a1d6d0050bb279b2b3bc77a7dca9f": {
+   "sha256": "dd49f5537776a12a2ac63c2225298d92fb2a1d6d0050bb279b2b3bc77a7dca9f",
+   "bytes": 19812736,
+   "kind": "image",
+   "names": [
+    "fort-raleigh_habs_aerial-view-amphitheater__commons.tif"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_habs_aerial-view-amphitheater__commons.tif"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_habs_aerial-view-amphitheater__commons.tif": {
+     "bytes": 19812736,
+     "mtimeMs": 1798696910622.0159
+    }
+   }
+  },
+  "7224d6746a5fc43cdd094878fc169bed6034350e39c0a760e4663fb7e47f0655": {
+   "sha256": "7224d6746a5fc43cdd094878fc169bed6034350e39c0a760e4663fb7e47f0655",
+   "bytes": 19842744,
+   "kind": "image",
+   "names": [
+    "fort-raleigh_habs_entrance-gate-perspective__commons.tif"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_habs_entrance-gate-perspective__commons.tif"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_habs_entrance-gate-perspective__commons.tif": {
+     "bytes": 19842744,
+     "mtimeMs": 1798697078130.0159
+    }
+   }
+  },
+  "b98571cc993006073cf6170a4c2efc1ad82ee6de85580e66c8b7008316c6d998": {
+   "sha256": "b98571cc993006073cf6170a4c2efc1ad82ee6de85580e66c8b7008316c6d998",
+   "bytes": 10137096,
+   "kind": "image",
+   "names": [
+    "fort-raleigh_nps_entrance-sign__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_nps_entrance-sign__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_nps_entrance-sign__commons.jpg": {
+     "bytes": 10137096,
+     "mtimeMs": 1798697090854.0159
+    }
+   }
+  },
+  "11ae9408fa81b12e4184556af910ab48ba0e6402ace725adda3b26aef0a3977f": {
+   "sha256": "11ae9408fa81b12e4184556af910ab48ba0e6402ace725adda3b26aef0a3977f",
+   "bytes": 5178148,
+   "kind": "image",
+   "names": [
+    "fort-raleigh_nps_sandy-footpath-maritime-forest__commons.jpg"
+   ],
+   "paths": [
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_nps_sandy-footpath-maritime-forest__commons.jpg"
+   ],
+   "sources": [
+    "archive-roanoke"
+   ],
+   "media": null,
+   "path_meta": {
+    "/downloads/archive_roanoke/site_fort_raleigh/fort-raleigh_nps_sandy-footpath-maritime-forest__commons.jpg": {
+     "bytes": 5178148,
+     "mtimeMs": 1798697103358.0159
+    }
+   }
   }
  },
  "sources": [
@@ -110311,7 +111368,15 @@
    "reason": "no telegram connector in this environment; attachments arrive through the app chat and land in /downloads",
    "files": 0,
    "processed": 0
+  },
+  {
+   "id": "archive-roanoke",
+   "path": "/downloads/archive_roanoke",
+   "status": "IMPORTED",
+   "reason": null,
+   "files": 51,
+   "processed": 51
   }
  ],
- "updated_at": "2026-12-31T05:48:51.935Z"
+ "updated_at": "2026-12-31T06:08:47.584Z"
 }

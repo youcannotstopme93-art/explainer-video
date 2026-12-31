@@ -41,6 +41,13 @@
    "path": "/downloads/stock_expansion",
    "manifest": "/downloads/roanoke_stock_library-f9050b53.csv",
    "why": "the folder is not on this machine; only the library manifest (CSV, 55 rows, 1688.1 s) arrived with the stock agent, so the clips are recorded from the manifest and marked UNIMPORTED until the files are copied here"
+  },
+  {
+   "id": "archive-roanoke",
+   "kind": "dir",
+   "path": "/downloads/archive_roanoke",
+   "manifest": "/downloads/archive_roanoke_index-aed5fa76.csv",
+   "note": "period archive: 47 usable rows, PD/CC0 from LoC, NARA, NPS, NASA, Internet Archive (Wellcome); 11 British Museum files excluded with ambiguous rights and the Virginea Pars map UNAVAILABLE — recorded as such, never as unknown"
   }
  ],
  "sources_note": "Every place an input can arrive from. A source this machine does not have is declared with kind unavailable and a reason, so it is reported as UNIMPORTED instead of vanishing.",

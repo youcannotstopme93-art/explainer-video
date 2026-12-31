@@ -8,12 +8,16 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--csv", required=True); ap.add_argument("--root", required=True); ap.add_argument("--report", required=True)
 ap.add_argument("--subdir", default="folder"); ap.add_argument("--url", default="file_url"); ap.add_argument("--file", default="file")
 ap.add_argument("--budget", type=int, default=85); ap.add_argument("--pace", type=float, default=6)
+ap.add_argument("--host", default=None, help="only rows whose file_url host matches")
 a = ap.parse_args()
 t0 = time.time()
 UA = "BasiraArchiveImport/1.0 (research use; contact via the channel owner)"
 
 with open(a.csv, encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
+if a.host:
+    from urllib.parse import urlparse
+    rows = [r for r in rows if a.host in urlparse(r.get(a.url) or "").netloc]
 prev = {}
 if os.path.exists(a.report):
     try: prev = json.load(open(a.report, encoding="utf-8")).get("rows", {})
