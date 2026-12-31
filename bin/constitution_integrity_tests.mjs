@@ -28,7 +28,8 @@ const last = ap.approvals[ap.approvals.length - 1];
 check("the newest approval records the text it approved", /^[0-9a-f]{64}$/.test(String(last.rule_text_digest)));
 check("and the file's text matches it", ruleTextDigest(doc.rules) === last.rule_text_digest);
 check("and it names the approval it replaced", /^[0-9a-f]{64}$/.test(String(last.previous_sha256)));
-check("and says it is a source-only change", last.source_only === true);
+check("and records whether the change was source-only", typeof last.source_only === "boolean");
+check("and a source-only change says so", ap.approvals.some((a) => a.source_only === true));
 check("the earlier approvals are still in the record", ap.approvals.length >= 2 && ap.approvals.some((a) => a.sha256 === last.previous_sha256));
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cons-"));

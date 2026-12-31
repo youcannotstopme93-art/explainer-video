@@ -27,7 +27,12 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45", rules: 94, mandatory: 68, quality: 18, human: 8 };
+/* The pin records the approved state. Owner decision 320654791 moved VISUAL_RHYTHM
+ * from mandatory to quality — the pace is measured and signalled, and the judgement
+ * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
+ * sha stays the original anchor: every later file is checked against the approvals
+ * list, which is what keeps a change from happening silently. */
+export const PINNED_CONSTITUTION = { sha256: "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45", rules: 94, mandatory: 67, quality: 19, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -118,7 +123,7 @@ export const PINNED_TYPES = {
   GENERATED_NATIVE_AUDIO: "mandatory",
   DELIVERY_HASH_LOCK: "mandatory",
   GATE_AUDIT_LOG: "mandatory",
-  VISUAL_RHYTHM: "mandatory",
+  VISUAL_RHYTHM: "quality",
   NEGATIVE_SPACE_AUDIT: "mandatory",
   SHOT_MATERIAL_BOUND: "mandatory",
   MATERIALS_MANIFEST_COMPLETE: "mandatory",
