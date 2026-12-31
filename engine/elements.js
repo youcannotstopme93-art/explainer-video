@@ -634,21 +634,24 @@ function drawRasterMap(ctx, el, t, env) {
   ctx.save();
   ctx.clip();
   // the raster, cropped to what the camera sees, drawn into the panel
-  const dx = x0 + ((sx0 - px(lonL)) / Math.max(1e-6, px(lonR) - px(lonL))) * P.w;
-  const dy = y0 + ((sy0 - py(invMerc(mTop))) / Math.max(1e-6, py(invMerc(mBot)) - py(invMerc(mTop)))) * P.h;
-  const dw = ((sx1 - sx0) / Math.max(1e-6, px(lonR) - px(lonL))) * P.w;
-  const dh = ((sy1 - sy0) / Math.max(1e-6, py(invMerc(mBot)) - py(invMerc(mTop)))) * P.h;
+  /* the window in raster pixels, before any clamping, and the two scales that
+   * map a raster pixel onto the panel. The old code took the clamped source
+   * rect and the unclamped destination rect, so as soon as the camera window
+   * ran past the raster's edge the picture slid under the projection: the
+   * markers and the names drifted off the coast. Both rects now come from the
+   * same window, and what falls outside the picture is filled with the sea. */
+  const wx0 = px(lonL), wx1 = px(lonR);
+  const wy0 = py(invMerc(mTop)), wy1 = py(invMerc(mBot));
+  const kx = P.w / Math.max(1e-6, wx1 - wx0);
+  const ky = P.h / Math.max(1e-6, wy1 - wy0);
+  const cs0 = Math.max(0, wx0), cs1 = Math.min(iw, wx1);
+  const cy0 = Math.max(0, wy0), cy1 = Math.min(ih, wy1);
   ctx.imageSmoothingQuality = "high";
-  const inside = sx0 > 0 && sy0 > 0 && sx1 < iw && sy1 < ih;
-  if (inside) {
-    ctx.drawImage(img, sx0, sy0, sx1 - sx0, sy1 - sy0, dx, dy, dw, dh);
-  } else {
-    /* the window is wider than the picture: the whole raster goes over the
-     * frame, cropped to the frame's shape, so no band of plate is left where
-     * the map should be */
-    const ir = iw / ih, pr = P.w / P.h;
-    const cw = ir > pr ? ih * pr : iw, ch = ir > pr ? ih : iw / pr;
-    ctx.drawImage(img, (iw - cw) / 2, (ih - ch) / 2, cw, ch, x0, y0, P.w, P.h);
+  ctx.fillStyle = "#0b1c2b";
+  ctx.fillRect(x0, y0, P.w, P.h);
+  if (cs1 > cs0 + 1 && cy1 > cy0 + 1) {
+    ctx.drawImage(img, cs0, cy0, cs1 - cs0, cy1 - cy0,
+      x0 + (cs0 - wx0) * kx, y0 + (cy0 - wy0) * ky, (cs1 - cs0) * kx, (cy1 - cy0) * ky);
   }
   // the sea/land read: a soft scrim so the gold type sits on quiet ground
   const g = ctx.createRadialGradient(P.cx, P.cy, Math.min(P.w, P.h) * 0.25, P.cx, P.cy, Math.max(P.w, P.h) * 0.62);
