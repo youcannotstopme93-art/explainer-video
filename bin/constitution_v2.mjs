@@ -1952,6 +1952,30 @@ const CHECKS = {
   // measured against it. The title band is a full-width container, so only its
   // vertical edges are decidable from its declaration; the horizontal edge of
   // the text itself is not declared anywhere yet and is reported as such.
+  /* The film runs at 30 fps and a moving graphic may not repeat a frame inside
+   * its own window: a repeated frame in the graphics layer is a stutter, the one
+   * defect a viewer feels without being able to name it. Measured on the film's
+   * own frames, per element window, by bin/graphic_motion.mjs — not on the data,
+   * because the data can be right and the picture still frozen. */
+  async check_graphic_motion_no_stutter(ctx) {
+    const film = ctx.film || (ctx.outDir && fs.existsSync(path.join(ctx.outDir, ctx.episode && ctx.episode.fileName || "episode.mp4"))
+      ? path.join(ctx.outDir, ctx.episode && ctx.episode.fileName || "episode.mp4") : null);
+    if (!film || !fs.existsSync(film)) return { result: "UNVERIFIED", detail: "no film to measure — the stutter rule reads the picture, not the data" };
+    const ep = ctx.epDir ? path.join(ctx.epDir, "episode.json") : null;
+    if (!ep || !fs.existsSync(ep)) return { result: "UNVERIFIED", detail: "no episode.json beside the film" };
+    const r = spawnSync(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), "graphic_motion.mjs"),
+      "--film", film, "--episode", ep, "--json"], { encoding: "utf8", maxBuffer: 1 << 26 });
+    if (r.status === 0) {
+      let s = {}; try { s = JSON.parse(r.stdout).summary; } catch { /* older tool */ }
+      return { result: "PASS", detail: `${s.elements ?? "?"} element windows, ${s.frames_measured ?? "?"} frames measured, 0 repeated frames` };
+    }
+    let s = {}, rows = [];
+    try { const j = JSON.parse(r.stdout); s = j.summary; rows = j.rows; } catch { /* keep quiet */ }
+    const worst = (rows || []).filter((x) => x.dup > 0).sort((a, c) => c.dup - a.dup).slice(0, 4)
+      .map((x) => `${x.block}.${x.element} ${x.dup}/${x.frames}`).join(" · ");
+    return { result: "FAIL", detail: `${s.duplicate_frames ?? "?"} repeated frames inside element windows (${s.elements_with_duplicates ?? "?"} elements)${worst ? " — worst: " + worst : ""}` };
+  }
+
   async check_safe_area_10(ctx) {
     const geo = readGeometry(ctx);
     if (!geo.ok) return { result: "UNVERIFIED", detail: geo.why };
@@ -2171,6 +2195,7 @@ export const EXPECTED_MANDATORY = [
   "MATERIAL_SOURCE_BEFORE_BUILD", "SFX_SOURCED", "SFX_BALANCE", "RENDER_COMPLETE",
   "TITLE_NOT_IN_SCRIPT",
   "SAFE_AREA_10",
+  "GRAPHIC_MOTION_NO_STUTTER",
   "MAP_FULL_BLEED",
   "ZOOM_TILE_CEILING",
   "TITLE_ELEMENT_NO_OVERLAP",

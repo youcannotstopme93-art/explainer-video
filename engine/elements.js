@@ -596,7 +596,13 @@ function drawRasterMap(ctx, el, t, env) {
   const D = Math.max(0.001, el.out - el.in);
   const p = Math.max(0, Math.min(1, (t - el.in) / D));
   const e = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-  const cp = e(Math.max(0, Math.min(1, (p - 0.15) / 0.7)));
+  /* the camera moves for the whole life of the map, at a constant rate: the
+   * tween used to be clamped to the middle 70% of the element with a smoothstep
+   * on top, which froze every raster map for its first and last ~15%. Measured
+   * on the film: 392 repeated frames inside element windows, 122 of them in one
+   * map window (b12), all at the start. A camera that starts moving on frame one
+   * cannot produce a repeated frame. */
+  const cp = Math.max(0, Math.min(1, p));
   const clon = from.lon + (to.lon - from.lon) * cp;
   const clat = from.lat + (to.lat - from.lat) * cp;
   const scale = from.scale + (to.scale - from.scale) * cp;      // screen px per degree of longitude
