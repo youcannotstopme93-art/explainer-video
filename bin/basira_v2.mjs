@@ -19,6 +19,7 @@
  */
 import fs from "node:fs";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
+import { resolveEndCard } from "../engine/endcard.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -316,8 +317,9 @@ async function assembleMix(timing = {}) {
     }
     parts.push(bl);
   }
-  if (EP.endCard) {
-    const ec = path.resolve(epDir, EP.endCard);
+  const endCardPath = resolveEndCard(EP);
+  if (endCardPath) {
+    const ec = path.resolve(epDir, endCardPath);
     if (fs.existsSync(ec)) {
       const norm = path.join(OUT, "endcard.mp4");
       // the end card's own sound is kept: the mix plays it over the end card's
@@ -326,7 +328,7 @@ async function assembleMix(timing = {}) {
         "-vf", `scale=${W}:${H},fps=${FPS}`, "-c:v", "libx264", "-preset", "medium", "-crf", "17",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", norm]);
       parts.push(norm);
-    } else log("endCard missing, skipped:", EP.endCard);
+    } else log("endCard missing, skipped:", endCardPath);
   }
   const list = path.join(OUT, "episode.txt");
   fs.writeFileSync(list, parts.map((p) => `file '${p}'`).join("\n") + "\n");
