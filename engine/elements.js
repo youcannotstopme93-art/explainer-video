@@ -498,10 +498,15 @@ function drawTable(ctx, el, t, p) {
     return y + desc;
   };
   const headSize = d.headSize ?? 40, cellSize = d.cellSize ?? 42;
-  const headBase = top + rh * 0.62;
+  /* the header sits higher in its row than the cells do, so the rule has room
+   * to clear a descending letter (ج ح خ ر و ي). Measured: the previous baseline
+   * left 73.6px of a 74px row and the clamp pulled the rule back up into the
+   * tail of the ج in «الاستنتاج». The rule is now always 18px under the deepest
+   * glyph, and the row it belongs to is tall enough to hold it. */
+  const headBase = top + rh * 0.52;
   cols.forEach((cname, i) => goldText(ctx, cname, X(i), headBase, { size: headSize, alpha: reveal }));
   const headInk = Math.max(...cols.map((cname) => inkBottom(cname, headBase, headSize)));
-  rule(ctx, cx, Math.min(top + rh * 0.995, Math.max(headInk + 14, top + rh * 0.82)), w * reveal, 1);
+  rule(ctx, cx, headInk + 18, w * reveal, 1);
   rows.forEach((row, ri) => {
     const y = top + rh * (ri + 1);
     const hi = d.highlightRow === ri;
@@ -517,11 +522,11 @@ function drawTable(ctx, el, t, p) {
     }
     row.forEach((cell, ci) => {
       const txt = String(cell);
-      if (ci === 0) inkText(ctx, txt, X(ci), y + rh * 0.66, { size: cellSize, alpha: a });
-      else inkText(ctx, txt, X(ci), y + rh * 0.66, { size: cellSize, alpha: a, color: hi ? GOLD_LIGHT : INK_WHITE });
+      if (ci === 0) inkText(ctx, txt, X(ci), y + rh * 0.60, { size: cellSize, alpha: a });
+      else inkText(ctx, txt, X(ci), y + rh * 0.60, { size: cellSize, alpha: a, color: hi ? GOLD_LIGHT : INK_WHITE });
     });
-    const rowInk = Math.max(...row.map((cell) => inkBottom(cell, y + rh * 0.66, cellSize)));
-    rule(ctx, cx, Math.min(y + rh * 0.995, Math.max(rowInk + 14, y + rh * 0.82)), w * 0.96, 0.25 * a);
+    const rowInk = Math.max(...row.map((cell) => inkBottom(cell, y + rh * 0.60, cellSize)));
+    rule(ctx, cx, rowInk + 18, w * 0.96, 0.25 * a);
   });
 }
 

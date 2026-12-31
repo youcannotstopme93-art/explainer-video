@@ -35,6 +35,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
+import { windowStats, STILL, MAP_TRAVEL } from "../engine/motion_rule.js";
 
 const args = process.argv.slice(2);
 const opt = (k, d = null) => { const i = args.indexOf(`--${k}`); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -42,11 +43,6 @@ const FILM = path.resolve(opt("film"));
 const EPISODE = path.resolve(opt("episode"));
 const LIMIT = Number(opt("limit", "0"));
 const JSONOUT = args.includes("--json");
-/* a frame counts as standing still (reported, not failed) below this */
-const STILL = 0.02;
-/* a map's camera has to move at least this much between the window's first and
- * last frame to read as a camera and not as a still */
-const MAP_TRAVEL = 2.0;
 if (!FILM || !EPISODE || !fs.existsSync(FILM) || !fs.existsSync(EPISODE)) {
   console.error("usage: graphic_motion --film <film.mp4> --episode <episode.json> [--json] [--limit N]");
   process.exit(2);
@@ -89,46 +85,12 @@ const blocks = LIMIT ? EP.blocks.slice(0, LIMIT) : EP.blocks;
 for (const b of blocks) {
   if (!(b.elements || []).length) continue;
   const frames = framesOf(b.audioStart, b.seconds);
-  const d = [], ident = [];
-  for (let i = 1; i < frames.length; i++) { ident.push(same(frames[i - 1], frames[i])); d.push(diff(frames[i - 1], frames[i])); }
   for (const e of b.elements) {
     const k0 = Math.max(0, Math.round(e.in * FPS) - 1);
-    const k1 = Math.min(d.length, Math.round(e.out * FPS));
+    const k1 = Math.min(frames.length - 1, Math.round(e.out * FPS));
     if (k1 <= k0) continue;
-    const win = d.slice(k0, k1), idw = ident.slice(k0, k1);
-    const wf = frames.slice(k0, k1 + 1);
-    let dup = 0, run = 0, longest = 0, still = 0;
-    for (let i = 0; i < win.length; i++) {
-      if (idw[i]) { dup++; run++; longest = Math.max(longest, run); } else run = 0;
-      if (win[i] < STILL) still++;
-    }
-    const travel = diff(wf[0], wf[wf.length - 1]);
-    /* a jump is a frame that moves much more than the frames around it: the
-     * camera change could have introduced one. The entrance is excluded (the
-     * graphic appearing is a change by design), and each frame is compared with
-     * the median of its six neighbours, not with the window mean — a window
-     * mean is dominated by the entrance, and the first version of this check
-     * flagged 52 of 54 clean windows with it. */
-    let jump = 0, jumpAt = -1, jumpRatio = 0;
-    /* the rule is about camera motion: a counter that ticks and a row that
-     * reveals are discrete by design, so only a map window is held to it */
-    for (let i = (e.type === "map" ? 12 : win.length); i < win.length - 1; i++) {
-      const nb = [];
-      for (let k = i - 3; k <= i + 3; k++) if (k !== i && k >= 0 && k < win.length) nb.push(win[k]);
-      nb.sort((a, c) => a - c);
-      const med = nb[Math.floor(nb.length / 2)] || 0;
-      const ratio = med > 0.001 ? win[i] / med : 0;
-      if (win[i] > 8 && ratio > 6) { jump++; if (ratio > jumpRatio) { jumpRatio = ratio; jumpAt = i; } }
-    }
-    const mean = win.reduce((a, x) => a + x, 0) / win.length;
-    const sd = Math.sqrt(win.reduce((a, x) => a + (x - mean) ** 2, 0) / win.length);
-    const frozen = e.type === "map" && travel < MAP_TRAVEL;
-    rows.push({ block: b.id, element: e.id, type: e.type, in: e.in, out: e.out,
-      frames: wf.length, identical: dup, longest_run: longest, still,
-      travel: +travel.toFixed(2), mean: +mean.toFixed(2), sd: +sd.toFixed(2), max: +Math.max(...win).toFixed(2),
-      jumps: jump, jump_at: jumpAt, jump_ratio: +jumpRatio.toFixed(1),
-      fail: dup > 0 || frozen || jump > 0,
-      why: dup > 0 ? "repeated frame" : frozen ? "map camera does not travel" : jump > 0 ? "sudden jump" : "" });
+    const st = windowStats(frames.slice(k0, k1 + 1), e.type, FPS);
+    rows.push({ block: b.id, element: e.id, type: e.type, in: e.in, out: e.out, ...st });
   }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
@@ -140,7 +102,7 @@ const summary = {
   frames_measured: rows.reduce((a, r) => a + r.frames, 0),
   identical_frames: rows.reduce((a, r) => a + r.identical, 0),
   still_frames_below_0_02: rows.reduce((a, r) => a + r.still, 0),
-  map_travel_min: Math.min(...rows.filter((r) => r.type === "map").map((r) => r.travel)),
+  map_travel_min: rows.some((r) => r.type === "map") ? Math.min(...rows.filter((r) => r.type === "map").map((r) => r.travel)) : null,
   failed_elements: fails.length,
   windows_with_jumps: rows.filter((r) => r.jumps > 0).length,
   worst: rows.slice().sort((a, c) => c.identical - a.identical || a.travel - c.travel).slice(0, 5),

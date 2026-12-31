@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-31T00:44:49.199Z",
+  "written_at": "2026-12-31T02:44:21.332Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -159,8 +159,8 @@
       "bytes": 2821
     },
     "engine/elements.js": {
-      "sha256": "3dc3c2c361274c043e78c369dc27ae8eb21f37f4939b46449deec875f4747b34",
-      "bytes": 43167
+      "sha256": "061e0f1465df62af06bfcf73ac65841e1ef388f183b50b197e0b9da2f63eaeef",
+      "bytes": 46644
     },
     "engine/map.js": {
       "sha256": "6ca49b682e51e5f14ecd13359d826c5d9e30a1fdd1fe2f1d79a8d1af2560f23e",
@@ -203,16 +203,20 @@
       "bytes": 9465
     },
     "bin/elements_tests.mjs": {
-      "sha256": "68c2541813bcffdca7cc12fd1e7d1ccc51c78bddbc124d107fd0dd9e6bc70f9c",
-      "bytes": 6475
+      "sha256": "980f196c5097639d9fbdd249148333242f2ea79a7b72fd0ec12d5a68dfbbb2f2",
+      "bytes": 8366
     },
     "bin/measure_build.mjs": {
       "sha256": "075e41866bffe0ef6389ad8f0888df21fdc097b80268735b2b5768cdf2d67c27",
       "bytes": 6787
     },
     "bin/graphic_motion.mjs": {
-      "sha256": "febcecc7ca9abd15d322bb7fc7e63e3ae683a2e44cbe798715a7ccdf7db4fbc4",
-      "bytes": 7125
+      "sha256": "5ec3457fb3215a2adf96cbb8caf0a78f719400a80083a0d0665c647a182fbd37",
+      "bytes": 6109
+    },
+    "engine/motion_rule.js": {
+      "sha256": "501557e34beba1465ed2e7bbb51c7f5ef0c67facdcbd6e8108d3f0e885369472",
+      "bytes": 3285
     },
     "data/roanoke_elements/MANIFEST.json": {
       "sha256": "4eea3a0a878687c8593d6e10a16a407683279f4958130ca3568fb8528ca925f3",

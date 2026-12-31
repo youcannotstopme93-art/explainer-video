@@ -9,6 +9,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { validateElement, stringsOf, TYPES, elementBox } from "../engine/elements.js";
+import { windowStats, madDiff, sameFrame } from "../engine/motion_rule.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 let pass = 0, fail = 0;
@@ -83,6 +84,33 @@ ok("gate rejects NO_VALUE (a number that is not in the script)", run(project("no
 
 const noanchor = withType(clean, "timeline", { anchor: { word: "كلمة مش موجودة", at: 1 } });
 ok("gate rejects an anchor word that is not in the alignment", run(project("noanchor", noanchor)).rules.includes("OFF_WORD"));
+
+/* ---- GRAPHIC_MOTION_NO_STUTTER, as tests -------------------------------
+ * The rule has two halves and both were wrong once: a per-frame threshold
+ * called a slow camera a stutter, and a window mean called an entrance a jump.
+ * These cases pin the arithmetic so neither can come back. */
+const frame = (v, n = 4096) => { const a = new Uint8Array(n); a.fill(v); return a; };
+const drift = (v, step) => { const a = new Uint8Array(4096); a.fill(v); a[0] = Math.min(255, v + step); return a; };
+
+const still12 = Array.from({ length: 13 }, () => frame(20));
+const sStill = windowStats(still12, "map", 30);
+ok("a repeated frame is counted and fails", sStill.identical === 12 && sStill.fail, JSON.stringify(sStill));
+
+const moving = Array.from({ length: 25 }, (_, i) => frame(20 + i * 3));
+const sMove = windowStats(moving, "map", 30);
+ok("a moving map passes: no repeats, travels, no jump", sMove.identical === 0 && sMove.travel > 2 && sMove.jumps === 0 && !sMove.fail, JSON.stringify(sMove));
+
+const frozen = Array.from({ length: 25 }, (_, i) => drift(20, i % 2));
+const sFrozen = windowStats(frozen, "map", 30);
+ok("a map that barely moves fails on travel, not on repeats", sFrozen.identical === 0 && sFrozen.travel < 2 && sFrozen.fail && /travel/.test(sFrozen.why), JSON.stringify(sFrozen));
+
+const jumpy = moving.slice();
+jumpy[15] = frame(200);
+const sJump = windowStats(jumpy, "map", 30);
+ok("a sudden jump inside a map window fails", sJump.jumps > 0 && sJump.fail && /jump/.test(sJump.why), JSON.stringify(sJump));
+
+ok("a counter may step without being called a jump", windowStats(moving.map((f, i) => (i === 15 ? frame(200) : f)), "counter", 30).jumps === 0);
+ok("identical bytes are the only repeats", sameFrame(frame(7), frame(7)) && !sameFrame(frame(7), frame(8)) && madDiff(frame(7), frame(9)) === 2);
 
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });

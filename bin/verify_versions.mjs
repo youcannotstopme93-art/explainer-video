@@ -79,6 +79,7 @@ const FILES = [
   "bin/elements_tests.mjs",
   "bin/measure_build.mjs",
   "bin/graphic_motion.mjs",
+  "engine/motion_rule.js",
   "data/roanoke_elements/MANIFEST.json",
   "data/roanoke_elements/el_batch1.json",
   "data/roanoke_elements/el_batch2.json",
