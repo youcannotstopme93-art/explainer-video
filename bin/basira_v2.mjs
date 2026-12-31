@@ -20,6 +20,7 @@
 import fs from "node:fs";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
 import { resolveEndCard } from "../engine/endcard.mjs";
+import { filmAudioBitrateK } from "../engine/encode_audio.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -456,7 +457,7 @@ async function assembleEncode() {
     const t1 = Date.now();
     await run("ffmpeg", ["-v", "error", "-y", "-i", master, "-i", audio, "-map", "0:v", "-map", "1:a",
       "-c:v", "libx264", "-preset", "medium", "-b:v", `${k}k`, "-pass", "2", "-passlogfile", plog,
-      "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", film,
+      "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", `${filmAudioBitrateK(EP)}k`, "-movflags", "+faststart", film,
       "-threads", "2", "-x264-params", "threads=2:lookahead-threads=1"]);
     fs.writeFileSync(p2done, JSON.stringify({ at: new Date().toISOString(), master_sha256: sha256(master), audio_sha256: sha256(audio) }, null, 1));
     log(`encode: pass 2 done in ${((Date.now() - t1) / 1000).toFixed(1)}s`);
