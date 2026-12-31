@@ -1905,12 +1905,12 @@
        {
         "lon": -0.13,
         "lat": 51.5,
-        "label": ""
+        "label": "لندن"
        },
        {
         "lon": -65,
         "lat": 18,
-        "label": ""
+        "label": "الكاريبى"
        }
       ],
       "route": [
@@ -1940,13 +1940,13 @@
         "scale": 24
        }
       },
-      "style": "contour"
+      "style": "relief"
      },
      "anchor": {
       "word": "سنة",
       "at": 308.741
      },
-     "style": "contour"
+     "style": "relief"
     }
    ],
    "script": "جر ب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي ١٥٩٠ رالي رت ب له مكان في أسطول أكبر رايح الكاريبي وايت كان على مركب اسمها هوبويل وكان معاهم في الأسطول جون إيفانجليست وليتل",
@@ -3201,24 +3201,33 @@
      },
      "data": {
       "imagery": {
-       "file": "assets/map/virginia_1590_debry.jpg",
-       "source": "Library of Congress, Geography and Map Division — Theodor de Bry after John White, Americae pars nunc Virginia dicta (1590), G3880 1590 .W4 (LCCN 78694920), https://www.loc.gov/item/78694920/",
-       "license": "Public domain — LoC: free to use and reuse, no rights advisory",
+       "file": "assets/map/terrain_roanoke.png",
+       "source": "Mapzen terrarium elevation tiles (S3, public), hillshade built for this window — assets/map/terrain_roanoke.json",
+       "license": "public / CC0",
        "bounds": {
-        "west": -87,
-        "south": 29,
-        "east": -71,
-        "north": 43
+        "west": -78.3,
+        "south": 35.4,
+        "east": -74.1,
+        "north": 37.4
        }
       },
-      "document": true,
-      "markers": [],
-      "note": "contemporary document, not a survey map: shown as the archive print it is, with no coordinate claim and no markers",
+      "markers": [
+       {
+        "lon": -75.712,
+        "lat": 35.936,
+        "label": "رونوك"
+       },
+       {
+        "lon": -76.0,
+        "lat": 36.9,
+        "label": "فرجينيا"
+       }
+      ],
       "camera": {
        "from": {
-        "lon": -79,
-        "lat": 36.5,
-        "scale": 120
+        "lon": -76.2,
+        "lat": 35.75,
+        "scale": 70
        }
       },
       "panel": {
@@ -3226,12 +3235,24 @@
        "cy": 560,
        "w": 1400,
        "h": 700
-      }
+      },
+      "route": [
+       [
+        -75.712,
+        35.936
+       ],
+       [
+        -76.0,
+        36.9
+       ]
+      ],
+      "style": "amber"
      },
      "anchor": {
       "word": "عن",
       "at": 697.792
-     }
+     },
+     "style": "amber"
     }
    ],
    "script": "معروف مين اللي استخدم البرج ولا إمتى بالظبط مش عارفين مين فيه تفسير منطقي بس لسه احتمال مش استنتاج أثري مؤكد يمكن حد كان بيستنى مركب جاية من إنجلترا ويمكن رجالة مانتيو ول عوا نار هناك للتدفئة وفيه اتجاه تاني خالص بعيد عن الجزيرة وفي البريتيش ميوزيم فيه خريطة رسمها وايت بنفسه سنة ٢٠١٢ لقوا تحت بقعة ورق ملزوقة",

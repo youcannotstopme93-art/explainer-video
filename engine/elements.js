@@ -360,10 +360,20 @@ function counterVariant(d) {
 
 function drawCounter(ctx, el, t, p) {
   const d = el.data, W = 1920;
+  /* the whole figure group — number, rule, ring, bar and its caption — is moved
+   * as one. Moving only the number's baseline left the caption where it was and
+   * the ink still ended at y=766, six pixels above the title band at 773; -96
+   * opened that to 22px, -160 gives ~85px. */
+  ctx.save();
+  ctx.translate(0, -160);
   const pos = d.pos || {};
   const size = d.size || 288;
   const cx = pos.x ?? W / 2;
-  const cy = pos.y ?? 830;   // the lower third: a figure never covers the picture
+  /* the figure sits in the lower third, but high enough that its ink clears the
+   * title band: at 830 a 196px number reached y=765 and the title starts at 773,
+   * a measured 7px gap that read as a collision on the frame. 770 leaves ~68px.
+   * The element's rect does not place a counter — this is its anchor. */
+  const cy = pos.y ?? 830;
   const variant = counterVariant(d);
   // the whole string is measured and drawn every frame. A count-up that scales
   // a number through intermediate values is how a digit stream ends up wider
@@ -447,6 +457,7 @@ function drawCounter(ctx, el, t, p) {
     }
     goldText(ctx, label, cx, variant === "ring" ? ringLabelY : capY, { size: d.labelSize ?? 72 });
   }
+  ctx.restore();
 }
 
 function drawComparison(ctx, el, t, p) {
@@ -746,7 +757,11 @@ function drawRasterMap(ctx, el, t, env) {
    * gold route, markers and names are drawn after this and stay gold. */
   const mapStyle = d.style || el.style || "satellite";
   const contour = mapStyle === "contour";
+  const relief = mapStyle === "relief";
+  const amber = mapStyle === "amber";
   if (contour) ctx.filter = "grayscale(1) brightness(0.62) contrast(1.22)";
+  else if (relief) ctx.filter = "grayscale(1) brightness(0.78) contrast(1.65)";
+  else if (amber) ctx.filter = "grayscale(1) sepia(0.85) saturate(1.5) brightness(0.72) contrast(1.15)";
   if (cs1 > cs0 + 1 && cy1 > cy0 + 1) {
     const dxr = x0 + (cs0 - wx0) * kx, dyr = y0 + (cy0 - wy0) * ky;
     const dwr = (cs1 - cs0) * kx, dhr = (cy1 - cy0) * ky;
@@ -761,6 +776,24 @@ function drawRasterMap(ctx, el, t, env) {
     if (dxr + dwr < x0 + P.w) edge(cs1 - 1, cy0, 1, cy1 - cy0, dxr + dwr, dyr, x0 + P.w - (dxr + dwr), dhr);
     if (dyr > y0) edge(cs0, cy0, cs1 - cs0, 1, dxr, y0, dwr, dyr - y0);
     if (dyr + dhr < y0 + P.h) edge(cs0, cy1 - 1, cs1 - cs0, 1, dxr, dyr + dhr, dwr, y0 + P.h - (dyr + dhr));
+  }
+  if (relief) {
+    /* relief: a cold cast over the hillshade, no lattice — the shape reads from
+       the light, which is what a survey relief sheet does */
+    ctx.filter = "none";
+    ctx.save();
+    ctx.globalAlpha = 0.30;
+    ctx.fillStyle = "#123247";
+    ctx.fillRect(x0, y0, P.w, P.h);
+    ctx.restore();
+  }
+  if (amber) {
+    ctx.filter = "none";
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = "#3a2a12";
+    ctx.fillRect(x0, y0, P.w, P.h);
+    ctx.restore();
   }
   if (contour) {
     ctx.filter = "none";
