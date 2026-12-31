@@ -81,7 +81,7 @@ export function walk(dir, out = [], seen = new Set()) {
  * UNIMPORTED with a reason when it could not be reached — never absent, and never
  * silently turned into an unknown material.
  */
-export function importSource(src) {
+export function importSource(src, cache = null) {
   const id = src.id || src.path;
   if (src.kind === "unavailable")
     return { id, path: src.path || null, status: "UNIMPORTED", reason: src.why || "declared unavailable, no reason given", files: [] };
@@ -96,9 +96,13 @@ export function importSource(src) {
     let s;
     try { s = fs.statSync(f); } catch { continue; }
     if (!s.isFile()) continue;
+    /* a file already hashed at the same size and mtime is not hashed again: the
+     * census of a large disk has to be finishable across runs */
+    const hit = cache && cache.get(f);
     let sha;
-    try { sha = sha256File(f); } catch (e) { files.push({ path: f, error: e.message }); continue; }
-    files.push({ path: f, name: path.basename(f), bytes: s.size, sha256: sha, kind: kindOf(f) });
+    if (hit && hit.bytes === s.size && hit.mtimeMs === s.mtimeMs) sha = hit.sha256;
+    else { try { sha = sha256File(f); } catch (e) { files.push({ path: f, error: e.message }); continue; } }
+    files.push({ path: f, name: path.basename(f), bytes: s.size, sha256: sha, kind: kindOf(f), mtimeMs: s.mtimeMs });
   }
   return { id, path: src.path, status: "IMPORTED", reason: null, files };
 }
@@ -118,6 +122,7 @@ export function mergeInto(registry, imported) {
     if (!e.names.includes(f.name)) e.names.push(f.name);
     if (!e.paths.includes(f.path)) e.paths.push(f.path);
     if (!e.sources.includes(imported.id)) e.sources.push(imported.id);
+    if (f.mtimeMs) { e.path_meta = e.path_meta || {}; e.path_meta[f.path] = { bytes: f.bytes, mtimeMs: f.mtimeMs }; }
     if (!e.media && (e.kind === "video" || e.kind === "audio")) e.media = probeMedia(f.path, e.kind);
   }
   return reg;
@@ -170,10 +175,20 @@ export function completeness(reg, usage = {}) {
   };
 }
 
+/** path → {sha256, bytes, mtimeMs} for every entry already in the registry */
+export function cacheFrom(reg) {
+  const m = new Map();
+  for (const e of Object.values((reg && reg.entries) || {}))
+    for (const [p, meta] of Object.entries(e.path_meta || {}))
+      m.set(p, { sha256: e.sha256, bytes: meta.bytes, mtimeMs: meta.mtimeMs });
+  return m;
+}
+
 /** a source list with the sources this machine actually has */
-export function loadSources(file) {
+export function loadSources(file, key = "sources") {
   try {
     const j = JSON.parse(fs.readFileSync(file, "utf8"));
-    return Array.isArray(j.sources) ? j.sources : [];
+    const list = key && j[key] !== undefined ? j[key] : j.sources;
+    return Array.isArray(list) ? list : [];
   } catch { return []; }
 }
