@@ -412,10 +412,10 @@ add("NO_EPISODE_ABSOLUTE_PATHS", "the system tree as delivered", {}, "PASS");
     return d;
   };
   add("SHOT_LIST_APPROVED", "a shot list the agent approved itself",
-    { epDir: shotDir("shots_agent", { approved_at: "2026-12-28T09:00:00Z", approved_by: "claude-agent" }), ep: { ...ep, shotList: "shot_list.json" } },
+    { epDir: shotDir("shots_agent", { approved_at: "2026-12-28T09:00:00Z", approved_by: "claude-agent" }), ep: { ...ep, fixture: false, shotList: "shot_list.json" } },
     "FAIL", "agent's own approval");
   add("SHOT_LIST_APPROVED", "a shot list the owner approved",
-    { epDir: shotDir("shots_owner", { approved_at: "2026-12-28T09:00:00Z", approved_by: "basira_owner", approval_ref: "telegram 282781963" }), ep: { ...ep, shotList: "shot_list.json" } },
+    { epDir: shotDir("shots_owner", { approved_at: "2026-12-28T09:00:00Z", approved_by: "basira_owner", approval_ref: "telegram 282781963" }), ep: { ...ep, fixture: false, shotList: "shot_list.json" } },
     "PASS");
 }
 
