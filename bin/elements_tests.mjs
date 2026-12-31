@@ -211,6 +211,29 @@ ok("a map label is gold", /const lg = ctx\.createLinearGradient/.test(MAPSRC));
 ok("the counter's outline is not a slab", !/stroke:\s*Math\.max\(18/.test(ENG));
 ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
 
+
+/* ---- a cleaned plate is the file whose sha is recorded -------------------
+ * The key letters are inpainted out of the plate (tools/delogo_letters.py).
+ * The element records the marks and the sha of the result: if the file on disk
+ * is not the file that was cleaned, the film shows a plate nobody inspected. */
+{
+  const epPath = path.join(HERE, "..", "projects", "roanoke_v6", "episode.json");
+  if (fs.existsSync(epPath)) {
+    const EPJ = JSON.parse(fs.readFileSync(epPath, "utf8"));
+    const crypto = await import("node:crypto");
+    const bad = [];
+    for (const b of EPJ.blocks || []) for (const e of b.elements || []) {
+      const d = e.data || {};
+      if (e.type !== "illustration" || !d.file || !d.sha256) continue;
+      const fp = path.join(HERE, "..", "projects", "roanoke_v6", d.file);
+      if (!fs.existsSync(fp)) { bad.push(`${e.id}: file missing`); continue; }
+      const got = crypto.createHash("sha256").update(fs.readFileSync(fp)).digest("hex");
+      if (got !== d.sha256) bad.push(`${e.id}: sha mismatch`);
+    }
+    ok("every still's recorded sha is the file on disk", bad.length === 0, bad.join(" | "));
+  }
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
