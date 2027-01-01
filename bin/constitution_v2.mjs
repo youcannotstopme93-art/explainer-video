@@ -33,7 +33,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "66f06fb1ca3553e168781c347b7ed01f45315cf0d1a44664e8ba0f3f43a07df0", rules: 96, mandatory: 69, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "0fdbac80e4d0d9f4f042307b8843ddd186669baeec340f9be42bb250320b9d7a", rules: 97, mandatory: 70, quality: 19, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -72,6 +72,7 @@ export const PINNED_TYPES = {
   "VIDEO_SHARE_60_40": "quality",
   "GOLD_RULE": "mandatory",
   "TITLE_PURPOSE": "mandatory",
+  "TITLE_USEFUL": "mandatory",
   "MOTION_PER_MINUTE": "quality",
   "MUSIC_MINUS_19DB": "quality",
   "TITLE_SIZE_NUMERIC": "quality",
@@ -1540,6 +1541,18 @@ const CHECKS = {
     }
     if (missing.length) return { result: "FAIL", detail: `${missing.length} of ${titles.length} titles have no purpose: ${missing.slice(0, 4).join(", ")}` };
     return { result: "PASS", detail: `${titles.length} titles, every one with a purpose (${inferred.length} inferred from its own words, the rest declared)` };
+  },
+
+  /* Synced but useless (owner, 1 Jan 2027): a title that repeats, word for
+   * word, an element already on screen at the same moment. */
+  async check_title_useful(ctx) {
+    const { redundantTitles } = await import(path.join(ctx.systemDir, "engine", "title_useful.js"));
+    const blocks = (ctx.ep && ctx.ep.blocks) || [];
+    const titles = blocks.flatMap((b) => b.titles || []);
+    if (!titles.length) return { result: "UNVERIFIED", detail: "the episode declares no titles" };
+    const bad = blocks.flatMap((b) => redundantTitles(b));
+    if (bad.length) return { result: "FAIL", detail: `${bad.length} title(s) repeat what is already on screen: ${bad.slice(0, 4).map((x) => `${x.block} "${x.title}" vs ${x.element}`).join(", ")}` };
+    return { result: "PASS", detail: `${titles.length} titles, none repeats an element on screen at the same moment` };
   },
 
   async check_motion_per_minute(ctx) {

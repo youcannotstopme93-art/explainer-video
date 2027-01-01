@@ -1770,6 +1770,22 @@
    ],
    "approved_at": "2027-01-01",
    "source": "owner decision relayed by main, 1 Jan 2027"
+  },
+  {
+   "id": "TITLE_USEFUL",
+   "type": "mandatory",
+   "section": "العناوين",
+   "text": "التزامن لوحده مش كفاية: عنوان بيقول نفس كلام عنصر معروض على الشاشة في نفس اللحظة = FAIL، لأن المشاهد بيقرا الجملة مرتين. التكرار عبر الزمن مش مرفوض — اللي مرفوض هو نفس الكلام مرتين في نفس اللحظة.",
+   "threshold": null,
+   "check": "check_title_useful",
+   "origin": "owner_decision",
+   "origin_date": "2027-01-01",
+   "origin_reason": "صاحب المشروع ١ يناير ٢٠٢٧: التزامن لوحده مش كفاية، لازم يكون مفيد",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2027-01-01",
+   "source": "owner decision relayed by main, 1 Jan 2027"
   }
  ],
  "type_decisions": [

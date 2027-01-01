@@ -214,6 +214,15 @@
    "at": "2027-01-01T16:07:00+02:00",
    "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
    "reason": "New mandatory rule TITLE_PURPOSE: every title carries a purpose (clarify, name or date, narrative turn, confirm a point); sync alone is not enough."
+  },
+  {
+   "sha256": "0fdbac80e4d0d9f4f042307b8843ddd186669baeec340f9be42bb250320b9d7a",
+   "rule_text_digest": "4b057defeaa354cfaf71ce169a63dc09b07ae1f31034a9a29973f9c1e6321c4d",
+   "previous_sha256": "66f06fb1ca3553e168781c347b7ed01f45315cf0d1a44664e8ba0f3f43a07df0",
+   "source_only": false,
+   "at": "2027-01-01T16:09:00+02:00",
+   "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
+   "reason": "New mandatory rule TITLE_USEFUL: a title that repeats an element's own words on screen at the same moment fails; repetition over time is not rejected."
   }
  ]
 }
