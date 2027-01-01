@@ -821,7 +821,7 @@
      "text": "1590",
      "gold": "",
      "in": 0.28,
-     "out": 1.08,
+     "out": 2.83,
      "source": "episode.ts"
     },
     {
@@ -842,7 +842,7 @@
      "text": "سور خشب",
      "gold": "عالي",
      "in": 13.2,
-     "out": 14,
+     "out": 14.18,
      "source": "episode.ts"
     },
     {
@@ -989,7 +989,7 @@
     {
      "text": "ما كانتش",
      "gold": "معسكر",
-     "in": 17.756,
+     "in": 16.53,
      "out": 19.97,
      "source": "episode.ts"
     },
@@ -1108,7 +1108,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b03",
@@ -1123,7 +1124,7 @@
      "text": "وفي نفس",
      "gold": "الوقت إنجلترا كانت",
      "in": 4.72,
-     "out": 5.8,
+     "out": 7.18,
      "source": "titles_full.json"
     },
     {
@@ -1138,7 +1139,7 @@
      "text": "الجديد والدهب",
      "gold": "والفضة اللي عندها",
      "in": 10.76,
-     "out": 11.98,
+     "out": 13.04,
      "source": "titles_full.json"
     },
     {
@@ -1228,7 +1229,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b04",
@@ -1243,20 +1245,20 @@
      "text": "عن أرض",
      "gold": "واسعة ومعاهم واحد",
      "in": 3.02,
-     "out": 3.82,
+     "out": 4.74,
      "source": "titles_full.json"
     },
     {
      "text": "ورجعوا كمان",
      "gold": "بواحد تاني اسمه",
      "in": 4.86,
-     "out": 8.16,
+     "out": 9.1,
      "source": "titles_full.json"
     },
     {
      "text": "وخدوهم إنجلترا",
      "gold": "واتعلموا الإنجليزي هناك",
-     "in": 10.26,
+     "in": 9.8,
      "out": 13.08,
      "source": "titles_full.json"
     },
@@ -1271,7 +1273,7 @@
      "text": "سنة 1585",
      "gold": "وصلت حملة عسكرية",
      "in": 15.76,
-     "out": 17.621,
+     "out": 19.85,
      "source": "titles_full.json"
     },
     {
@@ -1321,7 +1323,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b05",
@@ -1351,7 +1354,7 @@
      "text": "سنة 1587",
      "gold": "الفكرة اتغيّرت",
      "in": 14.56,
-     "out": 15.38,
+     "out": 17.28,
      "source": "titles_full.json"
     },
     {
@@ -1558,8 +1561,8 @@
     {
      "text": "يكمل",
      "gold": "شمال",
-     "in": 4.76,
-     "out": 7.921,
+     "in": 0,
+     "out": 7.92,
      "source": "episode.ts"
     },
     {
@@ -1587,14 +1590,14 @@
      "text": "حوالي",
      "gold": "40 راجل",
      "in": 15.42,
-     "out": 16.341,
+     "out": 16.68,
      "source": "episode.ts"
     },
     {
      "text": "فيرنانديز",
      "gold": "نزّلهم",
      "in": 20.56,
-     "out": 21.36,
+     "out": 21.86,
      "source": "episode.ts"
     },
     {
@@ -1653,7 +1656,7 @@
      "text": "القرية",
      "gold": "الغلط",
      "in": 7.62,
-     "out": 9.861,
+     "out": 10.11,
      "source": "episode.ts"
     },
     {
@@ -1667,22 +1670,22 @@
      "text": "مانتيو",
      "gold": "صلّح العلاقة",
      "in": 13.1,
-     "out": 13.9,
+     "out": 14.92,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "زعيم",
      "gold": "تاني",
-     "in": 18.92,
-     "out": 20.061,
+     "in": 15.09,
+     "out": 20.06,
      "source": "episode.ts"
     },
     {
      "text": "الـ15",
      "gold": "واضحة",
      "in": 21.14,
-     "out": 22.56,
+     "out": 25.43,
      "source": "episode.ts",
      "anchor": {
       "word": "الـ15",
@@ -1738,7 +1741,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b09",
@@ -1753,7 +1757,7 @@
      "text": "وايت",
      "gold": "ما كانش عايز",
      "in": 6.04,
-     "out": 6.84,
+     "out": 7.14,
      "source": "episode.ts"
     },
     {
@@ -1767,7 +1771,7 @@
      "text": "فيرجينيا دير",
      "gold": "اتولدت",
      "in": 18.74,
-     "out": 19.759,
+     "out": 20.1,
      "source": "episode.ts"
     },
     {
@@ -1862,7 +1866,7 @@
      "text": "وايت",
      "gold": "مشي",
      "in": 11.52,
-     "out": 12.32,
+     "out": 12.61,
      "source": "episode.ts"
     },
     {
@@ -2155,22 +2159,22 @@
     {
      "text": "مفيش",
      "gold": "حد رد",
-     "in": 13.76,
-     "out": 18.124,
+     "in": 13.67,
+     "out": 18.12,
      "source": "episode.ts"
     },
     {
      "text": "النار",
      "gold": "مش نار ناس",
      "in": 18.98,
-     "out": 21.064,
+     "out": 23.8,
      "source": "episode.ts"
     },
     {
      "text": "الأمل",
      "gold": "مش أمل",
      "in": 24.26,
-     "out": 25.06,
+     "out": 27.6,
      "source": "episode.ts"
     },
     {
@@ -2449,7 +2453,7 @@
      "text": "البحر",
      "gold": "رأي تاني",
      "in": 12.28,
-     "out": 13.128,
+     "out": 13.56,
      "source": "episode.ts"
     },
     {
@@ -2516,7 +2520,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b17",
@@ -2531,7 +2536,7 @@
      "text": "وايت",
      "gold": "ما رجعش",
      "in": 2.96,
-     "out": 5.41,
+     "out": 10.78,
      "source": "episode.ts",
      "anchor": {
       "word": "وايت",
@@ -2624,7 +2629,8 @@
     "note": "replaced for a modern apartment block; this clip is open water and the ship alone",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 900
   },
   {
    "id": "b18",
@@ -2741,7 +2747,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b19",
@@ -2756,7 +2763,7 @@
      "text": "لكن لسه",
      "gold": "مش كفاية",
      "in": 7.2,
-     "out": 8,
+     "out": 8.29,
      "source": "episode.ts"
     },
     {
@@ -2791,7 +2798,7 @@
     {
      "text": "سيف وبندقية",
      "gold": "في المكان",
-     "in": 3.07,
+     "in": 0,
      "out": 7.19,
      "source": "episode.ts",
      "anchor": {
@@ -2864,14 +2871,14 @@
      "text": "حرفة",
      "gold": "زي الحدادة",
      "in": 14.63,
-     "out": 15.43,
+     "out": 15.76,
      "source": "episode.ts"
     },
     {
      "text": "استنتاج",
      "gold": "مش حقيقة",
-     "in": 16.47,
-     "out": 17.339,
+     "in": 16.38,
+     "out": 18.55,
      "source": "episode.ts"
     },
     {
@@ -2943,7 +2950,7 @@
      "text": "السؤال كمان:",
      "gold": "قدروا يعيشوا؟",
      "in": 21.6,
-     "out": 22.18,
+     "out": 23.38,
      "source": "episode.ts",
      "anchor": {
       "word": "السؤال كمان:",
@@ -2956,7 +2963,7 @@
      "text": "مش بس",
      "gold": "راحوا هناك؟",
      "in": 17.56,
-     "out": 20.38,
+     "out": 21.44,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
@@ -3047,14 +3054,14 @@
     {
      "text": "يواكيم جانز",
      "gold": "من بوهيميا",
-     "in": 11.76,
-     "out": 13.732,
+     "in": 10.79,
+     "out": 13.73,
      "source": "episode.ts"
     },
     {
      "text": "توماس هاريوت",
      "gold": "إنجليزي",
-     "in": 14.04,
+     "in": 13.28,
      "out": 16.95,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
@@ -3275,7 +3282,7 @@
      "text": "سنة 2012",
      "gold": "تحت بقعة ورق",
      "in": 11.8,
-     "out": 12.74,
+     "out": 14.41,
      "source": "episode.ts"
     },
     {
@@ -3427,7 +3434,7 @@
      "text": "فخار إنجليزي",
      "gold": "وحاجات معدنية",
      "in": 19,
-     "out": 19.8,
+     "out": 21.21,
      "source": "episode.ts"
     },
     {
@@ -3638,7 +3645,7 @@
      "text": "ويليام",
      "gold": "ستراتشي",
      "in": 5.09,
-     "out": 5.8,
+     "out": 6.03,
      "source": "episode.ts",
      "anchor": {
       "word": "ويليام",
@@ -3722,14 +3729,14 @@
      "text": "مفيش دليل",
      "gold": "إنه دمّر المستعمرة",
      "in": 5.13,
-     "out": 7.6,
+     "out": 8.48,
      "source": "titles_full.json"
     },
     {
      "text": "اللي اتشاف",
      "gold": "كان بيوت متفككة",
      "in": 8.6,
-     "out": 9.74,
+     "out": 11.06,
      "source": "titles_full.json"
     },
     {
@@ -3749,7 +3756,7 @@
      "text": "احتمال وارد",
      "gold": "خصوصًا مع الجفاف",
      "in": 12.86,
-     "out": 14.2,
+     "out": 15.6,
      "source": "titles_full.json"
     },
     {
@@ -3935,7 +3942,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b31",

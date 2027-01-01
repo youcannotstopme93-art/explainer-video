@@ -83,7 +83,7 @@ window.prepare=t=>new Promise(r=>{const i=getIm(`/project/out/frames/${BID}/f_${
  * the line would fall back to the field order, which is the defect the owner
  * rejected on 2027-01-01. */
 let TWORDS=[];
-for(const f of ['/project/words_aligned_forced_20261230.json','/project/words_asr_local.json']){
+for(const f of ['/project/words_aligned_filled.json','/project/words_aligned_forced_20261230.json','/project/words_asr_local.json']){
   try{ const j=await (await fetch(f)).json(); const w=j.tokens||j.words||[]; if(w.length){ TWORDS=w; break; } }catch(e){}
 }
 window.TITLE_ORDER={ordered:0,unverified:[],tooLong:[],source:TWORDS.length?'words':'none'};
