@@ -244,15 +244,45 @@ for (const b of EP.blocks || []) {
   const pin = EP.wordsAlignment;
   let banned = new Set();
   const fnWords = new Set();
+  let toks = [];
   if (pin && pin.file && fs.existsSync(path.join(epDir, pin.file))) {
     const al = JSON.parse(fs.readFileSync(path.join(epDir, pin.file), "utf8"));
     for (const t of al.tokens || []) if (t.status === "unverified" || t.status === "FUNCTION_UNRESOLVED") banned.add(nw(t.text));
     for (const t of al.tokens || []) if (t.kind === "function") fnWords.add(nw(t.text));
+    toks = al.tokens || [];
   }
   for (const tt of EP.blocks.flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, ...t })))) {
     const w = nw(tt.text).split(" ")[0];
     if (banned.has(w)) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", a word the alignment never measured`, null);
     else if (fnWords.has(w)) fail("TITLE_ANCHOR_FUNCTION", tt.block, "title", `"${tt.text}" anchors on "${w}", a function word: a title's anchor must be a noun, verb or number`, null);
+
+    /* owner, 1 Jan 2027 23:21: a title whose last word was never measured runs
+     * to the first measured word after it in the script — no estimated time and
+     * no run into the next title. The words are matched by INDEX from the
+     * anchor, never by text anywhere else in the film. */
+    const words = nw(tt.text).split(" ");
+    const lastW = words[words.length - 1];
+    let a = -1, best = 1e9;
+    for (let i = 0; i < toks.length; i++) {
+      if (!Number.isFinite(toks[i].start)) continue;
+      const d = Math.abs(toks[i].start - Number(tt.in ?? 0));
+      if (d < best) { best = d; a = i; }
+    }
+    if (a >= 0 && best <= 1.5) {
+      let j = -1;
+      for (let i = a; i < Math.min(toks.length, a + 40); i++) if (nw(toks[i].text) === lastW) { j = i; break; }
+      if (j < 0 && banned.has(lastW))
+        fail("TITLE_END_UNMEASURED", tt.block, "title", `"${tt.text}" ends on "${lastW}", which the alignment never measured and cannot be located after the title's own start: its end is unverifiable`, null);
+      if (j >= 0 && !Number.isFinite(toks[j].start)) {
+        let m = -1;
+        for (let i = j + 1; i < toks.length; i++) if (Number.isFinite(toks[i].start)) { m = i; break; }
+        if (m >= 0) {
+          const want = toks[m].start;
+          if (Math.abs(Number(tt.out ?? 0) - want) > 0.05)
+            fail("TITLE_END_UNMEASURED", tt.block, "title", `"${tt.text}" ends on "${lastW}", a word with no measured time: the title must run to ${want.toFixed(2)}s (the first measured word after it), not ${Number(tt.out).toFixed(2)}s`, null);
+        }
+      }
+    }
   }
 }
 

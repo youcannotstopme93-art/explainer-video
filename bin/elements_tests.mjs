@@ -296,6 +296,36 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: a title anchored on a measured function word is refused", rules.includes("TITLE_ANCHOR_FUNCTION"));
 }
 
+
+// the end of a title: a last word with no measured time runs the title to the
+// first measured word after it, and the gate says so
+{
+  const d = path.join(dir, "title-end");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "words_vo.json"), JSON.stringify({ kind: "test", tokens: [
+    { text: "وايت", status: "exact", kind: "content", start: 10, end: 10.4 },
+    { text: "إنجلترا", status: "unverified", kind: "content" },
+    { text: "رجع", status: "exact", kind: "content", start: 13, end: 13.4 },
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "words_vo.json"))).digest("hex");
+  const mk = (name, out) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "words_vo.json"), path.join(dd, "words_vo.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "words_vo.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, elements: [],
+        titles: [{ id: "t1", text: "وايت إنجلترا", in: 10, out }],
+        plateReview: { verdict: "clean", note: "fixture plate", reviewed: "2027-01-01", by: "test fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: a title ending on an unmeasured word runs to the next measured word", !mk("end-ok", 13).includes("TITLE_END_UNMEASURED"));
+  ok("negative: the same title cut short is refused", mk("end-short", 11).includes("TITLE_END_UNMEASURED"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
