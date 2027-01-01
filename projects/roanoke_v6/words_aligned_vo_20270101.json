@@ -27,12 +27,18 @@
   },
   "counts": {
    "words": 2105,
-   "exact": 1361,
+   "exact": 1374,
    "similar": 687,
    "MERGED_FROM_MEASURED_TOKEN": 8,
-   "ORTHOGRAPHIC_MATCH": 0,
-   "unverified": 49,
+   "unverified": 36,
    "estimated": 0
+  },
+  "pass2": {
+   "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+   "windows": 49,
+   "resolved": 13,
+   "still_unverified": 36,
+   "rule": "a word resolved only when the new pass produced a token whose normalised form is the word itself; nothing is split or estimated"
   }
  },
  "tokens": [
@@ -3406,23 +3412,67 @@
   },
   {
    "text": "٤٠",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 195.88,
+   "end": 196.14,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "40",
+    "p": 0.8,
+    "window": [
+     194.68,
+     198.58
+    ]
+   }
   },
   {
    "text": "راجل",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 196.14,
+   "end": 196.56,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "راجل",
+    "p": 0.892,
+    "window": [
+     194.68,
+     198.58
+    ]
+   }
   },
   {
    "text": "بالمركب",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 196.56,
+   "end": 196.98,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "بالمركب",
+    "p": 0.946,
+    "window": [
+     194.68,
+     198.58
+    ]
+   }
   },
   {
    "text": "الصغيرة",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 196.98,
+   "end": 197.5,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "الصغيرة",
+    "p": 0.97,
+    "window": [
+     194.68,
+     198.58
+    ]
+   }
   },
   {
    "text": "يزور",
@@ -4438,8 +4488,19 @@
   },
   {
    "text": "هناك",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 251.9,
+   "end": 252.3,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "هناك",
+    "p": 0.806,
+    "window": [
+     251.08,
+     253.48
+    ]
+   }
   },
   {
    "text": "وحفيدته",
@@ -8909,8 +8970,19 @@
   },
   {
    "text": "أربعة",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 498.66,
+   "end": 499.06,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "اربعة",
+    "p": 0.579,
+    "window": [
+     497.88,
+     500.28
+    ]
+   }
   },
   {
    "text": "من",
@@ -8991,8 +9063,19 @@
   },
   {
    "text": "تاني",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 503.44,
+   "end": 503.74,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "تاني",
+    "p": 0.828,
+    "window": [
+     502.62,
+     505.02
+    ]
+   }
   },
   {
    "text": "بس",
@@ -9273,8 +9356,19 @@
   },
   {
    "text": "ما",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 519.42,
+   "end": 519.54,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "ما",
+    "p": 0.772,
+    "window": [
+     518.28,
+     520.68
+    ]
+   }
   },
   {
    "text": "وصلش",
@@ -11250,8 +11344,19 @@
   },
   {
    "text": "وفي",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 623.62,
+   "end": 624.24,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "وفي",
+    "p": 0.592,
+    "window": [
+     622.5,
+     624.9
+    ]
+   }
   },
   {
    "text": "جزيرة",
@@ -12929,8 +13034,19 @@
   },
   {
    "text": "والخريطة",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 713.02,
+   "end": 713.86,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "والخريطة",
+    "p": 0.773,
+    "window": [
+     711.84,
+     714.24
+    ]
+   }
   },
   {
    "text": "ما",
@@ -13726,8 +13842,19 @@
   },
   {
    "text": "ده",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 754.58,
+   "end": 754.76,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "ده",
+    "p": 0.602,
+    "window": [
+     753.38,
+     755.78
+    ]
+   }
   },
   {
    "text": "ما",
@@ -14256,8 +14383,19 @@
   },
   {
    "text": "عن",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 781.98,
+   "end": 782.12,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "عن",
+    "p": 0.491,
+    "window": [
+     780.92,
+     783.32
+    ]
+   }
   },
   {
    "text": "قرى",
@@ -15708,8 +15846,19 @@
   },
   {
    "text": "على",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review"
+   "status": "exact",
+   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "start": 863.7,
+   "end": 863.84,
+   "pass2": {
+    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
+    "asr": "على",
+    "p": 0.891,
+    "window": [
+     863.28,
+     865.68
+    ]
+   }
   },
   {
    "text": "المستعمرة",
