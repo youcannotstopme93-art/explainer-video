@@ -310,9 +310,9 @@ for (const b of EP.blocks || []) {
         let m = -1;
         for (let i = j + 1; i < toks.length; i++) if (Number.isFinite(toks[i].start)) { m = i; break; }
         if (m >= 0) {
-          const want = toks[m].start;
+          const want = toks[m].start - a0;   // the title's out is block-relative
           if (Math.abs(Number(tt.out ?? 0) - want) > 0.05)
-            fail("TITLE_END_UNMEASURED", tt.block, "title", `"${tt.text}" ends on "${lastW}", a word with no measured time: the title must run to ${want.toFixed(2)}s (the first measured word after it), not ${Number(tt.out).toFixed(2)}s`, null);
+            fail("TITLE_END_UNMEASURED", tt.block, "title", `"${tt.text}" ends on "${lastW}", a word with no measured time: the title must run to ${want.toFixed(2)}s into the block (the first measured word after it), not ${Number(tt.out).toFixed(2)}s`, null);
         }
       }
     }

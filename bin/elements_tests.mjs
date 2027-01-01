@@ -484,6 +484,34 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: an anchor word in the block but far from the title is refused", mk("near-far", 10).includes("TITLE_ANCHOR_UNVERIFIED"));
 }
 
+
+// units: a title's out is block-relative, the alignment's starts are absolute
+{
+  const d = path.join(dir, "title-end-units");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify({ tokens: [
+    { text: "وايت", status: "exact", kind: "content", start: 100, end: 100.4 },
+    { text: "إنجلترا", status: "unverified", kind: "content" },
+    { text: "رجع", status: "exact", kind: "content", start: 113, end: 113.4 },
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const mk = (name, out) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 30, audioStart: 100, titles: [{ id: "t1", text: "وايت إنجلترا", in: 0, out }], elements: [],
+        plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: out is read block-relative, so 13 s in a block starting at 100 s is right", !mk("units-ok", 13).includes("TITLE_END_UNMEASURED"));
+  ok("negative: the absolute time written as out is refused", mk("units-bad", 113).includes("TITLE_END_UNMEASURED"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
