@@ -1632,15 +1632,9 @@
      "text": "رونوك",
      "gold": "زيارة",
      "in": 17,
-     "out": 20.59,
-     "source": "units48_plan"
-    },
-    {
-     "text": "زيارة",
-     "gold": "رونوك",
-     "in": 17,
-     "out": 20.59,
-     "source": "units48_plan"
+     "out": 20.53,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "فيرنانديز",
@@ -1674,14 +1668,8 @@
      "gold": "المعسكر",
      "in": 27.51,
      "out": 29.94,
-     "source": "units48_plan"
-    },
-    {
-     "text": "المعسكر",
-     "gold": "القديم",
-     "in": 27.51,
-     "out": 29.94,
-     "source": "units48_plan"
+     "source": "units48_plan",
+     "order": "rest-first"
     }
    ],
    "elements": [
@@ -1782,7 +1770,7 @@
      "text": "خسرت",
      "gold": "واحد",
      "in": 29.2,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts"
     }
    ],
@@ -1831,18 +1819,12 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "أول راجل",
-     "gold": "خسارة",
-     "in": 0.45,
-     "out": 6.05,
-     "source": "units48_plan"
-    },
-    {
      "text": "خسارة",
      "gold": "أول راجل",
      "in": 0.45,
-     "out": 6.05,
-     "source": "units48_plan"
+     "out": 6.01,
+     "source": "units48_plan",
+     "order": "key-first"
     },
     {
      "text": "وايت",
@@ -1869,15 +1851,9 @@
      "text": "إنجليزية",
      "gold": "أول مولودة",
      "in": 20.95,
-     "out": 24.36,
-     "source": "units48_plan"
-    },
-    {
-     "text": "أول مولودة",
-     "gold": "إنجليزية",
-     "in": 20.95,
-     "out": 24.36,
-     "source": "units48_plan"
+     "out": 24.33,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "اتفق معاهم",
@@ -1891,14 +1867,8 @@
      "gold": "علامة على",
      "in": 26.6,
      "out": 29.81,
-     "source": "units48_plan"
-    },
-    {
-     "text": "علامة على",
-     "gold": "شجرة",
-     "in": 26.6,
-     "out": 29.81,
-     "source": "units48_plan"
+     "source": "units48_plan",
+     "order": "rest-first"
     }
    ],
    "elements": [
@@ -2409,21 +2379,15 @@
      "text": "تقيلة",
      "gold": "أدوات",
      "in": 27.75,
-     "out": 29.28,
-     "source": "units48_plan"
-    },
-    {
-     "text": "أدوات",
-     "gold": "تقيلة",
-     "in": 27.75,
-     "out": 29.28,
-     "source": "units48_plan"
+     "out": 29.17,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "المراكب",
      "gold": "مش موجودة",
      "in": 29.2,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts"
     }
    ],
@@ -2705,15 +2669,9 @@
      "text": "جيلبرت",
      "gold": "حملة",
      "in": 17.91,
-     "out": 28.32,
-     "source": "units48_plan"
-    },
-    {
-     "text": "حملة",
-     "gold": "جيلبرت",
-     "in": 17.91,
-     "out": 28.32,
-     "source": "units48_plan"
+     "out": 28.27,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "اسم مكان",
@@ -2852,15 +2810,9 @@
      "text": "نورمبرج",
      "gold": "عدّاد",
      "in": 23.39,
-     "out": 27.76,
-     "source": "units48_plan"
-    },
-    {
-     "text": "عدّاد",
-     "gold": "نورمبرج",
-     "in": 23.39,
-     "out": 27.76,
-     "source": "units48_plan"
+     "out": 27.71,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "نورمبرج",
@@ -2873,7 +2825,7 @@
      "text": "آثار",
      "gold": "بتشير لإنجليز",
      "in": 29.2,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     }
@@ -2958,7 +2910,7 @@
      "text": "سيف وبندقية",
      "gold": "في المكان",
      "in": 0,
-     "out": 7.19,
+     "out": 7.17,
      "source": "episode.ts",
      "anchor": {
       "word": "سيف وبندقية",
@@ -3237,7 +3189,7 @@
      "text": "يواكيم جانز",
      "gold": "من بوهيميا",
      "in": 10.79,
-     "out": 13.73,
+     "out": 13.25,
      "source": "episode.ts"
     },
     {
@@ -3411,7 +3363,7 @@
      "text": "فيه نشاط",
      "gold": "حصل في المكان",
      "in": 18.76,
-     "out": 23.498,
+     "out": 23.48,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
@@ -3419,21 +3371,15 @@
      "text": "المراقبة",
      "gold": "برج",
      "in": 23.51,
-     "out": 29.35,
-     "source": "units48_plan"
-    },
-    {
-     "text": "برج",
-     "gold": "المراقبة",
-     "in": 23.51,
-     "out": 29.35,
-     "source": "units48_plan"
+     "out": 29.17,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "يمكن حد",
      "gold": "بيستنى مركب",
      "in": 29.2,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts"
     }
    ],
@@ -3543,7 +3489,7 @@
      "text": "وتحت البقعة",
      "gold": "نسخة أصغر",
      "in": 29.2,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts"
     }
    ],
@@ -3639,15 +3585,9 @@
      "text": "باهتة",
      "gold": "نسخة أصغر",
      "in": 0.11,
-     "out": 4.37,
-     "source": "units48_plan"
-    },
-    {
-     "text": "نسخة أصغر",
-     "gold": "باهتة",
-     "in": 0.11,
-     "out": 4.37,
-     "source": "units48_plan"
+     "out": 4.29,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "دايرة حمرا",
@@ -3691,24 +3631,18 @@
      "source": "episode.ts"
     },
     {
-     "text": "إنجليزي",
-     "gold": "فخار",
-     "in": 21.89,
-     "out": 29.98,
-     "source": "units48_plan"
-    },
-    {
      "text": "فخار",
      "gold": "إنجليزي",
      "in": 21.89,
-     "out": 29.98,
-     "source": "units48_plan"
+     "out": 29.53,
+     "source": "units48_plan",
+     "order": "key-first"
     },
     {
      "text": "الموقع",
      "gold": "أقل من 12",
      "in": 29.56,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts",
      "anchor": {
       "word": "الموقع",
@@ -3783,7 +3717,7 @@
      "text": "جون سميث",
      "gold": "سمع عن قرى",
      "in": 28.189,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts"
     }
    ],
@@ -3842,7 +3776,7 @@
      "text": "مصدر تاني",
      "gold": "مش من الخريطة",
      "in": 15.793,
-     "out": 18.183,
+     "out": 18.17,
      "source": "episode.ts"
     },
     {
@@ -3856,7 +3790,7 @@
      "text": "إسبانيا",
      "gold": "وضاعت",
      "in": 29.17,
-     "out": 30,
+     "out": 29.97,
      "source": "episode.ts",
      "anchor": {
       "word": "إسبانيا",
@@ -4074,15 +4008,9 @@
      "text": "سجل",
      "gold": "بلا",
      "in": 0.11,
-     "out": 2.45,
-     "source": "units48_plan"
-    },
-    {
-     "text": "بلا",
-     "gold": "سجل",
-     "in": 0.11,
-     "out": 2.45,
-     "source": "units48_plan"
+     "out": 2.25,
+     "source": "units48_plan",
+     "order": "rest-first"
     },
     {
      "text": "مفيش نظرية",
@@ -4129,7 +4057,7 @@
      "text": "مفيش دليل",
      "gold": "على هجوم إسباني",
      "in": 18.24,
-     "out": 20.141,
+     "out": 20.14,
      "source": "titles_full.json"
     },
     {
@@ -4137,14 +4065,8 @@
      "gold": "نظرية",
      "in": 20.17,
      "out": 29.7,
-     "source": "units48_plan"
-    },
-    {
-     "text": "نظرية",
-     "gold": "الجوع",
-     "in": 20.17,
-     "out": 29.7,
-     "source": "units48_plan"
+     "source": "units48_plan",
+     "order": "rest-first"
     }
    ],
    "elements": [

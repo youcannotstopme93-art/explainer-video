@@ -146,6 +146,17 @@ export function titleParts(t, words, opts = {}) {
   const key = String(t.text ?? "");
   const rest = String(t.gold ?? "");
   if (!rest) return { parts: [{ text: key, keyword: true }], ordered: true, why: "keyword only" };
+  /* the order the sentence speaks the two parts is data when the alignment
+   * cannot place them: two short words said inside one breath have no timing
+   * gap to sort by, and the fallback put the keyword first, which reads as the
+   * wrong phrase on screen ("تقيلة أدوات"). A title may say which part it
+   * hears first; nothing else changes for a title that says nothing. */
+  if (t.order === "rest-first") {
+    return { parts: [{ text: rest, keyword: false }, { text: key, keyword: true }], ordered: true, why: "declared order: rest first", source: "declared" };
+  }
+  if (t.order === "key-first") {
+    return { parts: [{ text: key, keyword: true }, { text: rest, keyword: false }], ordered: true, why: "declared order: keyword first", source: "declared" };
+  }
 
   const from = blockStart + Number(t.in ?? 0) - slack;
   const to = blockStart + Number(t.out ?? t.in ?? 0) + tail;
