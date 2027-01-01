@@ -31,6 +31,9 @@ const { w, h } = dims(file);
 const buf = raw(file);
 const px = (x, y) => { const i = (y * w + x) * 3; return [buf[i], buf[i + 1], buf[i + 2]]; };
 const isGold = ([r, g, b]) => Math.abs(r - 255) <= 24 && Math.abs(g - 196) <= 28 && Math.abs(b - 125) <= 34;
+/* the rule on a dark plate is the same hue, dimmer: a tight mask on the peach
+ * dropped it on three of the fourteen reference frames. */
+const isRuleGold = ([r, g, b]) => r >= 205 && g >= 150 && g <= 215 && b >= 85 && b <= 165 && (r - b) >= 55 && (g - b) >= 25;
 /* the anti-aliased edge of a glyph is the difference between 98 and 103 px of
  * ink depending on the plate behind it: a bright sky clips the edge rows out of
  * a tight mask and the same title measures shorter. The threshold sits at the
@@ -63,7 +66,7 @@ for (let y = y0; y < h; y++) {
     const p = px(x, y);
     /* the rule is a line, not a glyph: it carries no shadow, so the run is
      * counted on the plain gold mask while the text needs the shadow */
-    if (isGold(p)) { goldRun++; if (goldRun > bestGold) bestGold = goldRun; if (hasDarkNear(x, y)) goldN++; } else goldRun = 0;
+    if (isGold(p) || isRuleGold(p)) { goldRun++; if (goldRun > bestGold) bestGold = goldRun; if (hasDarkNear(x, y)) goldN++; } else goldRun = 0;
     if (isWhite(p) && hasDarkNear(x, y)) whiteN++;
     if (luma(p) < 80) darkN++;
   }
@@ -75,12 +78,14 @@ const ruleRows = rows.filter((r) => r.bestGold >= Math.min(160, w * 0.12));
 const groups = [];
 for (const r of ruleRows) {
   const last = groups[groups.length - 1];
-  if (last && r.y - last.y1 <= 1) { last.y1 = r.y; last.rows++; } else groups.push({ y0: r.y, y1: r.y, rows: 1 });
+  if (last && r.y - last.y1 <= 1) { last.y1 = r.y; last.rows++; last.best = Math.max(last.best, r.bestGold); } else groups.push({ y0: r.y, y1: r.y, rows: 1, best: r.bestGold });
 }
 /* the rule is a thin line: 4-5 px in the recorded shape. A taller group is the
  * keyword's own descenders touching the line, not the line itself. */
 const thin = groups.filter((g) => g.rows >= 2 && g.rows <= 7);
-const rule = (thin.length ? thin : groups).sort((a, b) => b.rows - a.rows)[0] || null;
+/* the rule is the group with the longest unbroken run of gold, not the tallest:
+ * a keyword's descenders form a taller group than the line under it. */
+const rule = (thin.length ? thin : groups).sort((a, b) => b.best - a.best)[0] || null;
 
 /* the text: rows with glyph ink above the rule (or anywhere if no rule) */
 const limitY = rule ? rule.y0 - 1 : h;
