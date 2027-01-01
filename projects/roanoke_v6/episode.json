@@ -1915,8 +1915,8 @@
    "seconds": 30,
    "audioStart": 180,
    "audioEnd": 210,
-   "plate": "media/plates/b07.mp4",
-   "plateSha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
+   "plate": "media/downloads/video-8c99e4f8.mp4",
+   "plateSha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
    "srcFps": 25,
    "titles": [
     {
@@ -2617,8 +2617,8 @@
    "seconds": 30,
    "audioStart": 360,
    "audioEnd": 390,
-   "plate": "media/plates/b13.mp4",
-   "plateSha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
+   "plate": "media/downloads/video-473cf4ea.mp4",
+   "plateSha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
    "srcFps": 25,
    "titles": [
     {
@@ -5032,7 +5032,7 @@
   "note": "the end card is the delivered card: BASIRA lockup, the episode tagline, the subscribe button"
  },
  "subscribe": {
-  "file": "assets/approved/subscribe_button_approved-66cb9768.mp4",
+  "file": "assets/fixed/subscribe_button_approved-66cb9768.mp4",
   "in_the": "end card",
   "seconds": 3.008,
   "at": [

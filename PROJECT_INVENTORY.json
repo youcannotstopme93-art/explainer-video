@@ -1,3783 +1,440 @@
 {
- "generated_at": "2027-01-01T09:34:21.010Z",
- "repo": {
-  "head": "091ce4d4fd70e66d42326987bf98a55c90a45566",
+  "generated": "2027-01-01T12:06:18.394Z",
+  "command": "node bin/audit_report.mjs",
   "branch": "basira-system",
-  "commits": 175,
-  "uncommitted": 21,
-  "uncommitted_entries": [
-   "MM bin/basira.mjs",
-   "M  bin/basira_v2.mjs",
-   "AM bin/coverage_enforcement_tests.mjs",
-   "AM bin/endcard_strict_tests.mjs",
-   "M  bin/endcard_tests.mjs",
-   "M  bin/material_coverage_tests.mjs",
-   " M bin/mix.mjs",
-   " M bin/mix_atomic_tests.mjs",
-   " M bin/title_order_tests.mjs",
-   " M config/constitution.approvals.json",
-   " M config/constitution.json",
-   "M  engine/endcard.mjs",
-   " M projects/roanoke_v6/episode.json",
-   "M  registry/ASSET_REGISTRY_v2.8.json",
-   "?? bin/endcard_scope_tests.mjs",
-   "?? bin/owner_claims_tests.mjs",
-   "?? bin/plate_source_tests.mjs",
-   "?? bin/sfx_owner_levels_tests.mjs",
-   "?? docs/DECISIONS.md",
-   "?? docs/OWNER_CLAIMS_AUDIT.md",
-   "?? engine/plate_source.mjs"
+  "head": "5217f418d045d071aadc7d78215a933e3b3cfd17",
+  "working_tree": "D  assets/approved/subscribe_button_approved-66cb9768.mp4\n M projects/roanoke_v6/episode.json\n M registry/ASSET_REGISTRY.json\n M registry/ASSET_REGISTRY_v2.8.json\n?? bin/audit_report.mjs",
+  "tracked_files": 526,
+  "by_type": {
+    "(none)": 1,
+    ".md": 27,
+    ".json": 70,
+    ".csv": 1,
+    ".lock": 1,
+    ".mp4": 90,
+    ".m4a": 3,
+    ".png": 12,
+    ".ttf": 5,
+    ".geojson": 8,
+    ".mp3": 20,
+    ".txt": 8,
+    ".svg": 12,
+    ".py": 16,
+    ".mjs": 149,
+    ".sh": 6,
+    ".022dda2": 1,
+    ".js": 15,
+    ".html": 4,
+    ".prev": 1,
+    ".approved": 1,
+    ".rejected": 1,
+    ".pending": 1,
+    ".v3_68px_045fade": 1,
+    ".v3_unit6_0256328f": 1,
+    ".v3prev": 1,
+    ".their-backup": 2,
+    ".wav": 2,
+    ".jpg": 64,
+    ".pyc": 2
+  },
+  "closer_cards": [
+    {
+      "file": "basira_h_04_world_skyline_wide-8ef7699c.mp4",
+      "path": "assets/fixed/cards/basira_h_04_world_skyline_wide-8ef7699c.mp4",
+      "bytes": 5322667,
+      "sha256": "8ef7699c7f3c44b2532f5d53762bc25e22a061a7ea8934632773037d0d8268ec"
+    },
+    {
+      "file": "basira_h_11_cosmos_waterfall_wide-863a49b5.mp4",
+      "path": "assets/fixed/cards/basira_h_11_cosmos_waterfall_wide-863a49b5.mp4",
+      "bytes": 8437114,
+      "sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5"
+    },
+    {
+      "file": "basira_h_12_cosmos_milkyway_wide-243f3127.mp4",
+      "path": "assets/fixed/cards/basira_h_12_cosmos_milkyway_wide-243f3127.mp4",
+      "bytes": 6450437,
+      "sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5"
+    },
+    {
+      "file": "basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
+      "path": "assets/fixed/cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
+      "bytes": 10335003,
+      "sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0"
+    },
+    {
+      "file": "basira_h_14_places_coast_wide-24e47814.mp4",
+      "path": "assets/fixed/cards/basira_h_14_places_coast_wide-24e47814.mp4",
+      "bytes": 9709651,
+      "sha256": "24e47814e9fa997818cad11fa51ed671879194484fb44e34a328e255e5bf1c8d"
+    },
+    {
+      "file": "basira_h_15_places_river_wide-32e49ed5.mp4",
+      "path": "assets/fixed/cards/basira_h_15_places_river_wide-32e49ed5.mp4",
+      "bytes": 11646062,
+      "sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf"
+    },
+    {
+      "file": "basira_h_17_world_city_wide-6d6bad00.mp4",
+      "path": "assets/fixed/cards/basira_h_17_world_city_wide-6d6bad00.mp4",
+      "bytes": 6637419,
+      "sha256": "6d6bad00c5bd132536655c8b41ee995f28738c844d4853143a9065c46dd4b9f0"
+    },
+    {
+      "file": "basira_h_18_secrets_fog_wide-f44c73c8.mp4",
+      "path": "assets/fixed/cards/basira_h_18_secrets_fog_wide-f44c73c8.mp4",
+      "bytes": 7395186,
+      "sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268"
+    },
+    {
+      "file": "basira_h_19_history_karnak_wide-d529c226.mp4",
+      "path": "assets/fixed/cards/basira_h_19_history_karnak_wide-d529c226.mp4",
+      "bytes": 5243015,
+      "sha256": "d529c2269239d10cf30298c66cbd27cf48ca3105aab2083bc4c544de1a87fc98"
+    },
+    {
+      "file": "basira_h_20_secrets_house_wide-5931ce87.mp4",
+      "path": "assets/fixed/cards/basira_h_20_secrets_house_wide-5931ce87.mp4",
+      "bytes": 3632601,
+      "sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e"
+    },
+    {
+      "file": "basira_v_01_secrets_fog_vertical-e2748f25.mp4",
+      "path": "assets/fixed/cards/basira_v_01_secrets_fog_vertical-e2748f25.mp4",
+      "bytes": 8043052,
+      "sha256": "e2748f25ae3a107c5164584a368cb79847b4ccdf831f7429079ded70d8cd9803"
+    },
+    {
+      "file": "basira_v_02_world_skyline_vertical-1c5a370b.mp4",
+      "path": "assets/fixed/cards/basira_v_02_world_skyline_vertical-1c5a370b.mp4",
+      "bytes": 2478325,
+      "sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2"
+    },
+    {
+      "file": "basira_v_03_cosmos_waterfall_vertical-80dce79b.mp4",
+      "path": "assets/fixed/cards/basira_v_03_cosmos_waterfall_vertical-80dce79b.mp4",
+      "bytes": 4989022,
+      "sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3"
+    },
+    {
+      "file": "basira_v_05_history_karnak_vertical-b48272f5.mp4",
+      "path": "assets/fixed/cards/basira_v_05_history_karnak_vertical-b48272f5.mp4",
+      "bytes": 3565625,
+      "sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445"
+    },
+    {
+      "file": "basira_v_06_secrets_house_vertical-a3de16f8.mp4",
+      "path": "assets/fixed/cards/basira_v_06_secrets_house_vertical-a3de16f8.mp4",
+      "bytes": 4709814,
+      "sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f"
+    },
+    {
+      "file": "basira_v_07_cosmos_milkyway_vertical-4d6e0aec.mp4",
+      "path": "assets/fixed/cards/basira_v_07_cosmos_milkyway_vertical-4d6e0aec.mp4",
+      "bytes": 4534789,
+      "sha256": "4d6e0aecad70dfb55761e0ecab0a9395aad8532d47e0ebb81a1c734b98ade1ba"
+    },
+    {
+      "file": "basira_v_08_places_river_vertical-10f556e4.mp4",
+      "path": "assets/fixed/cards/basira_v_08_places_river_vertical-10f556e4.mp4",
+      "bytes": 8503407,
+      "sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1"
+    },
+    {
+      "file": "basira_v_09_places_coast_vertical-72aa7df6.mp4",
+      "path": "assets/fixed/cards/basira_v_09_places_coast_vertical-72aa7df6.mp4",
+      "bytes": 8040963,
+      "sha256": "72aa7df61aa693ff7359d3122dfafa54e22db45e26196a6340966a522f8a85e4"
+    },
+    {
+      "file": "basira_v_10_world_city_vertical-965dea98.mp4",
+      "path": "assets/fixed/cards/basira_v_10_world_city_vertical-965dea98.mp4",
+      "bytes": 4379224,
+      "sha256": "965dea98dd7dceab9519cdd3c504e02e6f79cc35fc580ff5db9bedd37b0ede44"
+    },
+    {
+      "file": "basira_v_16_history_ayutthaya_vertical-9bf3c413.mp4",
+      "path": "assets/fixed/cards/basira_v_16_history_ayutthaya_vertical-9bf3c413.mp4",
+      "bytes": 6835182,
+      "sha256": "9bf3c4134e8db527d87160e847bdfde9db58649afbde5a11d00253aa5cfe1d5f"
+    }
+  ],
+  "episode_inputs": [
+    {
+      "path": "projects/roanoke_v6/media/downloads/flow_01_island_aerial-957f2230.mp4",
+      "bytes": 5425430,
+      "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+      "source": "/downloads/flow_01_island_aerial-957f2230.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/flow_02_arrival-7b62b85a.mp4",
+      "bytes": 3137748,
+      "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+      "source": "/downloads/flow_02_arrival-7b62b85a.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/flow_03_settlement-bd5a9c46.mp4",
+      "bytes": 4927639,
+      "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+      "source": "/downloads/flow_03_settlement-bd5a9c46.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock/b02_07_foggy_morning.mp4",
+      "bytes": 5163282,
+      "sha256": "9cae3cd21e457427406d887200cfce17c8d14b06d73f7b318b5f333d50a6b203",
+      "source": "/downloads/stock/b02_07_foggy_morning.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock/b03_06_wooden_boat.mp4",
+      "bytes": 17007968,
+      "sha256": "6bb47542c16c14b351e9b9c9d7c7617c38aba6674bd6914a01099dea9fb54f2e",
+      "source": "/downloads/stock/b03_06_wooden_boat.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock/b08_03_mud.mp4",
+      "bytes": 53846464,
+      "sha256": "9432064e32725113ed909849f9defbe03e2d46513676c1d64fd689a4b8d1a84b",
+      "source": "/downloads/stock/b08_03_mud.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+      "bytes": 5928468,
+      "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+      "source": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+      "bytes": 29717726,
+      "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
+      "source": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
+      "bytes": 14154322,
+      "sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
+      "source": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+      "bytes": 43011067,
+      "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
+      "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+      "bytes": 6688351,
+      "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+      "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
+      "bytes": 18331216,
+      "sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
+      "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
+      "bytes": 15785503,
+      "sha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
+      "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+      "bytes": 55684364,
+      "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+      "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+      "bytes": 57782785,
+      "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
+      "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+      "bytes": 6723893,
+      "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+      "source": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
+      "bytes": 16077204,
+      "sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
+      "source": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+      "bytes": 16677970,
+      "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
+      "source": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+      "bytes": 50984457,
+      "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+      "source": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
+      "bytes": 30108986,
+      "sha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
+      "source": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
+      "bytes": 21240180,
+      "sha256": "c433dcbd86d7394121b41d1fba10ad35d42cd4d9eff4b9933bef0966f4abd15f",
+      "source": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+      "bytes": 13888538,
+      "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
+      "source": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
+      "bytes": 9838247,
+      "sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
+      "source": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+      "bytes": 6867459,
+      "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
+      "source": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
+      "bytes": 26285469,
+      "sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
+      "source": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+      "bytes": 8509639,
+      "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
+      "source": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
+      "bytes": 7813545,
+      "sha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
+      "source": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
+      "bytes": 8842717,
+      "sha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
+      "source": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
+      "bytes": 2600124,
+      "sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
+      "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
+      "bytes": 6095821,
+      "sha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
+      "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+      "bytes": 9351933,
+      "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
+      "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
+      "bytes": 9320624,
+      "sha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
+      "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+      "bytes": 62018030,
+      "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+      "source": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+      "bytes": 47248592,
+      "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+      "source": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+      "bytes": 4355787,
+      "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+      "source": "/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+      "bytes": 19205109,
+      "sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
+      "source": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+      "bytes": 31511096,
+      "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
+      "source": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/video-473cf4ea.mp4",
+      "bytes": 2637070,
+      "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+      "source": "/downloads/video-473cf4ea.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/video-713faf2b.mp4",
+      "bytes": 4432997,
+      "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+      "source": "/downloads/video-713faf2b.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/video-8c99e4f8.mp4",
+      "bytes": 2438399,
+      "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+      "source": "/downloads/video-8c99e4f8.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/video-8f04c265.mp4",
+      "bytes": 3662483,
+      "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+      "source": "/downloads/video-8f04c265.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/video-e0557356.mp4",
+      "bytes": 2656341,
+      "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+      "source": "/downloads/video-e0557356.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/downloads/video-e98d4c72.mp4",
+      "bytes": 2961159,
+      "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+      "source": "/downloads/video-e98d4c72.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/plates/b07.mp4",
+      "bytes": 31226514,
+      "sha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
+      "source": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/plates/b13.mp4",
+      "bytes": 40594880,
+      "sha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
+      "source": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b13.mp4"
+    },
+    {
+      "path": "projects/roanoke_v6/media/external/music.mp3",
+      "bytes": 14733741,
+      "sha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
+      "source": "/workspace/proof_ep/public/music.mp3"
+    }
   ]
- },
- "counts": {
-  "tracked_files": 440,
-  "assets": 62,
-  "tests": 52,
-  "blocks": 31,
-  "titles": 171,
-  "elements": 38
- },
- "files": [
-  {
-   "path": ".gitignore",
-   "bytes": 77,
-   "git_blob": "567ddced693e4044054172d08987c1faa3273e55",
-   "state": "present"
-  },
-  {
-   "path": "README.md",
-   "bytes": 3124,
-   "git_blob": "789328026d75028defd9f48ce0b5675c47acc777",
-   "state": "present"
-  },
-  {
-   "path": "VERSIONS.lock",
-   "bytes": 9554,
-   "git_blob": "50db30a1db7efa9abd0e946e601a33224c592e41",
-   "state": "present"
-  },
-  {
-   "path": "assets/approved/subscribe_button_approved-66cb9768.mp4",
-   "bytes": 75924,
-   "git_blob": "e172ab777df48734078461000591e2d445c28e10",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/FIXED_ASSETS.json",
-   "bytes": 1750,
-   "git_blob": "28823dc80a2e03427c68a2f9fab32b399e354742",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/cards/basira_h_01_secrets_fog_wide-6b4c516c.mp4",
-   "bytes": 7398501,
-   "git_blob": "5bc1e0eda6aed75320fab6f17a86a9ed3756b427",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/cards/basira_h_02_secrets_house_wide-20644c37.mp4",
-   "bytes": 5325982,
-   "git_blob": "84a0d128c14fddec726e17a99d73c9f5289d4d4d",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/cards/basira_h_09_history_karnak_wide-109941fe.mp4",
-   "bytes": 5246330,
-   "git_blob": "951aa8fa910a229d16593cfc694132cebbb0df3e",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/cards/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
-   "bytes": 10338318,
-   "git_blob": "98e3c226b63288e850542d4da9a701d16a7fcf75",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/endcard_own_audio.m4a",
-   "bytes": 122443,
-   "git_blob": "44a1fb0886a031ab27f890b3ffade6e9e5ab8bd8",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/logo130.png",
-   "bytes": 35294,
-   "git_blob": "94d83dfaaa97bdf4b7b4732554fc1cc2ee4c8a5e",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/reference/village_250.png",
-   "bytes": 1065767,
-   "git_blob": "9764cbbc1e5f075800a12366aa826cb02071e45f",
-   "state": "present"
-  },
-  {
-   "path": "assets/fixed/subscribe_button_approved-66cb9768.mp4",
-   "bytes": 75924,
-   "git_blob": "e172ab777df48734078461000591e2d445c28e10",
-   "state": "present"
-  },
-  {
-   "path": "assets/fonts/almarai-extrabold.ttf",
-   "bytes": 168292,
-   "git_blob": "aecbef1be58c2f362bf5566a57764592a9731885",
-   "state": "present"
-  },
-  {
-   "path": "assets/fonts/amiri.ttf",
-   "bytes": 431116,
-   "git_blob": "14dfa0d6c80db50460d23daa306a7ac92e74676f",
-   "state": "present"
-  },
-  {
-   "path": "assets/fonts/cairo.ttf",
-   "bytes": 599548,
-   "git_blob": "25641b1c828857698457bcd9f5a102616b4e8033",
-   "state": "present"
-  },
-  {
-   "path": "assets/fonts/lemonada.ttf",
-   "bytes": 189204,
-   "git_blob": "7049e67062201a8fe2c45465ae1f6c7ecccb3d78",
-   "state": "present"
-  },
-  {
-   "path": "assets/fonts/noto-kufi-arabic.ttf",
-   "bytes": 434204,
-   "git_blob": "9bb606f2ba004955109ea00a883cc23959b8d8e2",
-   "state": "present"
-  },
-  {
-   "path": "assets/logo130.png",
-   "bytes": 35294,
-   "git_blob": "94d83dfaaa97bdf4b7b4732554fc1cc2ee4c8a5e",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/MANIFEST.json",
-   "bytes": 798,
-   "git_blob": "1e563de9bcb722c1b054b01890c034a788097497",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/ne_10m_coastline.geojson",
-   "bytes": 10110735,
-   "git_blob": "ff2cb1a203a39eff0d202302b72e234733dd9bdf",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/ne_10m_land.geojson",
-   "bytes": 10157965,
-   "git_blob": "2d76878175b8054acd9c5a52917ee9ea59a36fc5",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/ne_110m_coastline.geojson",
-   "bytes": 139907,
-   "git_blob": "0dde16b6687ab562b2ca8864bb1b8828b4093c99",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/ne_110m_land.geojson",
-   "bytes": 138160,
-   "git_blob": "04811d72fff2701ec67587e30ad8942675b511e3",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/ne_50m_coastline.geojson",
-   "bytes": 1640858,
-   "git_blob": "4ead47f5323a3a71495a12442ba936c969b6fae2",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/ne_50m_land.geojson",
-   "bytes": 1636166,
-   "git_blob": "c412c52b5286ba727dcb7047ecd6080bcbeb8298",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_atlantic.json",
-   "bytes": 352,
-   "git_blob": "71fd4ae7e3cbfd6d59f845130fded3d1eedc931b",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_atlantic.png",
-   "bytes": 1341320,
-   "git_blob": "2082990f7cb41df6c4978f96a5e417540677d77c",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_atlantic_voyage.json",
-   "bytes": 359,
-   "git_blob": "f66579644e5155f6226081d0b2989500d4c0ebb1",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_atlantic_voyage.png",
-   "bytes": 1030710,
-   "git_blob": "4c3970d575adc747dbad236494124a3fd577f9f0",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_chesapeake.json",
-   "bytes": 357,
-   "git_blob": "5e57676d304ebacfd9c74718006841b4fcf9e379",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_chesapeake.png",
-   "bytes": 1688784,
-   "git_blob": "8c70ec91b7f4bcbbc29c24df2aa922c69026320d",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_roanoke.json",
-   "bytes": 354,
-   "git_blob": "a728a496d479cd1bcaf4d03bae4ca7aaaf6b182e",
-   "state": "present"
-  },
-  {
-   "path": "assets/map/terrain_roanoke.png",
-   "bytes": 1298403,
-   "git_blob": "acb2cebc1d32c5c68f6057571743e5086fe6dd8d",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/OLD_FILE_HASHES.json",
-   "bytes": 696,
-   "git_blob": "548a98a7233cee6df0399d7544f53f8eba986e8f",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/click_01.mp3",
-   "bytes": 14406,
-   "git_blob": "1048d9393888b7850b412d57e92d3a0ed9018ca6",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/click_02.mp3",
-   "bytes": 35602,
-   "git_blob": "80a2932a4d1bec60150eac9da19cf86ff2630e17",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/endcard_own_audio.m4a",
-   "bytes": 122443,
-   "git_blob": "44a1fb0886a031ab27f890b3ffade6e9e5ab8bd8",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/impact_01.mp3",
-   "bytes": 115904,
-   "git_blob": "78e8553c3d8a757e2f6ddd722a5ba586f1bcc3b4",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/impact_02.mp3",
-   "bytes": 225505,
-   "git_blob": "790e90a01001c6ab5826873953ed1b8baaffd304",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/licenses/mixkit-license-index.txt",
-   "bytes": 514,
-   "git_blob": "ad7a3cefe4ef990d73a6207f84f8cabbae43f617",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/licenses/mixkit-llm-info.txt",
-   "bytes": 4711,
-   "git_blob": "cfc5699a81202e8bd2df3cb87b25961785478111",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/licenses/pixabay-license-summary.txt",
-   "bytes": 2223,
-   "git_blob": "ba463ea5a900c191fa4847f593a49d7d00c26e93",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/licenses/pixabay-terms.txt",
-   "bytes": 24784,
-   "git_blob": "9b5f369bb0b1a5ca2dbaacadd14048af20130694",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/manifest.json",
-   "bytes": 14622,
-   "git_blob": "38e35792b1f169a2353aeb0c0af84b2c43ca6646",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_cinematic_1492.mp3",
-   "bytes": 44574,
-   "git_blob": "d86ef263b684e5b70b85f6cf67175e9ff4349a4c",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_cinematic_488.mp3",
-   "bytes": 237176,
-   "git_blob": "61dbd0bf4974068c4e3b8d7261721e2871a5c3be",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_click_275.mp3",
-   "bytes": 10540,
-   "git_blob": "d588a0db530a54e89e5c5f613fdfb7dd2cdc5d35",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_impact_2182.mp3",
-   "bytes": 12213,
-   "git_blob": "6f5f8c38c9b63335afa9c00d34c2a272c3219dcf",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_impact_2782.mp3",
-   "bytes": 148658,
-   "git_blob": "787c40d1b9f08f7325bb9e5719030bfe33247b90",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_impact_498.mp3",
-   "bytes": 111276,
-   "git_blob": "1a4b4a1e243e7db594d2a973b5a82d3d16e68df9",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_riser_2350.mp3",
-   "bytes": 102610,
-   "git_blob": "a338579f98fdcaecc652e0874cde830ceb84ca34",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/new_whoosh_1714.mp3",
-   "bytes": 133622,
-   "git_blob": "82d801c8aa10088bd7851a9f73016c4a3885c99e",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/riser_01.mp3",
-   "bytes": 154441,
-   "git_blob": "d6a2252dd2d7fb1ecce0a7f43b91f59e6854df74",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/riser_02.mp3",
-   "bytes": 217771,
-   "git_blob": "60535aaa06ae07ccce3afcd1b47d1049348667b1",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/subscribe_button_own_audio.m4a",
-   "bytes": 19701,
-   "git_blob": "487537ee75f69226e5a78599d2d8d5600bafd550",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/transition_01.mp3",
-   "bytes": 27247,
-   "git_blob": "bacad8829add44450f311b43e9a694e7a5f7f876",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/transition_02.mp3",
-   "bytes": 57624,
-   "git_blob": "d8fbd6e5fbac02e68565e7eedb2e84371fadb18c",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/whoosh_01.mp3",
-   "bytes": 71724,
-   "git_blob": "330a63ab3a82dbb8261385729b4e10717bec5151",
-   "state": "present"
-  },
-  {
-   "path": "assets/sfx/whoosh_02.mp3",
-   "bytes": 36954,
-   "git_blob": "e8b50eaea2a109ad237c2d74a4e88c3db696bb66",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/callout.svg",
-   "bytes": 488,
-   "git_blob": "5e322e6abaad6d177eaeb723991daeec2dcb5c80",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/coins.svg",
-   "bytes": 1563,
-   "git_blob": "c54f0382298fb6ea259a42ae538cacff5b067272",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/counter.svg",
-   "bytes": 510,
-   "git_blob": "455f06f456556d5b09e57bbfb547e9eaa3911e3e",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/dates_strip.svg",
-   "bytes": 935,
-   "git_blob": "e740e9491f92bc067491d19319143313be127c54",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/fence_palisade.svg",
-   "bytes": 2724,
-   "git_blob": "3a90d515da6dd15682a781b1bd812c4d91b78cbf",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/house.svg",
-   "bytes": 518,
-   "git_blob": "8578b8cf430a594579260424e7a35f1188a9d62a",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/inset_frame.svg",
-   "bytes": 428,
-   "git_blob": "576b155fc939e9f6a153739e9636a4c4f84962d7",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/island.svg",
-   "bytes": 466,
-   "git_blob": "59403e8c6853aed10d72bd4be994a5e632b14adb",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/rigging.svg",
-   "bytes": 810,
-   "git_blob": "b2e36c3ce68ba8f4a54e07ca681915320bfb396c",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/sign_door_cross.svg",
-   "bytes": 1080,
-   "git_blob": "8ac63f0c18bb8249eb626607d78918b736096f99",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/smoke_plume.svg",
-   "bytes": 580,
-   "git_blob": "3f2a0515dbda8642880cf9648f44a1a2d971a157",
-   "state": "present"
-  },
-  {
-   "path": "assets/svg/village.svg",
-   "bytes": 1885,
-   "git_blob": "d0496b2709646cdb2a0ac48a31962695220c1d9e",
-   "state": "present"
-  },
-  {
-   "path": "basira-gfx/mk.py",
-   "bytes": 10953,
-   "git_blob": "12ea7e968b851219e9618b2224073c9fd53c4d45",
-   "state": "present"
-  },
-  {
-   "path": "basira-gfx/mk_head.py",
-   "bytes": 10180,
-   "git_blob": "d265bea94e03744507ff54f5b5b97ea553ab4568",
-   "state": "present"
-  },
-  {
-   "path": "bin/align_fill.mjs",
-   "bytes": 3446,
-   "git_blob": "825158caee8d9c7e1d821d3443e2b91112065a88",
-   "state": "present"
-  },
-  {
-   "path": "bin/asset_chain.mjs",
-   "bytes": 3326,
-   "git_blob": "ca5d7b43f5c67b544d56101220e51c2230334b1b",
-   "state": "present"
-  },
-  {
-   "path": "bin/asset_registry.mjs",
-   "bytes": 4539,
-   "git_blob": "748bb1c6a3dadacecba8bfab8ccb2091d96ba441",
-   "state": "present"
-  },
-  {
-   "path": "bin/asset_registry_tests.mjs",
-   "bytes": 5189,
-   "git_blob": "c4f2991a52dede4f6e9d47cfc12c35d6b981964b",
-   "state": "present"
-  },
-  {
-   "path": "bin/audio_bus.mjs",
-   "bytes": 20627,
-   "git_blob": "e116dee37b5c0ce9b8cdc49c645cc7c5909785bc",
-   "state": "present"
-  },
-  {
-   "path": "bin/audio_bus_tests.mjs",
-   "bytes": 10926,
-   "git_blob": "b4453639a57736c480caf65c9877110e4ea98efe",
-   "state": "present"
-  },
-  {
-   "path": "bin/basira.mjs",
-   "bytes": 51346,
-   "git_blob": "4387fe61262e8a794c5b65c4a4ca1d025cff8ba6",
-   "state": "present"
-  },
-  {
-   "path": "bin/basira_v2.mjs",
-   "bytes": 66368,
-   "git_blob": "95b5df65ae9614900b3023ab6099a3ef54fdea09",
-   "state": "present"
-  },
-  {
-   "path": "bin/block_look.mjs",
-   "bytes": 6107,
-   "git_blob": "908ab134d7a5f0e90999606423d1de9e22b45a85",
-   "state": "present"
-  },
-  {
-   "path": "bin/block_look_tests.mjs",
-   "bytes": 3493,
-   "git_blob": "946f4d2dc628b2e80ffa266e7d636ba33eb40933",
-   "state": "present"
-  },
-  {
-   "path": "bin/browser_close_tests.mjs",
-   "bytes": 3640,
-   "git_blob": "e36c687e779bb24d97f5cd3c2c768b9ff8bd0903",
-   "state": "present"
-  },
-  {
-   "path": "bin/build_log_reconcile.mjs",
-   "bytes": 3450,
-   "git_blob": "cd634b5683c85dee5dea9fc9748e7f76c2b7a035",
-   "state": "present"
-  },
-  {
-   "path": "bin/build_manifest.mjs",
-   "bytes": 2939,
-   "git_blob": "ba4ddfb01e37e18d9be6c30c85f265832636e1ed",
-   "state": "present"
-  },
-  {
-   "path": "bin/build_plates.mjs",
-   "bytes": 6830,
-   "git_blob": "5811f4f2e93295705798dc666ed8e9af26e7a1fb",
-   "state": "present"
-  },
-  {
-   "path": "bin/build_report_tests.mjs",
-   "bytes": 2303,
-   "git_blob": "4c86c1b77acc586d173511cd90c0d5de2f9c40c8",
-   "state": "present"
-  },
-  {
-   "path": "bin/check_button_only.mjs",
-   "bytes": 2162,
-   "git_blob": "e61731995e36b3b82a1f7c3a52c45c57d4e44113",
-   "state": "present"
-  },
-  {
-   "path": "bin/chunk_black.mjs",
-   "bytes": 3648,
-   "git_blob": "f9f8e432c6271847c78c97126a34a7238b8c1295",
-   "state": "present"
-  },
-  {
-   "path": "bin/chunk_black_tests.mjs",
-   "bytes": 2758,
-   "git_blob": "d8ce201f08f627c382f4e57851b0ab616b19646c",
-   "state": "present"
-  },
-  {
-   "path": "bin/chunk_guard.mjs",
-   "bytes": 2399,
-   "git_blob": "e7f9ea6ad31b3c1fd172ab6f3405b616b755e27a",
-   "state": "present"
-  },
-  {
-   "path": "bin/chunk_guard_tests.mjs",
-   "bytes": 1790,
-   "git_blob": "ef57d8fdead01929992e6a44a0e87e87f78aadd5",
-   "state": "present"
-  },
-  {
-   "path": "bin/constitution.mjs",
-   "bytes": 113647,
-   "git_blob": "fdaf4e39a4e9b84fdac27d6abb6d758ae3d727a0",
-   "state": "present"
-  },
-  {
-   "path": "bin/constitution_integrity_tests.mjs",
-   "bytes": 2992,
-   "git_blob": "b08b5d08b2d2f7545e937cce9a5665dc3c55e0d1",
-   "state": "present"
-  },
-  {
-   "path": "bin/constitution_tests.mjs",
-   "bytes": 2278,
-   "git_blob": "64572f41b27addc3ff55cd5b61e39d31559fb93d",
-   "state": "present"
-  },
-  {
-   "path": "bin/constitution_v2.mjs",
-   "bytes": 185389,
-   "git_blob": "f05f4038418ac56abafa73c282df8e6ef1d157a3",
-   "state": "present"
-  },
-  {
-   "path": "bin/content_matrix.mjs",
-   "bytes": 4399,
-   "git_blob": "4b044938009c6fa3f2fc78f8a48b7d914cfeaf5b",
-   "state": "present"
-  },
-  {
-   "path": "bin/coverage.mjs",
-   "bytes": 3446,
-   "git_blob": "44a356a497b6b0f7a9dccf3fcf91f798ea859e96",
-   "state": "present"
-  },
-  {
-   "path": "bin/coverage_enforcement_tests.mjs",
-   "bytes": 1589,
-   "git_blob": "44490bac4907951e5aeea641fe8937679bd98ecb",
-   "state": "present"
-  },
-  {
-   "path": "bin/coverage_intersect.mjs",
-   "bytes": 3279,
-   "git_blob": "7a5f76e9cc07ff497a2585187540ca12f2635ff2",
-   "state": "present"
-  },
-  {
-   "path": "bin/creative_rules_tests.mjs",
-   "bytes": 3951,
-   "git_blob": "0c3172a6e7e6014394e70ecd9e305f0377c4d109",
-   "state": "present"
-  },
-  {
-   "path": "bin/cue_level_probe.mjs",
-   "bytes": 2215,
-   "git_blob": "dc7a30fbcdae35e04ddd27d049a4a0c1fa61e419",
-   "state": "present"
-  },
-  {
-   "path": "bin/dc_failure_cases.sh",
-   "bytes": 862,
-   "git_blob": "ae10006655fed6330eec8aa7ce59baf1a1edc6b4",
-   "state": "present"
-  },
-  {
-   "path": "bin/delivery_checks.mjs",
-   "bytes": 14368,
-   "git_blob": "1b08aaf232b84eadc7ad3f78828111af61b5f58f",
-   "state": "present"
-  },
-  {
-   "path": "bin/delivery_lock.mjs",
-   "bytes": 1026,
-   "git_blob": "0bad7e8b399dac67268e28b4d2a2f713b711f80b",
-   "state": "present"
-  },
-  {
-   "path": "bin/delivery_lock_tests.mjs",
-   "bytes": 3932,
-   "git_blob": "5a90fc87cac3a4d40c1a7b1009285490f947f0e2",
-   "state": "present"
-  },
-  {
-   "path": "bin/dup_selftest.mjs",
-   "bytes": 3206,
-   "git_blob": "02d06ca73d6f436e278032c37bcc1b33392dacfc",
-   "state": "present"
-  },
-  {
-   "path": "bin/dup_word_tests.mjs",
-   "bytes": 3332,
-   "git_blob": "0f48a14915598caf685a1f549093a9d25b01c081",
-   "state": "present"
-  },
-  {
-   "path": "bin/dupscan.mjs",
-   "bytes": 3699,
-   "git_blob": "b5a13800df22794643c19ee5481869d53f40dc8e",
-   "state": "present"
-  },
-  {
-   "path": "bin/edit_copy.mjs",
-   "bytes": 4053,
-   "git_blob": "2afb13d735756b848ad10ad79c921092dafeea1e",
-   "state": "present"
-  },
-  {
-   "path": "bin/element_dwell_tests.mjs",
-   "bytes": 3149,
-   "git_blob": "c49ea2ca5b95a4fb170b5be5ab405bc565ad5e3e",
-   "state": "present"
-  },
-  {
-   "path": "bin/elements_align.mjs",
-   "bytes": 7317,
-   "git_blob": "499ff0e90b5d0a7433b0b7fe2edcbd4f6322ada9",
-   "state": "present"
-  },
-  {
-   "path": "bin/elements_gate.mjs",
-   "bytes": 13895,
-   "git_blob": "bf06745c5dc55ce15af05da85f13360421302509",
-   "state": "present"
-  },
-  {
-   "path": "bin/elements_import.mjs",
-   "bytes": 5071,
-   "git_blob": "28020f2bdb76cba48ee3f48ede0101035a211ea0",
-   "state": "present"
-  },
-  {
-   "path": "bin/elements_proof.mjs",
-   "bytes": 9465,
-   "git_blob": "648c1eff14d31e5caad0b4ee3cd1ad80ced6cf9b",
-   "state": "present"
-  },
-  {
-   "path": "bin/elements_tests.mjs",
-   "bytes": 18169,
-   "git_blob": "a73d999d83cf81f2f5e30ddca3df7d29161402cc",
-   "state": "present"
-  },
-  {
-   "path": "bin/encode_audio_tests.mjs",
-   "bytes": 2833,
-   "git_blob": "747e2fe2a339789d91dd150fbb83edeb53d0543e",
-   "state": "present"
-  },
-  {
-   "path": "bin/endcard_strict_tests.mjs",
-   "bytes": 12634,
-   "git_blob": "14ba882467c648e3037ff8d39e94763d9207c67f",
-   "state": "present"
-  },
-  {
-   "path": "bin/endcard_tests.mjs",
-   "bytes": 2111,
-   "git_blob": "2943a08b24bd6052464f838a3c065ac047c0de01",
-   "state": "present"
-  },
-  {
-   "path": "bin/film_evidence.mjs",
-   "bytes": 6680,
-   "git_blob": "876bed7ad5e5ff4c7531da9295f0c6ef98e444e4",
-   "state": "present"
-  },
-  {
-   "path": "bin/fixed_assets.mjs",
-   "bytes": 3206,
-   "git_blob": "8186190ad0e1a21d5e512e671d94ed1263ccb88f",
-   "state": "present"
-  },
-  {
-   "path": "bin/fixed_assets_tests.mjs",
-   "bytes": 3722,
-   "git_blob": "15dc9753ad993ff6af28daa713058ee44e683823",
-   "state": "present"
-  },
-  {
-   "path": "bin/fixture_scope_tests.mjs",
-   "bytes": 3078,
-   "git_blob": "17accc35a6d924469bb605f653a91f8e6b83d8bc",
-   "state": "present"
-  },
-  {
-   "path": "bin/frame_ink_boxes.mjs",
-   "bytes": 9508,
-   "git_blob": "1cb748d64264acb64f54f5d99698552cc49aa595",
-   "state": "present"
-  },
-  {
-   "path": "bin/frames_cover_tests.mjs",
-   "bytes": 3023,
-   "git_blob": "b43db9d63b36987591de3eb7d80bed6215aa32f0",
-   "state": "present"
-  },
-  {
-   "path": "bin/gate_audit_tests.mjs",
-   "bytes": 4192,
-   "git_blob": "9b51266ea740ca2a025491e77521836f29f1e491",
-   "state": "present"
-  },
-  {
-   "path": "bin/gate_journal_tests.mjs",
-   "bytes": 2412,
-   "git_blob": "a3abe8204fe53caf989de97bb55d4177d19197a6",
-   "state": "present"
-  },
-  {
-   "path": "bin/gate_selftest.mjs",
-   "bytes": 46754,
-   "git_blob": "de66f33a082b0043d74a4daa0b4060aeae584f70",
-   "state": "present"
-  },
-  {
-   "path": "bin/gate_smoke.mjs",
-   "bytes": 1982,
-   "git_blob": "4d4f42d6009fd5451ce90cdb04e50341f698d25c",
-   "state": "present"
-  },
-  {
-   "path": "bin/gate_wiring_tests.mjs",
-   "bytes": 2329,
-   "git_blob": "88ca787c7830643eb364028b78fda1296e0b49dd",
-   "state": "present"
-  },
-  {
-   "path": "bin/generated_audio_probe.mjs",
-   "bytes": 3425,
-   "git_blob": "8a2ef983ab9f942eefdfda564af8a633ec8caaa0",
-   "state": "present"
-  },
-  {
-   "path": "bin/generated_rules_tests.mjs",
-   "bytes": 4517,
-   "git_blob": "facc4b7d683df6b7013162ea45fc313281d6bf41",
-   "state": "present"
-  },
-  {
-   "path": "bin/generated_video_tests.mjs",
-   "bytes": 4325,
-   "git_blob": "d98223b2f9c7124da4a089a00520abea8c67cec1",
-   "state": "present"
-  },
-  {
-   "path": "bin/graphic_motion.mjs",
-   "bytes": 6493,
-   "git_blob": "86d9a88d7271e026a5952a2c36810aa4cec3c59a",
-   "state": "present"
-  },
-  {
-   "path": "bin/graphic_motion.mjs.022dda2",
-   "bytes": 5082,
-   "git_blob": "ad1a5c14d7843323cd195719be87d7aba879f7ed",
-   "state": "present"
-  },
-  {
-   "path": "bin/graphic_motion_tests.mjs",
-   "bytes": 1833,
-   "git_blob": "ee398abb578c4492989113ca5e70f03a3338e6b9",
-   "state": "present"
-  },
-  {
-   "path": "bin/item9_sentence_end.mjs",
-   "bytes": 4299,
-   "git_blob": "bd713f172d72018a492343d587a40ccc4cf5c53f",
-   "state": "present"
-  },
-  {
-   "path": "bin/log.mjs",
-   "bytes": 1212,
-   "git_blob": "6c0b6308db76e24cd56ec0280860c03295eb0fa6",
-   "state": "present"
-  },
-  {
-   "path": "bin/loud_parse.mjs",
-   "bytes": 1482,
-   "git_blob": "c4656a406541c24e4c1fc5fdc6b4eb44567167fc",
-   "state": "present"
-  },
-  {
-   "path": "bin/loud_parse_tests.mjs",
-   "bytes": 1648,
-   "git_blob": "9de90e5d886a31e769d667e40eafd22a975538f2",
-   "state": "present"
-  },
-  {
-   "path": "bin/make_episode.mjs",
-   "bytes": 3364,
-   "git_blob": "e7262e36130dedda1fd11c01a3cdbad01f6fa206",
-   "state": "present"
-  },
-  {
-   "path": "bin/make_episode_tests.mjs",
-   "bytes": 2447,
-   "git_blob": "bddf440e91955d5c53c0ee5492c9baa50c48e24a",
-   "state": "present"
-  },
-  {
-   "path": "bin/make_reference_fixture.mjs",
-   "bytes": 13358,
-   "git_blob": "36d743e9b357214c03cf400296a830439b67cfde",
-   "state": "present"
-  },
-  {
-   "path": "bin/mapcheck.mjs",
-   "bytes": 5318,
-   "git_blob": "a8842d744d4528aa3dbc071f84893c675a79390c",
-   "state": "present"
-  },
-  {
-   "path": "bin/mapclip.mjs",
-   "bytes": 2361,
-   "git_blob": "d8828d9260918a5e3aac2c8128f70ac154b6c6bf",
-   "state": "present"
-  },
-  {
-   "path": "bin/master_audio_tests.mjs",
-   "bytes": 2651,
-   "git_blob": "5006c902c13275db0c482fdbec4c44cbf4fb2cb0",
-   "state": "present"
-  },
-  {
-   "path": "bin/master_limit.mjs",
-   "bytes": 3683,
-   "git_blob": "6472766c496d78d91fd02478f23dfb96c9dd2547",
-   "state": "present"
-  },
-  {
-   "path": "bin/material_coverage.mjs",
-   "bytes": 4399,
-   "git_blob": "d6c965b786b1ed3723d9d8bd39421dd4bc04e53f",
-   "state": "present"
-  },
-  {
-   "path": "bin/material_coverage_tests.mjs",
-   "bytes": 7319,
-   "git_blob": "f2f23059f4d48f09d79ca8b23ad4eb5dcd09f062",
-   "state": "present"
-  },
-  {
-   "path": "bin/materials_manifest.mjs",
-   "bytes": 3262,
-   "git_blob": "99dd6b688a069beb813f9fe9f430625d5b7983d8",
-   "state": "present"
-  },
-  {
-   "path": "bin/materials_tests.mjs",
-   "bytes": 2535,
-   "git_blob": "48298baedcec07d654500c27a501ecde7b47e55c",
-   "state": "present"
-  },
-  {
-   "path": "bin/measure_build.mjs",
-   "bytes": 6787,
-   "git_blob": "ccb9832156199cd549d7b91bd3960808ea33c6a4",
-   "state": "present"
-  },
-  {
-   "path": "bin/mix.mjs",
-   "bytes": 50564,
-   "git_blob": "4ca48eb52913f0e8fc64a2e429d6a010d139cc44",
-   "state": "present"
-  },
-  {
-   "path": "bin/mix_atomic_tests.mjs",
-   "bytes": 6303,
-   "git_blob": "1d7ce4b65e1b1f0b318aca5e257ef7688291f021",
-   "state": "present"
-  },
-  {
-   "path": "bin/mix_gate.mjs",
-   "bytes": 15599,
-   "git_blob": "bd1fe431fe89af73fb3f1c6a809c25871c7108c2",
-   "state": "present"
-  },
-  {
-   "path": "bin/mix_gate_tests.mjs",
-   "bytes": 6348,
-   "git_blob": "d81a15ca42996af2ec6591e7a6ad8692e3f13bf5",
-   "state": "present"
-  },
-  {
-   "path": "bin/mix_master.mjs",
-   "bytes": 5668,
-   "git_blob": "f0be8ec50c35c2a1a1e18d7bdfb35b233ac688a5",
-   "state": "present"
-  },
-  {
-   "path": "bin/mix_measure_tests.mjs",
-   "bytes": 2490,
-   "git_blob": "59d1056fc9e350f8827c79ca086dcdef402ea7fd",
-   "state": "present"
-  },
-  {
-   "path": "bin/motion_check.mjs",
-   "bytes": 4272,
-   "git_blob": "961111a3f41dd4942486f4988a0da74601946ad7",
-   "state": "present"
-  },
-  {
-   "path": "bin/motion_stepping.mjs",
-   "bytes": 3555,
-   "git_blob": "3f8a3726dcfabb84c5f3b35da6d38520f2839d53",
-   "state": "present"
-  },
-  {
-   "path": "bin/motion_stepping_tests.mjs",
-   "bytes": 2311,
-   "git_blob": "e923ab801c0d27951e3962140d55268bc3dd1e12",
-   "state": "present"
-  },
-  {
-   "path": "bin/narrator.mjs",
-   "bytes": 4966,
-   "git_blob": "d471af3187b9e20f5dd4af6b9d660e3fd54f6943",
-   "state": "present"
-  },
-  {
-   "path": "bin/number_positions.mjs",
-   "bytes": 5682,
-   "git_blob": "35098e8a15f6115cb9cbd009921a84a1a2bada01",
-   "state": "present"
-  },
-  {
-   "path": "bin/overlap_rules_tests.mjs",
-   "bytes": 3802,
-   "git_blob": "ab7de9d558de6a0de2d6acbac158cf8df760b211",
-   "state": "present"
-  },
-  {
-   "path": "bin/overlay_subscribe.mjs",
-   "bytes": 6912,
-   "git_blob": "404ddca51e67e2922f7b914a49393310ea6642d3",
-   "state": "present"
-  },
-  {
-   "path": "bin/package_v6.sh",
-   "bytes": 2482,
-   "git_blob": "66a068e3275974c9ba0ad9c58b6d6121d693a69d",
-   "state": "present"
-  },
-  {
-   "path": "bin/plate_letters_tests.py",
-   "bytes": 6239,
-   "git_blob": "7441f0d81b1ad97381dc7f31d9053819a2f0889a",
-   "state": "present"
-  },
-  {
-   "path": "bin/plate_material_tests.mjs",
-   "bytes": 3061,
-   "git_blob": "5f558db9e79ffc7942996bd628e0ab420841d10a",
-   "state": "present"
-  },
-  {
-   "path": "bin/plate_motion.mjs",
-   "bytes": 3901,
-   "git_blob": "1b63f52cb34a10dba3cdf8c558c7affe2940e400",
-   "state": "present"
-  },
-  {
-   "path": "bin/plate_motion_tests.mjs",
-   "bytes": 3870,
-   "git_blob": "1482f565b72ef7bff6a19e7a643f224b7bcd0a5a",
-   "state": "present"
-  },
-  {
-   "path": "bin/preflight.mjs",
-   "bytes": 1515,
-   "git_blob": "f7f633fa71f9cd16147a8c4c4ed1d49d584fdd52",
-   "state": "present"
-  },
-  {
-   "path": "bin/preview_stills.mjs",
-   "bytes": 3793,
-   "git_blob": "2efa0cadb6e52852826c3b8e1c9b108ee0feff4e",
-   "state": "present"
-  },
-  {
-   "path": "bin/proof_demo.mjs",
-   "bytes": 2161,
-   "git_blob": "01eff09d3c43649d34d8220bbf7ebb11445939ae",
-   "state": "present"
-  },
-  {
-   "path": "bin/quality_rules_tests.mjs",
-   "bytes": 9685,
-   "git_blob": "e756a012466abaa2e60841409a750b278c2349b9",
-   "state": "present"
-  },
-  {
-   "path": "bin/rejection_tests.mjs",
-   "bytes": 3718,
-   "git_blob": "1b52fcc458cce8477683966fec0141846a957f35",
-   "state": "present"
-  },
-  {
-   "path": "bin/render_supervisor.sh",
-   "bytes": 2120,
-   "git_blob": "9ab6dc360954b4ef1fd85f25aafac087d410ab8e",
-   "state": "present"
-  },
-  {
-   "path": "bin/report.mjs",
-   "bytes": 1599,
-   "git_blob": "1405f4f0f2ba2e765a2d4cec490b625cd2921bbb",
-   "state": "present"
-  },
-  {
-   "path": "bin/retime_titles.mjs",
-   "bytes": 5853,
-   "git_blob": "9d2b2a5e3ad6b0764b5bc36b131d752bb8f449e2",
-   "state": "present"
-  },
-  {
-   "path": "bin/rule_parity.mjs",
-   "bytes": 2821,
-   "git_blob": "13722b76b3101ee14337961e3430d187b11bb884",
-   "state": "present"
-  },
-  {
-   "path": "bin/runsh_order_test.mjs",
-   "bytes": 2269,
-   "git_blob": "7a73a550cabae5f68648c0cb7391a005a71bcb3f",
-   "state": "present"
-  },
-  {
-   "path": "bin/selftest.mjs",
-   "bytes": 2235,
-   "git_blob": "a7c4c0b185e2c7799c83d7c5a3042ea7864b4eb9",
-   "state": "present"
-  },
-  {
-   "path": "bin/settings.mjs",
-   "bytes": 8016,
-   "git_blob": "e4de043547ab9600a0604081f6f7cb8eb28ed6f0",
-   "state": "present"
-  },
-  {
-   "path": "bin/settings_v2.mjs",
-   "bytes": 11092,
-   "git_blob": "10c3f0003b9b2983af5907e85d46164f42c474c0",
-   "state": "present"
-  },
-  {
-   "path": "bin/sfx.mjs",
-   "bytes": 3935,
-   "git_blob": "b2638f347c908ed64762726a8d92ba3f711d048c",
-   "state": "present"
-  },
-  {
-   "path": "bin/sfx_level_tests.mjs",
-   "bytes": 3293,
-   "git_blob": "9bc628b8de4b4bcc72e7e37a89871fb81ec19494",
-   "state": "present"
-  },
-  {
-   "path": "bin/sfx_owner_asset_tests.mjs",
-   "bytes": 3080,
-   "git_blob": "06ded8a6441985342e7850a9fb62c48f9b28265e",
-   "state": "present"
-  },
-  {
-   "path": "bin/shot_binding_tests.mjs",
-   "bytes": 2076,
-   "git_blob": "9ac25bd1c50fcbb8ffea388d47428bd31d5d80c3",
-   "state": "present"
-  },
-  {
-   "path": "bin/stage_clean.mjs",
-   "bytes": 2588,
-   "git_blob": "575b4ebf7a81c6623596b2a233135b0caf78014c",
-   "state": "present"
-  },
-  {
-   "path": "bin/subbutton.mjs",
-   "bytes": 14095,
-   "git_blob": "ea3e202990ad7baa174c97737523b0e622b703c5",
-   "state": "present"
-  },
-  {
-   "path": "bin/subscribe_audio_tests.mjs",
-   "bytes": 2406,
-   "git_blob": "780dbc2fc6ab358ed6e7aa63ce211077346a49b4",
-   "state": "present"
-  },
-  {
-   "path": "bin/subscribe_rule.mjs",
-   "bytes": 1844,
-   "git_blob": "b4854392db09253cbed2a884163f977129a8992f",
-   "state": "present"
-  },
-  {
-   "path": "bin/subscribe_rule_tests.mjs",
-   "bytes": 5445,
-   "git_blob": "8aa5b31b8496152db14e2c847e301cb5ac124002",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_gap_segments.mjs",
-   "bytes": 5683,
-   "git_blob": "f7e9d9821f530e4b8884912b763778b8e996613b",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_lines_bbox.mjs",
-   "bytes": 4861,
-   "git_blob": "2cef004f39cad9dc1b5357ba3923c3aba4e264ea",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_order_tests.mjs",
-   "bytes": 5349,
-   "git_blob": "94ec0d80f217c6451d376a092dd66a04a62a6398",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_policy.mjs",
-   "bytes": 9100,
-   "git_blob": "d7623efefb29c261dad54d151b6b7be35d44e50a",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_ref_measure.mjs",
-   "bytes": 7618,
-   "git_blob": "5a8dfd1ea965af3cce96b569b5c6ea3e41b82a12",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_ref_verdict.mjs",
-   "bytes": 2796,
-   "git_blob": "12795315390f6bfadfd3ee86a0021af0a8b5f01b",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_regression.mjs",
-   "bytes": 4380,
-   "git_blob": "9826da0403e6022136e739ed6636872deb71531b",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_rhythm_fix.mjs",
-   "bytes": 3884,
-   "git_blob": "781ec1500fdc3e9dbb08969fd29862114da667ff",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_rhythm_measure.mjs",
-   "bytes": 9011,
-   "git_blob": "8eaa0cb1d52b9ba8077c28f6cd9054e0be02435c",
-   "state": "present"
-  },
-  {
-   "path": "bin/title_sync_tests.mjs",
-   "bytes": 4168,
-   "git_blob": "d485dd1df39dd94fd2f4ae2f6ee66eb73dded04d",
-   "state": "present"
-  },
-  {
-   "path": "bin/titlecheck.mjs",
-   "bytes": 16309,
-   "git_blob": "c1dd33efd486335dc0073c07a51bfa8b0ef90703",
-   "state": "present"
-  },
-  {
-   "path": "bin/units48_apply.mjs",
-   "bytes": 5656,
-   "git_blob": "eda76c290f15b6fe8e4ea235f5c9701c9d61f21c",
-   "state": "present"
-  },
-  {
-   "path": "bin/units48_plan.mjs",
-   "bytes": 4932,
-   "git_blob": "3c9c8afb818e87dc71e42dc778ec7ea0f86f17f6",
-   "state": "present"
-  },
-  {
-   "path": "bin/verify_assets.py",
-   "bytes": 7047,
-   "git_blob": "f6dc8b39ec6e5d1ca5ba38be7a5c96fe6b5fa2b0",
-   "state": "present"
-  },
-  {
-   "path": "bin/verify_build_manifest.mjs",
-   "bytes": 2469,
-   "git_blob": "7e0dde213a1ca3283260e326e0b57bfd3a83d9b3",
-   "state": "present"
-  },
-  {
-   "path": "bin/verify_versions.mjs",
-   "bytes": 6140,
-   "git_blob": "58f4e6829df32a3c9153028cde9e6c28993bab4f",
-   "state": "present"
-  },
-  {
-   "path": "config.json",
-   "bytes": 2171,
-   "git_blob": "aa1af72f474db36f21491c452aeef05d91c732f5",
-   "state": "present"
-  },
-  {
-   "path": "config/constitution.approvals.json",
-   "bytes": 13826,
-   "git_blob": "723523544aefb897766335cd97e773884afaf094",
-   "state": "present"
-  },
-  {
-   "path": "config/constitution.json",
-   "bytes": 93029,
-   "git_blob": "f2a2bc5fdd87b62dfb1181609d758776ad623dcc",
-   "state": "present"
-  },
-  {
-   "path": "config/grades.json",
-   "bytes": 538,
-   "git_blob": "1867acd2314ba0d2743c4aead46b234a119f70ea",
-   "state": "present"
-  },
-  {
-   "path": "config/map_zoom.json",
-   "bytes": 564,
-   "git_blob": "6b8affe1dc2bebb3ba22d4903f7c71262fbbf0ab",
-   "state": "present"
-  },
-  {
-   "path": "config/owner_confirmations.json",
-   "bytes": 1031,
-   "git_blob": "9cb58d032af8cc6353e219ccf9485846f0290f53",
-   "state": "present"
-  },
-  {
-   "path": "config/title_keep.json",
-   "bytes": 674,
-   "git_blob": "d60f134ae619f6197cb79a825a1227ec311e7ee9",
-   "state": "present"
-  },
-  {
-   "path": "content/beat_map.json",
-   "bytes": 68651,
-   "git_blob": "3faca9579159d43f8da73e89b09cd1c6665dc6c7",
-   "state": "present"
-  },
-  {
-   "path": "data/archive_import.json",
-   "bytes": 66124,
-   "git_blob": "c7bf5f8576c144c80d89eeb2f965c2c9d28346d6",
-   "state": "present"
-  },
-  {
-   "path": "data/asset_registry.json",
-   "bytes": 3487014,
-   "git_blob": "a6337b70dcb3c30c9dca6638688cf029380e4c19",
-   "state": "present"
-  },
-  {
-   "path": "data/materials_manifest.json",
-   "bytes": 2454321,
-   "git_blob": "a5916a521961593a287d94887d141790f88ef183",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/MANIFEST.json",
-   "bytes": 718,
-   "git_blob": "bba88c0a39a08186350c96d297afa83cb125b459",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/el_batch1.json",
-   "bytes": 9171,
-   "git_blob": "b545c0ba4906f5dae9a33bf0e7adf2185a509729",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/el_batch2.json",
-   "bytes": 6754,
-   "git_blob": "04bde7dcb268217ee59495e69bf0b17b87ec303a",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/el_batch3.json",
-   "bytes": 7699,
-   "git_blob": "2bf776796f37cdeab19ee1eb63b16ea5e081d9f8",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/el_batch4.json",
-   "bytes": 6821,
-   "git_blob": "47c62baa2393f6add87188b73c35e85588bf0b2a",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/el_batch5.json",
-   "bytes": 10407,
-   "git_blob": "9902d374695cc7c1a422bc869219be56cabba939",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/el_batch6.json",
-   "bytes": 7158,
-   "git_blob": "c9b926a71d3922db8f15b8b68825f7eaf5f92130",
-   "state": "present"
-  },
-  {
-   "path": "data/roanoke_elements/episode_with_elements.json",
-   "bytes": 95936,
-   "git_blob": "bed8db3f273c9d87a50d11684d6d8109abb18c82",
-   "state": "present"
-  },
-  {
-   "path": "data/stock_expansion_import.json",
-   "bytes": 45797,
-   "git_blob": "0e7dec88ec212a107297c12ec995797369c8431e",
-   "state": "present"
-  },
-  {
-   "path": "docs/DECISIONS_LOCKED.json",
-   "bytes": 12693,
-   "git_blob": "b668c182835dc9097675b05647940202eb55fabc",
-   "state": "present"
-  },
-  {
-   "path": "docs/DECISIONS_LOCKED.md",
-   "bytes": 6502,
-   "git_blob": "3dc4703e923f303ef91d683ab4cf44d0d96ab06d",
-   "state": "present"
-  },
-  {
-   "path": "docs/DECISIONS_TITLE_ORDER.json",
-   "bytes": 1066,
-   "git_blob": "f3a547a8606f0da3b0b10b7cac0f5f4b86bc26d2",
-   "state": "present"
-  },
-  {
-   "path": "docs/DELIVERY_CHECKS.md",
-   "bytes": 5743,
-   "git_blob": "f6bd493ef1ec33b1d75251009643012b6959000f",
-   "state": "present"
-  },
-  {
-   "path": "docs/ELEMENT_CONTRACTS.md",
-   "bytes": 5402,
-   "git_blob": "3f996af9dbf51cb9f18f76877735d8e179a7872b",
-   "state": "present"
-  },
-  {
-   "path": "docs/EPISODE_JSON_TRAIL.md",
-   "bytes": 10953,
-   "git_blob": "fb9509bac583558def5d0289e1b67d059273f65d",
-   "state": "present"
-  },
-  {
-   "path": "docs/FORK_HISTORY.md",
-   "bytes": 5002,
-   "git_blob": "bda4ab42a41972aac0364587592d37bd43b2b4f6",
-   "state": "present"
-  },
-  {
-   "path": "docs/ILLUSTRATION_PLAN_V5.json",
-   "bytes": 7195,
-   "git_blob": "99fa417cc2d602ef9e6c26dc64146f3498a2e310",
-   "state": "present"
-  },
-  {
-   "path": "docs/ITEM12_BLOCKED.md",
-   "bytes": 1781,
-   "git_blob": "790471873adcbc369321c67757feb03b0f17c077",
-   "state": "present"
-  },
-  {
-   "path": "docs/ITEM4_AUDIT.md",
-   "bytes": 3184,
-   "git_blob": "254d57864a2f0869824dce8fd26af5bdb8f0121e",
-   "state": "present"
-  },
-  {
-   "path": "docs/ITEM5_THIRD_MEASURE.md",
-   "bytes": 3112,
-   "git_blob": "212534a39495747ac00462f4264efcfaace33d6d",
-   "state": "present"
-  },
-  {
-   "path": "docs/MANIFEST_DELIVERY.json",
-   "bytes": 21573,
-   "git_blob": "24618e509ef7fb7b93b128bf289ed17d5166a476",
-   "state": "present"
-  },
-  {
-   "path": "docs/MIX_MEASUREMENT_CORRECTION.md",
-   "bytes": 2709,
-   "git_blob": "157800d1465e46bab09cc301048162135b962618",
-   "state": "present"
-  },
-  {
-   "path": "docs/OLD_EPISODE_SPECS.json",
-   "bytes": 1809,
-   "git_blob": "b91d12aa067194910f9c4faa3efcafb022c1bf69",
-   "state": "present"
-  },
-  {
-   "path": "docs/OLD_EPISODE_SPECS.md",
-   "bytes": 2292,
-   "git_blob": "83418c1d3b14d10f34682e82f1c92d1d06ea06e6",
-   "state": "present"
-  },
-  {
-   "path": "docs/PLATE_FREEZE_FINAL.md",
-   "bytes": 9438,
-   "git_blob": "1589ee8801be5298bb64438952d8dcd5eea349c4",
-   "state": "present"
-  },
-  {
-   "path": "docs/PLATE_FREEZE_PATHS.md",
-   "bytes": 3760,
-   "git_blob": "96a4ed0ea75e9515362cb0c6d6689c22f322f716",
-   "state": "present"
-  },
-  {
-   "path": "docs/PLATE_FREEZE_TABLE.md",
-   "bytes": 7857,
-   "git_blob": "1c5e564c3960e7fab26d298e9c0badba95f7b7be",
-   "state": "present"
-  },
-  {
-   "path": "docs/PLATE_SLOWMO_TABLE.md",
-   "bytes": 3767,
-   "git_blob": "f940c8402d024800be2844392d54ee483b54c0d6",
-   "state": "present"
-  },
-  {
-   "path": "docs/RELEASE.json",
-   "bytes": 2886,
-   "git_blob": "05d6032d8f7cd7a17d2a4b886ed5f1b076810d4b",
-   "state": "present"
-  },
-  {
-   "path": "docs/REQUIREMENTS.txt",
-   "bytes": 160,
-   "git_blob": "e2e983bdeaff59d22fd7a3e0caeeb530dd58d30e",
-   "state": "present"
-  },
-  {
-   "path": "docs/RULES.md",
-   "bytes": 2054,
-   "git_blob": "e7a1772b5267368cfd67cae5baaa9bb1cb06ae67",
-   "state": "present"
-  },
-  {
-   "path": "docs/SFX_CUES_APPROVED.json",
-   "bytes": 17654,
-   "git_blob": "8939208a4b809188d137a33c1d64d213167f9472",
-   "state": "present"
-  },
-  {
-   "path": "docs/SFX_CUES_APPROVED_v1.json",
-   "bytes": 12457,
-   "git_blob": "38bb82054b9798c72d401d276016f83415a43f77",
-   "state": "present"
-  },
-  {
-   "path": "docs/SFX_CUES_APPROVED_v2.json",
-   "bytes": 15899,
-   "git_blob": "69c7eef7efbd44ba5dd747aa1a285d4e429284eb",
-   "state": "present"
-  },
-  {
-   "path": "docs/SFX_CUES_APPROVED_v3.json",
-   "bytes": 16852,
-   "git_blob": "b5931cec69cb1d0b665c96f54edac03f89ce7f8e",
-   "state": "present"
-  },
-  {
-   "path": "docs/SFX_CUES_APPROVED_v4.json",
-   "bytes": 17063,
-   "git_blob": "aa36cbd6c68dfbce1a201dfb64a7e508c142a7bf",
-   "state": "present"
-  },
-  {
-   "path": "docs/SFX_CUES_APPROVED_v5.json",
-   "bytes": 17654,
-   "git_blob": "8939208a4b809188d137a33c1d64d213167f9472",
-   "state": "present"
-  },
-  {
-   "path": "docs/STOCK_EXPANSION_IMPORT.md",
-   "bytes": 3792,
-   "git_blob": "be934cb71f3530434e88ac594b016715aaf6fabf",
-   "state": "present"
-  },
-  {
-   "path": "docs/SUBSCRIBE_OVERLAY_STATE.md",
-   "bytes": 2755,
-   "git_blob": "7a7dd3033bc099bfe3b1786da4bb878eb61cb3d4",
-   "state": "present"
-  },
-  {
-   "path": "docs/TEST_FILM_30S.md",
-   "bytes": 2566,
-   "git_blob": "dede8ede08b5f2ab0500519b50dbda5dff999592",
-   "state": "present"
-  },
-  {
-   "path": "docs/TEST_FILM_ITEMS.md",
-   "bytes": 5364,
-   "git_blob": "c379d6a99f6c85e3ae9bddd11579a69c891c769a",
-   "state": "present"
-  },
-  {
-   "path": "docs/TITLE_REFERENCE_CHANGELOG.md",
-   "bytes": 1241,
-   "git_blob": "2b049ee2ece8237640501c3bebd3e1f48ef4a245",
-   "state": "present"
-  },
-  {
-   "path": "docs/TITLE_REFERENCE_DBCOOPER.json",
-   "bytes": 5288,
-   "git_blob": "42e6ce69cfd935e5aefd7fda1ed49e7da57aa775",
-   "state": "present"
-  },
-  {
-   "path": "docs/VERSION_REGISTER.md",
-   "bytes": 26927,
-   "git_blob": "b25b5a455c618764e79d40a98352f1adde231313",
-   "state": "present"
-  },
-  {
-   "path": "docs/history/LOCK_INPUTS_roanoke_2026-12-27.json",
-   "bytes": 3513,
-   "git_blob": "62735db6d59867081788fffb7dc6e6c15fd34ab8",
-   "state": "present"
-  },
-  {
-   "path": "engine/asset_registry.js",
-   "bytes": 9487,
-   "git_blob": "126fb18373404e9f63db7ec40ad2bbb018dbc6e8",
-   "state": "present"
-  },
-  {
-   "path": "engine/audio_rule.js",
-   "bytes": 1149,
-   "git_blob": "d9dfcb162883bb59f552dc11b9ccd8f3eb153a44",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html",
-   "bytes": 16407,
-   "git_blob": "6f000693946bbca616b28f559431b7623b0931de",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.0256328f.prev",
-   "bytes": 10525,
-   "git_blob": "d77b361ae57a05288e48909d62766c48a134f26b",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.9d0b783d.approved",
-   "bytes": 9945,
-   "git_blob": "2372d216052dd352fd151685ea21ce1d28a8a3e3",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.cdb3c712.rejected",
-   "bytes": 10581,
-   "git_blob": "880222b3799dc71953c510f4b89ed76c08a198c9",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.perline_758a6a53.pending",
-   "bytes": 11149,
-   "git_blob": "3bb959c154bfb524a6a49ad23365f5f12e9b857d",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.v3_68px_045fade",
-   "bytes": 10294,
-   "git_blob": "82d6bb11cdcb9009ef4bd34751dc145e361a6eba",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.v3_unit6_0256328f",
-   "bytes": 10525,
-   "git_blob": "d77b361ae57a05288e48909d62766c48a134f26b",
-   "state": "present"
-  },
-  {
-   "path": "engine/block.html.v3prev",
-   "bytes": 10581,
-   "git_blob": "880222b3799dc71953c510f4b89ed76c08a198c9",
-   "state": "present"
-  },
-  {
-   "path": "engine/browser.mjs",
-   "bytes": 1088,
-   "git_blob": "c097b9d36b0c6e891fa99c7d3b29016212ba554a",
-   "state": "present"
-  },
-  {
-   "path": "engine/browser_close.mjs",
-   "bytes": 1868,
-   "git_blob": "f3ccdd93f0ee2dc37a03cb6193eff2abc0505dce",
-   "state": "present"
-  },
-  {
-   "path": "engine/build_report.mjs",
-   "bytes": 1145,
-   "git_blob": "e57355ebde5f868b2bd5d673f6824aaf60ba8d15",
-   "state": "present"
-  },
-  {
-   "path": "engine/delivery_lock.js",
-   "bytes": 2365,
-   "git_blob": "c07914120579d49351f9a9a0932311d15afd9f85",
-   "state": "present"
-  },
-  {
-   "path": "engine/dwell_rule.js",
-   "bytes": 4277,
-   "git_blob": "f0b80c1d52a4c5abcde3b9892f8d3da3cfeaa7c9",
-   "state": "present"
-  },
-  {
-   "path": "engine/elements.js",
-   "bytes": 62237,
-   "git_blob": "c2d9cfbcdb37f72f037603ec151c5306b4a5b97f",
-   "state": "present"
-  },
-  {
-   "path": "engine/encode_audio.mjs",
-   "bytes": 4970,
-   "git_blob": "20d46e623ab23bc41dde1ed7967c315195ac36c4",
-   "state": "present"
-  },
-  {
-   "path": "engine/endcard.mjs",
-   "bytes": 8999,
-   "git_blob": "b72206b9fc7dc0eec3b64f4d14026519d9802fab",
-   "state": "present"
-  },
-  {
-   "path": "engine/gate_audit.mjs",
-   "bytes": 1749,
-   "git_blob": "f4f847c5368e21fbf9e32946092e3fe45e9cf2a0",
-   "state": "present"
-  },
-  {
-   "path": "engine/gate_journal.mjs",
-   "bytes": 951,
-   "git_blob": "f79a5c33c87baf8446e9b3713ff53f7ffd3a7904",
-   "state": "present"
-  },
-  {
-   "path": "engine/gate_limits.js",
-   "bytes": 834,
-   "git_blob": "3e04538a4992813c36321b33fa54e98b74854973",
-   "state": "present"
-  },
-  {
-   "path": "engine/generated_video_rule.js",
-   "bytes": 4993,
-   "git_blob": "237411a994d7ec50774aa8780282c682a68955e2",
-   "state": "present"
-  },
-  {
-   "path": "engine/glyphcheck.html",
-   "bytes": 2983,
-   "git_blob": "0ecc3c7ba77c7f3d13933a3509308b7c5f0c1871",
-   "state": "present"
-  },
-  {
-   "path": "engine/map.js",
-   "bytes": 18657,
-   "git_blob": "7f21107654aa009f97d8e347856ab53ae813a3ed",
-   "state": "present"
-  },
-  {
-   "path": "engine/map.js.their-backup",
-   "bytes": 10975,
-   "git_blob": "c6a421913ef892fbad998cdb8ba2d3db0d9762b4",
-   "state": "present"
-  },
-  {
-   "path": "engine/maptest.html",
-   "bytes": 2922,
-   "git_blob": "a5e5d9b8c041f0394a6a22a4f23dd7f790a2a4be",
-   "state": "present"
-  },
-  {
-   "path": "engine/materials.mjs",
-   "bytes": 1712,
-   "git_blob": "66da1a0b93daad20a876dbaa587e77f01b5d1ab8",
-   "state": "present"
-  },
-  {
-   "path": "engine/motion.js",
-   "bytes": 7261,
-   "git_blob": "c6144497aaca9622c36520077a1559ebe3fa383f",
-   "state": "present"
-  },
-  {
-   "path": "engine/motion_rule.js",
-   "bytes": 3285,
-   "git_blob": "22ade2cbd88920f0135d0c726c30baa8709f4fea",
-   "state": "present"
-  },
-  {
-   "path": "engine/scene.html",
-   "bytes": 6277,
-   "git_blob": "01227a853a94317ba503434363e47b57d2b1695f",
-   "state": "present"
-  },
-  {
-   "path": "engine/server.mjs",
-   "bytes": 1766,
-   "git_blob": "67c8ba4e31ddcf921aa6ccb1f759c0f1b5648fa4",
-   "state": "present"
-  },
-  {
-   "path": "engine/sfx-map.json",
-   "bytes": 3035,
-   "git_blob": "c463b2079d28e52cef4e57a4c80c6e4b3c8797bb",
-   "state": "present"
-  },
-  {
-   "path": "engine/sfx-map.json.their-backup",
-   "bytes": 1883,
-   "git_blob": "df7e51478919b54dd70fae0ba02169cff433194a",
-   "state": "present"
-  },
-  {
-   "path": "engine/shapes.js",
-   "bytes": 28682,
-   "git_blob": "29ea6f27b700faa9384276f3e95c17c360c60636",
-   "state": "present"
-  },
-  {
-   "path": "engine/templates.js",
-   "bytes": 4754,
-   "git_blob": "25193f0146afcda65002d6c20f362040e9629ea1",
-   "state": "present"
-  },
-  {
-   "path": "engine/title_font.js",
-   "bytes": 635,
-   "git_blob": "446eb05cb09fcf5eca4ecbf2326a24765d79e43d",
-   "state": "present"
-  },
-  {
-   "path": "engine/title_order.js",
-   "bytes": 10501,
-   "git_blob": "a7403647306d016e22b4136ff8eabd1359463f69",
-   "state": "present"
-  },
-  {
-   "path": "engine/title_rules.js",
-   "bytes": 2476,
-   "git_blob": "d39e0566f20a2e91429dfd69c642137f79e089b8",
-   "state": "present"
-  },
-  {
-   "path": "episode/episode.json",
-   "bytes": 134552,
-   "git_blob": "a0c2463777981924a5f6bd0ff1db21ead4e55cc8",
-   "state": "present"
-  },
-  {
-   "path": "episode/words_aligned_forced_seq2.json",
-   "bytes": 465810,
-   "git_blob": "e8d7e4992eedc2a19bc8c81cb19e4705eb0aba6d",
-   "state": "present"
-  },
-  {
-   "path": "gov/reference_standards.json",
-   "bytes": 4206,
-   "git_blob": "e38078e578fc188d04c1e3537363544205f94544",
-   "state": "present"
-  },
-  {
-   "path": "gov/title_spec-f79bbef7.json",
-   "bytes": 1848,
-   "git_blob": "82c9309e7efd9c139452644b466b49bd81eccc31",
-   "state": "present"
-  },
-  {
-   "path": "package.json",
-   "bytes": 167,
-   "git_blob": "39c1a9ceb7a343b7f0e701cbe2ffdf11b5ef49f3",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/assets/reference/LOCK_INPUTS.json",
-   "bytes": 307,
-   "git_blob": "34705b1c32d1d8a9c2811cabe043ddcb7612ef33",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/concat.txt",
-   "bytes": 1115,
-   "git_blob": "8d707effab0a60b9ef75bd94527ca9f8b7133bb5",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/episode.json",
-   "bytes": 21207,
-   "git_blob": "abe18291e926460e08eadd45d87372d4a07ef8da",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/materials_manifest.json",
-   "bytes": 2022,
-   "git_blob": "282ab0423d039dbd6a8320ea0ec2ed24bb19bed7",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/negative_space_audit.json",
-   "bytes": 764,
-   "git_blob": "1765adffd1b01571ba2228d6a1d3da82ba5d0927",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/endcard.mp4",
-   "bytes": 13014,
-   "git_blob": "fa64aa8a0a3b6890d2218dbd0e9e4c4ef04391a6",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/endcard_audio.mp4",
-   "bytes": 73660,
-   "git_blob": "c13a72293a7384b0b45ac4000d83f29dbbcf7e49",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/map_virginia1590.jpg",
-   "bytes": 2261737,
-   "git_blob": "5f7420482c00f4525b689319cb3a1c05da649f51",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/music.mp3",
-   "bytes": 1602285,
-   "git_blob": "7f46dd83c335f58955f2ca621cbaef3956033e27",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/plate.mp4",
-   "bytes": 40137615,
-   "git_blob": "16f85cfb5427566c412fbd3aa6f056dc37f34726",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/sample_plate.mp4",
-   "bytes": 3276067,
-   "git_blob": "1c3b6aab411842b688ffe49530aec3b26ea4a1b4",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_0_0.mp4",
-   "bytes": 2827361,
-   "git_blob": "68b240b8754c72435d97a1ffb68eec18441df619",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_0_1.mp4",
-   "bytes": 3088300,
-   "git_blob": "1c5400e533f0106c7681a32a746e3f14c04f0032",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_0_2.mp4",
-   "bytes": 3177193,
-   "git_blob": "87367b0860db11512feee20a2b06732373a9a955",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_1_0.mp4",
-   "bytes": 4112609,
-   "git_blob": "ead335026673dcf8e95de63867b2021770b6eb2b",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_1_1.mp4",
-   "bytes": 3573954,
-   "git_blob": "2a99ef0a0b13846f4a6ce56cee6fce35125c0730",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_1_2.mp4",
-   "bytes": 5737796,
-   "git_blob": "dce01c7d5c438372e4310a2afd98a1b2049aec8e",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_2_0.mp4",
-   "bytes": 3635007,
-   "git_blob": "fd393c08d751b740fd909aa7cafeb25ed70ff210",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_2_1.mp4",
-   "bytes": 2621967,
-   "git_blob": "9568b0252acefcb23dbe562a1e16e23ce5aae16d",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_2_2.mp4",
-   "bytes": 2066700,
-   "git_blob": "fc5fdf1db0d61419acc81444ae49f54b8cc822b2",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_3_0.mp4",
-   "bytes": 3436009,
-   "git_blob": "63a18ed0971737a6b1c39ffb5fb734983fa28533",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_3_1.mp4",
-   "bytes": 2895986,
-   "git_blob": "afe35519e11c6ed51e6f7b6722d3d0a137c3d7de",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/shot_3_2.mp4",
-   "bytes": 2973773,
-   "git_blob": "e5c72ca83f4bbadc0d1c81919e82ccaa70fafb7d",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/public/subscribe_button.mp4",
-   "bytes": 75924,
-   "git_blob": "e172ab777df48734078461000591e2d445c28e10",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/sfx-cues.json",
-   "bytes": 1001,
-   "git_blob": "3812145507d3747f6ba76f816433a1d38362453f",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/shot_list.json",
-   "bytes": 325,
-   "git_blob": "365e4892d9c8d71db7693c32b6a33a12f3790488",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/words_aligned.json",
-   "bytes": 18164,
-   "git_blob": "a5b072fa1bdafb9d06446e92d2a70ebb59fc0091",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/words_aligned_forced_seq2.json",
-   "bytes": 18164,
-   "git_blob": "a5b072fa1bdafb9d06446e92d2a70ebb59fc0091",
-   "state": "present"
-  },
-  {
-   "path": "projects/_fixtures/roanoke_sample/words_aligned_real_20261231.json",
-   "bytes": 18164,
-   "git_blob": "a5b072fa1bdafb9d06446e92d2a70ebb59fc0091",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
-   "bytes": 1428846,
-   "git_blob": "49b2ad7532a5b56706ed71d0f5c77c84724c8f88",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
-   "bytes": 1397804,
-   "git_blob": "8e8d9c5a1b47f3fe35683bbaeffd55d1381e5aed",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
-   "bytes": 1311190,
-   "git_blob": "d78d5fa5319b24ffaf813c62f7a00262e60bfffb",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-VIII_p066_nobilis-vir__wellcome_plate.jpg",
-   "bytes": 1356162,
-   "git_blob": "83a1a2be197271710ecfc649699cc1b8fe968ab5",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
-   "bytes": 1437052,
-   "git_blob": "f6d20ce1239f14581767b312ad259e2f13ae5408",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
-   "bytes": 1422715,
-   "git_blob": "c9c56ad0aa3f71744b0b6d07486f328871d5d30e",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
-   "bytes": 490805,
-   "git_blob": "300eafb72ca4a388e0ec2fca81e58dd782975efd",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
-   "bytes": 1380933,
-   "git_blob": "ada79baaf52092b73ef0f822cb54113f6ab4acfd",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
-   "bytes": 1564569,
-   "git_blob": "5a904797d54eb156bd2c8280ab20d4805c429164",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
-   "bytes": 846095,
-   "git_blob": "b90b36e67cb39d8e064622f1d227fe4dea5c352c",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
-   "bytes": 1416470,
-   "git_blob": "f1833a4e28b977400299d7c5328c63d3c606055c",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
-   "bytes": 1436615,
-   "git_blob": "d41d4ce5c95851c8b20736550d334c5b4f11987b",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
-   "bytes": 1303680,
-   "git_blob": "997453b2ed660bfa59cf89b3cfb8222bd6ef0a1e",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
-   "bytes": 1900280,
-   "git_blob": "840294cf77e92c5776fe98639d154b55fc2da246",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
-   "bytes": 1809757,
-   "git_blob": "eed7fadbafe6c42797b7cab98fb7a63752ab68b8",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
-   "bytes": 1369393,
-   "git_blob": "9790f25f8765a54069ad24bfa7ebcfc91825f58f",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_a-chiefe-herowan_1590__commons.jpg",
-   "bytes": 360924,
-   "git_blob": "a67a6630c923a6fb934e3290ab7ced4ab508eebd",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_a-chiefe-herowan_1590__commons_framed.jpg",
-   "bytes": 107558,
-   "git_blob": "6e22e7da2c7f23092ab45fb3685a3c43d20cc642",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_a-chiefe-herowan_1590__commons_framed2.jpg",
-   "bytes": 73505,
-   "git_blob": "7125b926c8a5fa09b0ab2b7c591125ab936d00dd",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-dress-02_1590__commons.jpg",
-   "bytes": 1545514,
-   "git_blob": "1703decccebc24b26cbc807a16895e177092bba2",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-dress-02_1590__commons_framed.jpg",
-   "bytes": 389805,
-   "git_blob": "997307cb1d590cc0b43f4f85d21bed0f8c079e19",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-dress-02_1590__commons_framed2.jpg",
-   "bytes": 239729,
-   "git_blob": "cb566051a11fc9658bb07ff104d0cc58dc39c702",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-fishing_1590__commons.jpg",
-   "bytes": 1792492,
-   "git_blob": "6bf503a1af227e3ba1a943c66454326cb88eb325",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-fishing_1590__commons_framed.jpg",
-   "bytes": 421208,
-   "git_blob": "5acc205cca38c97a24083b948e99df762de5cdff",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-fishing_1590__commons_framed2.jpg",
-   "bytes": 270466,
-   "git_blob": "eaf1e8519a9ef651438b870f20db717394345e1e",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-meal_1590__commons.jpg",
-   "bytes": 1611043,
-   "git_blob": "0e7bddd8b33fe33dae59c66df9006d1c8ac26753",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-meal_1590__commons_framed.jpg",
-   "bytes": 409774,
-   "git_blob": "1d4d51a9dd8c02d58a3b3eb75b63d0b135b730ae",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-meal_1590__commons_framed2.jpg",
-   "bytes": 258091,
-   "git_blob": "1473efdc17d6df278cec2cacb31666eb397f6932",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-ritual-02_1590__commons.jpg",
-   "bytes": 291164,
-   "git_blob": "b5cfa0cd83985330ecbd920439997a30a85055ba",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-ritual-02_1590__commons_framed.jpg",
-   "bytes": 424705,
-   "git_blob": "e55d562baa464116100110e281e307bad72051dd",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_algonkin-ritual-02_1590__commons_framed2.jpg",
-   "bytes": 276292,
-   "git_blob": "3aa3a0acc97df739ce79ed79558f1d75312cc61a",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_burning-of-aquascogoc_1590__commons.jpg",
-   "bytes": 967430,
-   "git_blob": "6bf636a2a43865e629f52681fa157af8490b62b6",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_burning-of-aquascogoc_1590__commons_framed.jpg",
-   "bytes": 876234,
-   "git_blob": "08aad47827c5547cb257d93ccaa55fe79220393e",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_burning-of-aquascogoc_1590__commons_framed2.jpg",
-   "bytes": 543375,
-   "git_blob": "b8186e3ce8ff5b8911013ee69c4822aa1ee2c9b2",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_chief-of-virginia_1590__commons.jpg",
-   "bytes": 199709,
-   "git_blob": "cc3f2c4f34f78e66d4140843289e8a0c049bcf3b",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_chief-of-virginia_1590__commons_framed.jpg",
-   "bytes": 162284,
-   "git_blob": "98e41f2b96a3f8d32a1753532784a8fd68c0b6ea",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_chief-of-virginia_1590__commons_framed2.jpg",
-   "bytes": 115467,
-   "git_blob": "7ab9aa177348ed436949283c1b18fe8793450481",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-build-boats_1590__commons.jpg",
-   "bytes": 557750,
-   "git_blob": "aca06708a834637cc2d73fd6ca5b807a3a37f5e4",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-build-boats_1590__commons_framed.jpg",
-   "bytes": 377611,
-   "git_blob": "fde1647fec29dbba37750cf20d13075ccf31ed32",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-build-boats_1590__commons_framed2.jpg",
-   "bytes": 252506,
-   "git_blob": "6227f73dde17fa4cfd3e31a935c5196a77acdc3d",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-cook-their-fish_1590__commons.jpg",
-   "bytes": 309236,
-   "git_blob": "3aa383d6ecf29cc134916e2dc798bb33a0b83846",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-cook-their-fish_1590__commons_framed.jpg",
-   "bytes": 195540,
-   "git_blob": "cb2d33f2822f7af758d12e9b8c07bd4c1953e5b5",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_how-they-cook-their-fish_1590__commons_framed2.jpg",
-   "bytes": 133920,
-   "git_blob": "8c3188aad58b7393f3e8acc4a7ba45af643e633d",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_indians-fishing_1590__commons.jpg",
-   "bytes": 292655,
-   "git_blob": "ca910b96225b796bd35f7bb4f666488032d803bc",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_indians-fishing_1590__commons_framed.jpg",
-   "bytes": 163380,
-   "git_blob": "43046aa58ec6cd3b453a00cb52ee9bf91fcf0995",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_indians-fishing_1590__commons_framed2.jpg",
-   "bytes": 111219,
-   "git_blob": "980e703bed90ee18a8d2edc3f775103843ce2e5e",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_native-woman-dasamonquepeio_1590__commons.jpg",
-   "bytes": 197307,
-   "git_blob": "d9f4e94b6c8121f59ea738f23cf1b6f5dd3dcedb",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_native-woman-dasamonquepeio_1590__commons_framed.jpg",
-   "bytes": 125965,
-   "git_blob": "cabe4615b7fb855d120b7ddd76cbe69aa9717c85",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_native-woman-dasamonquepeio_1590__commons_framed2.jpg",
-   "bytes": 78234,
-   "git_blob": "ec3bc3adeb787617b0a7b58c4f09ad1cfd42dec5",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_old-man-in-winter-clothes_1590__commons.jpg",
-   "bytes": 273491,
-   "git_blob": "487c60f131f6636197e72094c40574bf1bc69447",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_old-man-in-winter-clothes_1590__commons_framed.jpg",
-   "bytes": 166921,
-   "git_blob": "8fa80d271535c285b9045d3a8a682975e3d87381",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_old-man-in-winter-clothes_1590__commons_framed2.jpg",
-   "bytes": 107978,
-   "git_blob": "a727e1f865feaba7c42062deb0be5eed477178a9",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_village-of-secotan_1590__commons.jpg",
-   "bytes": 134140,
-   "git_blob": "273e450e09d2fe12459b20502003fca5605c3018",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_village-of-secotan_1590__commons_framed.jpg",
-   "bytes": 122480,
-   "git_blob": "6817534a8f0efa90cfaaaa94434f858ec423151d",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/debry_engraving_village-of-secotan_1590__commons_framed2.jpg",
-   "bytes": 80956,
-   "git_blob": "7267c50989e48ce3d677036f0d659513d50d68a3",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/roanoke-island-1917_book-illustration__commons.jpg",
-   "bytes": 641104,
-   "git_blob": "a1bde840648e6e77d9c6ce90b0cbb116820edefc",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
-   "bytes": 639212,
-   "git_blob": "4013f59216d51cfb33f9cb78edcfac624dbd1626",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/archive/roanoke-island-1917_book-illustration__commons_framed2.jpg",
-   "bytes": 442133,
-   "git_blob": "e8aa29119af2d331469374b9ed6ab2254e9c1865",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/drake_atlantic_1588.jpg",
-   "bytes": 1003793,
-   "git_blob": "b951ecb1a28b5be2c08e4f87504fb2b40b2bb47e",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/ne_110m_coastline.geojson",
-   "bytes": 139907,
-   "git_blob": "0dde16b6687ab562b2ca8864bb1b8828b4093c99",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/ne_110m_land.geojson",
-   "bytes": 138160,
-   "git_blob": "04811d72fff2701ec67587e30ad8942675b511e3",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/terrain_atlantic_voyage.json",
-   "bytes": 359,
-   "git_blob": "f66579644e5155f6226081d0b2989500d4c0ebb1",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/terrain_atlantic_voyage.png",
-   "bytes": 1030710,
-   "git_blob": "4c3970d575adc747dbad236494124a3fd577f9f0",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/terrain_chesapeake.json",
-   "bytes": 357,
-   "git_blob": "5e57676d304ebacfd9c74718006841b4fcf9e379",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/terrain_chesapeake.png",
-   "bytes": 1688784,
-   "git_blob": "8c70ec91b7f4bcbbc29c24df2aa922c69026320d",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/terrain_coast.json",
-   "bytes": 480,
-   "git_blob": "346c10e51ae8d8a0647e5dfa9420cca0f3323389",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/terrain_coast.png",
-   "bytes": 2346873,
-   "git_blob": "f30bae513c26be23bcbf0e5a409067368a1e1dc6",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/virginia_1590_debry.jpg",
-   "bytes": 3484612,
-   "git_blob": "597608ab2962c3a0f1c68719a3efc39d6f6e8fe4",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/map/virginia_place_names_northup.jpg",
-   "bytes": 468606,
-   "git_blob": "01b9acbecfdda2b87e7279d9c63dd744ef3cbe0f",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/plates/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
-   "bytes": 57782785,
-   "git_blob": "71c40cd0ae0abc1af0df8809ec68f4c2c80caf7d",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/assets/plates/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
-   "bytes": 4355787,
-   "git_blob": "1fecc6d51fe943d7f18cc4b522747843098de502",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/episode.json",
-   "bytes": 179124,
-   "git_blob": "757b505987fdfe6be885b355d14a1cf0c62c406b",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/media/video-dba364f7.mp4",
-   "bytes": 4121137,
-   "git_blob": "7ca10cdecd616ab04500928567e3e5a19f7336d2",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/media/video-f508b55c.mp4",
-   "bytes": 3110987,
-   "git_blob": "f139c0a35963aca50525a4fc52522e63d35fcb98",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/media/video-fe6dc819.mp4",
-   "bytes": 2506830,
-   "git_blob": "af7d8e70b927c79d295e5437d613dcdf3b5938ad",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/plate_letters.json",
-   "bytes": 7885,
-   "git_blob": "9b6bb6059cd9bdd241ee09a137bfc5fc752f7d63",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
-   "bytes": 10338318,
-   "git_blob": "98e3c226b63288e850542d4da9a701d16a7fcf75",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/sfx-cues.json",
-   "bytes": 17654,
-   "git_blob": "8939208a4b809188d137a33c1d64d213167f9472",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/test_fixtures/b21_pre_treatment.jpg",
-   "bytes": 2110259,
-   "git_blob": "5fb5053de587e73265a795ca3c8457a568cf5ea8",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/test_fixtures_b21_pre.jpg",
-   "bytes": 2110259,
-   "git_blob": "5fb5053de587e73265a795ca3c8457a568cf5ea8",
-   "state": "present"
-  },
-  {
-   "path": "projects/roanoke_v6/words_aligned_forced_20261230.json",
-   "bytes": 403049,
-   "git_blob": "468cda006157b407c9bdcee401e60c5004c8436e",
-   "state": "present"
-  },
-  {
-   "path": "real_test.sh",
-   "bytes": 7575,
-   "git_blob": "22ee36b343051ebb3ac88973372ad47fe4771e43",
-   "state": "present"
-  },
-  {
-   "path": "registry/ASSET_REGISTRY.json",
-   "bytes": 56500,
-   "git_blob": "6984aa87c0fe6ab7b7b3648795014086051bdfc7",
-   "state": "present"
-  },
-  {
-   "path": "registry/ASSET_REGISTRY_v2.8.json",
-   "bytes": 58716,
-   "git_blob": "b10bbceb414ccf50e5bac61dfac3b3a9d3a30477",
-   "state": "present"
-  },
-  {
-   "path": "registry/MANIFEST_INPUTS.json",
-   "bytes": 10737,
-   "git_blob": "f185e23028c50d9467bd88fabbfa2c0cb47cd68b",
-   "state": "present"
-  },
-  {
-   "path": "scripts/install.sh",
-   "bytes": 836,
-   "git_blob": "b4f8ab020f83adbf2ddd6711bef76c93fa0b94c3",
-   "state": "present"
-  },
-  {
-   "path": "scripts/map_terrain.py",
-   "bytes": 5364,
-   "git_blob": "218930f87dfcbf3a2c53512f275402cde03fb032",
-   "state": "present"
-  },
-  {
-   "path": "scripts/mapasset.py",
-   "bytes": 3841,
-   "git_blob": "318c8e03e68d7906f8e96524a1550cf120dcffd3",
-   "state": "present"
-  },
-  {
-   "path": "scripts/run.sh",
-   "bytes": 881,
-   "git_blob": "73da2a1a0cbc19e169a440fc419a1a15d853af69",
-   "state": "present"
-  },
-  {
-   "path": "tools/__pycache__/inpaint_strokes2.cpython-310.pyc",
-   "bytes": 4487,
-   "git_blob": "9b39070d4a21fcdbb2cbdd0ad41481be77f92753",
-   "state": "present"
-  },
-  {
-   "path": "tools/__pycache__/plate_letters.cpython-310.pyc",
-   "bytes": 1967,
-   "git_blob": "ece55324f9248308ecb072f422e4008c6a0fee26",
-   "state": "present"
-  },
-  {
-   "path": "tools/build_terrain.py",
-   "bytes": 5256,
-   "git_blob": "1da023932bcffda136f333c8b86bf4df2315cb36",
-   "state": "present"
-  },
-  {
-   "path": "tools/delogo_letters.py",
-   "bytes": 1457,
-   "git_blob": "b959f01417f2a9b675ab5c1b52203bf92039107f",
-   "state": "present"
-  },
-  {
-   "path": "tools/dl_manifest.py",
-   "bytes": 4241,
-   "git_blob": "1609e875bf21bfd4d3a6023ad0fcc29792a18c0c",
-   "state": "present"
-  },
-  {
-   "path": "tools/dl_stock_manifest.mjs",
-   "bytes": 3695,
-   "git_blob": "f49791dd860c274b8c41f3f42f9a878e317cce85",
-   "state": "present"
-  },
-  {
-   "path": "tools/inpaint_hatch.py",
-   "bytes": 3901,
-   "git_blob": "58a0301f797f4db01936e343cca1257a09c7374e",
-   "state": "present"
-  },
-  {
-   "path": "tools/inpaint_seamless.py",
-   "bytes": 3981,
-   "git_blob": "14ca76245aeaa6d9de8529acae0052b98c451ec3",
-   "state": "present"
-  },
-  {
-   "path": "tools/inpaint_strokes.py",
-   "bytes": 3859,
-   "git_blob": "e78e414e1c9c4d7917188e3d84ec3dfcb3dc9469",
-   "state": "present"
-  },
-  {
-   "path": "tools/inpaint_strokes2.py",
-   "bytes": 4551,
-   "git_blob": "04f6bc3a09837c21ccbb6c1bf304f8e9f5f5b507",
-   "state": "present"
-  },
-  {
-   "path": "tools/inpaint_strokes3.py",
-   "bytes": 5339,
-   "git_blob": "d6cab7a023e2fc680771af740b906a80e6ff031f",
-   "state": "present"
-  },
-  {
-   "path": "tools/plate_letters.py",
-   "bytes": 1690,
-   "git_blob": "2e1289dced380d4e06667332e95d3ab67838be68",
-   "state": "present"
-  },
-  {
-   "path": "tools/title_ink_probe.py",
-   "bytes": 4024,
-   "git_blob": "367c3e3eae022706773dde342e8179d726c034e0",
-   "state": "present"
-  }
- ],
- "assets": [
-  {
-   "id": "b01_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 62018030,
-   "record_sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
-   "disk_sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/15295580/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b02_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 6723893,
-   "record_sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
-   "disk_sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/17428163/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b03_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 50984457,
-   "record_sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
-   "disk_sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/16318779/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b04_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 16077204,
-   "record_sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
-   "disk_sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/4036096/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b05_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 30108986,
-   "record_sha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
-   "disk_sha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/4180679/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b06_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 21240180,
-   "record_sha256": "c433dcbd86d7394121b41d1fba10ad35d42cd4d9eff4b9933bef0966f4abd15f",
-   "disk_sha256": "c433dcbd86d7394121b41d1fba10ad35d42cd4d9eff4b9933bef0966f4abd15f",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/5610288/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b07_plate_stock_replaced",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 5928468,
-   "record_sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
-   "disk_sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/4888684/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b07_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4",
-   "source_type": "derived",
-   "bytes": 31226514,
-   "record_sha256": "ec79f6dc38d1e1fbdba6d89f301a4f20ee9988871b80e97d10eb22e092e97bd7",
-   "disk_sha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
-   "on_disk": true,
-   "matches": false,
-   "superseded": true,
-   "source_url": null,
-   "license": "built for this episode from the shots named in the block"
-  },
-  {
-   "id": "b08_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 16677970,
-   "record_sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
-   "disk_sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/6487246/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b09_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 13888538,
-   "record_sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
-   "disk_sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/14090582/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b10_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 43011067,
-   "record_sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
-   "disk_sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/17471485/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b11_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 6688351,
-   "record_sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
-   "disk_sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/12068976/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b12_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 18331216,
-   "record_sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
-   "disk_sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/5702263/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b13_plate_stock_replaced",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 9838247,
-   "record_sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
-   "disk_sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/30493717/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b13_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b13.mp4",
-   "source_type": "derived",
-   "bytes": 40594880,
-   "record_sha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
-   "disk_sha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": null,
-   "license": "built for this episode from the shots named in the block"
-  },
-  {
-   "id": "b14_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 29717726,
-   "record_sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
-   "disk_sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/10372272/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b15_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "media/video-dba364f7.mp4",
-   "source_type": "owner_upload",
-   "bytes": 4121137,
-   "record_sha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
-   "disk_sha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/7062672/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b16_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 14154322,
-   "record_sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
-   "disk_sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/6863934/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b17_plate_stock_replaced",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 57782785,
-   "record_sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
-   "disk_sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/36220244/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b17_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-e0557356.mp4",
-   "source_type": "generated",
-   "bytes": 2656341,
-   "record_sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "disk_sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b18_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 19205109,
-   "record_sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
-   "disk_sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/32391067/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b19_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 26285469,
-   "record_sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
-   "disk_sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/11903824/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b20_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "media/video-fe6dc819.mp4",
-   "source_type": "owner_upload",
-   "bytes": 2506830,
-   "record_sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
-   "disk_sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/8710930/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b21_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 31511096,
-   "record_sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
-   "disk_sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/7645657/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b22_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 7813545,
-   "record_sha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
-   "disk_sha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/7830749/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b23_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 15785503,
-   "record_sha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
-   "disk_sha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/12550303/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b24_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 55684364,
-   "record_sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
-   "disk_sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/11986678/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b25_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 9320624,
-   "record_sha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
-   "disk_sha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/10433812/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b26_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 4355787,
-   "record_sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
-   "disk_sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/10502109/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b27_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 8842717,
-   "record_sha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
-   "disk_sha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/8711357/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b28_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 2600124,
-   "record_sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
-   "disk_sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/11140035/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b29_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 47248592,
-   "record_sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
-   "disk_sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/29779739/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b30_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 6095821,
-   "record_sha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
-   "disk_sha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/7977624/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b31_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 9351933,
-   "record_sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
-   "disk_sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://www.pexels.com/video/41916126/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b02_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XX_p096_secotan-village__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1369393,
-   "record_sha256": "b09080a73957d967542b07677f7be37bdff367d0850f6182babcfdd70a1449e6",
-   "disk_sha256": "b09080a73957d967542b07677f7be37bdff367d0850f6182babcfdd70a1449e6",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b03_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XVI_p082_convivium-meal__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1436615,
-   "record_sha256": "9480b8898e068c93d63aa44f9355390e84f06217ad670de89a21fda6364e2e29",
-   "disk_sha256": "9480b8898e068c93d63aa44f9355390e84f06217ad670de89a21fda6364e2e29",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b06_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-II_p056_weroans-two-chiefs__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1428846,
-   "record_sha256": "9f030cf9fa92190650c826d698de23c3cbdabc7162f2e36c92a75609afe1fb87",
-   "disk_sha256": "9f030cf9fa92190650c826d698de23c3cbdabc7162f2e36c92a75609afe1fb87",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b08_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XVIII_p088_village-attack__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 846095,
-   "record_sha256": "34cb87b1ae24c36385e9ab5ae966288725f2da15778518e7e9a7af562337826c",
-   "disk_sha256": "34cb87b1ae24c36385e9ab5ae966288725f2da15778518e7e9a7af562337826c",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b10_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XIII_p076_fishing-and-boats__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 490805,
-   "record_sha256": "fe212b75d8c8830a881d359b9b91e75079e46f1efc513f1795c86e5029f104ab",
-   "disk_sha256": "fe212b75d8c8830a881d359b9b91e75079e46f1efc513f1795c86e5029f104ab",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b12_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XIV_p078_crematio__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1380933,
-   "record_sha256": "65118573dde9929afe688ec0149b1db1af06349d8b7053aa831bab15b5840a48",
-   "disk_sha256": "65118573dde9929afe688ec0149b1db1af06349d8b7053aa831bab15b5840a48",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b15_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XXII_p102_structure__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1900280,
-   "record_sha256": "05354d9be0a7398eaba80cbf7e4ea9c654613494ff76c265c06935792b4fa0a9",
-   "disk_sha256": "05354d9be0a7398eaba80cbf7e4ea9c654613494ff76c265c06935792b4fa0a9",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b16_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-I_p054_anglorum-virginia-arrival__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1311190,
-   "record_sha256": "78b7e897f912ec3fa88c343fdf658bbcd4a245a223ddac047f536939f7289e63",
-   "disk_sha256": "78b7e897f912ec3fa88c343fdf658bbcd4a245a223ddac047f536939f7289e63",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b19_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XXIII_p104_chief-with-shield__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1303680,
-   "record_sha256": "4785b6f7c096a3e0df00aca0b87b4ab600d1c0beced9cce08bbd5d68bfb7e476",
-   "disk_sha256": "4785b6f7c096a3e0df00aca0b87b4ab600d1c0beced9cce08bbd5d68bfb7e476",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b20_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XVII_p086_conjuring-ritual__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1416470,
-   "record_sha256": "33f94ed5ea1b57b9212b974d8f34297b4269b77e7c26bbffa9028d02eaa8e151",
-   "disk_sha256": "33f94ed5ea1b57b9212b974d8f34297b4269b77e7c26bbffa9028d02eaa8e151",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b21_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XIX_p092_oppidum-pomeiooc__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1564569,
-   "record_sha256": "50e9566cbac1954ff629167d404f1b432f6d2ebc4139958663790df5a2d05f62",
-   "disk_sha256": "50e9566cbac1954ff629167d404f1b432f6d2ebc4139958663790df5a2d05f62",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b27_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-V_p060_nobilis__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1422715,
-   "record_sha256": "2537ab2df1930661e935713502ff021a7edb6cc2079e3eadd7c2f2f92c530972",
-   "disk_sha256": "2537ab2df1930661e935713502ff021a7edb6cc2079e3eadd7c2f2f92c530972",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b28_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-IX_p068_senis-senior__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1397804,
-   "record_sha256": "e5a2ba28b11820bd64f1e20aad56665dc5b09194baa53d9103d2114a781874b8",
-   "disk_sha256": "e5a2ba28b11820bd64f1e20aad56665dc5b09194baa53d9103d2114a781874b8",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b31_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/roanoke-island-1917_book-illustration__commons_framed.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 639212,
-   "record_sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
-   "disk_sha256": "86865f519b780d20600eaf2b313dc22e88c23ea8ab6c11f79c8aaa141cf8c1f7",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://commons.wikimedia.org/wiki/Category:Maps_of_Roanoke_Island",
-   "license": "Public domain"
-  },
-  {
-   "id": "b04_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-VII_p064_primus-nobilis__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1437052,
-   "record_sha256": "daf0a5eaff6d2becdfc538e7fea21dc451615cb5868c5595b066f212b3f93d97",
-   "disk_sha256": "daf0a5eaff6d2becdfc538e7fea21dc451615cb5868c5595b066f212b3f93d97",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b26_still",
-   "kind": "image",
-   "role": "element still",
-   "path": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
-   "source_type": "public_domain_holding",
-   "bytes": 1809757,
-   "record_sha256": "e7be7e59995323735406e07d4088e8c6cfc6a1c9c9d4d918bb390c4e0cbc1552",
-   "disk_sha256": "e7be7e59995323735406e07d4088e8c6cfc6a1c9c9d4d918bb390c4e0cbc1552",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": "https://wellcomecollection.org/works/qmdcdu95",
-   "license": "Public Domain Mark"
-  },
-  {
-   "id": "b01_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/flow_01_island_aerial-957f2230.mp4",
-   "source_type": "generated",
-   "bytes": 5425430,
-   "record_sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
-   "disk_sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b03_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/flow_03_settlement-bd5a9c46.mp4",
-   "source_type": "generated",
-   "bytes": 4927639,
-   "record_sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
-   "disk_sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b04_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/flow_02_arrival-7b62b85a.mp4",
-   "source_type": "generated",
-   "bytes": 3137748,
-   "record_sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
-   "disk_sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b08_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "media/video-f508b55c.mp4",
-   "source_type": "owner_upload",
-   "bytes": 3110987,
-   "record_sha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
-   "disk_sha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b16_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-713faf2b.mp4",
-   "source_type": "generated",
-   "bytes": 4432997,
-   "record_sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
-   "disk_sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b18_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-e98d4c72.mp4",
-   "source_type": "generated",
-   "bytes": 2961159,
-   "record_sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
-   "disk_sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b13_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-473cf4ea.mp4",
-   "source_type": "generated",
-   "bytes": 2637070,
-   "record_sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
-   "disk_sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b07_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-8c99e4f8.mp4",
-   "source_type": "generated",
-   "bytes": 2438399,
-   "record_sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
-   "disk_sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b17_plate",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-e0557356.mp4",
-   "source_type": "generated",
-   "bytes": 2656341,
-   "record_sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "disk_sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "on_disk": true,
-   "matches": true,
-   "superseded": false,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b08_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/video-8f04c265.mp4",
-   "source_type": "generated",
-   "bytes": 3662483,
-   "record_sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
-   "disk_sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": null,
-   "license": "ours (generated for this episode)"
-  },
-  {
-   "id": "b15_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 6867459,
-   "record_sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
-   "disk_sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/7062672/",
-   "license": "Pexels License"
-  },
-  {
-   "id": "b20_plate_stock_superseded",
-   "kind": "video",
-   "role": "block plate",
-   "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
-   "source_type": "stock_pexels",
-   "bytes": 8509639,
-   "record_sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
-   "disk_sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
-   "on_disk": true,
-   "matches": true,
-   "superseded": true,
-   "source_url": "https://www.pexels.com/video/8710930/",
-   "license": "Pexels License"
-  }
- ],
- "tests": [
-  {
-   "path": "bin/asset_registry_tests.mjs"
-  },
-  {
-   "path": "bin/audio_bus_tests.mjs"
-  },
-  {
-   "path": "bin/block_look_tests.mjs"
-  },
-  {
-   "path": "bin/browser_close_tests.mjs"
-  },
-  {
-   "path": "bin/build_report_tests.mjs"
-  },
-  {
-   "path": "bin/chunk_black_tests.mjs"
-  },
-  {
-   "path": "bin/chunk_guard_tests.mjs"
-  },
-  {
-   "path": "bin/constitution_integrity_tests.mjs"
-  },
-  {
-   "path": "bin/constitution_tests.mjs"
-  },
-  {
-   "path": "bin/coverage_enforcement_tests.mjs"
-  },
-  {
-   "path": "bin/creative_rules_tests.mjs"
-  },
-  {
-   "path": "bin/delivery_lock_tests.mjs"
-  },
-  {
-   "path": "bin/dup_word_tests.mjs"
-  },
-  {
-   "path": "bin/element_dwell_tests.mjs"
-  },
-  {
-   "path": "bin/elements_tests.mjs"
-  },
-  {
-   "path": "bin/encode_audio_tests.mjs"
-  },
-  {
-   "path": "bin/endcard_scope_tests.mjs"
-  },
-  {
-   "path": "bin/endcard_strict_tests.mjs"
-  },
-  {
-   "path": "bin/endcard_tests.mjs"
-  },
-  {
-   "path": "bin/fixed_assets_tests.mjs"
-  },
-  {
-   "path": "bin/fixture_scope_tests.mjs"
-  },
-  {
-   "path": "bin/frames_cover_tests.mjs"
-  },
-  {
-   "path": "bin/gate_audit_tests.mjs"
-  },
-  {
-   "path": "bin/gate_journal_tests.mjs"
-  },
-  {
-   "path": "bin/gate_wiring_tests.mjs"
-  },
-  {
-   "path": "bin/generated_rules_tests.mjs"
-  },
-  {
-   "path": "bin/generated_video_tests.mjs"
-  },
-  {
-   "path": "bin/graphic_motion_tests.mjs"
-  },
-  {
-   "path": "bin/loud_parse_tests.mjs"
-  },
-  {
-   "path": "bin/make_episode_tests.mjs"
-  },
-  {
-   "path": "bin/master_audio_tests.mjs"
-  },
-  {
-   "path": "bin/material_coverage_tests.mjs"
-  },
-  {
-   "path": "bin/materials_tests.mjs"
-  },
-  {
-   "path": "bin/mix_atomic_tests.mjs"
-  },
-  {
-   "path": "bin/mix_gate_tests.mjs"
-  },
-  {
-   "path": "bin/mix_measure_tests.mjs"
-  },
-  {
-   "path": "bin/motion_stepping_tests.mjs"
-  },
-  {
-   "path": "bin/overlap_rules_tests.mjs"
-  },
-  {
-   "path": "bin/owner_claims_tests.mjs"
-  },
-  {
-   "path": "bin/plate_material_tests.mjs"
-  },
-  {
-   "path": "bin/plate_motion_tests.mjs"
-  },
-  {
-   "path": "bin/plate_source_tests.mjs"
-  },
-  {
-   "path": "bin/quality_rules_tests.mjs"
-  },
-  {
-   "path": "bin/rejection_tests.mjs"
-  },
-  {
-   "path": "bin/sfx_level_tests.mjs"
-  },
-  {
-   "path": "bin/sfx_owner_asset_tests.mjs"
-  },
-  {
-   "path": "bin/sfx_owner_levels_tests.mjs"
-  },
-  {
-   "path": "bin/shot_binding_tests.mjs"
-  },
-  {
-   "path": "bin/subscribe_audio_tests.mjs"
-  },
-  {
-   "path": "bin/subscribe_rule_tests.mjs"
-  },
-  {
-   "path": "bin/title_order_tests.mjs"
-  },
-  {
-   "path": "bin/title_sync_tests.mjs"
-  }
- ],
- "final_film": {
-  "status": "UNVERIFIED — no accepted final film"
- },
- "superseded_references": [
-  {
-   "superseded_asset": "basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
-   "superseded_by": "assets/fixed/cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
-   "reason": "the owner replaced the four older cards with the twenty (telegram 331595412 + 331812870); the old file is out of the tree and stays in git history",
-   "source": "owner via main, 1 Jan 2027"
-  }
- ]
 }

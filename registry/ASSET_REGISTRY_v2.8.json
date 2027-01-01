@@ -537,10 +537,14 @@
     ]
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": true,
    "local_sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
-   "local_file": "subscribe_button_approved-66cb9768.mp4"
+   "local_file": "subscribe_button_approved-66cb9768.mp4",
+   "duplicate_of": "asset.subscribe_button_approved",
+   "removed_from_tree": true,
+   "removed_reason": "one home only: assets/fixed/subscribe_button_approved-66cb9768.mp4",
+   "sha256_kept": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9"
   },
   {
    "id": "reference_v23",
