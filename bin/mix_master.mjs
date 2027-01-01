@@ -55,21 +55,38 @@ const limited = `${pass2},volume=0.03dB,alimiter=limit=0.77:level=false:attack=5
 
 const outFile = path.join(outDir, "mix.m4a");
 const outTmp = outFile.replace(/\.m4a$/, ".tmp.m4a");
-run(["-y", "-loglevel", "error", "-i", premaster, "-af", limited, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`,
-  "-aac_coder", "twoloop", "-aac_is", "0", "-aac_pns", "0", "-aac_ms", "0", "-cutoff", "20000", outTmp]);
-const mixSha = sha256(outTmp);
+const measureOnly = process.argv.includes("--measure-only");
+let mixSha;
+if (measureOnly) {
+  /* re-measure the mix already on disk instead of encoding it again: the file is
+     the same file, and re-encoding it to change nothing is how a report drifts
+     from the material it describes */
+  if (!fs.existsSync(outFile)) die("--measure-only: no out/mix.m4a to measure");
+  mixSha = sha256(outFile);
+} else {
+  run(["-y", "-loglevel", "error", "-i", premaster, "-af", limited, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`,
+    "-aac_coder", "twoloop", "-aac_is", "0", "-aac_pns", "0", "-aac_ms", "0", "-cutoff", "20000", outTmp]);
+  mixSha = sha256(outTmp);
+}
+const measuredFile = measureOnly ? outFile : outTmp;
 
-const ebu = measure(["-i", outTmp, "-af", "ebur128=peak=true", "-f", "null", "-"]);
+const ebu = measure(["-i", measuredFile, "-af", "ebur128=peak=true", "-f", "null", "-"]);
 /* some builds print the summary without the "Summary:" banner; slicing from a
    missing marker returned the last character and blanked the measurement */
 const tail = ebu.includes("Summary:") ? ebu.slice(ebu.lastIndexOf("Summary:")) : ebu;
-const I = /I:\s*(-?[\d.]+)\s*LUFS/.exec(tail);
-const TP = /Peak:\s*(-?[\d.]+)\s*dBFS/.exec(tail);
-const loud = measure(["-i", outTmp, "-af", `loudnorm=${lnArgs}:print_format=json`, "-f", "null", "-"]);
+/* take the LAST match: the first "I:" in the stream is the -70 LUFS line before
+   any audio has been measured, and reading it reported a silent master */
+const allI = [...tail.matchAll(/I:\s*(-?[\d.]+)\s*LUFS/g)];
+const allP = [...tail.matchAll(/Peak:\s*(-?[\d.]+)\s*dBFS/g)];
+const I = allI.length ? allI[allI.length - 1] : null;
+const allT = [...tail.matchAll(/TPK:\s*(-?[\d.]+)\s+(-?[\d.]+)\s*dBFS/g)];
+const TP = allP.length ? allP[allP.length - 1]
+  : (allT.length ? [null, String(Math.max(Number(allT[allT.length - 1][1]), Number(allT[allT.length - 1][2])))] : null);
+const loud = measure(["-i", measuredFile, "-af", `loudnorm=${lnArgs}:print_format=json`, "-f", "null", "-"]);
 let ln = {};
 try { ln = JSON.parse(loud.slice(loud.lastIndexOf("{"), loud.lastIndexOf("}") + 1)); } catch {}
 
-fs.renameSync(outTmp, outFile);
+if (!measureOnly) fs.renameSync(outTmp, outFile);
 
 const reportFile = path.join(outDir, "audio_report.json");
 let report = {};
