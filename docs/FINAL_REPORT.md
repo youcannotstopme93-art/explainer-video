@@ -46,7 +46,7 @@ carries it is the state it describes. Numbers from an older commit are not evide
 | gold_rule_render_tests | 8/8 | 0 |
 | build_guard_tests | 2/2 | 0 |
 
-Gate: exit 1 — `TITLE_ANCHOR_UNVERIFIED` 23 · `TITLE_END_UNMEASURED` 1 · `DUP_WORD` 2 · `OFF_WORD` 28 · `NO_VALUE` 24; `TITLE_GAP` 0, `TITLE_NOT_IN_SCRIPT` 0, `TITLE_ANCHOR_FUNCTION` 0.
+Gate: exit 1 — `TITLE_ANCHOR_UNVERIFIED` 12 · `TITLE_END_UNMEASURED` 1 · `DUP_WORD` 2 · `OFF_WORD` 28 · `NO_VALUE` 24; `TITLE_GAP` 0, `TITLE_NOT_IN_SCRIPT` 0, `TITLE_ANCHOR_FUNCTION` 0.
 
 ## Text changes and their status
 
