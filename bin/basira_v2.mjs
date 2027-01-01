@@ -84,6 +84,22 @@ const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"))
   }
   if (problems.length) throw new Error(`episode.json preflight failed:\n  ` + problems.slice(0, 8).join("\n  "));
 }
+/* The owner's law (1 Jan 2027): an alignment with a word that has no measured time
+ * stops the build before anything is placed on it. An estimated time in a hole
+ * puts a title in the wrong place, and that reaches the film. */
+{
+  const align = fs.readdirSync(epDir).filter((x) => /^words_aligned_.*\.json$/.test(x)).sort().pop();
+  if (align) {
+    const doc = JSON.parse(fs.readFileSync(path.join(epDir, align), "utf8"));
+    const toks = Array.isArray(doc.tokens) ? doc.tokens : [];
+    const untimed = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    if (!toks.length) throw new Error(`words alignment ${align} carries no tokens — nothing can be placed on it`);
+    if (untimed.length) {
+      const words = untimed.slice(0, 5).map((t) => t.text || t.w || "?").join("، ");
+      throw new Error(`words alignment incomplete: ${untimed.length} of ${toks.length} words have no measured time in ${align} (${words}…) — WORDS_ALIGNMENT_COMPLETE: no title or element may be placed on this file`);
+    }
+  }
+}
 // The materials list may be declared explicitly, or live in the default file
 // beside the episode. A declared `materialsSource` is the project saying where
 // its list is: reading the default file instead would grade a different list
