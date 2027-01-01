@@ -102,7 +102,7 @@
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
-   "id": "b07_plate",
+   "id": "b07_plate_stock_replaced",
    "kind": "video",
    "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
    "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
@@ -114,7 +114,23 @@
    "source_url": "https://www.pexels.com/video/4888684/",
    "link": "https://www.pexels.com/video/4888684/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before"
+  },
+  {
+   "id": "b07_plate",
+   "kind": "video",
+   "path": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4",
+   "sha256": "ec79f6dc38d1e1fbdba6d89f301a4f20ee9988871b80e97d10eb22e092e97bd7",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "derived",
+   "license": "built for this episode from the shots named in the block",
+   "source": "bin/build_plates.mjs",
+   "source_url": null,
+   "link": null,
+   "bytes": 31155794,
+   "note": "built from 4 shot(s), silent, cut to the block's 30s"
   },
   {
    "id": "b08_plate",
@@ -192,7 +208,7 @@
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
-   "id": "b13_plate",
+   "id": "b13_plate_stock_replaced",
    "kind": "video",
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
    "sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
@@ -204,7 +220,23 @@
    "source_url": "https://www.pexels.com/video/30493717/",
    "link": "https://www.pexels.com/video/30493717/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before"
+  },
+  {
+   "id": "b13_plate",
+   "kind": "video",
+   "path": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b13.mp4",
+   "sha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "derived",
+   "license": "built for this episode from the shots named in the block",
+   "source": "bin/build_plates.mjs",
+   "source_url": null,
+   "link": null,
+   "bytes": 40594880,
+   "note": "built from 3 shot(s), silent, cut to the block's 30s"
   },
   {
    "id": "b14_plate",
@@ -252,7 +284,7 @@
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
-   "id": "b17_plate",
+   "id": "b17_plate_stock_replaced",
    "kind": "video",
    "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
    "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
@@ -264,7 +296,23 @@
    "source_url": "https://www.pexels.com/video/36220244/",
    "link": "https://www.pexels.com/video/36220244/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before"
+  },
+  {
+   "id": "b17_plate",
+   "kind": "video",
+   "path": "/downloads/video-e0557356.mp4",
+   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 2656341,
+   "note": "the picture this block actually renders, bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused and is bound to the block whose spoken line it embodies"
   },
   {
    "id": "b18_plate",
@@ -805,6 +853,51 @@
    "link": null,
    "bytes": 2961159,
    "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+  },
+  {
+   "id": "b13_plate_generated",
+   "kind": "video",
+   "path": "/downloads/video-473cf4ea.mp4",
+   "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 2637070,
+   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies"
+  },
+  {
+   "id": "b07_plate_generated",
+   "kind": "video",
+   "path": "/downloads/video-8c99e4f8.mp4",
+   "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 2438399,
+   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies"
+  },
+  {
+   "id": "b17_plate_generated",
+   "kind": "video",
+   "path": "/downloads/video-e0557356.mp4",
+   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 2656341,
+   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies"
   }
  ],
  "blocks": [
@@ -1602,8 +1695,8 @@
    "seconds": 30,
    "audioStart": 180,
    "audioEnd": 210,
-   "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
-   "plateSha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+   "plate": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4",
+   "plateSha256": "ec79f6dc38d1e1fbdba6d89f301a4f20ee9988871b80e97d10eb22e092e97bd7",
    "srcFps": 25,
    "titles": [
     {
@@ -1702,11 +1795,42 @@
    "script": "شمال ليه بالظبط مفيش حد يعرف اللي أكيد إنه قال كده ورفض يكمل الرحلة كانت ٣ سفن واحدة كبيرة وواحدة أصغر وواحدة صغيرة سريعة ومعاهم قوارب صغيرة بتنزل بيها على الشط وكانت خطة وايت إنه ياخد حوالي ٤٠ راجل بالمركب الصغيرة يزور رونوك وبعدين يكمل شمال بس فيرنانديز نز لهم كلهم نزلوا ٢٢ يوليو ١٥٨٧ على نفس المكان",
    "plateReview": {
     "verdict": "clean",
-    "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
-    "reviewed": "2026-12-31",
+    "note": "reviewed frame by frame (generated clip): b07 is the landing: the ships carried small boats to get them ashore and they all landed 22 July 1587 — the clip is a man stepping out of a wooden boat onto the shore with the settlement lying in the distance.",
+    "reviewed": "2027-01-01",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 227
+   "frameCount": 750,
+   "plateMotionNote": "the 1587 landing: men coming ashore from the boats",
+   "shots": [
+    {
+     "path": "/downloads/video-8c99e4f8.mp4",
+     "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+     "seconds": 5.0347,
+     "in": 0,
+     "why": "the 1587 landing: a man stepping out of the boat onto the shore"
+    },
+    {
+     "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+     "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+     "seconds": 9.075,
+     "in": 0,
+     "why": "the shoreline the boats came in to — this block's own approved plate"
+    },
+    {
+     "path": "/downloads/stock/b02_07_foggy_morning.mp4",
+     "sha256": "9cae3cd21e457427406d887200cfce17c8d14b06d73f7b318b5f333d50a6b203",
+     "seconds": 12.012,
+     "in": 0,
+     "why": "the foggy coast the landing happened on"
+    },
+    {
+     "path": "/downloads/stock/b03_06_wooden_boat.mp4",
+     "sha256": "6bb47542c16c14b351e9b9c9d7c7617c38aba6674bd6914a01099dea9fb54f2e",
+     "seconds": 3.8783,
+     "in": 0,
+     "why": "a wooden boat on the water, closing the landing"
+    }
+   ]
   },
   {
    "id": "b08",
@@ -2228,8 +2352,8 @@
    "seconds": 30,
    "audioStart": 360,
    "audioEnd": 390,
-   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
-   "plateSha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
+   "plate": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b13.mp4",
+   "plateSha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
    "srcFps": 25,
    "titles": [
     {
@@ -2317,11 +2441,35 @@
    "script": "والكابتن فضلوا يحاولوا يقنعوهم لحد ما رجعوا ركبوا تاني وبالليل شافوا نور نار كبير في وسط الشجر راحوا ناحيته وضربوا البوق وغن وا أغاني إنجليزية مألوفة ونادوا عليهم بصوت حنين مفيش حد رد في ١٨ أغسطس نزلوا وأول حاجة لقوها هي النار اللي شافوها بالليل حشيش وشجر قديم محروق مش نار ناس مستنية الأمل اللي ظهر لهم من بعيد طلع مش",
    "plateReview": {
     "verdict": "clean",
-    "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
-    "reviewed": "2026-12-31",
+    "note": "reviewed frame by frame (generated clip): b13 is the night in the trees: they see a big firelight among the trees and walk toward it — the clip is two men walking with lanterns through dark woods past a big campfire. No modern object in frame (period doublets, wooden ground, open fire).",
+    "reviewed": "2027-01-01",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMotionNote": "night search among the trees, firelight ahead",
+   "shots": [
+    {
+     "path": "/downloads/video-473cf4ea.mp4",
+     "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+     "seconds": 5.0347,
+     "in": 0,
+     "why": "the night in the trees: men with lanterns walking toward a big fire"
+    },
+    {
+     "path": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
+     "sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
+     "seconds": 16.4748,
+     "in": 0,
+     "why": "the flame they were walking toward — this block's own approved plate"
+    },
+    {
+     "path": "/downloads/stock/b08_03_mud.mp4",
+     "sha256": "9432064e32725113ed909849f9defbe03e2d46513676c1d64fd689a4b8d1a84b",
+     "seconds": 8.4905,
+     "in": 0,
+     "why": "burnt ground and mud underfoot — the line says the fire they saw was old burnt grass and trees, not people waiting; the smoke shot showed no subject and was rejected"
+    }
+   ]
   },
   {
    "id": "b14",
@@ -2627,8 +2775,8 @@
    "seconds": 30,
    "audioStart": 480,
    "audioEnd": 510,
-   "plate": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
-   "plateSha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
+   "plate": "/downloads/video-e0557356.mp4",
+   "plateSha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
    "srcFps": 30,
    "titles": [
     {
@@ -2765,11 +2913,28 @@
    "plateNote": "replaced: the drone-view clip carries a modern apartment block and small modern boats on the right shore, which breaks a 1587 story. This clip is open water and the ship alone, checked across its whole length (0/6/12/18/24s).",
    "plateReview": {
     "verdict": "clean",
-    "note": "replaced for a modern apartment block; this clip is open water and the ship alone",
-    "reviewed": "2026-12-31",
+    "note": "reviewed frame by frame (generated clip): b17 opens on the arrival by boat, 24 October 1590, after the crossing that cost them anchors — the clip is two men hauling a boat in through the surf. No modern object in frame; the mustard trousers were looked at in a 2x crop and read as oilskin fishing trousers, not modern waterproofs.",
+    "reviewed": "2027-01-01",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 900
+   "frameCount": 150,
+   "plateMotionNote": "the arrival: a boat hauled through the surf",
+   "shots": [
+    {
+     "path": "/downloads/video-e0557356.mp4",
+     "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+     "seconds": 5.0347,
+     "in": 0,
+     "why": "the arrival by boat, hauling it in through the surf"
+    },
+    {
+     "path": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+     "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
+     "seconds": 24.9653,
+     "in": 0,
+     "why": "the boat on open water at the end of the crossing — this block's own approved plate"
+    }
+   ]
   },
   {
    "id": "b18",
@@ -4316,27 +4481,9 @@
    "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
   },
   {
-   "name": "video-473cf4ea.mp4",
-   "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
-   "bytes": 2637070,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "video-8c99e4f8.mp4",
-   "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
-   "bytes": 2438399,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
    "name": "video-d0565560.mp4",
    "sha256": "0c75781ff515c1beaa5191570c6557d8825498ef439ad00faadd1b26d027a0ee",
    "bytes": 6191852,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "video-e0557356.mp4",
-   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "bytes": 2656341,
    "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
   }
  ],
@@ -4494,6 +4641,27 @@
    "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
    "bytes": 2961159,
    "reason": "b18 is the Croatoan tribe on the island — the clip is the word CROATOAN carved in wood"
+  },
+  {
+   "block": "b13",
+   "clip": "video-473cf4ea.mp4",
+   "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+   "bytes": 2637070,
+   "reason": "b13 is the night in the trees: they see a big firelight among the trees and walk toward it — the clip is two men walking with lanterns through dark woods past a big campfire. No modern object in frame (period doublets, wooden ground, open fire)."
+  },
+  {
+   "block": "b07",
+   "clip": "video-8c99e4f8.mp4",
+   "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+   "bytes": 2438399,
+   "reason": "b07 is the landing: the ships carried small boats to get them ashore and they all landed 22 July 1587 — the clip is a man stepping out of a wooden boat onto the shore with the settlement lying in the distance."
+  },
+  {
+   "block": "b17",
+   "clip": "video-e0557356.mp4",
+   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+   "bytes": 2656341,
+   "reason": "b17 opens on the arrival by boat, 24 October 1590, after the crossing that cost them anchors — the clip is two men hauling a boat in through the surf. No modern object in frame; the mustard trousers were looked at in a 2x crop and read as oilskin fishing trousers, not modern waterproofs."
   }
  ]
 }

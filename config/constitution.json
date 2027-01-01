@@ -1722,14 +1722,30 @@
    "text": "أى أصل يوصل من صاحب القناة يتنسخ للمخزن الدائم فى نفس يوم وصوله؛ البصمة تثبت الوجود ولا تحفظ الملف، واستلام بلا نسخة دائمة مرفوض",
    "threshold": null,
    "check": "check_fixed_assets_persisted",
-   "origin": "owner_via_main",
+   "origin": "owner_decision",
    "origin_date": "2027-01-01",
-   "origin_reason": "صاحب القناة: «الاستلام ميعتبرش مكتمل بالبصمة لوحدها» — عشرون قفلة اتسجلوا in_custody بالبصمة والملفات ضاعت",
+   "origin_reason": "قرار صاحب القناة: «خطوة فى إصلاح نظام حفظ الأصول، مقبولة ١ يناير ٢٠٢٧ — مش إغلاق للمشروع». البند بيحكم حفظ الأصول المستلمة كملفات، ومش إعلان إن منظومة الأصول اكتملت.",
    "scope": [
     "*"
    ],
    "approved_at": "2027-01-01",
-   "source": "owner instruction relayed by main, 2027-01-01"
+   "source": "owner decision relayed by main, 1 Jan 2027 — a step in the asset-custody fix, not project closure",
+   "changelog": [
+    {
+     "at": "2027-01-01",
+     "before": {
+      "origin": "owner_via_main",
+      "origin_reason": "صاحب القناة: «الاستلام ميعتبرش مكتمل بالبصمة لوحدها» — عشرون قفلة اتسجلوا in_custody بالبصمة والملفات ضاعت",
+      "source": "owner instruction relayed by main, 2027-01-01"
+     },
+     "after": {
+      "origin": "owner_decision",
+      "origin_reason": "قرار صاحب القناة: «خطوة فى إصلاح نظام حفظ الأصول، مقبولة ١ يناير ٢٠٢٧ — مش إغلاق للمشروع». البند بيحكم حفظ الأصول المستلمة كملفات، ومش إعلان إن منظومة الأصول اكتملت.",
+      "source": "owner decision relayed by main, 1 Jan 2027 — a step in the asset-custody fix, not project closure"
+     },
+     "why": "الصياغة الأولى كانت بتوحى بموافقة أوسع مما قاله صاحب القناة؛ اتصححت لتصف البند كخطوة فى إصلاح الحفظ"
+    }
+   ]
   }
  ],
  "type_decisions": [

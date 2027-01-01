@@ -138,6 +138,6 @@ else
 fi
 
 rm -rf "$TMP"
+if node bin/plate_material_tests.mjs projects/roanoke_v6; then ok plate_material; else bad plate_material "a block's plate is not the material the record names"; fi
 printf '\n===== SUMMARY =====\n'
 if [ "$FAILED" -eq 0 ]; then echo "ALL PASS"; exit 0; else echo "$FAILED STEP(S) FAILED"; exit 1; fi
-node bin/plate_material_tests.mjs projects/roanoke_v6

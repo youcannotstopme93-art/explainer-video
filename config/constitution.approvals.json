@@ -145,6 +145,15 @@
    "rule_text_digest": "c1d4acbbd8e0be7b2ba8d045c35201a090812e7b9438010dadca33bcea8363a2",
    "previous_sha256": "73089589b3762cfae49bf4c94e2362371d75217208505c5498c49d63c4902632",
    "source_only": false
+  },
+  {
+   "sha256": "8f39f37106b879b12590d526292ff845451178deb7fdfcfee5eb3af3cb488e41",
+   "at": "2027-01-01T10:40:00+02:00",
+   "approved_by": "system (engine build) — documentation corrected, owner approval pending",
+   "reason": "wording fix only: FIXED_ASSETS_PERSISTED is recorded as a step in the asset-custody fix accepted 1 Jan 2027, not as project closure or a wider approval; the rule text is unchanged, so the text digest is the same as the previous approval",
+   "rule_text_digest": "c1d4acbbd8e0be7b2ba8d045c35201a090812e7b9438010dadca33bcea8363a2",
+   "previous_sha256": "1f6704471cb59a404e0ba1ce62c0bdfb2d10f7a193a06a0e3616f058f9a8f6d6",
+   "source_only": true
   }
  ]
 }

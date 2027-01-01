@@ -26,6 +26,7 @@ import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
 import { loadConstitution, runGate, summarize } from "./constitution.mjs";
 import { verifyReport } from "./report.mjs";
+import { assertCovered } from "./material_coverage.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, "..");
@@ -242,6 +243,12 @@ async function assembleBlocks(timing = {}, blocks = EP.blocks) {
     timing[b.id] = { chunks: files.length, chunk_seconds: EP.chunkSeconds || 10,
       rendered_seconds: +(files.length * (EP.chunkSeconds || 10)).toFixed(3) };
     const bl = path.join(OUT, `${b.id}.mp4`);
+    /* a block file older than its newest chunk is stale: the chunks were rendered
+     * again and the film would still show the old picture (found 1 Jan 2027 —
+     * a re-rendered block kept its 09:39 file because the file merely existed) */
+    const newestChunk = Math.max(...files.map((f) => fs.statSync(path.join(CHUNKS, f)).mtimeMs));
+    const stale = fs.existsSync(bl) && fs.statSync(bl).mtimeMs < newestChunk;
+    if (stale) { fs.renameSync(bl, path.join(OUT, `${b.id}.stale.${Date.now()}.mp4`)); log(`${b.id}: previous block file was older than its chunks — rebuilt`); }
     if (!fs.existsSync(bl)) {
       const list = path.join(OUT, `${b.id}.txt`);
       fs.writeFileSync(list, files.map((f) => `file '${path.join(CHUNKS, f)}'`).join("\n") + "\n");
@@ -744,6 +751,14 @@ const renderBlocks = [];
 const scheduledElements = new Map();
 const sel = onlyBlocks ? EP.blocks.filter((b) => onlyBlocks.split(",").includes(b.id)) : EP.blocks;
 
+/* the render itself refuses a block that its shots cannot fill: no extension,
+ * no freeze, no black (owner, 1 Jan 2027) */
+if (only === "all" || only === "render") {
+  const cov = assertCovered(EP, epDir, sel.map((b) => b.id));
+  report.coverage = { ok: cov.ok, blocks: cov.rows.map((r) => ({ block: r.block, seconds: r.seconds, covered: r.covered, missing: r.missing })) };
+  if (!cov.ok) process.exit(1);
+}
+
 if (only === "frames") {
   for (const b of EP.blocks) if (sel.includes(b)) await frames(b);
   fs.writeFileSync(path.join(epDir, "episode.json"), JSON.stringify(EP, null, 1));
@@ -813,6 +828,15 @@ if (["all", "assemble", "mix", "encode"].includes(only)) {
 if (only === "gate" && !fs.existsSync(film)) {
   console.error(`gate-only: no rendered film at ${path.relative(epDir, film)}. Render it first (node bin/basira.mjs ${epDir}) or point the gate at the finished file.`);
   process.exit(2);
+}
+/* The coverage verdict belongs to delivery, not to the render: the renderer
+ * extends the last frame so a block is never black, and this check refuses to
+ * let that extension pass as coverage (owner, 1 Jan 2027). */
+let coverageOk = true;
+if (only === "all" || only === "gate") {
+  const cov = assertCovered(EP, epDir, null);
+  coverageOk = cov.ok;
+  report.coverage = { ok: cov.ok, blocks: cov.rows.map((r) => ({ block: r.block, seconds: r.seconds, covered: r.covered, missing: r.missing })) };
 }
 if (only === "all" || only === "gate") report.gate = await gate(film);
 report.output = fs.existsSync(film) ? { path: path.relative(epDir, film), sha256: sha256(film), bytes: fs.statSync(film).size } : null;
