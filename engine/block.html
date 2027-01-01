@@ -4,6 +4,7 @@
 @font-face{font-family:AmiriX;src:url('/assets/fonts/amiri.ttf') format('truetype');}
 @font-face{font-family:CairoX;src:url('/assets/fonts/cairo.ttf') format('truetype');}
 @font-face{font-family:LemonadaX;src:url('/assets/fonts/lemonada.ttf') format('truetype');font-weight:300 700;}
+@font-face{font-family:AlmaraiX;src:url('/assets/fonts/almarai-extrabold.ttf') format('truetype');font-weight:800;}
 html,body{margin:0;background:#050b12;overflow:hidden}
 #c{position:absolute;left:0;top:0}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
@@ -14,7 +15,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  * ink anywhere in a title. The gold rule stays, the type is larger and heavier
  * so it reads on a phone, and the count per block is set by the content. */
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;
- font-family:CairoX;font-weight:900;font-synthesis:none;
+ font-family:var(--title-font,CairoX);font-weight:var(--title-weight,900);font-synthesis:none;
  font-size:114px;line-height:1;white-space:nowrap;
  color:#FAF7EF;-webkit-text-stroke:0;
  text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55);
@@ -40,6 +41,15 @@ import { TEMPLATES } from "/engine/templates.js";
 import { drawMap, MAP_PANEL } from "/engine/map.js";
 import { drawElement } from "/engine/elements.js";
 import { titleHTML } from "/engine/title_order.js";
+import { TITLE_FONT } from "/engine/title_font.js";
+/* the face and the family both come from TITLE_FONT: no font name in the CSS */
+(()=>{ const st=document.createElement("style");
+  st.textContent=`@font-face{font-family:${TITLE_FONT.family};src:url(${JSON.stringify(TITLE_FONT.file)}) format("truetype");font-weight:100 900;}`;
+  document.head.appendChild(st);
+  const r=document.documentElement.style;
+  r.setProperty("--title-font",`${TITLE_FONT.family},${TITLE_FONT.fallback}`);
+  r.setProperty("--title-weight",String(TITLE_FONT.weight));
+})();
 const W=1920,H=1080;
 const EP=await (await fetch('/project/episode.json')).json();
 const BID=new URLSearchParams(location.search).get('block')||EP.blocks[0].id;
@@ -91,9 +101,10 @@ const tEls=(B.titles||[]).map(t=>{
    * it is a content decision, not something the renderer may hide. */
   titlesEl.appendChild(d);   /* measured in the document: a detached node has no layout */
   (()=>{ const measure=(size)=>{ d.style.fontSize=size+'px'; const r=document.createRange(); r.selectNodeContents(d); return r.getBoundingClientRect().width; };
-    const w0=measure(114);
-    let size=114;
-    if(w0>1030) size=Math.max(72,Math.floor(114*1030/w0));
+    const BASE=TITLE_FONT.size||114;
+    const w0=measure(BASE);
+    let size=BASE;
+    if(w0>1030) size=Math.max(72,Math.floor(BASE*1030/w0));
     const w=measure(size);
     if(w>1130) window.TITLE_ORDER.tooLong.push({block:BID,text:t.text,gold:t.gold,width:Math.round(w),size});
   })();
