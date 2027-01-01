@@ -2300,7 +2300,7 @@
    "id": "b07",
    "seconds": 30,
    "audioStart": 180,
-   "audioEnd": 210,
+   "audioEnd": 209.84,
    "plate": "media/downloads/video-8c99e4f8.mp4",
    "plateSha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
    "srcFps": 25,
@@ -2506,8 +2506,8 @@
   },
   {
    "id": "b08",
-   "seconds": 30,
-   "audioStart": 210,
+   "seconds": 30.16,
+   "audioStart": 209.84,
    "audioEnd": 240,
    "plate": "media/video-f508b55c.mp4",
    "plateSha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
@@ -2620,8 +2620,8 @@
     {
      "id": "b08.il",
      "type": "illustration",
-     "in": 0.771,
-     "out": 29.17,
+     "in": 0.0,
+     "out": 28.399,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_burning-of-aquascogoc_1590__commons.jpg",
@@ -2638,7 +2638,7 @@
      },
      "anchor": {
       "word": "وبعدها",
-      "at": 210.771
+      "at": 209.84
      }
     }
    ],
@@ -5523,8 +5523,8 @@
     {
      "id": "b24.mp",
      "type": "map",
-     "in": 0.4,
-     "out": 29.91,
+     "in": 7.79,
+     "out": 30,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -5588,7 +5588,7 @@
      },
      "anchor": {
       "word": "عن",
-      "at": 697.792
+      "at": 697.79
      },
      "style": "amber"
     }
@@ -6031,8 +6031,8 @@
     {
      "id": "b27.timeline1",
      "type": "timeline",
-     "in": 0.96,
-     "out": 21.9,
+     "in": 5.64,
+     "out": 26.58,
      "rect": {
       "x": 360,
       "y": 100,
@@ -6061,7 +6061,7 @@
      },
      "anchor": {
       "word": "1608",
-      "at": 780.96
+      "at": 785.64
      }
     }
    ],
@@ -6230,8 +6230,8 @@
     {
      "id": "b28.table1",
      "type": "table",
-     "in": 10.97,
-     "out": 29.78,
+     "in": 13.14,
+     "out": 30,
      "rect": {
       "x": 360,
       "y": 100,
@@ -6272,7 +6272,7 @@
      },
      "anchor": {
       "word": "رجالة",
-      "at": 820.97
+      "at": 823.14
      }
     }
    ],
