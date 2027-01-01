@@ -105,10 +105,14 @@ for (const b of EP.blocks || []) {
   /* ---- 2 · on the word ---- */
   for (const el of els) {
     if (!el.anchor || !el.anchor.word) continue;             // rule 1 already failed it
-    const w = norm(el.anchor.word);
+    /* digits fold before the comparison: the screen shows Latin digits and the
+     * script writes Arabic-Indic ones (owner, 1 Jan 2027 23:28) */
+    const foldD = (x) => String(x).replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+                                      .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+    const w = norm(foldD(el.anchor.word));
     const win = tokens.filter((t) => t.start >= b.audioStart - 0.6 && t.start <= b.audioEnd + 0.6);
     const matches = win.filter((t) => {
-      const n = norm(t.text);
+      const n = norm(foldD(t.text));
       return n === w || (w.length >= 3 && (n.includes(w) || w.includes(n)));
     });
     /* an approved asset is placed at a fixed time by the spec it was approved

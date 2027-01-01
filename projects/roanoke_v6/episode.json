@@ -2264,8 +2264,8 @@
     {
      "id": "b06.il",
      "type": "illustration",
-     "in": 0.781,
-     "out": 29.95,
+     "in": 0.74,
+     "out": 29.909,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_chief-of-virginia_1590__commons.jpg",
@@ -2282,7 +2282,7 @@
      },
      "anchor": {
       "word": "بعد",
-      "at": 150.781
+      "at": 150.74
      }
     }
    ],
@@ -6595,8 +6595,8 @@
     {
      "id": "b30.il",
      "type": "illustration",
-     "in": 12.061,
-     "out": 28.42,
+     "in": 12.46,
+     "out": 28.819,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -6634,8 +6634,8 @@
       ]
      },
      "anchor": {
-      "word": "وصلت",
-      "at": 882.061
+      "word": "إحنا",
+      "at": 882.46
      }
     }
    ],
