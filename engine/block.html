@@ -17,17 +17,27 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;
  font-family:var(--title-font,CairoX);font-weight:var(--title-weight,900);font-synthesis:none;
  font-size:114px;line-height:1;white-space:nowrap;
- color:#FAF7EF;-webkit-text-stroke:0;
+ /* D15 (owner, 2026-12-31 06:02): a title is gold and nothing else — the pale
+  * line of D01 is retired. Gradient and rule are the values the approved build
+  * carried; the size stays the larger one D15 asked for. */
+ background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-stroke:0;
  text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55);
  filter:none}
 /* the DB Cooper reference (measured on that episode's frames): ONE line, warm
  * white #FAF7EF, and only the keyword in peach #FFC47D. No gradient across the
  * line, no second line, no box. The gold rule sits UNDER the keyword, its own
  * width, 4-5 px thick, 2-6 px below the glyphs - never above the words. */
-.tt .k{color:#FFC47D;border-bottom:5px solid #FFC47D;padding-bottom:4px}
-.tt .w{color:#FAF7EF}
+/* the gold line under the title: the approved build's values (36 px, the same
+ * gradient), kept because D15 keeps the rule and the gold word */
+.tt .g{display:block;font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:36px;
+ background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
+ margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
+.tt .k{color:#f0d47a;border-bottom:5px solid #c9a227;padding-bottom:4px}
+.tt .w{color:#f0d47a}
 .tt.num{font-size:196px;letter-spacing:-1px}
-.tt .r{display:none}
+.tt .r{display:block;width:290px;height:2.5px;background:linear-gradient(90deg,#c9a227,#f0d47a);margin:0 auto 18px;
+ box-shadow:0 0 16px rgba(201,162,39,.5)}
 #logo{position:absolute;left:56px;top:44px;width:130px;height:130px}
 </style></head>
 <body>

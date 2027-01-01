@@ -56,7 +56,7 @@ ok("asset types are outside the six drawn types", !TYPES.includes("subscribe_but
 const BLOCK = fs.readFileSync(path.join(HERE, "..", "engine", "block.html"), "utf8");
 const ttRule = (BLOCK.match(/\.tt\{[^}]*\}/) || [""])[0];
 const ttPx = Number((ttRule.match(/font-size:(\d+)px/) || [])[1] || 0);
-ok("title rule has no white ink", !!ttRule && !/#fff|#ffffff|\bwhite\b/.test(ttRule), ttRule.slice(0, 120));
+ok("title rule has no pale ink", !!ttRule && !/#fff\b|#ffffff|rgba?\(\s*255\s*,\s*255\s*,\s*255|color:\s*white\b/.test(ttRule), ttRule.slice(0, 120));
 ok("title rule is the gold gradient", /#c9a227/.test(ttRule) && /background-clip:text/.test(ttRule));
 ok("title type is larger than the old 68 px", ttPx >= 80, `font-size ${ttPx}px`);
 ok("the gold rule above the title stays", /\.tt \.r\{[^}]*background:linear-gradient/.test(BLOCK));
@@ -99,7 +99,10 @@ function project(name, elements) {
   const d = path.join(dir, name);
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, "episode.json"), JSON.stringify({
-    id: name, fps: 30, blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, titles: [], elements }],
+    id: name, fps: 30, blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, titles: [], elements,
+      /* a plate nobody has looked at is refused (PLATE_REVIEW); these fixtures are
+       * about the elements, so their plate carries the review a real one carries */
+      plateReview: { verdict: "clean", note: "fixture plate: reviewed, no modern element in frame", reviewed: "2027-01-01", by: "test fixture" } }],
   }));
   fs.writeFileSync(path.join(d, "words_aligned_forced_seq2.json"), JSON.stringify({ kind: "test", tokens }));
   return d;

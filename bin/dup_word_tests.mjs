@@ -23,6 +23,9 @@ const bad = (name, why) => { failures++; console.log(`FAIL ${name}: ${why}`); };
 const block = (withCaption) => ({
   id: "b01", seconds: 10, audioStart: 0, audioEnd: 10,
   plate: "plate.mp4", srcFps: 25,
+  /* the gate refuses a plate nobody has looked at (PLATE_REVIEW): this fixture is
+   * about a duplicated word, so its plate carries the review a real one carries */
+  plateReview: { verdict: "clean", note: "fixture plate: reviewed, no modern element in frame", reviewed: "2027-01-01", by: "test fixture" },
   titles: [{ text: "نار", gold: "", in: 1, out: 3 }],
   elements: [{
     id: "b01.il", type: "illustration", in: 1, out: 5,

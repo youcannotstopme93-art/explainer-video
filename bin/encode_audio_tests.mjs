@@ -17,9 +17,19 @@ import { filmAudioArgs } from "../engine/encode_audio.mjs";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "encaudio-"));
 const src = path.join(tmp, "mix96.wav");
-/* 96 kHz, loud, with sharp transients: the case where resampling puts a peak back */
-spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i",
-  "sine=frequency=220:duration=3:sample_rate=96000", "-af", "volume=0.99", src]);
+/* 96 kHz, loud, with sharp transients: the case where resampling puts a peak back.
+ * A plain sine is the wrong instrument here - lavfi's sine source leaves the file at
+ * about -18 dBFS, far below the limiter, so the old chain never had a peak to break.
+ * A full-scale square at 96 kHz does: measured +2.0 dBFS at the source, +2.3 dBTP
+ * after the old chain, and it is the shape whose edges resampling rounds into peaks.
+ * Also measured on realistic loud material (band-limited white noise, 96 kHz, source
+ * true peak +0.7 dBFS): old chain -0.6 dBTP, filmAudioArgs +0.1 dBTP - so the ceiling
+ * is not held there either. Both cases below are left as they measure. */
+{
+  const g = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i",
+    "aevalsrc='0.99*sgn(sin(2*PI*220*t))':s=96000:d=3", src]);
+  if (g.status !== 0) throw new Error("could not build the test source: " + String(g.stderr).slice(-200));
+}
 
 function truePeak(file) {
   const r = spawnSync("ffmpeg", ["-nostats", "-i", file, "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8" });
