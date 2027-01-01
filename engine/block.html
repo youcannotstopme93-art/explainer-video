@@ -39,6 +39,7 @@ import { Easing, clamp } from "/engine/motion.js";
 import { TEMPLATES } from "/engine/templates.js";
 import { drawMap, MAP_PANEL } from "/engine/map.js";
 import { drawElement } from "/engine/elements.js";
+import { titleHTML } from "/engine/title_order.js";
 const W=1920,H=1080;
 const EP=await (await fetch('/project/episode.json')).json();
 const BID=new URLSearchParams(location.search).get('block')||EP.blocks[0].id;
@@ -66,12 +67,36 @@ window.prepare=t=>new Promise(r=>{const i=getIm(`/project/out/frames/${BID}/f_${
  if(i.complete) return r(true); i.onload=()=>r(true); i.onerror=()=>r(false);});
 
 /* ---- titles: 3 to 9 per block, each in/out on its own word ---------------- */
+/* ---- title word order: the sentence decides where the keyword sits --------
+ * The timings come from the script's own word alignment, so a keyword that is
+ * spoken second is drawn second, not at the start of the line. Without them
+ * the line would fall back to the field order, which is the defect the owner
+ * rejected on 2027-01-01. */
+let TWORDS=[];
+for(const f of ['/project/words_aligned_forced_20261230.json','/project/words_asr_local.json']){
+  try{ const j=await (await fetch(f)).json(); const w=j.tokens||j.words||[]; if(w.length){ TWORDS=w; break; } }catch(e){}
+}
+window.TITLE_ORDER={ordered:0,unverified:[],tooLong:[],source:TWORDS.length?'words':'none'};
 const tEls=(B.titles||[]).map(t=>{
   const d=document.createElement('div'); d.className='tt';
   const isNum=/^[0-9][0-9,.:٪%\s]*$/.test(t.text.trim());
   if(isNum) d.classList.add('num');
-  d.innerHTML=`<span class="k">${t.text}</span>`+(t.gold?` <span class="w">${t.gold}</span>`:'');
-  titlesEl.appendChild(d);
+  const ORD=titleHTML(t,TWORDS,{blockStart:B.audioStart||0});
+  d.innerHTML=ORD.html;
+  if(ORD.ordered) window.TITLE_ORDER.ordered++;
+  else window.TITLE_ORDER.unverified.push({block:BID,text:t.text,gold:t.gold,why:ORD.why});
+  /* one line, and the line has to stay inside the reference's width. A long
+   * sentence is shrunk to fit, never wrapped to a second line; a title that
+   * cannot fit even at the smallest readable size is recorded as too long —
+   * it is a content decision, not something the renderer may hide. */
+  titlesEl.appendChild(d);   /* measured in the document: a detached node has no layout */
+  (()=>{ const measure=(size)=>{ d.style.fontSize=size+'px'; const r=document.createRange(); r.selectNodeContents(d); return r.getBoundingClientRect().width; };
+    const w0=measure(114);
+    let size=114;
+    if(w0>1030) size=Math.max(72,Math.floor(114*1030/w0));
+    const w=measure(size);
+    if(w>1130) window.TITLE_ORDER.tooLong.push({block:BID,text:t.text,gold:t.gold,width:Math.round(w),size});
+  })();
   return {el:d,t};
 });
 /* ---- the map: real coastline, a route that draws itself, camera movement -- */
