@@ -19,8 +19,11 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  /* D15 (owner, 2026-12-31 06:02): a title is gold and nothing else — the pale
   * line of D01 is retired. Gradient and rule are the values the approved build
   * carried; the size stays the larger one D15 asked for. */
- background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-stroke:0;
+ /* The owner's order of 2027-01-01 replaces D15's gold-only title: the line is
+  * WHITE and only the important word is gold. The gold rule under that word
+  * stays exactly as it was (its own definition is still open — four of them are
+  * on the table and none of them is changed here). */
+ color:#FAF7EF;-webkit-text-stroke:0;
  text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55);
  filter:none}
 /* the DB Cooper reference (measured on that episode's frames): ONE line, warm
@@ -33,7 +36,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
  margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
 .tt .k{color:#f0d47a;border-bottom:5px solid #c9a227;padding-bottom:4px}
-.tt .w{color:#f0d47a}
+.tt .w{color:#FAF7EF}   /* the rest of the line is white; only the keyword is gold (owner, 2027-01-01) */
 .tt.num{font-size:196px;letter-spacing:-1px}
 .tt .r{display:block;width:290px;height:2.5px;background:linear-gradient(90deg,#c9a227,#f0d47a);margin:0 auto 18px;
  box-shadow:0 0 16px rgba(201,162,39,.5)}

@@ -1,6 +1,12 @@
 {
  "approvals": [
   {
+   "sha256": "e20f689efccac1948bc5c9adb5a8d4895055b30b4157ac58385bdbf4c3beaac9",
+   "at": "2027-01-01T15:45:00+02:00",
+   "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
+   "reason": "VISIBLE_GLYPH_HEIGHT: the approved title ink is 105 px, so the window becomes the active v1 reference band 93-112 px instead of 70-96 px. No other rule or threshold changed."
+  },
+  {
    "sha256": "72ad6e43799ad52fc40c6c6a62cfee7ec75c5ac15cb3e015f93e04a88bfe835c",
    "at": "2026-12-28T09:53:00+02:00",
    "approved_by": "system (engine build) — owner approval pending",

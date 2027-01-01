@@ -92,27 +92,21 @@ for (const b of ep.blocks) {
     if (inRel + dur > b.seconds) { removed.push({ ...row, why: "no room for it inside the block" }); continue; }
     kept.push({ t, row: { ...row, in: inRel, out: +(inRel + dur).toFixed(3) }, priority: cls.priority, why: cls.why });
   }
-  /* spacing, computed from each title's own reading time (D15): a title never
-   * lands on top of the one before it, and it keeps the screen for as long as
-   * it takes to read. A title with no room left in its block is dropped with
-   * the reason, never squeezed. */
+  /* spacing is a MEASUREMENT, not a rule (owner, 1 Jan 2027: no forced gap, and
+   * repetition is judged by context, not rejected automatically). The reading
+   * window is still computed from each title's own glyph count, and two titles
+   * that land inside it are REPORTED — but a title is never slid away from the
+   * word it was measured on (that would break the sync the owner asked for) and
+   * never dropped to satisfy a gap. The old code did both. */
   const placed = kept.sort((a, z) => a.row.in - z.row.in);
   let prevOut = -Infinity;
   const keptAfterSpacing = [];
   for (const k of placed) {
-    const need = prevOut === -Infinity ? GAP_FLOOR : Math.max(GAP_FLOOR, readingSeconds(k.text, k.gold) * 0.45);
+    const need = prevOut === -Infinity ? 0 : Math.max(GAP_FLOOR, readingSeconds(k.text, k.gold) * 0.45);
     const dur = k.row.out - k.row.in;
-    let inRel = k.row.in;
-    if (inRel < prevOut + need) {
-      /* a title is never dropped to make room: it slides as far as its own block
-       * allows, and only when even that cannot separate it from the one before is
-       * the collision reported. Removing a title to satisfy spacing would be the
-       * count rule D15 forbids, wearing a different hat. */
-      const maxShift = Math.max(0, (b.seconds - dur) - inRel);
-      const shift = Math.min(prevOut + need - inRel, maxShift);
-      inRel = +(inRel + shift).toFixed(3);
-      if (inRel < prevOut + GAP_FLOOR) warnings.push({ ...k.row, why: `starts ${(inRel - prevOut).toFixed(2)} s after the previous title — the block has no room to separate them` });
-    }
+    const inRel = k.row.in;   /* the measured word's own time — never moved */
+    if (prevOut !== -Infinity && inRel < prevOut + need)
+      warnings.push({ ...k.row, why: `starts ${(inRel - prevOut).toFixed(2)} s after the previous title, inside its ${need.toFixed(2)} s reading window — reported, not moved or dropped` });
     if (inRel + dur > b.seconds) {
       removed.push({ ...k.row, why: "no room for it inside the block" });
       continue;

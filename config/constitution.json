@@ -802,13 +802,13 @@
    "id": "VISIBLE_GLYPH_HEIGHT",
    "type": "quality",
    "section": "إضافات من ملف صاحب القناة",
-   "origin": "owner_file",
-   "origin_date": "",
-   "origin_reason": "قاعدة من ملف صاحب القناة: ارتفاع الحرف الظاهر مش نسبة من الفريم",
+   "origin": "owner_decision",
+   "origin_date": "2027-01-01",
+   "origin_reason": "صاحب المشروع (١ يناير ٢٠٢٧، عبر المساعد): حبر العنوان المعتمد ١٠٥ px — المدى يتصحح عليه، مش العكس. المدى ٩٣–١١٢ هو المرجع البصري v1 الساري",
    "text": "ارتفاع الحرف الظاهر يتقاس من طبقة العنوان المرسومة (صندوق الحبر) مش من CSS: الوسيط لازم يكون بين ٧٠ و٩٦px عند ١٠٨٠",
    "threshold": {
-    "min_px": 70,
-    "max_px": 96
+    "min_px": 93,
+    "max_px": 112
    },
    "check": "check_visible_glyph_height",
    "scope": [
