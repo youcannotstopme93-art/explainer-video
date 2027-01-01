@@ -28,15 +28,7 @@
    "#f0d47a"
   ],
   "rule": "every title carries white text plus at least one gold word on the important word",
-  "gold_rule": {
-   "present": true,
-   "width_px": 290,
-   "height_px": 2.5,
-   "gradient": [
-    "#c9a227",
-    "#f0d47a"
-   ]
-  }
+  "gold_rule_source": "engine/gold_rule.js (owner decision 2027-01-01: state 1 of the sheet — under the keyword, 6 px from its ink, 5 px thick, keyword width). The numbers live there and nowhere else."
  },
  "digits": {
   "style": "western",

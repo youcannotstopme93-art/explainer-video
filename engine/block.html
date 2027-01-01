@@ -35,11 +35,11 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 .tt .g{display:block;font-family:inherit;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:36px;
  background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
  margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
-.tt .k{color:#f0d47a;border-bottom:5px solid #c9a227;padding-bottom:4px}
+.tt .k{color:#f0d47a}   /* the rule is drawn from GOLD_RULE, not from a border */
 .tt .w{color:#FAF7EF}   /* the rest of the line is white; only the keyword is gold (owner, 2027-01-01) */
 .tt.num{font-size:196px;letter-spacing:-1px}
-.tt .r{display:block;width:290px;height:2.5px;background:linear-gradient(90deg,#c9a227,#f0d47a);margin:0 auto 18px;
- box-shadow:0 0 16px rgba(201,162,39,.5)}
+.tt .grule{position:absolute;pointer-events:none;background:linear-gradient(90deg,var(--gold-rule-a),var(--gold-rule-b));
+ box-shadow:0 0 10px rgba(201,162,39,.35)}
 #logo{position:absolute;left:56px;top:44px;width:130px;height:130px}
 </style></head>
 <body>
@@ -55,6 +55,7 @@ import { drawElement } from "/engine/elements.js";
 import { titleHTML } from "/engine/title_order.js";
 import { TITLE_FONT } from "/engine/title_font.js";
 import { latinDigits } from "/engine/digits.js";
+import { GOLD_RULE } from "/engine/gold_rule.js";
 /* the face and the family both come from TITLE_FONT: no font name in the CSS */
 (()=>{ const st=document.createElement("style");
   st.textContent=`@font-face{font-family:${TITLE_FONT.family};src:url(${JSON.stringify(TITLE_FONT.file)}) format("truetype");font-weight:100 900;}`;
@@ -62,6 +63,8 @@ import { latinDigits } from "/engine/digits.js";
   const r=document.documentElement.style;
   r.setProperty("--title-font",`${TITLE_FONT.family},${TITLE_FONT.fallback}`);
   r.setProperty("--title-weight",String(TITLE_FONT.weight));
+  r.setProperty("--gold-rule-a",GOLD_RULE.gradient[0]);
+  r.setProperty("--gold-rule-b",GOLD_RULE.gradient[1]);
 })();
 const W=1920,H=1080;
 const EP=await (await fetch('/project/episode.json')).json();
@@ -125,6 +128,24 @@ const tEls=(B.titles||[]).map(t=>{
     if(w0>1030) size=Math.max(72,Math.floor(BASE*1030/w0));
     const w=measure(size);
     if(w>1130) window.TITLE_ORDER.tooLong.push({block:BID,text:t.text,gold:t.gold,width:Math.round(w),size});
+    /* the gold rule: under the keyword, GOLD_RULE.gap_from_ink_px from the INK.
+     * The line box is not the ink — measured on a frame, a gap set from the box
+     * looked like 30 px instead of 6. Canvas gives the glyph box for this size. */
+    const kw=d.querySelector('.k');
+    if(kw && GOLD_RULE.side==='below'){
+      const cv=document.createElement('canvas').getContext('2d');
+      cv.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
+      const m=cv.measureText(kw.textContent.trim());
+      const boxBottom=(size-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent+m.actualBoundingBoxDescent;
+      const kr=kw.getBoundingClientRect(), dr=d.getBoundingClientRect();
+      const rule=document.createElement('div');
+      rule.className='grule';
+      rule.style.left=(kr.left-dr.left)+'px';
+      rule.style.width=kr.width+'px';
+      rule.style.height=GOLD_RULE.thickness_px+'px';
+      rule.style.top=(boxBottom+GOLD_RULE.gap_from_ink_px)+'px';
+      d.appendChild(rule);
+    }
   })();
   return {el:d,t};
 });
