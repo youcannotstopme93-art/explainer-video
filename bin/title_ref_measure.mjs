@@ -106,6 +106,36 @@ for (const r of textRows) {
   if (last && r.y - last.y1 <= 14) { last.y1 = r.y; } else bands.push({ y0: r.y, y1: r.y });
 }
 
+/* the shadow: how far the dark copy sits below the glyph's own bottom edge. The
+ * record puts it at 4-6 px. Measured per column from the bottom-most glyph pixel
+ * down to the first dark pixel, then the median over columns. */
+let shadow = null;
+if (inkBottom != null) {
+  const gaps = [];
+  for (let x = 0; x < w; x++) {
+    let yb = null;
+    for (let y = inkTop; y <= inkBottom; y++) {
+      const p = px(x, y);
+      if ((isWhite(p) || isGold(p)) && hasDarkNear(x, y)) yb = y;
+    }
+    if (yb == null) continue;
+    /* the shadow is a copy of the glyph pushed down: it starts at the glyph's
+     * own edge and ends `offset` pixels lower, so the measurement is the BOTTOM
+     * of the first dark run below the glyph, not its top. */
+    let d = 1;
+    while (d <= 14 && yb + d < h && luma(px(x, yb + d)) >= 70) d++;
+    if (d > 14 || yb + d >= h) continue;
+    let end = d;
+    while (end + 1 <= 14 && yb + end + 1 < h && luma(px(x, yb + end + 1)) < 70) end++;
+    /* if the dark run reaches the window's end, the plate behind the shadow is
+     * dark too and the offset cannot be separated from it: that column says
+     * nothing, it is not a 14 px shadow. */
+    if (end < 14 && yb + end + 1 < h && luma(px(x, yb + end + 1)) >= 70) gaps.push(end);
+  }
+  gaps.sort((a, b) => a - b);
+  shadow = gaps.length >= Math.max(8, Math.round(w * 0.02)) ? gaps[Math.floor(gaps.length / 2)] : null;
+}
+
 const out = {
   file,
   width: w, height: h,
@@ -113,9 +143,10 @@ const out = {
   ink_top: inkTop, ink_bottom: inkBottom,
   ink_height: inkTop != null ? inkBottom - inkTop + 1 : null,
   lines: bands.length,
+  shadow_px: shadow,
   line_bands: bands,
   gold_pixels: rows.reduce((n, r) => n + r.goldN, 0),
   white_pixels: rows.reduce((n, r) => n + r.whiteN, 0),
 };
 if (asJson) console.log(JSON.stringify(out, null, 1));
-else console.log(`${file}: rule ${rule ? `${rule.rows}px @ ${h - 1 - rule.y1} from bottom` : 'none'} · ink ${out.ink_height}px · lines ${out.lines}`);
+else console.log(`${file}: rule ${rule ? `${rule.rows}px @ ${h - 1 - rule.y1} from bottom` : 'none'} · ink ${out.ink_height}px · lines ${out.lines} · shadow ${out.shadow_px}px`);
