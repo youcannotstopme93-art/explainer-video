@@ -236,6 +236,23 @@ for (const b of EP.blocks || []) {
   for (const el of els) for (const s of stringsOf(el)) if (ar.test(s)) fail("AR_DIGITS", b.id, el.id || "?", `Arabic-Indic digits: ${s}`, s);
 }
 
+/* ---- 5b · a title may not lean on a word the alignment never measured ----
+ * The law lets a function word stay unverified. It may not carry a title: an
+ * anchor that was never measured puts the title wherever it lands. */
+{
+  const nw = (s) => normaliseArabic(String(s)).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const pin = EP.wordsAlignment;
+  let banned = new Set();
+  if (pin && pin.file && fs.existsSync(path.join(epDir, pin.file))) {
+    const al = JSON.parse(fs.readFileSync(path.join(epDir, pin.file), "utf8"));
+    for (const t of al.tokens || []) if (t.status === "unverified") banned.add(nw(t.text));
+  }
+  for (const tt of EP.blocks.flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, ...t })))) {
+    const w = nw(tt.text).split(" ")[0];
+    if (banned.has(w)) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", a word the alignment never measured`, null);
+  }
+}
+
 /* ---- 6 · the title layer's own timeline (owner, 1 Jan 2027) ----
  * At most MAX_TITLE_GAP_SECONDS from one title's end to the next title's start,
  * across the whole episode and across block cuts, and no two titles on screen at

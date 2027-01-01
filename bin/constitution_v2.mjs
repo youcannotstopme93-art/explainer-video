@@ -33,7 +33,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "0f74ff7f414c371f277ab7bc7e9274e200021e6bad43369b6e7659eb94171719", rules: 99, mandatory: 72, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "84bbb20e2a10c8b1eb592b67bf699aab2b6805af8f90736358b6bdaa39bb2b8b", rules: 99, mandatory: 72, quality: 19, human: 8 };
 export const PINNED_TYPES = {
   WORDS_ALIGNMENT_COMPLETE: "mandatory",
   TITLE_GAP: "mandatory",
@@ -1574,13 +1574,15 @@ const CHECKS = {
     const toks = Array.isArray(doc.tokens) ? doc.tokens : [];
     if (!toks.length) return { result: "FAIL", detail: `${pin.file} carries no tokens` };
     const limit = Number(((ctx.rule && ctx.rule.threshold) || {}).max_untimed_words ?? 0);
-    const untimed = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    const untimedAll = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    const untimed = untimedAll.filter((t) => (t.kind || "content") !== "function");   // the law binds content words
+    const fnWords = untimedAll.filter((t) => t.kind === "function").map((t) => t.text);
     const estimated = toks.filter((t) => t.estimated === true);
     if (estimated.length > limit)
       return { result: "FAIL", detail: `${pin.file}: ${estimated.length} word(s) carry an estimated time — a time that was not measured on the voice cannot place anything` };
     if (untimed.length > limit)
       return { result: "FAIL", detail: `${pin.file}: ${untimed.length} of ${toks.length} words have no measured time (limit ${limit}) — no title or element may be placed on this file: ${untimed.slice(0, 3).map((t) => t.text || t.w).join(", ")}` };
-    return { result: "PASS", detail: `${pin.file} (sha ${sha.slice(0, 12)}): ${toks.length} words, every one with a measured start and end` };
+    return { result: "PASS", detail: `${pin.file} (sha ${sha.slice(0, 12)}): ${toks.length} words, every content word measured${fnWords.length ? ` · ${fnWords.length} function word(s) unverified and barred from anchoring: ${fnWords.join("، ")}` : ""}` };
   },
 
   /* The owner's law (1 Jan 2027): at most 5 s from one title's end to the next

@@ -6999,7 +6999,7 @@
  "endcard_source": "channel fixed assets — chosen by subject and orientation from the twenty in assets/fixed/cards (owner 1 Jan 2027)",
  "wordsAlignment": {
   "file": "words_aligned_vo_20270101.json",
-  "sha256": "24f3fb18ca54f14019ad9e8f9a26f5ff78eb5df2750fe32449ea7cabfa6ddf4a",
+  "sha256": "ad66eeaf028940f10f318d2c107362f62243e124129f16db4de60e471660c262",
   "note": "the alignment this episode is built on (clean VO, 1 Jan 2027); the build refuses any other file or a changed one"
  }
 }

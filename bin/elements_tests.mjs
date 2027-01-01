@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import os from "node:os";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -247,6 +248,32 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
     }
     ok("every still's recorded sha is the file on disk", bad.length === 0, bad.join(" | "));
   }
+}
+
+// negative: a title leaning on a word the alignment never measured is refused
+{
+  const d = path.join(dir, "anchor-unverified");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "words_vo.json"), JSON.stringify({ kind: "test", tokens: [
+    { text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 },
+    { text: "في", status: "unverified", kind: "function", start: null, end: null },
+  ] }));
+  const mk = (titleText) => {
+    const dd = path.join(d, titleText === "clean" ? "clean" : "dirty");
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "words_vo.json"), path.join(dd, "words_vo.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: dd, fps: 30, wordsAlignment: { file: "words_vo.json", sha256: createHash("sha256").update(fs.readFileSync(path.join(d, "words_vo.json"))).digest("hex") },
+      blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, elements: [],
+        titles: [{ id: "t1", text: titleText === "clean" ? "وايت حاكم" : "في حاكم", in: 2, out: 5 }],
+        plateReview: { verdict: "clean", note: "fixture plate", reviewed: "2027-01-01", by: "test fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: a title on a measured word is not refused for anchoring", !mk("clean").includes("TITLE_ANCHOR_UNVERIFIED"));
+  ok("negative: a title anchored on an unverified function word is refused", mk("dirty").includes("TITLE_ANCHOR_UNVERIFIED"));
 }
 
 console.log(JSON.stringify({ pass, fail, dir }));

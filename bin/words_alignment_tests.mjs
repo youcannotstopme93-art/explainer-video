@@ -59,5 +59,22 @@ const realEp = JSON.parse(fs.readFileSync(path.join(ROOT, "projects", "roanoke_v
 const r7 = await run({ epDir: path.join(ROOT, "projects", "roanoke_v6"), ep: realEp });
 rec("Roanoke's own pinned alignment is complete", r7.result === "PASS", `${r7.result} · ${r7.detail}`);
 
+
+/* the content/function distinction (owner, 1 Jan 2027 23:15): the law binds
+ * content words at 100%; a function word may stay unverified only when it is
+ * named, and it may never carry a title. */
+const law = { threshold: { max_untimed_content_words: 0, max_untimed_function_words: null } };
+const runLaw = (ctx) => CHECKS.check_words_alignment({ ...ctx, rule: law, systemDir: ROOT });
+
+const fnTok = { text: "في", status: "unverified", kind: "function" };
+const r8 = await runLaw(mk([...complete, fnTok]));
+rec("a named function word with no time may stay unverified", r8.result === "PASS" && /function word/.test(r8.detail) && r8.detail.includes("في"), `${r8.result} · ${r8.detail}`);
+
+const r9 = await runLaw(mk([...complete, { text: "وايت", status: "unverified", kind: "content" }]));
+rec("an unmeasured content word FAILs", r9.result === "FAIL" && /no measured time/.test(r9.detail) && r9.detail.includes("وايت"), `${r9.result} · ${r9.detail}`);
+
+const r10 = await runLaw(mk([...complete, { text: "في", status: "unverified" }]));
+rec("a word with no kind is treated as content and FAILs", r10.result === "FAIL", `${r10.result} · ${r10.detail}`);
+
 console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);

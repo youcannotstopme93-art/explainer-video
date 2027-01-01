@@ -241,6 +241,15 @@
    "at": "2027-01-01T16:56:00+02:00",
    "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
    "reason": "New mandatory rule WORDS_ALIGNMENT_COMPLETE: any words alignment with a word that has no measured time fails and stops the build; no title or element may be placed on an incomplete alignment."
+  },
+  {
+   "sha256": "84bbb20e2a10c8b1eb592b67bf699aab2b6805af8f90736358b6bdaa39bb2b8b",
+   "rule_text_digest": "b0907b7e92b37d6d918632c86360c430a79c3a6a3c7b696521140044dc0a8471",
+   "previous_sha256": "0f74ff7f414c371f277ab7bc7e9274e200021e6bad43369b6e7659eb94171719",
+   "source_only": false,
+   "at": "2027-01-01T23:16:00+02:00",
+   "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
+   "reason": "WORDS_ALIGNMENT_COMPLETE now applies to content words at 100% and lets a function word stay unverified only if it is named with its reason, never anchors a title (the gate refuses), and is reported by the gate."
   }
  ]
 }
