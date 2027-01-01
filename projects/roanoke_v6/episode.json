@@ -5076,6 +5076,15 @@
      "generated": "fills a gap over 10.8s"
     },
     {
+     "text": "بدأت من 1947",
+     "gold": "1947",
+     "in": 23.84,
+     "out": 28.77,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a TITLE_GAP from the spoken words"
+    },
+    {
      "text": "القديم وبعدين",
      "gold": "القديم",
      "in": 28.77,
@@ -6565,6 +6574,24 @@
      "rewritten_from": "اكتشاف"
     },
     {
+     "text": "المجموعة وصلت هناك",
+     "gold": "وصلت",
+     "in": 1.64,
+     "out": 6.4,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a TITLE_GAP from the spoken words"
+    },
+    {
+     "text": "غياب الدليل مش دليل",
+     "gold": "غياب",
+     "in": 9.74,
+     "out": 12.06,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a TITLE_GAP from the spoken words"
+    },
+    {
      "text": "وصلت مش",
      "gold": "مش",
      "in": 12.06,
@@ -6591,6 +6618,15 @@
      "moved_from": "b30",
      "purpose": "clarify",
      "rewritten_from": "مجموعة"
+    },
+    {
+     "text": "وفيه كتاب اتنشر سنة 2023",
+     "gold": "2023",
+     "in": 25.68,
+     "out": 28.0,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a TITLE_GAP from the spoken words"
     }
    ],
    "elements": [
@@ -6676,6 +6712,15 @@
    "plateSha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
    "srcFps": 25,
    "titles": [
+    {
+     "text": "تحرير إيريك كليجهوفر",
+     "gold": "إيريك",
+     "in": 0.24,
+     "out": 2.36,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a TITLE_GAP from the spoken words"
+    },
     {
      "text": "وبيجمع أبحاث مجموعة من الباحثين",
      "gold": "وبيجمع",
