@@ -9,6 +9,10 @@ export const TITLE_FONT = {
   family: "NotoKufiX",
   file: "/assets/fonts/noto-kufi-arabic.ttf",
   weight: 900,
-  size: 109,                /* drawn size at 1080: Noto Kufi ink runs ~2.6% tall */              /* the Black end of the variable font's wght axis */
+  size: 96,                 /* drawn size at 1080. Measured on a rendered frame: at
+                             * 109 the ink came out 119 px tall, 7 px over the active
+                             * v1 reference's 112 px ceiling. 96 puts it at ~105 px,
+                             * inside 93-112. The reference was not touched (owner,
+                             * 2027-01-01); the drawn size is what moved. */              /* the Black end of the variable font's wght axis */
   fallback: "NotoKufiX",
 };

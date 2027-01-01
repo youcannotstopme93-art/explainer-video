@@ -1,0 +1,51 @@
+/* On-screen numbers are Latin. The renderer must not leave an Arabic-Indic digit
+ * on a title, and it must not touch a Latin one. Positive and negative cases
+ * both, because a normaliser that turns nothing into nothing also "passes". */
+import { latinDigits, hasArabicDigits } from "../engine/digits.js";
+
+let pass = 0, fail = 0;
+const ok = (name, cond, got) => {
+  if (cond) { pass++; console.log(`  ok   ${name}`); }
+  else { fail++; console.log(`  FAIL ${name}${got === undefined ? "" : ` — got ${JSON.stringify(got)}`}`); }
+};
+
+ok("Arabic-Indic digits become Latin", latinDigits("سنة ١٥٨٨") === "سنة 1588", latinDigits("سنة ١٥٨٨"));
+ok("Extended Arabic-Indic digits become Latin", latinDigits("۱۵۸۸") === "1588", latinDigits("۱۵۸۸"));
+ok("Latin digits are left alone", latinDigits("سنة 1588") === "سنة 1588", latinDigits("سنة 1588"));
+ok("Arabic decimal and thousands separators become Latin", latinDigits("١٬٢٣٤٫٥") === "1,234.5", latinDigits("١٬٢٣٤٫٥"));
+ok("text with no digits is unchanged", latinDigits("وايت جرّب") === "وايت جرّب", latinDigits("وايت جرّب"));
+ok("null and undefined give an empty string", latinDigits(null) === "" && latinDigits(undefined) === "");
+ok("hasArabicDigits finds a hidden digit", hasArabicDigits("سنة ١٥٨٨") === true);
+ok("hasArabicDigits does not fire on Latin text", hasArabicDigits("سنة 1588") === false);
+
+/* negative case: the function must not be a no-op, and must not be a blanket
+ * "strip every non-Latin character" either — the Arabic words must survive. */
+ok("negative: the Arabic words survive the conversion",
+  latinDigits("سنة ١٥٨٨ كانت حاسمة") === "سنة 1588 كانت حاسمة", latinDigits("سنة ١٥٨٨ كانت حاسمة"));
+
+/* the renderer's own contract: block.html must call this at the title draw. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const html = fs.readFileSync(path.join(HERE, "..", "engine", "block.html"), "utf8");
+ok("block.html imports the one converter", /import \{ latinDigits \} from "\/engine\/digits\.js"/.test(html));
+ok("block.html normalises the drawn title text", /text: latinDigits\(t\.text/.test(html));
+/* No second converter. An engine file may MENTION an Arabic-Indic digit (the
+ * script's own text carries them, and title_order compares ٣ with 3); what no
+ * file but digits.js may do is CONVERT one — a replace over a digit range. */
+const CONVERTS = /replace\(\s*\/\[[٠-٩۰-۹][^/]*\/[guy]*\s*,/;
+ok("the converter detector fires on a real converter (negative case)",
+  CONVERTS.test('s.replace(/[٠-٩]/g, (c) => String(c))'));
+ok("the converter detector does not fire on a comparison",
+  !CONVERTS.test('/سنة|عام|١٤|١٥/.test(String(d.label))'));
+ok("no second converter exists in the engine", (() => {
+  const dir = path.join(HERE, "..", "engine");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js") && f !== "digits.js");
+  const hits = files.filter((f) => CONVERTS.test(fs.readFileSync(path.join(dir, f), "utf8")));
+  if (hits.length) console.log(`     converters found in: ${hits.join(", ")}`);
+  return hits.length === 0;
+})());
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
