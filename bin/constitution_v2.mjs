@@ -33,7 +33,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "75c7e2f02ece49976261d283b3ee43440ab24f9c32961868f899c81812a80a09", rules: 95, mandatory: 68, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "66f06fb1ca3553e168781c347b7ed01f45315cf0d1a44664e8ba0f3f43a07df0", rules: 96, mandatory: 69, quality: 19, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -71,6 +71,7 @@ export const PINNED_TYPES = {
   "BLOCK_BOUNDARIES": "mandatory",
   "VIDEO_SHARE_60_40": "quality",
   "GOLD_RULE": "mandatory",
+  "TITLE_PURPOSE": "mandatory",
   "MOTION_PER_MINUTE": "quality",
   "MUSIC_MINUS_19DB": "quality",
   "TITLE_SIZE_NUMERIC": "quality",
@@ -1522,6 +1523,23 @@ const CHECKS = {
       bad.push(`length ${m.length} px against gold ink ${m.ink_width} px`);
     if (bad.length) return { result: "FAIL", detail: `the gold rule on the frame is wrong: ${bad.join("; ")}` };
     return { result: "PASS", detail: `gold rule measured on the frame: ${m.gap} px from the gold ink, ${m.thickness} px thick, ${m.length} px long against ${m.ink_width} px of gold ink` };
+  },
+
+  /* Every title has a purpose (owner, 1 Jan 2027): sync says when, purpose
+   * says why. A title with no purpose is a defect even when it lands on its
+   * word perfectly. */
+  async check_title_purpose(ctx) {
+    const { purposeOf } = await import(path.join(ctx.systemDir, "engine", "title_purpose.js"));
+    const titles = (ctx.ep && ctx.ep.blocks ? ctx.ep.blocks : []).flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, ...t })));
+    if (!titles.length) return { result: "UNVERIFIED", detail: "the episode declares no titles" };
+    const missing = [], inferred = [];
+    for (const t of titles) {
+      const p = purposeOf(t, null);
+      if (!p.purpose) missing.push(`${t.block}/${t.id || t.text || "?"} (${p.how})`);
+      else if (p.how.startsWith("inferred")) inferred.push(`${t.block}/${t.id || t.text}`);
+    }
+    if (missing.length) return { result: "FAIL", detail: `${missing.length} of ${titles.length} titles have no purpose: ${missing.slice(0, 4).join(", ")}` };
+    return { result: "PASS", detail: `${titles.length} titles, every one with a purpose (${inferred.length} inferred from its own words, the rest declared)` };
   },
 
   async check_motion_per_minute(ctx) {

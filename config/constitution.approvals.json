@@ -205,6 +205,15 @@
    "at": "2027-01-01T16:00:00+02:00",
    "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
    "reason": "GOLD_RULE follows the owner's second decision: the rule keeps its original small form (290 x 2.5 px), centred under the gold part, and only the distance is new (6 px from the gold part's own ink)."
+  },
+  {
+   "sha256": "66f06fb1ca3553e168781c347b7ed01f45315cf0d1a44664e8ba0f3f43a07df0",
+   "rule_text_digest": "c8097d65b1e879909a8633536214238309ff42d005d250fd1f0dd280671bff9b",
+   "previous_sha256": "75c7e2f02ece49976261d283b3ee43440ab24f9c32961868f899c81812a80a09",
+   "source_only": false,
+   "at": "2027-01-01T16:07:00+02:00",
+   "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
+   "reason": "New mandatory rule TITLE_PURPOSE: every title carries a purpose (clarify, name or date, narrative turn, confirm a point); sync alone is not enough."
   }
  ]
 }

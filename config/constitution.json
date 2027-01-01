@@ -1747,6 +1747,29 @@
    ],
    "approved_at": "2027-01-01",
    "source": "owner decision relayed by main, 1 Jan 2027"
+  },
+  {
+   "id": "TITLE_PURPOSE",
+   "type": "mandatory",
+   "section": "العناوين",
+   "text": "كل عنوان له غرض: توضيح معلومة، إبراز اسم أو تاريخ، انتقال سردي، أو تأكيد نقطة. عنوان متزامن بلا غرض = FAIL. الغرض يتكتب على العنوان (purpose) أو يكون ظاهر من كلماته (سنة أو اسم علم)، وأي غرض بره الأربعة = FAIL.",
+   "threshold": {
+    "purposes": [
+     "clarify",
+     "name_or_date",
+     "transition",
+     "confirm"
+    ]
+   },
+   "check": "check_title_purpose",
+   "origin": "owner_decision",
+   "origin_date": "2027-01-01",
+   "origin_reason": "صاحب المشروع ١ يناير ٢٠٢٧: كل عنوان له غرض، والتزامن لوحده مش كفاية",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2027-01-01",
+   "source": "owner decision relayed by main, 1 Jan 2027"
   }
  ],
  "type_decisions": [
