@@ -3420,8 +3420,8 @@
      "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "وبالليل شافوا نور",
-     "gold": "نور",
+     "text": "وبالليل شافوا نور نار كبير",
+     "gold": "نار",
      "in": 3.7,
      "out": 6.15,
      "source": "episode.ts",
@@ -5990,8 +5990,8 @@
      }
     },
     {
-     "text": "كلام من مصدر تاني",
-     "gold": "مصدر",
+     "text": "مش من الخريطة",
+     "gold": "الخريطة",
      "in": 17.85,
      "out": 18.75,
      "source": "episode.ts",

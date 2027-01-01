@@ -55,3 +55,13 @@ Built from the files on origin, not from memory. Every row names the rule, the f
 PASS = proven on origin. FAIL = the gate refuses and the reason is named. UNVERIFIED = not examined yet.
 
 The three content words بعدها · يجيلهم · إنجلترا stay UNVERIFIED and stop the build; b04 anchors on إنجلترا and stays open.
+
+## PENDING_OWNER_APPROVAL
+
+The owner has not approved any change to approved title text. Commit `31428d3` changed two titles
+(b13 «وبالليل شافوا نور نار كبير» -> «وبالليل شافوا نور», gold «نار» -> «نور»; b27 «مش من الخريطة» ->
+«كلام من مصدر تاني», gold «الخريطة» -> «مصدر») to clear DUP_WORD. Those edits are kept in history and
+are **not** in the approved path: a follow-up commit restores the original text and gold, and DUP_WORD
+for b13 and b27 goes back to **FAIL** until the owner approves a wording.
+
+Status: `PENDING_OWNER_APPROVAL` — b13 and b27 are not closed.
