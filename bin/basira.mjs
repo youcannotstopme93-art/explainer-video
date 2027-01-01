@@ -359,6 +359,20 @@ async function assembleEncode() {
   const mixed = path.join(OUT, "mix.m4a");
   const audio = fs.existsSync(mixed) ? mixed : path.resolve(epDir, EP.approvedAudio || "");
   if (!audio || !fs.existsSync(audio)) throw new Error("encode: no mix and no approved audio to mux");
+  /* A mix on disk is only the mix the report describes. If out/mix.m4a is older
+   * than the report that measured it — or was produced before the limiter was in
+   * the chain — the film would be muxed with audio no gate ever measured. The
+   * encode refuses a stale mix instead of shipping it. */
+  if (audio === mixed) {
+    const repPath = path.join(OUT, "audio_report.json");
+    if (!fs.existsSync(repPath)) throw new Error("encode: out/mix.m4a has no audio_report.json — re-run --only=mix");
+    const rep = JSON.parse(fs.readFileSync(repPath, "utf8"));
+    const now = sha256(mixed);
+    const recorded = (rep.mix || {}).sha256;
+    if (!recorded || recorded !== now) throw new Error(`encode: out/mix.m4a is not the mix in audio_report.json (file ${now.slice(0,12)} vs report ${String(recorded).slice(0,12)}) — re-run --only=mix`);
+    const chain = String((rep.loudnorm || {}).chain || (rep.mix || {}).chain || "");
+    if (chain && !/alimiter/.test(chain)) throw new Error("encode: the measured mix was made without the limiter — re-run --only=mix");
+  }
   // the master's own length, so the mix can be padded to it and the gate can
   // compare the film to it afterwards
   const masterSeconds = await new Promise((res) => {
