@@ -1636,6 +1636,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "زيارة",
+     "gold": "رونوك",
+     "in": 17,
+     "out": 20.59,
+     "source": "units48_plan"
+    },
+    {
      "text": "فيرنانديز",
      "gold": "نزّلهم",
      "in": 20.56,
@@ -1665,6 +1672,13 @@
     {
      "text": "القديم",
      "gold": "المعسكر",
+     "in": 27.51,
+     "out": 29.94,
+     "source": "units48_plan"
+    },
+    {
+     "text": "المعسكر",
+     "gold": "القديم",
      "in": 27.51,
      "out": 29.94,
      "source": "units48_plan"
@@ -1703,7 +1717,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 227
   },
   {
    "id": "b08",
@@ -1823,6 +1838,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "خسارة",
+     "gold": "أول راجل",
+     "in": 0.45,
+     "out": 6.05,
+     "source": "units48_plan"
+    },
+    {
      "text": "وايت",
      "gold": "ما كانش عايز",
      "in": 6.04,
@@ -1851,6 +1873,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "أول مولودة",
+     "gold": "إنجليزية",
+     "in": 20.95,
+     "out": 24.36,
+     "source": "units48_plan"
+    },
+    {
      "text": "اتفق معاهم",
      "gold": "على علامة",
      "in": 24.36,
@@ -1860,6 +1889,13 @@
     {
      "text": "شجرة",
      "gold": "علامة على",
+     "in": 26.6,
+     "out": 29.81,
+     "source": "units48_plan"
+    },
+    {
+     "text": "علامة على",
+     "gold": "شجرة",
      "in": 26.6,
      "out": 29.81,
      "source": "units48_plan"
@@ -1920,7 +1956,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 1253
   },
   {
    "id": "b10",
@@ -2376,6 +2413,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "أدوات",
+     "gold": "تقيلة",
+     "in": 27.75,
+     "out": 29.28,
+     "source": "units48_plan"
+    },
+    {
      "text": "المراكب",
      "gold": "مش موجودة",
      "in": 29.2,
@@ -2446,7 +2490,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 1054
   },
   {
    "id": "b15",
@@ -2664,6 +2709,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "حملة",
+     "gold": "جيلبرت",
+     "in": 17.91,
+     "out": 28.32,
+     "source": "units48_plan"
+    },
+    {
      "text": "اسم مكان",
      "gold": "واسم ناس",
      "in": 28.3,
@@ -2799,6 +2851,13 @@
     {
      "text": "نورمبرج",
      "gold": "عدّاد",
+     "in": 23.39,
+     "out": 27.76,
+     "source": "units48_plan"
+    },
+    {
+     "text": "عدّاد",
+     "gold": "نورمبرج",
      "in": 23.39,
      "out": 27.76,
      "source": "units48_plan"
@@ -3259,6 +3318,34 @@
       "word": "اللي",
       "at": 639.412
      }
+    },
+    {
+     "id": "b22.cnt2021",
+     "type": "counter",
+     "in": 0.11,
+     "out": 4.58,
+     "hold": 4,
+     "rect": {
+      "x": 360,
+      "y": 100,
+      "w": 1200,
+      "h": 520
+     },
+     "source": {
+      "line": "the words spoken in this block",
+      "text": "وحملة ٢٠٢١ كانت آخرها وكانت بتدور على حاجة تانية خالص"
+     },
+     "data": {
+      "value": 2021,
+      "label": "",
+      "unit": "",
+      "size": 190,
+      "variant": "rule"
+     },
+     "anchor": {
+      "word": "حملة",
+      "at": 630.11
+     }
     }
    ],
    "script": "٢٠٢١ كانت آخرها وكانت بتدور على حاجة تانية خالص ورشة العلم بتاعة ١٥٨٥ ١٥٨٦ اللي كان فيها عالم معادن من بوهيميا اسمه يواكيم جانز وعالم إنجليزي اسمه توماس هاريوت بيختبروا تراب ومعادن لقوا حل ل صهر ومعدن اسمه أنتيمون وطوب محروق وأدوات",
@@ -3267,7 +3354,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 485
   },
   {
    "id": "b23",
@@ -3335,6 +3423,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "برج",
+     "gold": "المراقبة",
+     "in": 23.51,
+     "out": 29.35,
+     "source": "units48_plan"
+    },
+    {
      "text": "يمكن حد",
      "gold": "بيستنى مركب",
      "in": 29.2,
@@ -3396,7 +3491,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 547
   },
   {
    "id": "b24",
@@ -3547,6 +3643,13 @@
      "source": "units48_plan"
     },
     {
+     "text": "نسخة أصغر",
+     "gold": "باهتة",
+     "in": 0.11,
+     "out": 4.37,
+     "source": "units48_plan"
+    },
+    {
      "text": "دايرة حمرا",
      "gold": "يمكن تكون قرية",
      "in": 4.32,
@@ -3590,6 +3693,13 @@
     {
      "text": "إنجليزي",
      "gold": "فخار",
+     "in": 21.89,
+     "out": 29.98,
+     "source": "units48_plan"
+    },
+    {
+     "text": "فخار",
+     "gold": "إنجليزي",
      "in": 21.89,
      "out": 29.98,
      "source": "units48_plan"
@@ -3642,7 +3752,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the farmhouse clip carries a modern agricultural silo. This clip is a hand-built log house in trees, checked at 30% and 70%."
+   "plateNote": "replaced: the farmhouse clip carries a modern agricultural silo. This clip is a hand-built log house in trees, checked at 30% and 70%.",
+   "frameCount": 332
   },
   {
    "id": "b26",
@@ -3926,7 +4037,15 @@
         "الباقى",
         "ولدان وست"
        ]
-      ]
+      ],
+      "rowHeight": 92,
+      "headSize": 46,
+      "cellSize": 54,
+      "width": 1400,
+      "pos": {
+       "x": 960,
+       "y": 520
+      }
      },
      "anchor": {
       "word": "رجالة",
@@ -3954,6 +4073,13 @@
     {
      "text": "سجل",
      "gold": "بلا",
+     "in": 0.11,
+     "out": 2.45,
+     "source": "units48_plan"
+    },
+    {
+     "text": "بلا",
+     "gold": "سجل",
      "in": 0.11,
      "out": 2.45,
      "source": "units48_plan"
@@ -4009,6 +4135,13 @@
     {
      "text": "الجوع",
      "gold": "نظرية",
+     "in": 20.17,
+     "out": 29.7,
+     "source": "units48_plan"
+    },
+    {
+     "text": "نظرية",
+     "gold": "الجوع",
      "in": 20.17,
      "out": 29.7,
      "source": "units48_plan"
@@ -4080,7 +4213,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the cottage clip carries sash windows, hanging baskets, planters and a painted sign. This clip is a stone cottage on a hillside with no modern fitting, checked at 30% and 70%."
+   "plateNote": "replaced: the cottage clip carries sash windows, hanging baskets, planters and a painted sign. This clip is a stone cottage on a hillside with no modern fitting, checked at 30% and 70%.",
+   "frameCount": 562
   },
   {
    "id": "b30",

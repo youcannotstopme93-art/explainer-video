@@ -26,6 +26,18 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, 'config.json'), 'utf8'));
 const EP = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
+/* The page clamps a frame index to B.frameCount, and the renderer sets that from
+ * the frames it actually extracted. A stale 750 in the file makes the page ask
+ * for frames that do not exist and draw black, which looks exactly like a block
+ * with no plate. Sync it to what is on disk for the stills, then put it back. */
+const frameCounts = {};
+for (const b of EP.blocks) {
+  const d = path.join(epDir, 'out', 'frames', b.id);
+  if (!fs.existsSync(d)) continue;
+  const n = fs.readdirSync(d).filter((f) => f.startsWith('f_')).length;
+  if (n && n !== b.frameCount) { frameCounts[b.id] = b.frameCount; b.frameCount = n; }
+}
+if (Object.keys(frameCounts).length) fs.writeFileSync(path.join(epDir, 'episode.json'), JSON.stringify(EP, null, 1));
 const byId = new Map(EP.blocks.map((b) => [b.id, b]));
 
 const { server, port } = await startServer({ systemRoot: SYSTEM, projectDir: epDir, port: 0 });
@@ -53,5 +65,10 @@ for (const { id, t } of pairs) {
 }
 await br.close();
 if (server && server.close) server.close();
+if (Object.keys(frameCounts).length) {
+  const back = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
+  for (const b of back.blocks) if (frameCounts[b.id] !== undefined) b.frameCount = frameCounts[b.id];
+  fs.writeFileSync(path.join(epDir, 'episode.json'), JSON.stringify(back, null, 1));
+}
 fs.writeFileSync(path.join(OUT, 'stills.json'), JSON.stringify(made, null, 1));
 console.log(`${made.length} still(s) in ${OUT}`);

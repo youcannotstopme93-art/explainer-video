@@ -65,8 +65,17 @@ for (const [block, a, z, text, gold, sentence] of NEW) {
     b.titles.push({ text, gold, in: inRel, out: outRel, source: 'units48_plan' });
     changed++;
   }
-  // the counter on the spoken year 2021
-  if (block === 'b22') {
+}
+
+// the counter on the spoken year 2021
+{
+  {
+    const block = 'b22';
+    const sentence = 'وحملة ٢٠٢١ كانت آخرها وكانت بتدور على حاجة تانية خالص';
+    const a = 630.11, z = 634.58;
+    const b = byId.get(block);
+    const inRel = +(a - b.audioStart).toFixed(2);
+    const outRel = +(z - b.audioStart).toFixed(2);
     b.elements = b.elements || [];
     const has = b.elements.some((el) => el.id === 'b22.cnt2021');
     if (!has) {

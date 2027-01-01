@@ -343,11 +343,17 @@ const num = (v) => {
   const n = parseFloat(String(v).replace(/[^\d.-]/g, ""));
   return Number.isFinite(n) ? n : null;
 };
-const fmt = (v) => {
+/* A year is not a quantity: "2,021" on screen is wrong for a year and the
+ * number is written the way it is spoken. Only a plain integer in the year
+ * range is treated this way; every other figure keeps its grouping, and
+ * `group:true` forces it back for a number that really is a count. */
+const isYearValue = (n, dec) => dec === 0 && Number.isInteger(n) && n >= 1000 && n <= 2099;
+const fmt = (v, opts = {}) => {
   const n = num(v);
   if (n == null) return String(v);
   const dec = (String(v).split(/[.,]/)[1] || "").length;
-  return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const group = opts.group === true ? true : opts.group === false ? false : !isYearValue(n, dec);
+  return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: group });
 };
 
 /* ---- the six drawers ---------------------------------------------------- */
@@ -525,8 +531,13 @@ function drawTimeline(ctx, el, t, p) {
     ctx.fillStyle = GOLD_LIGHT;
     ctx.beginPath(); ctx.arc(x, cy, 7, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-    inkText(ctx, String(e.at), x, cy + 58, { size: d.dateSize ?? 46, color: GOLD_LIGHT });
-    if (e.label) inkText(ctx, e.label, x, cy - 34, { size: d.labelSize ?? 40, align: "center" });
+    /* the distance from the line to the year and to the label is data, not a
+     * constant: a six-event timeline on one line had 1 px between the ink above
+     * and below it, which passes a "no overlap" check and is still unreadable.
+     * The defaults are the old values, so an element that says nothing keeps
+     * the shape it had. */
+    inkText(ctx, String(e.at), x, cy + (d.dateDy ?? 58), { size: d.dateSize ?? 46, color: GOLD_LIGHT });
+    if (e.label) inkText(ctx, e.label, x, cy + (d.labelDy ?? -34), { size: d.labelSize ?? 40, align: "center" });
   });
 }
 
