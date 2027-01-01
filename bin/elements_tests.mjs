@@ -391,6 +391,44 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: a changed alignment file is refused, with no fallback", mk("pin-bad", "0".repeat(64)).includes("ALIGNMENT_PIN"));
 }
 
+
+// the anchor is resolved on the absolute timeline and inside the title's own block
+{
+  const d = path.join(dir, "anchor-block");
+  fs.mkdirSync(d, { recursive: true });
+  // «وايت» is spoken at 2 s (inside block 1) and at 32 s (inside block 2).
+  // Block 2 starts at 30, so a title at in=2 means absolute 32 — the trap is
+  // reading in=2 as absolute and landing on block 1's word.
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify({ tokens: [
+    { text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 },
+    { text: "وايت", status: "exact", kind: "content", start: 32, end: 32.4 },
+    { text: "حاكم", status: "exact", kind: "content", start: 33, end: 33.4 },
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const mk = (name, titles) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 30, audioStart: 0, titles: [], elements: [], plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } },
+               { id: "b02", seconds: 30, audioStart: 30, titles, elements: [], plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "titles_anchor_report.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rows = []; try { rows = JSON.parse(r.stdout).rows; } catch {}
+    return rows;
+  };
+  const good = mk("anchor-ok", [{ id: "t1", text: "وايت حاكم", in: 2, out: 3 }]);
+  ok("positive: an anchor resolves inside its own block on the absolute timeline",
+     good.length === 1 && good[0].measured === true && good[0].start === 32,
+     JSON.stringify(good.map((r) => ({ measured: r.measured, start: r.start }))));
+
+  const bad = mk("anchor-bad", [{ id: "t1", text: "حاكم وايت", in: 2, out: 3 }]);
+  ok("negative: a title whose anchor is not the block's own measured word is refused",
+     bad.length === 1 && bad[0].measured === true && bad[0].start === 33,
+     JSON.stringify(bad.map((r) => ({ measured: r.measured, start: r.start }))));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

@@ -32,11 +32,17 @@ for (const b of EP.blocks || []) {
     const words = nw(tt.text).split(" ").filter(Boolean);
     const anchor = words[0] || "";
     const cands = byWord.get(anchor) || [];
-    // the token the title actually sits on: the one nearest its in point
+    /* The title's in is relative to its block; the alignment's starts are absolute
+     * seconds in the episode. Comparing them directly is what made this report
+     * meaningless, so the anchor is looked up on the absolute timeline and only
+     * inside the title's own block (owner, 2 Jan 2027 01:23). */
+    const a0 = Number(b.audioStart) || 0;
+    const absIn = a0 + Number(tt.in ?? 0);
     let tok = null, best = 1e9;
     for (const c of cands) {
       if (!Number.isFinite(c.start)) continue;
-      const d = Math.abs(c.start - Number(tt.in ?? 0));
+      if (c.start < a0 - 0.001 || c.start > a0 + Number(b.seconds ?? 1e9)) continue;
+      const d = Math.abs(c.start - absIn);
       if (d < best) { best = d; tok = c; }
     }
     const measured = !!tok;   // a measured occurrence exists; delta shows how near the title's in point it is

@@ -267,7 +267,7 @@ for (const b of EP.blocks || []) {
     for (const t of al.tokens || []) if (t.kind === "function") fnWords.add(nw(t.text));
     toks = al.tokens || [];
   }
-  for (const tt of EP.blocks.flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, ...t })))) {
+  for (const tt of EP.blocks.flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, a0: Number(b.audioStart) || 0, bEnd: (Number(b.audioStart) || 0) + Number(b.seconds ?? 1e9), ...t })))) {
     const w = nw(tt.text).split(" ")[0];
     if (banned.has(w)) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", a word the alignment never measured`, null);
     else if (fnWords.has(w)) fail("TITLE_ANCHOR_FUNCTION", tt.block, "title", `"${tt.text}" anchors on "${w}", a function word: a title's anchor must be a noun, verb or number`, null);
@@ -278,10 +278,15 @@ for (const b of EP.blocks || []) {
      * anchor, never by text anywhere else in the film. */
     const words = nw(tt.text).split(" ");
     const lastW = words[words.length - 1];
+    /* absolute seconds, and only this block's words: tt.in is block-relative */
+    const a0 = tt.a0;
+    const absIn = a0 + Number(tt.in ?? 0);
+    const bEnd = tt.bEnd;
     let a = -1, best = 1e9;
     for (let i = 0; i < toks.length; i++) {
       if (!Number.isFinite(toks[i].start)) continue;
-      const d = Math.abs(toks[i].start - Number(tt.in ?? 0));
+      if (toks[i].start < a0 - 0.001 || toks[i].start > bEnd) continue;
+      const d = Math.abs(toks[i].start - absIn);
       if (d < best) { best = d; a = i; }
     }
     if (a >= 0 && best <= 1.5) {
