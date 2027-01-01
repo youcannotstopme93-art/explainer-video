@@ -2145,105 +2145,119 @@
     {
      "text": "بعد حوالي 145 كيلومتر شمال",
      "gold": "145",
-     "in": 0.78,
-     "out": 3.24,
+     "in": 1.1,
+     "out": 3.25,
      "source": "episode.ts",
      "purpose": "name_or_date",
-     "generated": "fills a gap from the words spoken there"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "والمشروع اسمه الرسمي",
+     "text": "والمشروع اسمه الرسمي كان",
      "gold": "الرسمي",
-     "in": 3.77,
-     "out": 5.17,
+     "in": 3.3,
+     "out": 5.35,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap from the words spoken there"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "كان مدينة رالي",
+     "text": "مدينة رالي يعني مستعمرة",
      "gold": "رالي",
-     "in": 5.21,
-     "out": 6.65,
+     "in": 5.4,
+     "out": 8.05,
      "source": "episode.ts",
      "purpose": "name_or_date",
-     "generated": "fills a gap from the words spoken there"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "يعني مستعمرة بحاكم ومجلس وقوانين",
-     "gold": "مستعمرة",
-     "in": 7.27,
-     "out": 10.6,
+     "text": "بحاكم ومجلس وقوانين",
+     "gold": "وقوانين",
+     "in": 8.1,
+     "out": 10.45,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap from the words spoken there"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "حاجة تفضل بس الرحلة ما وصلتش لآخرها",
+     "text": "حاجة تفضل بس الرحلة ما وصلتش",
      "gold": "الرحلة",
-     "in": 10.8,
-     "out": 14.03,
+     "in": 10.5,
+     "out": 13.45,
      "source": "episode.ts",
-     "purpose": "clarify",
-     "generated": "fills a gap from the words spoken there"
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "المركب وقفت عند تسأل عن الـ15 واحد",
-     "gold": "الـ15",
-     "in": 14.32,
-     "out": 17.26,
+     "text": "المركب وقفت عند رونوك",
+     "gold": "رونوك",
+     "in": 14.0,
+     "out": 15.75,
      "source": "episode.ts",
      "purpose": "name_or_date",
-     "generated": "fills a gap from the words spoken there"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "ملقوش حد بس لقوا",
-     "gold": "ملقوش",
-     "in": 17.73,
-     "out": 18.93,
+     "text": "تسأل عن الـ15 واحد",
+     "gold": "15",
+     "in": 15.8,
+     "out": 17.25,
      "source": "episode.ts",
-     "purpose": "transition",
-     "rewritten_from": "بس",
-     "anchor": {
-      "word": "ملقوش",
-      "at": 17.73
-     }
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "ووايت افتكر واحد منهم",
-     "gold": "ووايت",
-     "in": 19.8,
-     "out": 21.76,
+     "text": "ملقوش حد بس لقوا عضم",
+     "gold": "عضم",
+     "in": 17.3,
+     "out": 19.55,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "ووايت افتكر إنه واحد منهم",
+     "gold": "وايت",
+     "in": 19.6,
+     "out": 21.45,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 11.1s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
      "text": "وهنا الملاح سايمون فيرنانديز",
-     "gold": "الملاح",
-     "in": 21.8,
-     "out": 24.67,
+     "gold": "سايمون",
+     "in": 21.5,
+     "out": 23.85,
      "source": "episode.ts",
-     "purpose": "clarify",
-     "generated": "fills a gap over 11.1s"
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "مش هكمّل",
-     "gold": "هكمّل",
-     "in": 25.67,
-     "out": 27.4,
+     "text": "قال كلمة واحدة مش هكمّل",
+     "gold": "كلمة",
+     "in": 23.9,
+     "out": 26.65,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 11.1s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "الموسم اتأخر وإنه مش طالع",
+     "text": "قال إن الموسم اتأخر",
      "gold": "الموسم",
-     "in": 27.82,
-     "out": 29.96,
+     "in": 27.2,
+     "out": 28.55,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 11.1s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "وإنه مش طالع شمال",
+     "gold": "شمال",
+     "in": 28.6,
+     "out": 29.95,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     }
    ],
    "elements": [
@@ -3225,84 +3239,121 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وأخيراً مركب تمشّيه 12 أغسطس 1590",
+     "text": "وأخيراً لقى مركب تمشّيه",
+     "gold": "مركب",
+     "in": 0.0,
+     "out": 1.95,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "12 أغسطس 1590",
      "gold": "1590",
-     "in": 0.24,
-     "out": 4.37,
+     "in": 2.0,
+     "out": 3.95,
      "source": "episode.ts",
      "purpose": "name_or_date",
-     "generated": "fills a gap from the words spoken there"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "عند 15 أغسطس شافوا دخان",
+     "text": "وقفوا عند كرواتوان",
+     "gold": "كرواتوان",
+     "in": 4.0,
+     "out": 5.85,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "15 أغسطس شافوا دخان على رونوك",
      "gold": "دخان",
-     "in": 5.66,
-     "out": 8.77,
-     "source": "episode.ts",
-     "purpose": "clarify",
-     "generated": "fills a gap from the words spoken there"
-    },
-    {
-     "text": "فرحوا افتكروا ناس",
-     "gold": "افتكروا",
-     "in": 9.99,
-     "out": 12.52,
-     "source": "episode.ts",
-     "purpose": "transition",
-     "rewritten_from": "افتكروا",
-     "anchor": {
-      "word": "فرحوا",
-      "at": 9.99
-     }
-    },
-    {
-     "text": "المراكب ضربت مدافع عشان الصوت يوصل",
-     "gold": "المراكب",
-     "in": 13.81,
-     "out": 17.04,
-     "source": "episode.ts",
-     "purpose": "clarify",
-     "generated": "fills a gap over 14.4s"
-    },
-    {
-     "text": "17 أغسطس",
-     "gold": "أغسطس",
-     "in": 18.45,
-     "out": 20.18,
+     "in": 5.9,
+     "out": 9.45,
      "source": "episode.ts",
      "purpose": "name_or_date",
-     "generated": "fills a gap over 14.4s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "نزلوا بالقوارب تاني",
-     "gold": "نزلوا",
-     "in": 20.22,
-     "out": 22.04,
+     "text": "فرحوا افتكروا إن فيه ناس مستنية",
+     "gold": "مستنية",
+     "in": 9.5,
+     "out": 12.25,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 14.4s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "من القوارب اتقلب وسط الأمواج عند مدخل الشاطئ",
-     "gold": "القوارب",
-     "in": 22.94,
-     "out": 26.14,
+     "text": "الصبح المراكب ضربت مدافع",
+     "gold": "مدافع",
+     "in": 13.0,
+     "out": 15.05,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 14.4s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "11 كانوا فيه",
-     "gold": "11",
-     "in": 26.96,
-     "out": 29.13,
+     "text": "عشان الصوت يوصل للمستعمرة",
+     "gold": "الصوت",
+     "in": 15.1,
+     "out": 16.75,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "الطاقم",
-     "anchor": {
-      "word": "١١",
-      "at": 26.96
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "لو فيه حد سامع",
+     "gold": "سامع",
+     "in": 16.8,
+     "out": 17.85,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "17 أغسطس نزلوا بالقوارب تاني",
+     "gold": "17",
+     "in": 17.9,
+     "out": 21.45,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "وفي الطريق قارب من القوارب اتقلب",
+     "gold": "اتقلب",
+     "in": 21.5,
+     "out": 23.75,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "وسط الأمواج عند مدخل الشاطئ",
+     "gold": "الأمواج",
+     "in": 23.8,
+     "out": 25.25,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "وغرق 7 من أصل 11",
+     "gold": "7",
+     "in": 25.6,
+     "out": 27.05,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "كانوا فيه والطاقم قال إنه مش عايز يكمل",
+     "gold": "الطاقم",
+     "in": 27.1,
+     "out": 29.65,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     }
    ],
    "elements": [
@@ -3351,115 +3402,130 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وايت فضلوا يحاولوا",
-     "gold": "وايت",
-     "in": 0.3,
-     "out": 1.5,
+     "text": "والكابتن فضلوا يحاولوا يقنعوهم",
+     "gold": "الكابتن",
+     "in": 0.6,
+     "out": 2.15,
      "source": "episode.ts",
-     "anchor": {
-      "word": "وايت",
-      "at": 0.3
-     },
-     "moved_from": "b12",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "لحد ما رجعوا ركبوا تاني",
+     "gold": "ركبوا",
+     "in": 2.2,
+     "out": 3.65,
+     "source": "episode.ts",
      "purpose": "transition",
-     "rewritten_from": "وايت"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "لحد ما رجعوا ركبوا",
-     "gold": "رجعوا",
-     "in": 2.52,
-     "out": 4.21,
+     "text": "وبالليل شافوا نور نار كبير",
+     "gold": "نار",
+     "in": 3.7,
+     "out": 6.15,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 12.2s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "شافوا نور نار كبير الشجر",
-     "gold": "شافوا",
-     "in": 5.32,
-     "out": 7.74,
+     "text": "في وسط الشجر راحوا ناحيته",
+     "gold": "الشجر",
+     "in": 6.2,
+     "out": 8.35,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 12.2s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "وغنّوا أغاني إنجليزية",
-     "gold": "وغنّوا",
-     "in": 9.81,
-     "out": 11.66,
+     "text": "وضربوا البوق وغنّوا أغاني إنجليزية",
+     "gold": "البوق",
+     "in": 8.4,
+     "out": 10.75,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 12.2s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "ونادوا عليهم بصوت حنين",
-     "gold": "ونادوا",
-     "in": 11.73,
-     "out": 13.63,
+     "text": "مألوفة ونادوا عليهم بصوت حنين",
+     "gold": "حنين",
+     "in": 10.8,
+     "out": 12.85,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 12.2s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
      "text": "مفيش حد رد",
-     "gold": "مفيش",
-     "in": 13.67,
-     "out": 16.67,
+     "gold": "رد",
+     "in": 13.4,
+     "out": 14.35,
      "source": "episode.ts",
-     "purpose": "clarify",
-     "rewritten_from": "مفيش",
-     "anchor": {
-      "word": "مفيش",
-      "at": 13.67
-     }
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "النار اللي شافوها",
+     "text": "في 18 أغسطس نزلوا",
+     "gold": "18",
+     "in": 14.4,
+     "out": 16.75,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "وأول حاجة لقوها هي النار",
      "gold": "النار",
-     "in": 19.05,
-     "out": 22.05,
+     "in": 16.8,
+     "out": 19.25,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "النار",
-     "anchor": {
-      "word": "النار",
-      "at": 19.05
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "ناس مستنية الأمل",
+     "text": "اللي شافوها بالليل حشيش وشجر قديم محروق",
+     "gold": "محروق",
+     "in": 19.3,
+     "out": 22.85,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "مش نار ناس مستنية",
+     "gold": "مستنية",
+     "in": 22.9,
+     "out": 24.15,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "الأمل اللي ظهر لهم من بعيد",
      "gold": "الأمل",
-     "in": 23.49,
-     "out": 26.49,
+     "in": 24.2,
+     "out": 26.35,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "الأمل",
-     "anchor": {
-      "word": "ناس",
-      "at": 23.49
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "الرملة لقوا آثار",
-     "gold": "الرملة",
-     "in": 28.27,
-     "out": 29.47,
+     "text": "طلع مش أمل",
+     "gold": "أمل",
+     "in": 26.4,
+     "out": 27.45,
      "source": "episode.ts",
-     "purpose": "clarify",
-     "rewritten_from": "آثار أقدام",
-     "anchor": {
-      "word": "الرملة",
-      "at": 28.27
-     }
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "أهل البلد مش",
-     "gold": "البلد",
-     "in": 29.8,
-     "out": 29.96,
+     "text": "وعلى الرملة لقوا آثار أقدام",
+     "gold": "آثار",
+     "in": 27.5,
+     "out": 29.75,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 8.2s"
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     }
    ],
    "elements": [
@@ -5539,111 +5605,103 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وتحت البقعة الكبيرة",
-     "gold": "الكبيرة",
-     "in": 0.11,
-     "out": 3.11,
-     "source": "units48_plan",
-     "order": "rest-first",
-     "purpose": "transition",
-     "rewritten_from": "باهتة",
-     "anchor": {
-      "word": "وتحت",
-      "at": 0.11
-     }
+     "text": "كانت أقل من 12 شخص",
+     "gold": "12",
+     "in": 0.2,
+     "out": 2.05,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "وفيه دايرة حمرا",
-     "gold": "دايرة",
-     "in": 4.13,
-     "out": 7.13,
+     "text": "ناس عادية مش عساكر",
+     "gold": "عادية",
+     "in": 2.1,
+     "out": 3.75,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "دايرة حمرا",
-     "anchor": {
-      "word": "وفيه",
-      "at": 4.13
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "يعني هو كان مخطط",
-     "gold": "يعني",
-     "in": 8.11,
-     "out": 10.48,
+     "text": "بس ما يثبتش إن الـ115 كلهم انتقلوا هناك",
+     "gold": "115",
+     "in": 3.8,
+     "out": 7.35,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "ولا بيقول لنا إيه حصل لباقي المستعمرة",
+     "gold": "المستعمرة",
+     "in": 7.4,
+     "out": 9.55,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "مخطط",
-     "anchor": {
-      "word": "يعني",
-      "at": 8.11
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "حوالي 80 كيلومتر",
-     "gold": "حوالي",
-     "in": 10.9,
-     "out": 12.1,
+     "text": "بس مفيش عضم بشري ولا قبور ولا مباني",
+     "gold": "قبور",
+     "in": 10.4,
+     "out": 12.85,
      "source": "episode.ts",
-     "anchor": {
-      "word": "حوالي",
-      "at": 10.9
-     },
-     "purpose": "clarify",
-     "rewritten_from": "80"
+     "purpose": "confirm",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "جوّه وحفروا هناك",
-     "gold": "جوّه",
-     "in": 12.4,
-     "out": 15.4,
+     "text": "واللي بيحموا المكان بيقولوا يمكن الحاجات دي وصلتلهم",
+     "gold": "وصلتلهم",
+     "in": 12.9,
+     "out": 15.95,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "حفروا هناك",
-     "anchor": {
-      "word": "جوّه",
-      "at": 12.4
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "لقوا فخار إنجليزي",
-     "gold": "إنجليزي",
-     "in": 18.8,
-     "out": 21.01,
+     "text": "عن طريق التجارة",
+     "gold": "التجارة",
+     "in": 16.1,
+     "out": 17.25,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "فخار إنجليزي",
-     "anchor": {
-      "word": "لقوا",
-      "at": 18.8
-     }
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     },
     {
-     "text": "فخار تقول ناس",
-     "gold": "تقول",
-     "in": 21.89,
-     "out": 24.89,
-     "source": "units48_plan",
-     "order": "key-first",
-     "purpose": "clarify",
-     "rewritten_from": "فخار",
-     "anchor": {
-      "word": "فخار",
-      "at": 21.89
-     }
-    },
-    {
-     "text": "تكون عاشت في الموقع",
-     "gold": "الموقع",
-     "in": 28.93,
-     "out": 29.96,
+     "text": "يعني حتى الدليل ده ينفع يبقى معنيين",
+     "gold": "الدليل",
+     "in": 17.3,
+     "out": 20.15,
      "source": "episode.ts",
-     "anchor": {
-      "word": "تكون",
-      "at": 28.93
-     },
      "purpose": "clarify",
-     "rewritten_from": "الموقع",
-     "clamped_to_block_end": 30.13
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "وبعد سنين جم ناس جداد وسألوا نفس السؤال",
+     "gold": "جداد",
+     "in": 20.2,
+     "out": 23.75,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "سنة 1607 لما الإنجليز عملوا مستعمرة",
+     "gold": "1607",
+     "in": 23.8,
+     "out": 27.45,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
+    },
+    {
+     "text": "جيمستاون سألوا الناس هناك عن المستعمرة القديمة",
+     "gold": "جيمستاون",
+     "in": 28.1,
+     "out": 29.95,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten": "hand-written from the measured words of the clean-VO alignment"
     }
    ],
    "elements": [
@@ -6940,8 +6998,8 @@
  "orientation": "wide",
  "endcard_source": "channel fixed assets — chosen by subject and orientation from the twenty in assets/fixed/cards (owner 1 Jan 2027)",
  "wordsAlignment": {
-  "file": "words_aligned_forced_20261230.json",
-  "sha256": "01c3af3bc4198150722ba4c92c586115f0b4f8c07c8174c5d11e82785c6f08d2",
-  "note": "the alignment this episode is built on; the build refuses any other file or a changed one"
+  "file": "words_aligned_vo_20270101.json",
+  "sha256": "2522bd88f3011cd2d84c1b19d58287a94feecf5b91cab9102235bbddd3062038",
+  "note": "the alignment this episode is built on (clean VO, 1 Jan 2027); the build refuses any other file or a changed one"
  }
 }
