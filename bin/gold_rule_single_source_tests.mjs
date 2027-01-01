@@ -1,9 +1,8 @@
 /* One definition of the gold rule, and only one.
  *
- * The owner locked the rule on 2027-01-01: 290 px wide, 2.5 px thick, 6 px
- * below the gold part's own ink, centred on it — the small approved form, not an
- * underline of the number or of the line. The numbers live in
- * engine/gold_rule.js. This test walks the whole repository —
+ * The owner locked the rule on 2027-01-01 to the small approved form, sitting
+ * under the gold part's own ink and centred on it. The values are written once,
+ * in engine/gold_rule.js, and nowhere else — not in this file either. This test walks the whole repository —
  * every text file, not one folder — and fails on any other place that defines
  * the rule's geometry. It is driven with a planted definition first, so the
  * scan is proven to refuse before it is trusted to pass.
