@@ -126,7 +126,7 @@ function drawMapEl(el,t){
     route: (el.map && el.map.route) || [],
     labels: (el.map && el.map.labels) || [],
     panel: (el.map && el.map.panel) || MAP_PANEL,
-    style: (el.map && el.map.style) || el.style || "satellite" });
+    style: (el.map && el.map.style) || (el.data && el.data.style) || el.style || "satellite" });
   ctx.restore();
 }
 

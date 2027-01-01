@@ -715,6 +715,96 @@
    "link": "https://wellcomecollection.org/works/qmdcdu95",
    "source_url": "https://wellcomecollection.org/works/qmdcdu95",
    "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
+  },
+  {
+   "id": "b01_plate_generated",
+   "kind": "video",
+   "path": "/downloads/flow_01_island_aerial-957f2230.mp4",
+   "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 5425430,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+  },
+  {
+   "id": "b03_plate_generated",
+   "kind": "video",
+   "path": "/downloads/flow_03_settlement-bd5a9c46.mp4",
+   "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 4927639,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+  },
+  {
+   "id": "b04_plate_generated",
+   "kind": "video",
+   "path": "/downloads/flow_02_arrival-7b62b85a.mp4",
+   "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 3137748,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+  },
+  {
+   "id": "b08_plate_generated",
+   "kind": "video",
+   "path": "/downloads/video-8f04c265.mp4",
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 3662483,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+  },
+  {
+   "id": "b16_plate_generated",
+   "kind": "video",
+   "path": "/downloads/video-713faf2b.mp4",
+   "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 4432997,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+  },
+  {
+   "id": "b18_plate_generated",
+   "kind": "video",
+   "path": "/downloads/video-e98d4c72.mp4",
+   "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated in-house for Roanoke V6",
+   "source_url": null,
+   "link": null,
+   "bytes": 2961159,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
   }
  ],
  "blocks": [
@@ -723,8 +813,8 @@
    "seconds": 30,
    "audioStart": 0,
    "audioEnd": 30,
-   "plate": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
-   "plateSha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+   "plate": "/downloads/flow_01_island_aerial-957f2230.mp4",
+   "plateSha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
    "srcFps": 25,
    "titles": [
     {
@@ -849,7 +939,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b02",
@@ -1024,8 +1115,8 @@
    "seconds": 30,
    "audioStart": 60,
    "audioEnd": 90,
-   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
-   "plateSha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+   "plate": "/downloads/flow_03_settlement-bd5a9c46.mp4",
+   "plateSha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
    "srcFps": 25,
    "titles": [
     {
@@ -1144,8 +1235,8 @@
    "seconds": 30,
    "audioStart": 90,
    "audioEnd": 120,
-   "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
-   "plateSha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
+   "plate": "/downloads/flow_02_arrival-7b62b85a.mp4",
+   "plateSha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
    "srcFps": 25,
    "titles": [
     {
@@ -1381,7 +1472,13 @@
         "lat": 36.72,
         "scale": 250
        }
-      }
+      },
+      "routeGap": [
+       740,
+       990,
+       470,
+       1300
+      ]
      },
      "anchor": {
       "word": "الفكرة",
@@ -1395,7 +1492,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b06",
@@ -1472,8 +1570,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "على",
-      "at": 206.58,
-      "scope": "own_block"
+      "at": 26.58,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -1546,8 +1645,8 @@
    "seconds": 30,
    "audioStart": 210,
    "audioEnd": 240,
-   "plate": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
-   "plateSha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
+   "plate": "/downloads/video-8f04c265.mp4",
+   "plateSha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
    "srcFps": 25,
    "titles": [
     {
@@ -1587,8 +1686,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "الـ15",
-      "at": 231.14,
-      "scope": "own_block"
+      "at": 21.14,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -1786,18 +1886,6 @@
      "in": 20.04,
      "out": 26.86,
      "source": "episode.ts"
-    },
-    {
-     "text": "وايت",
-     "gold": "منعت أي مركب",
-     "in": 30.18,
-     "out": 30,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "وايت",
-      "at": 300.18,
-      "scope": "own_block"
-     }
     }
    ],
    "elements": [
@@ -1832,7 +1920,8 @@
     "note": "a distant vessel on the horizon, silhouette only",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b11",
@@ -1843,6 +1932,20 @@
    "plateSha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
    "srcFps": 25,
    "titles": [
+    {
+     "text": "وايت",
+     "gold": "منعت أي مركب",
+     "in": 0.18,
+     "out": 1.08,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "وايت",
+      "at": 0.18,
+      "scope": "own_block",
+      "at_was_absolute": true
+     },
+     "moved_from": "b10"
+    },
     {
      "text": "بسفينتين",
      "gold": "صغيرين",
@@ -1910,7 +2013,9 @@
        {
         "lon": -65,
         "lat": 18,
-        "label": "الكاريبى"
+        "label": "الكاريبى",
+        "dx": -240,
+        "dy": -6
        }
       ],
       "route": [
@@ -1935,12 +2040,18 @@
       },
       "camera": {
        "from": {
-        "lon": -40,
-        "lat": 33,
-        "scale": 24
+        "lon": -42,
+        "lat": 28.5,
+        "scale": 27
        }
       },
-      "style": "relief"
+      "style": "relief",
+      "routeGap": [
+       740,
+       990,
+       470,
+       1300
+      ]
      },
      "anchor": {
       "word": "سنة",
@@ -1956,7 +2067,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the Genoa harbour clip carries a modern marina, apartment blocks and people in modern clothes. This clip is open water and one ship, checked at 30% and 70% of its length."
+   "plateNote": "replaced: the Genoa harbour clip carries a modern marina, apartment blocks and people in modern clothes. This clip is open water and one ship, checked at 30% and 70% of its length.",
+   "frameCount": 750
   },
   {
    "id": "b12",
@@ -1973,18 +2085,6 @@
      "in": 10.86,
      "out": 13.391,
      "source": "episode.ts"
-    },
-    {
-     "text": "وايت",
-     "gold": "اتقلب",
-     "in": 30.3,
-     "out": 30,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "وايت",
-      "at": 360.3,
-      "scope": "own_block"
-     }
     },
     {
      "text": "الطاقم",
@@ -2026,7 +2126,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b13",
@@ -2037,6 +2138,20 @@
    "plateSha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
    "srcFps": 25,
    "titles": [
+    {
+     "text": "وايت",
+     "gold": "اتقلب",
+     "in": 0.3,
+     "out": 1.2,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "وايت",
+      "at": 0.3,
+      "scope": "own_block",
+      "at_was_absolute": true
+     },
+     "moved_from": "b12"
+    },
     {
      "text": "مفيش",
      "gold": "حد رد",
@@ -2111,7 +2226,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "frameCount": 750
   },
   {
    "id": "b14",
@@ -2167,8 +2283,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "سي آر أو",
-      "at": 397.64,
-      "scope": "moved_to:b14"
+      "at": 7.64,
+      "scope": "moved_to:b14",
+      "at_was_absolute": true
      }
     }
    ],
@@ -2324,8 +2441,8 @@
    "seconds": 30,
    "audioStart": 450,
    "audioEnd": 480,
-   "plate": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
-   "plateSha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
+   "plate": "/downloads/video-713faf2b.mp4",
+   "plateSha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
    "srcFps": 25,
    "titles": [
     {
@@ -2418,8 +2535,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "وايت",
-      "at": 482.96,
-      "scope": "own_block"
+      "at": 2.96,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -2438,16 +2556,10 @@
      "source": "episode.ts",
      "anchor": {
       "word": "بارثولوميو",
-      "at": 495.57,
-      "scope": "own_block"
+      "at": 15.57,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
-    },
-    {
-     "text": "جيلبرت",
-     "gold": "إيه أصلاً؟",
-     "in": 25.24,
-     "out": 26.18,
-     "source": "episode.ts"
     },
     {
      "text": "اسم مكان",
@@ -2519,8 +2631,8 @@
    "seconds": 30,
    "audioStart": 510,
    "audioEnd": 540,
-   "plate": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
-   "plateSha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
+   "plate": "/downloads/video-e98d4c72.mp4",
+   "plateSha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
    "srcFps": 25,
    "titles": [
     {
@@ -2531,8 +2643,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "الحفريات",
-      "at": 522.98,
-      "scope": "own_block"
+      "at": 12.98,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -2543,8 +2656,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "خاتم",
-      "at": 529.22,
-      "scope": "own_block"
+      "at": 19.22,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -2682,8 +2796,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "سيف وبندقية",
-      "at": 543.07,
-      "scope": "moved_to:b19"
+      "at": 3.07,
+      "scope": "moved_to:b19",
+      "at_was_absolute": true
      }
     }
    ],
@@ -2832,8 +2947,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "السؤال كمان:",
-      "at": 621.6,
-      "scope": "own_block"
+      "at": 21.6,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -2852,8 +2968,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "جزيرة تانية خالص",
-      "at": 624.26,
-      "scope": "own_block"
+      "at": 24.26,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -2922,8 +3039,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "حلَل صهر",
-      "at": 647.05,
-      "scope": "own_block"
+      "at": 17.05,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -3061,8 +3179,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "1585",
-      "at": 677.37,
-      "scope": "own_block"
+      "at": 17.37,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -3218,21 +3337,17 @@
         "label": "رونوك"
        },
        {
-        "lon": -76.0,
+        "lon": -76,
         "lat": 36.9,
         "label": "فرجينيا"
        }
       ],
       "camera": {
-       "from": {
-        "lon": -76.2,
-        "lat": 35.75,
-        "scale": 70
-       }
+       "fill": 0.36
       },
       "panel": {
        "cx": 960,
-       "cy": 560,
+       "cy": 430,
        "w": 1400,
        "h": 700
       },
@@ -3242,7 +3357,7 @@
         35.936
        ],
        [
-        -76.0,
+        -76,
         36.9
        ]
       ],
@@ -3262,7 +3377,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the mast clip carries steel rigging, a white painted deckhouse and a building at the frame edge. This clip is a wooden boat on open sea, checked at 30% and 70%."
+   "plateNote": "replaced: the mast clip carries steel rigging, a white painted deckhouse and a building at the frame edge. This clip is a wooden boat on open sea, checked at 30% and 70%.",
+   "frameCount": 750
   },
   {
    "id": "b25",
@@ -3302,8 +3418,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "80",
-      "at": 731.35,
-      "scope": "own_block"
+      "at": 11.35,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -3321,8 +3438,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "الموقع",
-      "at": 749.56,
-      "scope": "own_block"
+      "at": 29.56,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     }
    ],
@@ -3467,8 +3585,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "إسبانيا",
-      "at": 809.17,
-      "scope": "own_block"
+      "at": 29.17,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     }
    ],
@@ -3523,8 +3642,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "ويليام",
-      "at": 815.09,
-      "scope": "own_block"
+      "at": 5.09,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -3542,8 +3662,9 @@
      "source": "episode.ts",
      "anchor": {
       "word": "20",
-      "at": 817.1,
-      "scope": "own_block"
+      "at": 7.1,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     }
    ],
@@ -3619,8 +3740,9 @@
      "source": "titles_full.json",
      "anchor": {
       "word": "لكن مفيش",
-      "at": 857.29,
-      "scope": "own_block"
+      "at": 17.29,
+      "scope": "own_block",
+      "at_was_absolute": true
      }
     },
     {
@@ -3716,6 +3838,19 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "اكتشاف",
+     "gold": "2023",
+     "in": 0.24,
+     "out": 1.48,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "اكتشاف",
+      "at": 0.24,
+      "scope": "own_block",
+      "at_was_absolute": true
+     }
+    },
+    {
      "text": "دي أقوى",
      "gold": "الاحتمالات خصوصًا مع",
      "in": 4.18,
@@ -3734,26 +3869,16 @@
     {
      "text": "مجموعة",
      "gold": "واحدة",
-     "in": 1.58,
-     "out": 4.08,
+     "in": 18.14,
+     "out": 19.04,
      "source": "episode.ts",
      "anchor": {
       "word": "مجموعة",
-      "at": 871.58,
-      "scope": "own_block"
-     }
-    },
-    {
-     "text": "اكتشاف",
-     "gold": "2023",
-     "in": 0.24,
-     "out": 1.48,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "اكتشاف",
-      "at": 870.24,
-      "scope": "own_block"
-     }
+      "at": 1.58,
+      "scope": "own_block",
+      "at_was_absolute": true
+     },
+     "moved_from": "b30"
     }
    ],
    "elements": [
@@ -3874,24 +3999,6 @@
  "endCard": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
  "unusedGenerated": [
   {
-   "name": "flow_01_island_aerial-957f2230.mp4",
-   "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
-   "bytes": 5425430,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "flow_02_arrival-7b62b85a.mp4",
-   "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
-   "bytes": 3137748,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "flow_03_settlement-bd5a9c46.mp4",
-   "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
-   "bytes": 4927639,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
    "name": "video-37130f7f.mp4",
    "sha256": "b4222fa5b79a1df027d4b621df018cfde81e55dcdf2e88ea6bc4a4f4c9472393",
    "bytes": 9780897,
@@ -3904,21 +4011,9 @@
    "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
   },
   {
-   "name": "video-713faf2b.mp4",
-   "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
-   "bytes": 4432997,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
    "name": "video-8c99e4f8.mp4",
    "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
    "bytes": 2438399,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "video-8f04c265.mp4",
-   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
-   "bytes": 3662483,
    "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
   },
   {
@@ -3932,12 +4027,6 @@
    "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
    "bytes": 2656341,
    "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "video-e98d4c72.mp4",
-   "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
-   "bytes": 2961159,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
   }
  ],
  "endcards": {
@@ -3946,9 +4035,13 @@
   "note": "the end card is the delivered card: BASIRA lockup, the episode tagline, the subscribe button"
  },
  "subscribe": {
-  "file": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+  "file": "assets/approved/subscribe_button_approved-66cb9768.mp4",
   "in_the": "end card",
-  "seconds": 3.008
+  "seconds": 3.008,
+  "at": [
+   300,
+   600
+  ]
  },
  "referenceAssets": [
   {
@@ -4046,6 +4139,50 @@
    "file": "assets/archive/debry1590_pl-XXI_p098_idolorum-temple__wellcome_plate.jpg",
    "sha256": "e7be7e59995323735406e07d4088e8c6cfc6a1c9c9d4d918bb390c4e0cbc1552",
    "role": "element still"
+  }
+ ],
+ "generatedBindings": [
+  {
+   "block": "b01",
+   "clip": "flow_01_island_aerial-957f2230.mp4",
+   "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+   "bytes": 5425430,
+   "reason": "b01 is the 1590 landing on a small island — the clip is the island from above, the only shot in the film that shows the whole place at once"
+  },
+  {
+   "block": "b03",
+   "clip": "flow_03_settlement-bd5a9c46.mp4",
+   "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+   "bytes": 4927639,
+   "reason": "b03 is a family leaving its house for empty land to build and plant — the clip is that settlement being built"
+  },
+  {
+   "block": "b04",
+   "clip": "flow_02_arrival-7b62b85a.mp4",
+   "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+   "bytes": 3137748,
+   "reason": "b04 is England sending two ships to look at the coast — the clip is the ships arriving"
+  },
+  {
+   "block": "b08",
+   "clip": "video-8f04c265.mp4",
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "bytes": 3662483,
+   "reason": "b08 is about the houses and the days after — the clip is a thatched village with smoke, the settlement standing"
+  },
+  {
+   "block": "b16",
+   "clip": "video-713faf2b.mp4",
+   "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+   "bytes": 4432997,
+   "reason": "b16 is White finding a sign they were alive when he left — the clip is the shore and marsh he would have walked"
+  },
+  {
+   "block": "b18",
+   "clip": "video-e98d4c72.mp4",
+   "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+   "bytes": 2961159,
+   "reason": "b18 is the Croatoan tribe on the island — the clip is the word CROATOAN carved in wood"
   }
  ]
 }

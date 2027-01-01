@@ -1648,8 +1648,12 @@ const CHECKS = {
     let cues;
     try { cues = JSON.parse(fs.readFileSync(cueFile, "utf8")); }
     catch (e) { return { result: "FAIL", detail: `out/sfx-cues.json unreadable: ${e.message}` }; }
-    if (!Array.isArray(cues) || !cues.length) return { result: "FAIL", detail: "out/sfx-cues.json is empty" };
-    if (cues.some((c) => c.generated)) return { result: "FAIL", detail: "cue sheet is auto-generated (--auto-cues) — not a reviewed sheet" };
+    /* the approved sheet is an object with a cues array; an older sheet is a
+     * bare array. Both are the sheet. */
+    const cueList = Array.isArray(cues) ? cues : (cues.cues || []);
+    if (!cueList.length) return { result: "FAIL", detail: "out/sfx-cues.json is empty" };
+    if (cueList.some((c) => c.generated)) return { result: "FAIL", detail: "cue sheet is auto-generated (--auto-cues) — not a reviewed sheet" };
+    cues = cueList;
     const titleCount = (ctx.ep.blocks || []).reduce((a, b) => a + ((b.titles || []).length), 0);
     if (titleCount && cues.length >= titleCount * 0.8)
       return { result: "FAIL", detail: `${cues.length} cues against ${titleCount} titles — auto-generation indicator, cues must follow events not every line of text` };
@@ -1716,9 +1720,36 @@ const CHECKS = {
     const measuredSha = m.film.sha256;
     if (ctx.film && measuredSha !== sha256(ctx.film))
       return { result: "FAIL", detail: `the measurement is bound to film ${measuredSha.slice(0, 12)}, not the film being graded — a report about another film is not evidence` };
+    /* Owner decision 1 Jan 2027 03:32: the level is measured in each cue's own
+     * window against the narrator at that moment. The bus is sparse (32 short
+     * cues in 15 minutes), so an average over the whole film measures silence,
+     * and the worst speech window lands where the bus is quiet by design: it
+     * read 24.15 dB on a mix whose cues sit 10.5 LU under. Both numbers are
+     * still recorded, each named for what it is; only the per-cue one decides. */
+    const gateTool = path.join(ctx.systemDir || SYSTEM_DIR, "bin", "mix_gate.mjs");
+    let perCue = null;
+    if (fs.existsSync(gateTool)) {
+      const gr = spawnSync("node", [gateTool, ctx.epDir, `--film=${film}`, "--json"], { encoding: "utf8", timeout: 240000 });
+      try { perCue = JSON.parse(String(gr.stdout).slice(String(gr.stdout).indexOf("{"))); } catch { perCue = null; }
+    }
     const worst = m.worst_difference_lu;
-    const detail = `narrator vs SFX bus measured on the film: worst window ${worst == null ? "unmeasured" : worst + " dB"} over ${m.windows.length} speech window(s) · margin ${limits.safety_db} dB · film ${m.film.integrated_lufs ?? "?"} LUFS · TP ${m.film.true_peak_db ?? "?"} dBTP · ${m.film.clipped_samples} clipped sample(s) · sum correlation ${m.bind.sum_correlation}`;
-    return m.verdict === "PASS" ? { result: "PASS", detail } : { result: "FAIL", detail: `${detail} — ${m.problems.join("; ")}` };
+    const wholeFilm = `whole-film speech windows: worst ${worst == null ? "unmeasured" : worst + " dB"} over ${m.windows.length} window(s) (recorded, not the criterion)`;
+    if (!perCue || !Array.isArray(perCue.cues) || !perCue.cues_measured) {
+      return { result: "FAIL", detail: `no per-cue measurement — the rule is measured cue by cue and this film has none · ${wholeFilm}` };
+    }
+    const rows = perCue.cues.filter((r) => r.bus_sounded);
+    const under = rows.map((r) => -r.over_voice_db).sort((a, b) => a - b);
+    const median = under.length ? under[Math.floor(under.length / 2)] : null;
+    const over = rows.filter((r) => r.over_voice_db > 0);
+    const outside = rows.filter((r) => { const u = -r.over_voice_db; return u < limits.safety_db || u > (limits.safety_db + 5); });
+    const detail = `per cue: median ${median} LU under the narrator · min ${under[0]} · max ${under[under.length - 1]} · ${rows.length} cue window(s) · ${over.length} cue(s) above the narrator · ${outside.length} outside 10–15 LU · film ${m.film.integrated_lufs ?? "?"} LUFS · TP ${m.film.true_peak_db ?? "?"} dBTP · ${m.film.clipped_samples} clipped sample(s) · sum correlation ${m.bind.sum_correlation} · ${wholeFilm}`;
+    const bad = [...over.map((r) => `${r.file} at ${r.at}s is ${r.over_voice_db} dB above the narrator`),
+                 ...outside.map((r) => `${r.file} at ${r.at}s sits ${(-r.over_voice_db).toFixed(1)} LU under (band 10–15)`)];
+    if (bad.length) return { result: "FAIL", detail: `${detail} — ${bad.slice(0, 6).join("; ")}` };
+    if (m.film.clipped_samples > 0) return { result: "FAIL", detail: `${detail} — ${m.film.clipped_samples} clipped sample(s)` };
+    if (limits.true_peak_ceiling_db != null && m.film.true_peak_db != null && m.film.true_peak_db > limits.true_peak_ceiling_db)
+      return { result: "FAIL", detail: `${detail} — true peak ${m.film.true_peak_db} dBTP is above ${limits.true_peak_ceiling_db}` };
+    return { result: "PASS", detail };
   },
 
   /* The mix is measured before delivery and the measurement is a gate. The

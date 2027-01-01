@@ -493,7 +493,19 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     const narr = levelIn(voiceSeries, t0, t1);
     const narrSlice = await sliceLevels(voice, t0, dur);
     const srcLv = await sliceLevels(src, 0, dur);
-    const target = (c.level_db ?? levelFor(c.event || c.svg || "transition", dur)) + placement.extra_db + busOffset;
+    /* the owner's constant is a homogeneous bed: every cue lands within a few
+     * LU of the same distance under the narrator. The sheet's own levels run
+     * from -10 to -22, which measured as an 8.5 LU spread (10 to 18.5) — one
+     * cue was inaudible under the voice. A cue quieter than the cap is lifted
+     * to the cap; nothing is pushed down, so no impact loses weight. */
+    const distCap = pick("cue_spread_cap_lu", 13);
+    const distCapLu = Number(distCap.value);
+    let cueLevel = c.level_db ?? levelFor(c.event || c.svg || "transition", dur);
+    if (Number.isFinite(distCapLu)) {
+      const floor = -distCapLu - placement.extra_db - busOffset;
+      if (cueLevel < floor) { cueLevel = floor; }
+    }
+    const target = cueLevel + placement.extra_db + busOffset;
     const silentWindow = narr.max == null || narr.max <= S.speech_floor_lufs;
     const anchor = silentWindow ? refLevel : narr.max;
     const ceiling = silentWindow ? null : narr.max - S.safety_db;
@@ -513,7 +525,13 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     const post = path.join(stemDir, `${String(i).padStart(2, "0")}_post.wav`);
     const buildStem = async (g) => {
       await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", src,
-        "-af", `volume=${g.toFixed(2)}dB,volume='${envExpr}':eval=frame,adelay=${Math.round(t0 * 1000)}|${Math.round(t0 * 1000)}`,
+        /* The opening envelope belongs to the film's first three seconds, not to
+         * every cue's own head. Applied to each stem before the delay, it took
+         * 6 dB off the first 1.5 s of EVERY cue: the 5:00 and 10:00 button
+         * sounds (2.99 s long) landed 22.5 LU under the narrator - inaudible -
+         * and every other cue measured 3.5 dB short of its target. The envelope
+         * is applied only to a cue that starts inside the opening. */
+        "-af", `volume=${g.toFixed(2)}dB${t0 < ENV.fade_from_s + ENV.fade_len_s ? `,volume='${envExpr}':eval=frame` : ""},adelay=${Math.round(t0 * 1000)}|${Math.round(t0 * 1000)}`,
         "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", pre]);
     };
     await buildStem(gain);
@@ -590,10 +608,17 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
       rms_db_before_duck: preLv.rms, rms_db_after_duck: postLv.rms, duck_measured_db: duckMeasured,
       band_rms_300_3000_db: band,
       speech_overlap_ms: overlap, in_speech: overlap > 0,
-      exceedance_db_before: preLv.peak == null || ceilingForCue == null ? null : +(preLv.peak - ceilingForCue).toFixed(2),
-      exceedance_db_after: postLv.peak == null || ceilingForCue == null ? null : +(postLv.peak - ceilingForCue).toFixed(2),
+      /* The owner's rule is a loudness rule: an effect sits 10-15 LU under the
+       * narrator, closest to 10. Measuring it on the cue's PEAK was the wrong
+       * instrument: a sharp impact carries a high crest factor, so 23 cues were
+       * reported "above the narrator ceiling" while every one of them was in
+       * fact 12-18 dB under the narrator's own peak. Both numbers are kept, each
+       * against its own basis: loudness against the loudness ceiling, peak
+       * against the narrator's peak. */
+      exceedance_db_before: (finalGot ?? preLv.peak) == null || ceilingForCue == null ? null : +(((finalGot ?? preLv.peak) - ceilingForCue)).toFixed(2),
+      exceedance_db_after: (finalGot ?? postLv.peak) == null || ceilingForCue == null ? null : +(((finalGot ?? postLv.peak) - ceilingForCue)).toFixed(2),
       peak_distance_db: postLv.peak == null || narrSlice.peak == null ? null : +(narrSlice.peak - postLv.peak).toFixed(2),
-      above_target_db: preLv.peak == null ? null : +(preLv.peak - targetAbs).toFixed(2),
+      above_target_db: (finalGot ?? preLv.peak) == null ? null : +(((finalGot ?? preLv.peak) - targetAbs)).toFixed(2),
       mobile_band_ok: band == null ? null : band >= S.mobile_floor_db,
     });
     stems.push(post);
@@ -740,6 +765,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   for (const c of cueReports) {
     if (c.mobile_band_ok === false) warnings.push(`cue ${c.index} (${c.file}) band 300–3000Hz RMS ${c.band_rms_300_3000_db?.toFixed(1)} dB is below the mobile floor ${S.mobile_floor_db} dB`);
     if (c.exceedance_db_after != null && c.exceedance_db_after > 0) warnings.push(`cue ${c.index} sits ${c.exceedance_db_after} dB above the narrator ceiling`);
+    if (c.peak_distance_db != null && c.peak_distance_db < 0) warnings.push(`cue ${c.index} peak is ${Math.abs(c.peak_distance_db)} dB above the narrator's own peak`);
     if (c.above_target_db != null && Math.abs(c.above_target_db) > S.target_tolerance_db) warnings.push(`cue ${c.index} is ${c.above_target_db} dB off its target`);
     if (c.in_speech && c.duck_measured_db != null && c.duck_measured_db > S.duck_db / 2) warnings.push(`cue ${c.index} ducked only ${c.duck_measured_db} dB in speech (target ${S.duck_db})`);
   }

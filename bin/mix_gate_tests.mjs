@@ -76,6 +76,25 @@ const cases = [];
     failures: out?.failures, note: out ? `mean ${out.bus_under_voice_lu}, excluded ${out.cues_excluded_bus_silent}, rows ${JSON.stringify((out.cues||[]).map((r) => [r.at, r.bus_sounded, r.over_voice_db]))}` : null });
 }
 
+/* The owner's rule (1 Jan): an effect sits 10-15 LU under the narrator,
+ * closest to 10. A cue quieter than that band is buried and must FAIL on its
+ * own window, not only in the average; a bus that is louder than the voice at
+ * any point is the same rule broken from the other side. */
+const busQuiet = path.join(tmp, "bus_quiet.wav");
+sh(["-f", "lavfi", "-i", "sine=frequency=900:duration=6:sample_rate=48000", "-af", "volume=0.35*0.126", busQuiet]);
+const busLoud = path.join(tmp, "bus_loud.wav");
+sh(["-f", "lavfi", "-i", "sine=frequency=900:duration=6:sample_rate=48000", "-af", "volume=0.35*2.0", busLoud]);
+{
+  const { code, out } = run(busQuiet);
+  const ok = code === 1 && out && (out.failures || []).some((f) => /buried|under the voice/.test(f));
+  cases.push({ name: "a cue 18 LU under the narrator must FAIL (buried)", ok, code, failures: out?.failures });
+}
+{
+  const { code, out } = run(busLoud);
+  const ok = code === 1 && out && (out.failures || []).some((f) => /too loud|above/.test(f));
+  cases.push({ name: "a cue louder than the narrator must FAIL", ok, code, failures: out?.failures });
+}
+
 /* the rule and the tool must agree: MIX_GATE's own threshold is what the tool
    enforces, so an edit to one without the other fails here */
 {

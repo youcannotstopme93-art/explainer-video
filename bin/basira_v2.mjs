@@ -21,7 +21,7 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
 import { resolveEndCard } from "../engine/endcard.mjs";
-import { filmAudioBitrateK, filmAudioArgs } from "../engine/encode_audio.mjs";
+import { filmAudioBitrateK, filmAudioArgs, prepareFilmAudio } from "../engine/encode_audio.mjs";
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { journalName } from "../engine/gate_journal.mjs";
@@ -41,6 +41,31 @@ const args = process.argv.slice(2);
 const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
 const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"));
+/* Preflight, before anything renders: a time that cannot draw, or an anchor
+ * written in absolute seconds where the block expects its own, is a data error
+ * that must stop the build. Two titles were declared in 30.18 / out 30 that way
+ * and neither ever appeared on the film; the only trace was a gate item weeks
+ * later. Every title and element is checked here, and a bad one throws. */
+{
+  const problems = [];
+  let t0 = 0;
+  for (const b of EP.blocks || []) {
+    const dur = Number(b.seconds) || 30;
+    for (const el of b.elements || []) {
+      if (typeof el.in === "number" && typeof el.out === "number" && !(el.out > el.in))
+        problems.push(`${b.id}: element ${el.id || el.type} out ${el.out} is not after in ${el.in}`);
+    }
+    for (const t of b.titles || []) {
+      if (!(Number(t.out) > Number(t.in)))
+        problems.push(`${b.id}: title «${t.text}» out ${t.out} is not after in ${t.in}`);
+      const a = t.anchor || {};
+      if (a.at != null && (a.at < 0 || a.at > dur + 0.001))
+        problems.push(`${b.id}: title «${t.text}» anchor.at ${a.at} is outside the block (0..${dur}) — absolute and relative seconds are mixed`);
+    }
+    t0 += dur;
+  }
+  if (problems.length) throw new Error(`episode.json preflight failed:\n  ` + problems.slice(0, 8).join("\n  "));
+}
 // The materials list may be declared explicitly, or live in the default file
 // beside the episode. A declared `materialsSource` is the project saying where
 // its list is: reading the default file instead would grade a different list
@@ -480,6 +505,30 @@ async function assembleEncode() {
       fs.writeFileSync(p1done, JSON.stringify({ at: new Date().toISOString(), master_sha256: sha256(master) }, null, 1));
       log(`encode: pass 1 done in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     }
+    /* the film's audio is limited and MEASURED before the picture encode: the
+     * encoder moves the true peak, so a fixed limiter cannot hold the ceiling */
+    let audioForFilm = audio;
+    try {
+      const prepared = path.join(OUT, "film_audio_limited.wav");
+      const res = prepareFilmAudio({
+        run: (cmd, args) => spawnSync(cmd, args, { encoding: "utf8" }),
+        input: audio, out: prepared,
+        ceilingDb: (() => {
+          try {
+            const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+            const r = (doc.rules || []).find((x) => x.id === "TRUE_PEAK");
+            const v = r && (typeof r.threshold === "number" ? r.threshold : r.threshold && r.threshold.db);
+            return Number.isFinite(Number(v)) ? Number(v) : -1.5;
+          } catch { return -1.5; }
+        })(),
+        log,
+      });
+      audioForFilm = prepared;
+      log(`encode: film audio prepared — TP ${res.true_peak_db} dBTP at limit ${res.limit_db} (attempt ${res.attempts})`);
+    } catch (e) {
+      log(`encode: the film's audio could not be prepared: ${e.message}`);
+      throw e;
+    }
     log("encode: pass 2 (the film) starting");
     const t1 = Date.now();
     // what the mix actually is decides whether the film copies or re-encodes it
@@ -489,9 +538,18 @@ async function assembleEncode() {
       aCodec = ((JSON.parse(pr.stdout || "{}").streams || [])[0] || {}).codec_name || "";
     } catch { aCodec = ""; }
 
-    await run("ffmpeg", ["-v", "error", "-y", "-i", master, "-i", audio, "-map", "0:v", "-map", "1:a",
+    await run("ffmpeg", ["-v", "error", "-y", "-i", master, "-i", audioForFilm, "-map", "0:v", "-map", "1:a",
       "-c:v", "libx264", "-preset", "medium", "-b:v", `${k}k`, "-pass", "2", "-passlogfile", plog,
-      "-pix_fmt", "yuv420p", ...filmAudioArgs({ codec: aCodec, bitrateK: filmAudioBitrateK(EP) }), "-movflags", "+faststart", film,
+      "-pix_fmt", "yuv420p", ...filmAudioArgs({ codec: aCodec, bitrateK: filmAudioBitrateK(EP),
+        truePeakCeilingDb: (() => {
+          /* the ceiling is the constitution's number, not one typed in the encoder */
+          try {
+            const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+            const r = (doc.rules || []).find((x) => x.id === "TRUE_PEAK");
+            const v = r && (typeof r.threshold === "number" ? r.threshold : r.threshold && r.threshold.db);
+            return Number.isFinite(Number(v)) ? Number(v) : -1.5;
+          } catch { return -1.5; }
+        })() }), "-movflags", "+faststart", film,
       "-threads", "2", "-x264-params", "threads=2:lookahead-threads=1"]);
     fs.writeFileSync(p2done, JSON.stringify({ at: new Date().toISOString(), master_sha256: sha256(master), audio_sha256: sha256(audio) }, null, 1));
     log(`encode: pass 2 done in ${((Date.now() - t1) / 1000).toFixed(1)}s`);

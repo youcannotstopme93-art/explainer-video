@@ -175,6 +175,14 @@ export function validateElement(el, where = "") {
   }
   if (!d || typeof d !== "object") { push(`${el.type} with no data block`); return bad; }
 
+  /* An element whose out is not after its in never draws. It used to be written
+   * silently — two titles carried in 30.18 / out 30 because one time was absolute
+   * and the other relative to the block — and the only trace was a title that
+   * never appeared on the film. A negative or zero duration is a data error, so
+   * it is refused here instead of being discovered on a frame weeks later. */
+  if (typeof el.in === "number" && typeof el.out === "number" && !(el.out > el.in))
+    push(`out ${el.out} is not after in ${el.in} — the element can never draw`);
+
   for (const k of c.needs) {
     const v = k.split(".").reduce((o, p) => (o == null ? o : o[p]), d);
     const empty = v == null || (Array.isArray(v) && !v.length) || v === "";
@@ -835,6 +843,13 @@ function drawRasterMap(ctx, el, t, env) {
   /* the voyage draws itself over the ground: a gold line that grows from its
    * first point to its last, with a lit head, so the map is a motion and not a
    * still with a finished line on it */
+  /* A route may have to cross the title block: the owner's rule is that a map
+     always shows a moving route between two named places, and that nothing is
+     drawn over a title. Both hold when the route is cut where the block sits:
+     the line runs above the block and below it, never through it. `routeGap`
+     is the block's own [top, bottom] on the frame, so the two halves are the
+     same route drawn twice with complementary clips, not two different lines. */
+  const ROUTE_GAP = Array.isArray(d.routeGap) && d.routeGap.length >= 2 ? d.routeGap : null;
   if ((d.route || []).length > 1) {
     const pts = d.route.map(([lo, la]) => at(lo, la));
     const prog = Math.max(0, Math.min(1, (p - 0.12) / 0.62));
@@ -850,14 +865,49 @@ function drawRasterMap(ctx, el, t, env) {
     ctx.lineJoin = "round";
     ctx.shadowColor = "rgba(232,198,90,0.55)";
     ctx.shadowBlur = 16;
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    let acc = 0;
-    for (let i = 1; i < pts.length; i++) {
-      if (acc + seg[i - 1] <= head) { ctx.lineTo(pts[i][0], pts[i][1]); acc += seg[i - 1]; }
-      else { const k = (head - acc) / Math.max(1e-6, seg[i - 1]); ctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k); break; }
+    const trace = () => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      let acc = 0;
+      for (let i = 1; i < pts.length; i++) {
+        if (acc + seg[i - 1] <= head) { ctx.lineTo(pts[i][0], pts[i][1]); acc += seg[i - 1]; }
+        else {
+          const k = (head - acc) / Math.max(1e-6, seg[i - 1]);
+          ctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k,
+                     pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k);
+          break;
+        }
+      }
+    };
+    if (ROUTE_GAP) {
+      /* the gap is the block's own rectangle [top, bottom, left, right]: only
+       * what would be drawn inside the block is held back, so a route that
+       * passes the block on its left keeps that part of the line. Four clips
+       * tile the frame outside the block; together they are the whole route
+       * minus the block. */
+      const [gTop, gBot] = ROUTE_GAP;
+      const gL = ROUTE_GAP.length > 3 ? ROUTE_GAP[2] : 0;
+      const gR = ROUTE_GAP.length > 3 ? ROUTE_GAP[3] : 1920;
+      const panes = [
+        [0, 0, 1920, gTop],
+        [0, gBot, 1920, 1080 - gBot],
+        [0, gTop, gL, gBot - gTop],
+        [gR, gTop, 1920 - gR, gBot - gTop],
+      ];
+      for (const [rx, ry, rw, rh] of panes) {
+        if (rw < 2 || rh < 2) continue;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(rx, ry, rw, rh);
+        ctx.clip();
+        trace();
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else {
+      trace();
+      ctx.stroke();
     }
-    ctx.stroke();
     ctx.restore();
   }
 
@@ -880,9 +930,12 @@ function drawRasterMap(ctx, el, t, env) {
       ctx.font = `700 34px ${FONT}, serif`;
       const halfW = (ctx.measureText(String(m.label)).width || 60) / 2 + 34;
       ctx.restore();
-      const safeX = Math.max(halfW, P.w * 0.10), safeY = P.h * 0.10;
+      /* a name keeps clear of the frame edge and of the title band: at the top
+       * the old margin let a 45px name print past the frame, and at the bottom
+       * it could land inside a title. 150 at the top, 700 at the bottom. */
+      const safeX = Math.max(halfW, P.w * 0.10);
       const lx = Math.max(x0 + safeX, Math.min(x0 + P.w - safeX, mx + (m.dx ?? -18)));
-      const ly = Math.max(y0 + safeY, Math.min(y0 + P.h - safeY, my + (m.dy ?? -54)));
+      const ly = Math.max(y0 + 150, Math.min(y0 + 700, my + (m.dy ?? -54)));
       /* a place name has to read on a phone: 25% larger than it was, and set
        * clear above its marker rather than on top of it */
       inkText(ctx, m.label, lx, ly, { size: 45, align: "center" });
@@ -913,6 +966,10 @@ function drawMapType(ctx, el, t, env) {
     duration: el.out - el.in,
     geo: env.mapGeo, coast: env.mapCoast,
     camera: d.camera || { from: { lon: -76, lat: 36.4, scale: 8 }, to: { lon: -75.6, lat: 35.9, scale: 10 } },
+    /* the vector fallback draws the same route and must honour the same block
+     * gap: without it the line ran straight through the title on b11, whose
+     * ocean is outside the terrain raster and takes this path. */
+    routeGap: d.routeGap,
     route: d.route || [],
     markers: d.markers || [],
     river: d.river || [],

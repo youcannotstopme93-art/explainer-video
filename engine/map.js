@@ -299,15 +299,31 @@ export function drawMap(ctx, t, o) {
     ctx.lineCap = "round";
     ctx.shadowColor = "rgba(201,162,39,0.65)";
     ctx.shadowBlur = 14;
-    ctx.beginPath();
-    ctx.moveTo(route[0][0], route[0][1]);
-    let acc = 0;
-    for (let i = 1; i < route.length; i++) {
-      const seg = Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]);
-      if (acc + seg <= L * draw) { ctx.lineTo(route[i][0], route[i][1]); acc += seg; }
-      else { ctx.lineTo(head[0], head[1]); break; }
-    }
-    ctx.stroke();
+    const traceRoute = () => {
+      ctx.beginPath();
+      ctx.moveTo(route[0][0], route[0][1]);
+      let acc = 0;
+      for (let i = 1; i < route.length; i++) {
+        const seg = Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]);
+        if (acc + seg <= L * draw) { ctx.lineTo(route[i][0], route[i][1]); acc += seg; }
+        else { ctx.lineTo(head[0], head[1]); break; }
+      }
+    };
+    /* a route that would cross the title block is held out of the block's own
+     * rectangle and drawn around it, so the map still shows the whole journey */
+    if (Array.isArray(o.routeGap) && o.routeGap.length >= 2) {
+      const [gTop, gBot] = o.routeGap;
+      const gL = o.routeGap.length > 3 ? o.routeGap[2] : 0;
+      const gR = o.routeGap.length > 3 ? o.routeGap[3] : 1920;
+      for (const [rx, ry, rw, rh] of [[0, 0, 1920, gTop], [0, gBot, 1920, 1080 - gBot],
+                                      [0, gTop, gL, gBot - gTop], [gR, gTop, 1920 - gR, gBot - gTop]]) {
+        if (rw < 2 || rh < 2) continue;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+        traceRoute(); ctx.stroke();
+        ctx.restore();
+      }
+    } else { traceRoute(); ctx.stroke(); }
     // the head of the route
     if (draw > 0.02) {
       ctx.fillStyle = GOLD_LIGHT;
@@ -334,6 +350,13 @@ export function drawMap(ctx, t, o) {
   for (const lb of o.labels || []) {
     const [px0, py0] = proj(lb.lon, lb.lat, cam);
     let x = px0 + (lb.dx || 0), y = py0 + (lb.dy || 0);
+    /* the title band is off limits and so is the frame edge: a name that lands
+     * in either is moved, never cut and never left on top of the type. The band
+     * starts at 740 on a 1080 frame — the title's own ink begins at 773. */
+    const TITLE_TOP = 740;
+    if (y > TITLE_TOP) y = TITLE_TOP;
+    if (y < 62) y = 62;
+    x = Math.max(70, Math.min(1850, x));
     // a name never runs under the panel's soft edge
     if (P) {
       const pad = (P.feather ?? 26) + 78;
