@@ -24,6 +24,18 @@ const norm = (s) => String(s ?? "")
 
 const tokens = (s) => { const n = norm(s); return n ? n.split(" ") : []; };
 
+/* Arabic attaches its prepositions and conjunctions to the word, so the script
+ * writes «وملقاش» where the title holds «ملقاش». Same word, different letters
+ * in front: compare the stems as well as the whole tokens. */
+const strip = (w) => w.replace(/^(وال|بال|فال|كال|لل|ال|و|ف|ب|ك|ل)+/, "");
+function tokenEq(a, b) {
+  if (a === b) return true;
+  const sa = strip(a), sb = strip(b);
+  if (sa && sa === sb) return true;
+  if (sa.length >= 3 && sb.length >= 3 && (sa.startsWith(sb) || sb.startsWith(sa))) return true;
+  return false;
+}
+
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* One entry of the timing list -> the forms it may be spoken as. Accepts the
@@ -94,6 +106,35 @@ export function nearestSpoken(phrase, words, lo, hi, anchor) {
   return all.reduce((best, t) => (Math.abs(t - anchor) < Math.abs(best - anchor) ? t : best), all[0]);
 }
 
+
+/* Where each part sits in the sentence the narrator actually read.
+ * The script is the sentence's own order, so it settles the drawing order
+ * without depending on the alignment: «... ارسموا صليب فوق الاسم ...» means
+ * «ارسموا» is drawn first (rightmost), whatever order the two fields hold.
+ * Returns {first:"key"|"rest", at:[i,j]} or null when the script lacks a part. */
+export function orderFromScript(key, rest, script) {
+  const tk = tokens(script);
+  if (!tk.length) return null;
+  const find = (phrase) => {
+    const p = tokens(phrase), hits = [];
+    if (!p.length) return hits;
+    for (let i = 0; i + p.length <= tk.length; i++) {
+      let ok = true;
+      for (let k = 0; k < p.length; k++) if (!tokenEq(tk[i + k], p[k])) { ok = false; break; }
+      if (ok) hits.push(i);
+    }
+    return hits;
+  };
+  const A = find(key), B = find(rest);
+  if (!A.length || !B.length) return null;
+  let best = null;
+  for (const i of A) for (const j of B) {
+    const d = Math.abs(i - j);
+    if (!best || d < best.d) best = { i, j, d };
+  }
+  return { first: best.i < best.j ? "key" : "rest", at: [best.i, best.j], gap: best.d };
+}
+
 /* Ordered parts of one title, decided by which part is spoken first. */
 export function titleParts(t, words, opts = {}) {
   const blockStart = Number(opts.blockStart ?? 0);
@@ -105,6 +146,17 @@ export function titleParts(t, words, opts = {}) {
 
   const from = blockStart + Number(t.in ?? 0) - slack;
   const to = blockStart + Number(t.out ?? t.in ?? 0) + tail;
+  /* 1. the script's own sentence order, when the block's script holds both parts */
+  const script = String(opts.script ?? "");
+  if (script) {
+    const o = orderFromScript(key, rest, script);
+    if (o) {
+      const parts = o.first === "key"
+        ? [{ text: key, keyword: true }, { text: rest, keyword: false }]
+        : [{ text: rest, keyword: false }, { text: key, keyword: true }];
+      return { parts, ordered: true, why: `script order (positions ${o.at[0]}/${o.at[1]})`, source: "script" };
+    }
+  }
   let a = key ? firstSpoken(key, words, from, to) : null;
   let b = rest ? firstSpoken(rest, words, from, to) : null;
   if (a == null || b == null) {
@@ -139,5 +191,5 @@ export function titleHTML(t, words, opts = {}) {
   const html = r.parts
     .map((p) => (p.keyword ? `<span class="k">${esc(p.text)}</span>` : `<span class="w">${esc(p.text)}</span>`))
     .join(" ");
-  return { html, ordered: r.ordered, why: r.why, parts: r.parts, a: r.a, b: r.b };
+  return { html, ordered: r.ordered, why: r.why, parts: r.parts, a: r.a, b: r.b, source: r.source || "words" };
 }
