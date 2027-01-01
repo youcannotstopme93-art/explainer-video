@@ -90,5 +90,32 @@ const run = (episode, threshold, epDir = null) => CHECKS.check_title_gap({ ep: e
     `${tl.titles.length} titles · longest gap ${tl.max_gap.toFixed(2)}s · ${over.length} gap(s) over ${MAX_TITLE_GAP_SECONDS}s · ${tl.overlaps.length} overlap(s)`);
 }
 
+
+/* silence is not an excuse: the law is measured on the episode's clock, and a
+ * stretch with no words at all is still a stretch with no title on screen.
+ * narratedSeconds is reported beside every gap as a diagnostic and never
+ * relaxes the limit (owner, 1 Jan 2027: 5 s max, zero overlap, no softening). */
+{
+  const epSilent = { blocks: [
+    { id: "s01", seconds: 30, audioStart: 0, titles: [{ text: "a", in: 1, out: 2 }] },
+    { id: "s02", seconds: 30, audioStart: 30, titles: [{ text: "b", in: 0.5, out: 2.5 }] },
+  ] };
+  // a gap of 28.5 s with no spoken words inside it at all
+  const tlSilent = titleTimeline(epSilent, []);
+  const rSilent = await run(epSilent, th);
+  rec("a silent stretch is still a gap and FAILs",
+    tlSilent.max_gap > MAX_TITLE_GAP_SECONDS && rSilent.result === "FAIL",
+    `max_gap ${tlSilent.max_gap.toFixed(2)}s · narrated ${tlSilent.gaps[0].narrated} · ${rSilent.result}`);
+
+  // the same stretch with a few spoken words in the middle: the clock gap is the
+  // same, so it still FAILs — a short speech break never splits or excuses it
+  const toks = [{ text: "x", start: 10, end: 10.4 }, { text: "y", start: 11, end: 11.3 }];
+  const tlWords = titleTimeline(epSilent, toks);
+  const rWords = await run(epSilent, th);
+  rec("a short speech break inside the gap does not excuse it",
+    tlWords.max_gap > MAX_TITLE_GAP_SECONDS && rWords.result === "FAIL",
+    `max_gap ${tlWords.max_gap.toFixed(2)}s · narrated ${tlWords.gaps[0].narrated} · ${rWords.result}`);
+}
+
 console.log(`\n${results.filter((r) => r.pass).length}/${results.length} passed`);
 process.exit(results.every((r) => r.pass) ? 0 : 1);

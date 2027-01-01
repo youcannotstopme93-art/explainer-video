@@ -55,7 +55,11 @@ export function titleTimeline(ep = {}, tokens = null) {
   /* measured on the clock: the longest real silence in the recording is 1.5 s
    * (measured on the clean VO, 1 Jan 2027), so a stretch with no title and no
    * words is a real gap, not an exception. */
+  /* the law is the clock. `narrated` rides beside every gap as a diagnostic —
+   * how much of that stretch was speech — and never decides the verdict, so a
+   * silent stretch or a short break inside one cannot excuse a gap over 5 s. */
   const max_gap = gaps.length ? Math.max(...gaps.map((g) => g.gap)) : 0;
+  const max_narrated_gap = gaps.length ? Math.max(...gaps.map((g) => g.narrated || 0)) : 0;
   const max_overlap = overlaps.length ? Math.max(...overlaps.map((o) => o.overlap)) : 0;
-  return { titles: rows, gaps, overlaps, max_gap, max_overlap };
+  return { titles: rows, gaps, overlaps, max_gap, max_overlap, max_narrated_gap };
 }
