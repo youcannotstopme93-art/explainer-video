@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /* Refuse a change to the approved title shape.
  *
- * D15_TITLE_GOLD_ONLY (owner, 2026-12-31) retired the white line: a title is
- * gold and nothing else. The gold rule keeps the geometry approved from the b01
- * frames; the text is gold, and any white ink is a failure. This
- * test reads engine/block.html and fails if the markup order, the title sizes,
- * the rule, the gaps or the font family drift from the approved values.
+ * The approved title (owner, 1 Jan 2027, which retired D15's gold-only shape): a
+ * WHITE line #FAF7EF with ONE gold keyword, Noto Kufi Arabic Black 900, and the
+ * gold rule taken from engine/gold_rule.js alone. Gold across the whole line, a
+ * missing white line, a title drawn before its face loads, or a second definition
+ * of the rule are all failures. This test reads engine/block.html and the spec and
+ * fails if the markup, the title sizes, the rule, the gaps or the font family drift
+ * from the approved values.
  *
  *   node bin/title_regression.mjs [--root DIR]
  *
@@ -82,4 +84,4 @@ if (problems.length) {
   for (const p of problems) console.error(`   ${p}`);
   process.exit(1);
 }
-console.log(`PASS: title shape is D15 gold-only — ${Object.keys(APPROVED).length} values checked, order rule→gold, no white ink, no per-line split`);
+console.log(`PASS: title shape is the approved one — white line + one gold keyword, Noto Kufi 900, rule from engine/gold_rule.js, face loaded before drawing (${Object.keys(APPROVED).length} values checked against the spec)`);
