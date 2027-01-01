@@ -1596,10 +1596,10 @@ const CHECKS = {
     const tl = titleTimeline(ctx.ep || {}, tokens);
     if (!tl.titles.length) return { result: "UNVERIFIED", detail: "the episode declares no titles" };
     const bad = [];
-    const over = tl.gaps.filter((g) => (g.narrated ?? g.gap) > maxGap);
+    const over = tl.gaps.filter((g) => g.gap > maxGap);
     if (over.length) {
-      const worst = over.reduce((a, b) => ((b.narrated ?? b.gap) > (a.narrated ?? a.gap) ? b : a));
-      bad.push(`${over.length} gap(s) over ${maxGap}s, longest ${(worst.narrated ?? worst.gap).toFixed(2)}s of speech (${worst.prev.block} «${worst.prev.text}» ${worst.prev.out.toFixed(2)} → ${worst.next.block} «${worst.next.text}» ${worst.next.in.toFixed(2)})`);
+      const worst = over.reduce((a, b) => (b.gap > a.gap ? b : a));
+      bad.push(`${over.length} gap(s) over ${maxGap}s, longest ${worst.gap.toFixed(2)}s (${worst.prev.block} «${worst.prev.text}» ${worst.prev.out.toFixed(2)} → ${worst.next.block} «${worst.next.text}» ${worst.next.in.toFixed(2)})`);
     }
     if (tl.max_overlap > maxOverlap) {
       const worst = tl.overlaps.reduce((a, b) => (b.overlap > a.overlap ? b : a));

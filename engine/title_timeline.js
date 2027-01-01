@@ -50,12 +50,12 @@ export function titleTimeline(ep = {}, tokens = null) {
     const p = rows[i], c = rows[i + 1];
     const d = +(c.in - p.out).toFixed(3);
     if (d < 0) overlaps.push({ prev: p, next: c, overlap: -d });
-    else {
-      const narrated = narratedSeconds(p.out, c.in);
-      if (narrated > 0) gaps.push({ prev: p, next: c, gap: d, narrated });
-    }
+    else gaps.push({ prev: p, next: c, gap: d, narrated: narratedSeconds(p.out, c.in) });
   }
-  const max_gap = gaps.length ? Math.max(...gaps.map((g) => g.narrated ?? g.gap)) : 0;
+  /* measured on the clock: the longest real silence in the recording is 1.5 s
+   * (measured on the clean VO, 1 Jan 2027), so a stretch with no title and no
+   * words is a real gap, not an exception. */
+  const max_gap = gaps.length ? Math.max(...gaps.map((g) => g.gap)) : 0;
   const max_overlap = overlaps.length ? Math.max(...overlaps.map((o) => o.overlap)) : 0;
   return { titles: rows, gaps, overlaps, max_gap, max_overlap };
 }
