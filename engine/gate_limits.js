@@ -17,3 +17,22 @@ export const MAX_GAP_SOURCES = [
   "docs/RULES.md",
   "bin/elements_gate.mjs",
 ];
+
+/* Which stretches of a block carry nothing on screen.
+ *
+ * A TITLE IS NOT NOTHING. The rule this serves says a block may not run 20 s
+ * with no graphic; it was applied to elements only, so a block whose picture is
+ * carried by titles — which is what the owner asked for: titles are the graphic
+ * on the sentence that matters — failed for having exactly that. Titles now
+ * count as coverage (owner, 1 Jan 2027). */
+export function uncoveredSpans(spans, seconds) {
+  const sorted = [...spans].filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  const out = [];
+  let cursor = 0;
+  for (const [a, b] of sorted) {
+    if (a - cursor > 0.001) out.push([cursor, a]);
+    cursor = Math.max(cursor, b);
+  }
+  if (seconds - cursor > 0.001) out.push([cursor, seconds]);
+  return out.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2), +(b - a).toFixed(2)]);
+}

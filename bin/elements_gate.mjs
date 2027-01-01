@@ -23,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS, titleInScript } from "../engine/elements.js";
 import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
-import { MAX_GAP_SECONDS } from "../engine/gate_limits.js";
+import { MAX_GAP_SECONDS, uncoveredSpans } from "../engine/gate_limits.js";
 
 const args = process.argv.slice(2);
 const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
@@ -122,16 +122,11 @@ for (const b of EP.blocks || []) {
   }
 
   /* ---- 3 · no long empty stretch ---- */
-  const spans = els.map((e) => [e.in, e.out]).sort((a, c) => a[0] - c[0]);
-  let cursor = 0;
-  const gaps = [];
-  for (const [i0, i1] of spans) {
-    if (i0 - cursor > 0.001) gaps.push([cursor, i0]);
-    cursor = Math.max(cursor, i1);
-  }
-  if (b.seconds - cursor > 0.001) gaps.push([cursor, b.seconds]);
-  for (const [g0, g1] of gaps) {
-    const len = +(g1 - g0).toFixed(2);
+  /* a title is coverage too: a block carried by titles is not an empty block
+   * (owner, 1 Jan 2027). Elements and titles are the same question here: is
+   * anything on screen at this second. */
+  const spans = [...els.map((e) => [e.in, e.out]), ...(b.titles || []).map((t) => [t.in, t.out])];
+  for (const [g0, g1, len] of uncoveredSpans(spans, b.seconds)) {
     if (len > MAX_GAP) fail("GAP", b.id, "-", `${len}s with no graphic (${g0.toFixed(2)}-${g1.toFixed(2)}), limit ${MAX_GAP}s`, len);
   }
 
