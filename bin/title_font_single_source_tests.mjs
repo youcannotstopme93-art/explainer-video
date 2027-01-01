@@ -34,7 +34,8 @@ ok("the page names no retired face", !new RegExp("lemo" + "nada", "i").test(page
 
 /* 4 · the governing spec agrees with the source */
 const spec = JSON.parse(read("gov/title_spec-f79bbef7.json"));
-ok("gov/title_spec names Noto Kufi Arabic", /Noto Kufi Arabic/i.test(spec.font.family), spec.font.family);
+ok("gov/title_spec names Noto Kufi Arabic", /Noto Kufi Arabic/i.test(spec.font.face || spec.font.display_name || ""), spec.font.face || spec.font.display_name);
+ok("gov/title_spec keeps the registered family id the engine uses", spec.font.family === TITLE_FONT.family, `${spec.font.family} vs ${TITLE_FONT.family}`);
 ok("gov/title_spec points at the repo file", spec.font.file === "/assets/fonts/noto-kufi-arabic.ttf", spec.font.file);
 ok("gov/title_spec asks for weight 900 only", JSON.stringify(spec.font.weights) === "[900]", JSON.stringify(spec.font.weights));
 

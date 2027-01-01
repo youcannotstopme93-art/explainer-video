@@ -11,7 +11,8 @@
   ],
   "registration": "FontFace from the file at ONE weight, so no synthesised face can be used",
   "note": "locked by the owner on 1 Jan 2027: Noto Kufi Arabic Black is the single title face. The previous entry named Noto Kufi Arabic.ttf at 900, which its own file cannot do — its wght axis stops at 700 — and the file it pointed at was not in the repo. The family id the engine registers is NotoKufiX; the display name is Noto Kufi Arabic Black. One id, one file, one weight.",
-  "display_name": "Noto Kufi Arabic Black"
+  "display_name": "Noto Kufi Arabic Black",
+  "face": "Noto Kufi Arabic Black"
  },
  "size": {
   "value": 96,
