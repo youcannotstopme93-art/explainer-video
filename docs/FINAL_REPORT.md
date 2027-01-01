@@ -19,7 +19,7 @@ carries it is the state it describes. Numbers from an older commit are not evide
 
 | rule | count | why |
 |---|---|---|
-| `TITLE_ANCHOR_UNVERIFIED` | 23 | the title's first word is a function word, or is not measured within 1.5 s of the title's start in its own block. Nine of them are in b25, whose titles do not match the words spoken in its windows |
+| `TITLE_ANCHOR_UNVERIFIED` | 12 | the title's first word is a function word, or is not measured within 1.5 s of the title's start in its own block. b25 is now clean (the owner approved seven titles written from its own words); the twelve left are in b02, b04, b07, b08, b09, b10, b11, b23 (×2), b29, b30 (×2) |
 | `TITLE_END_UNMEASURED` | 1 | one title ends on a word with no measurement that cannot be located after its start |
 | `DUP_WORD` | 2 | b13 and b27: the duplicate is in the title's gold keyword, and the owner has ruled that the approved text stays as it is. Open by his decision, not by neglect |
 | `OFF_WORD` | 28 | all elements: 25 anchors a fraction of a second off the measured boundary, plus b24.mp (enters 7.38 s early) and b27.timeline1 (anchor «1608» absent from the alignment) |
@@ -29,7 +29,7 @@ carries it is the state it describes. Numbers from an older commit are not evide
 
 - **بعدها · يجيلهم · إنجلترا** — no trusted measurement after four sources (whisper small int8 with sentence prompts, ±1.5/±2.5 s windows, hotwords, 0.85× atempo, and a float32 beam-10 pass). The build stops on them. No estimate, no gap split, no lowered limit.
 - **b04** — anchors on «إنجلترا», one of those three words; it cannot be closed until that word is measured.
-- **b25** — its titles sit on words that are not spoken in their windows; the block needs a review, not a trim.
+- **b25** — closed by the owner-approved wording; its nine anchor failures are gone.
 - **Approved-asset integrity** — not examined yet.
 
 ## Tests at this commit
