@@ -204,8 +204,8 @@
   {
    "id": "b11_plate",
    "kind": "video",
-   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
-   "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
    "role": "block plate",
    "license_status": "STATED",
    "source_type": "stock_pexels",
@@ -214,7 +214,9 @@
    "source_url": "https://www.pexels.com/video/12068976/",
    "link": "https://www.pexels.com/video/12068976/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": false,
+   "replaced_reason": "the block now renders a different clip after the modern-object replacement (owner, 1 Jan 2027)"
   },
   {
    "id": "b12_plate",
@@ -491,8 +493,8 @@
   {
    "id": "b26_plate",
    "kind": "video",
-   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
-   "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+   "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+   "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
    "role": "block plate",
    "license_status": "STATED",
    "source_type": "stock_pexels",
@@ -501,7 +503,9 @@
    "source_url": "https://www.pexels.com/video/10502109/",
    "link": "https://www.pexels.com/video/10502109/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": false,
+   "replaced_reason": "the block now renders a different clip after the modern-object replacement (owner, 1 Jan 2027)"
   },
   {
    "id": "b27_plate",
@@ -536,8 +540,8 @@
   {
    "id": "b29_plate",
    "kind": "video",
-   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
-   "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+   "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+   "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
    "role": "block plate",
    "license_status": "STATED",
    "source_type": "stock_pexels",
@@ -546,7 +550,9 @@
    "source_url": "https://www.pexels.com/video/29779739/",
    "link": "https://www.pexels.com/video/29779739/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": false,
+   "replaced_reason": "the block now renders a different clip after the modern-object replacement (owner, 1 Jan 2027)"
   },
   {
    "id": "b30_plate",
