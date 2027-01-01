@@ -328,6 +328,36 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: the same title cut short is refused", mk("end-short", 11).includes("TITLE_END_UNMEASURED"));
 }
 
+
+// no bypass: an ELEMENT anchored on a word the alignment never measured is refused.
+// The gate reads the episode's pinned alignment, so the function-word exception
+// cannot carry another element's timing through.
+{
+  const d = path.join(dir, "element-anchor");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "words_vo.json"), JSON.stringify({ kind: "test", tokens: [
+    { text: "في", status: "FUNCTION_UNRESOLVED", kind: "function" },
+    { text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 },
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "words_vo.json"))).digest("hex");
+  const mk = (name, word, at) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "words_vo.json"), path.join(dd, "words_vo.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: dd, fps: 30, wordsAlignment: { file: "words_vo.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, titles: [],
+        elements: [{ ...good.counter, in: at, out: at + 3, anchor: { word, at } }],
+        plateReview: { verdict: "clean", note: "fixture plate", reviewed: "2027-01-01", by: "test fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: an element on a measured word is not refused for its anchor", !mk("el-ok", "وايت", 2).includes("OFF_WORD"));
+  ok("negative: an element anchored on an unmeasured function word is refused", mk("el-fn", "في", 1).includes("OFF_WORD"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
