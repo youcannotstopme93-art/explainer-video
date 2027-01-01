@@ -18,6 +18,9 @@
 const norm = (s) => String(s ?? "")
   .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
   .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+  /* the script writes ٣ and the title writes 3; they are the same word */
+  .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+  .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
   .replace(/[^\p{L}\p{N}]+/gu, " ")
   .trim()
   .toLowerCase();
@@ -154,7 +157,17 @@ export function titleParts(t, words, opts = {}) {
       const parts = o.first === "key"
         ? [{ text: key, keyword: true }, { text: rest, keyword: false }]
         : [{ text: rest, keyword: false }, { text: key, keyword: true }];
-      return { parts, ordered: true, why: `script order (positions ${o.at[0]}/${o.at[1]})`, source: "script" };
+      /* cross-check against the spoken timings. The script decides; a timing
+       * that puts the parts the other way round is recorded, never applied —
+       * a 4-14 s gap means the matcher found a different reading of the word,
+       * not that the narrator reordered the sentence. */
+      const ta = key ? nearestSpoken(key, words, blockStart - 1, blockStart + Number(opts.blockSeconds ?? 60) + 1, blockStart + Number(t.in ?? 0)) : null;
+      const tb = nearestSpoken(rest, words, blockStart - 1, blockStart + Number(opts.blockSeconds ?? 60) + 1, blockStart + Number(t.in ?? 0));
+      let conflict = null;
+      if (ta != null && tb != null && (ta < tb) !== (o.first === "key")) {
+        conflict = { script: o.first, timing: ta < tb ? "key" : "rest", gap: Math.abs(ta - tb), ta, tb };
+      }
+      return { parts, ordered: true, why: `script order (positions ${o.at[0]}/${o.at[1]})`, source: "script", conflict };
     }
   }
   let a = key ? firstSpoken(key, words, from, to) : null;
@@ -191,5 +204,5 @@ export function titleHTML(t, words, opts = {}) {
   const html = r.parts
     .map((p) => (p.keyword ? `<span class="k">${esc(p.text)}</span>` : `<span class="w">${esc(p.text)}</span>`))
     .join(" ");
-  return { html, ordered: r.ordered, why: r.why, parts: r.parts, a: r.a, b: r.b, source: r.source || "words" };
+  return { html, ordered: r.ordered, why: r.why, parts: r.parts, a: r.a, b: r.b, source: r.source || "words", conflict: r.conflict || null };
 }

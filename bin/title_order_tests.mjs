@@ -72,6 +72,17 @@ const ok = (name, cond, detail = "") => {
   ok("normalisation matches diacritics", r.ordered && r.html.indexOf("ارسموا") < r.html.indexOf("صليب"), r.html);
 }
 
+
+/* 7. The script decides; a timing that disagrees is recorded, not applied. */
+{
+  const script = "الراجل ارسموا صليب على الباب";
+  const words = [{ text: "صليب", start: 20.0 }, { text: "ارسموا", start: 21.0 }];
+  const r = titleHTML({ text: "ارسموا", gold: "صليب", in: 20, out: 23 }, words, { blockStart: 0, blockSeconds: 30, script });
+  ok("script order wins over a disagreeing timing",
+    r.ordered && r.html.indexOf("ارسموا") < r.html.indexOf("صليب"), r.html);
+  ok("disagreement is recorded", !!r.conflict && r.conflict.timing === "rest", JSON.stringify(r.conflict));
+}
+
 /* 6. The page must not rebuild the line from the two fields itself. */
 {
   const page = fs.readFileSync(path.join(ROOT, "engine/block.html"), "utf8");
