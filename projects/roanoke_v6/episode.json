@@ -1076,19 +1076,6 @@
      }
     },
     {
-     "text": "سور خشب عالي",
-     "gold": "عالي",
-     "in": 13.36,
-     "out": 14.56,
-     "source": "episode.ts",
-     "purpose": "clarify",
-     "rewritten_from": "سور خشب",
-     "anchor": {
-      "word": "سور",
-      "at": 13.36
-     }
-    },
-    {
      "text": "مبني حوالين المكان",
      "gold": "المكان",
      "in": 14.08,
@@ -2195,7 +2182,7 @@
      }
     },
     {
-     "text": "نزلوا ٢٢ يوليو",
+     "text": "نزلوا 22 يوليو",
      "gold": "يوليو",
      "in": 22.89,
      "out": 25.89,
@@ -2353,8 +2340,8 @@
      }
     },
     {
-     "text": "وهجم الـ١٥ واحد",
-     "gold": "الـ١٥",
+     "text": "وهجم الـ15 واحد",
+     "gold": "الـ15",
      "in": 20.72,
      "out": 23.72,
      "source": "episode.ts",
@@ -2763,7 +2750,7 @@
      "rewritten_from": "وايت"
     },
     {
-     "text": "١٥٨٨ بسفينتين صغيرين",
+     "text": "1588 بسفينتين صغيرين",
      "gold": "صغيرين",
      "in": 2.01,
      "out": 5.01,
@@ -2956,8 +2943,8 @@
      }
     },
     {
-     "text": "١١ كانوا فيه",
-     "gold": "١١",
+     "text": "11 كانوا فيه",
+     "gold": "11",
      "in": 26.96,
      "out": 29.13,
      "source": "episode.ts",
@@ -4922,7 +4909,7 @@
      }
     },
     {
-     "text": "حوالي ٨٠ كيلومتر",
+     "text": "حوالي 80 كيلومتر",
      "gold": "حوالي",
      "in": 10.9,
      "out": 12.1,
@@ -5341,7 +5328,7 @@
      "rewritten_from": "ويليام"
     },
     {
-     "text": "إنهم عاشوا ٢٠",
+     "text": "إنهم عاشوا 20",
      "gold": "عاشوا",
      "in": 6.47,
      "out": 9.47,
@@ -5352,6 +5339,69 @@
      },
      "purpose": "clarify",
      "rewritten_from": "20"
+    },
+    {
+     "text": "عليهم زعيم كبير ونجا حوالي",
+     "gold": "زعيم",
+     "in": 9.74,
+     "out": 12.53,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
+    },
+    {
+     "text": "بس وولدان وست",
+     "gold": "وولدان",
+     "in": 12.7,
+     "out": 15.02,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
+    },
+    {
+     "text": "مفيش حاجة مادية تأكد الكلام ده",
+     "gold": "مادية",
+     "in": 15.07,
+     "out": 17.61,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
+    },
+    {
+     "text": "الحكومة إنجلترا بعد سمعت كلام القتل ده",
+     "gold": "إنجلترا",
+     "in": 18.57,
+     "out": 21.73,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
+    },
+    {
+     "text": "كتبت ورقة تعليمات",
+     "gold": "تعليمات",
+     "in": 21.78,
+     "out": 23.9,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
+    },
+    {
+     "text": "إنهم يسيبوا مكانهم",
+     "gold": "مكانهم",
+     "in": 24.18,
+     "out": 25.6,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
+    },
+    {
+     "text": "ويروحوا منطقة تانية من نهر الحملة",
+     "gold": "منطقة",
+     "in": 25.65,
+     "out": 29.95,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills the 20.53 s gap at the end of b28 from the words spoken there"
     }
    ],
    "elements": [
@@ -5531,19 +5581,6 @@
       "word": "الجوع",
       "at": 12.39
      }
-    },
-    {
-     "text": "لكن مفيش دليل",
-     "gold": "مفيش",
-     "in": 17.29,
-     "out": 18.09,
-     "source": "titles_full.json",
-     "anchor": {
-      "word": "لكن",
-      "at": 17.29
-     },
-     "purpose": "clarify",
-     "rewritten_from": "لكن مفيش"
     },
     {
      "text": "مفيش دليل يثبت",
