@@ -33,7 +33,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "e20f689efccac1948bc5c9adb5a8d4895055b30b4157ac58385bdbf4c3beaac9", rules: 94, mandatory: 67, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "75c7e2f02ece49976261d283b3ee43440ab24f9c32961868f899c81812a80a09", rules: 95, mandatory: 68, quality: 19, human: 8 };
 export const PINNED_TYPES = {
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -1505,6 +1505,24 @@ const CHECKS = {
    * to a target: it asks, of every title, whether it has a real position in the
    * sentence — an anchor word the narration actually speaks, with a measured time.
    */
+  /* The gold rule, enforced on the measured frame. The renderer draws the gold
+   * part and its rule inside one canvas copy, so the distance is exact by
+   * construction; this check reads what the frame actually shows. No measurement
+   * is UNVERIFIED, never PASS — the owner's rule is a frame number. */
+  async check_gold_rule(ctx) {
+    const { GOLD_RULE } = await import(path.join(ctx.systemDir, "engine", "gold_rule.js"));
+    const m = ctx.renderReport && ctx.renderReport.gold_rule;
+    if (!m || typeof m.gap !== "number")
+      return { result: "UNVERIFIED", detail: "the gold rule was not measured on a frame — no gap, thickness or length to check" };
+    const bad = [];
+    if (m.gap !== GOLD_RULE.gap_from_ink_px) bad.push(`gap ${m.gap} px (approved ${GOLD_RULE.gap_from_ink_px})`);
+    if (m.thickness !== GOLD_RULE.thickness_px) bad.push(`thickness ${m.thickness} px (approved ${GOLD_RULE.thickness_px})`);
+    if (typeof m.length === "number" && typeof m.ink_width === "number" && Math.abs(m.length - m.ink_width) > 2)
+      bad.push(`length ${m.length} px against gold ink ${m.ink_width} px`);
+    if (bad.length) return { result: "FAIL", detail: `the gold rule on the frame is wrong: ${bad.join("; ")}` };
+    return { result: "PASS", detail: `gold rule measured on the frame: ${m.gap} px from the gold ink, ${m.thickness} px thick, ${m.length} px long against ${m.ink_width} px of gold ink` };
+  },
+
   async check_motion_per_minute(ctx) {
     const titles = (ctx.ep && ctx.ep.blocks ? ctx.ep.blocks : []).flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, ...t })));
     if (!titles.length) return { result: "UNVERIFIED", detail: "the episode declares no titles" };

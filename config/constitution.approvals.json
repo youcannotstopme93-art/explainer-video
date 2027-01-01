@@ -187,6 +187,24 @@
    "rule_text_digest": "a30d0b4aacb35e4121048a0f2f3eadf205c722940d3603db7a8301f69e4a4142",
    "previous_sha256": "03a1f79f1bec7d10f1e26013303084e1fdfca375da31f4f63e743932004f37cb",
    "source_only": false
+  },
+  {
+   "sha256": "7e2ed5c53857773125d138a801590f350f6303fa306ccf2d2c9707ab1c5292df",
+   "rule_text_digest": "6c6a2cbd7c4c541ec0649645babaef8ff2772b2df5c981a65540707fba43e427",
+   "at": "2027-01-01T15:58:00+02:00",
+   "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
+   "reason": "VISIBLE_GLYPH_HEIGHT text now states the approved 93-112 px window it already carried as a threshold; new mandatory rule GOLD_RULE: the gold rule sits 6 px below the gold part own ink, 5 px thick, as long as that ink, single definition in engine/gold_rule.js.",
+   "previous_sha256": "e20f689efccac1948bc5c9adb5a8d4895055b30b4157ac58385bdbf4c3beaac9",
+   "source_only": false
+  },
+  {
+   "sha256": "75c7e2f02ece49976261d283b3ee43440ab24f9c32961868f899c81812a80a09",
+   "rule_text_digest": "7a0ddb13169cd1b0c7aaafefdc67ef42dc4ede453bd759b9dc53d4cd48fc86fd",
+   "previous_sha256": "7e2ed5c53857773125d138a801590f350f6303fa306ccf2d2c9707ab1c5292df",
+   "source_only": false,
+   "at": "2027-01-01T16:00:00+02:00",
+   "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
+   "reason": "GOLD_RULE follows the owner's second decision: the rule keeps its original small form (290 x 2.5 px), centred under the gold part, and only the distance is new (6 px from the gold part's own ink)."
   }
  ]
 }

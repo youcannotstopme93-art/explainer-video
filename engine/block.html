@@ -157,8 +157,11 @@ const tEls=(B.titles||[]).map(t=>{
       for(let y=0;y<ch;y++){ for(let x=0;x<cw;x++){ if(data[(y*cw+x)*4+3]>40){
         if(top<0) top=y; bottom=y; if(x<left) left=x; if(x>right) right=x; } } }
       if(bottom>0){
+        /* the rule keeps its original small form and only its DISTANCE is the
+         * approved one: 290 x 2.5, centred on the gold ink, 6 lit rows below it. */
         octx.fillStyle=grad;
-        octx.fillRect(left, bottom+1+GOLD_RULE.gap_from_ink_px, right-left+1, GOLD_RULE.thickness_px);
+        const rw=GOLD_RULE.width_px, rx=Math.round((left+right+1)/2-rw/2);
+        octx.fillRect(rx, bottom+1+GOLD_RULE.gap_from_ink_px, rw, GOLD_RULE.thickness_px);
         /* the copy must sit on the SAME baseline as the text it replaces: a
          * zero-size inline-block with vertical-align:baseline has its bottom
          * edge exactly on that baseline. Placing the copy by the span's box top

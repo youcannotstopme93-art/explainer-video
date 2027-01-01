@@ -58,14 +58,25 @@ const clean = scan(ROOT);
 ok("the scan catches a planted second definition", withPlant.some((h) => h.file === "engine/__planted_gold_rule.js"), withPlant.filter((h) => h.file.includes("planted")));
 ok("and it is gone once the plant is removed", !clean.some((h) => h.file.includes("planted")));
 
-const allowed = new Set(["engine/gold_rule.js", "bin/gold_rule_single_source_tests.mjs"]);
+/* The constitution states the rule — it is where rules live — but it may not
+ * carry its own copy of the geometry: the numbers there are checked against the
+ * source below, so the two can never drift apart. */
+const allowed = new Set(["engine/gold_rule.js", "bin/gold_rule_single_source_tests.mjs", "config/constitution.json"]);
 const others = clean.filter((h) => !allowed.has(h.file));
 if (others.length) for (const h of others) console.log(`     ${h.file}:${h.line}  ${h.text}`);
 ok("no file outside the single source defines the rule", others.length === 0, others);
 
 ok("the source carries the approved geometry",
-  GOLD_RULE.side === "below" && GOLD_RULE.gap_from_ink_px === 6 && GOLD_RULE.thickness_px === 5 && GOLD_RULE.length === "keyword",
+  GOLD_RULE.side === "below" && GOLD_RULE.gap_from_ink_px === 6 &&
+  GOLD_RULE.thickness_px === 2.5 && GOLD_RULE.width_px === 290 && GOLD_RULE.align === "centre_on_gold_ink",
   GOLD_RULE);
+
+/* the constitution must say exactly what the source says */
+const doc = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "constitution.json"), "utf8"));
+const rule = (doc.rules || []).find((r) => r.id === "GOLD_RULE");
+const th = (rule && rule.threshold) || {};
+ok("the constitution carries the same three numbers", th.gap_from_ink_px === GOLD_RULE.gap_from_ink_px && th.thickness_px === GOLD_RULE.thickness_px && th.width_px === GOLD_RULE.width_px, th);
+ok("and the constitution's rule points at the single source", /engine\/gold_rule\.js/.test(String(rule && rule.text)), rule && rule.text);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (!fail) {
