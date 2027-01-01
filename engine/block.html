@@ -136,14 +136,40 @@ const tEls=(B.titles||[]).map(t=>{
       const cv=document.createElement('canvas').getContext('2d');
       cv.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
       const m=cv.measureText(kw.textContent.trim());
-      const boxBottom=(size-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent+m.actualBoundingBoxDescent;
+      /* the DOM baseline, measured, not derived: a zero-size inline-block with
+       * vertical-align:baseline has its bottom edge exactly on the baseline. The
+       * canvas font box is not the line box — deriving it from font metrics put
+       * the rule 4 px low on a rendered frame. */
+      const probe=document.createElement('span');
+      probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+      kw.appendChild(probe);
+      const baseline=probe.getBoundingClientRect().bottom;
+      probe.remove();
       const kr=kw.getBoundingClientRect(), dr=d.getBoundingClientRect();
+      /* the ink bottom comes from a rasterised copy of the same keyword, in the
+       * same face and size: the font metric (actualBoundingBoxDescent) runs 3 px
+       * past the last pixel the glyphs actually light up, and the rule was
+       * measured 9 px from the ink instead of 6. Rasterising uses the same
+       * definition of "ink" the frame measurement uses — a lit pixel. */
+      const off=document.createElement('canvas');
+      off.width=Math.ceil(kr.width)+24; off.height=Math.ceil(size*3);
+      const octx=off.getContext('2d');
+      octx.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
+      octx.textBaseline='alphabetic'; octx.fillStyle='#000';
+      const base=Math.ceil(size*1.6);
+      octx.fillText(kw.textContent.trim(), 12, base);
+      const data=octx.getImageData(0,0,off.width,off.height).data;
+      let lastRow=base;
+      for(let r=off.height-1;r>=0;r--){ let hit=false; for(let c=0;c<off.width;c++){ if(data[(r*off.width+c)*4+3]>40){hit=true;break;} } if(hit){lastRow=r;break;} }
+      const inkBottom=(baseline-dr.top)+(lastRow-base);   /* in the title's own coordinates */
       const rule=document.createElement('div');
       rule.className='grule';
       rule.style.left=(kr.left-dr.left)+'px';
       rule.style.width=kr.width+'px';
       rule.style.height=GOLD_RULE.thickness_px+'px';
-      rule.style.top=(boxBottom+GOLD_RULE.gap_from_ink_px)+'px';
+      /* the gap is counted in EMPTY PIXEL ROWS between the last lit row of the keyword
+       * and the first row of the rule — the same count the frame measurement makes. */
+      rule.style.top=(Math.floor(inkBottom)+1+GOLD_RULE.gap_from_ink_px)+'px';
       d.appendChild(rule);
     }
   })();
