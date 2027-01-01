@@ -15,8 +15,41 @@
  */
 import crypto from "node:crypto";
 
+/* --- channel fixed assets: the twenty, chosen by subject and orientation -----
+ * Owner, 1 Jan 2027: the twenty closers are the channel's permanent fixed assets.
+ * A run picks the card from the episode's subject (playlist) and orientation —
+ * wide (3 s) for the long episode, vertical (2 s) for the reel — without anyone
+ * naming a path or uploading anything again. A subject that is not one of the ten
+ * is not guessed at: the build refuses and says so, and the episode must declare
+ * its own card.
+ */
+const ORIENTATION_OF = (filename) => /_vertical-/.test(String(filename)) ? "vertical" : (/_wide-/.test(String(filename)) ? "wide" : null);
+const normSubject = (s) => String(s || "").trim().toLowerCase().replace(/[.\s\-]+/g, "_");
+const subjectOf = (filename) => { const m = String(filename).match(/^basira_[hv]_\d+_(.+)_(?:wide|vertical)-[0-9a-f]{8}\.mp4$/); return m ? m[1] : null; };
+
+export function selectChannelEndCard({ subject, orientation, registry } = {}) {
+  const want = normSubject(subject);
+  const dir = String(orientation || "").trim().toLowerCase();
+  if (!want) return { ok: false, code: "ENDCARD_NO_SUBJECT", reason: "the episode declares no subject, so no fixed asset can be chosen" };
+  if (dir !== "wide" && dir !== "vertical") return { ok: false, code: "ENDCARD_NO_ORIENTATION", reason: `orientation '${orientation}' is neither wide nor vertical` };
+  const rows = ((registry && registry.assets) || []).filter((a) => a && a.authoritative === true);
+  const matches = rows.filter((a) => subjectOf(a.filename) === want && ORIENTATION_OF(a.filename) === dir);
+  if (matches.length === 1) return { ok: true, id: matches[0].id, filename: matches[0].filename, subject: want, orientation: dir };
+  if (matches.length > 1) return { ok: false, code: "ENDCARD_AMBIGUOUS", reason: `${matches.length} fixed assets match ${want}/${dir}: ${matches.map((m) => m.id).join(", ")}` };
+  const subjects = [...new Set(rows.map((a) => subjectOf(a.filename)).filter(Boolean))].sort();
+  return { ok: false, code: "ENDCARD_NO_SUBJECT_MATCH",
+    reason: `no fixed asset for subject '${want}' (${dir}). The channel's ten subjects are: ${subjects.join(", ")}. The episode must declare its own endCard.`,
+    known_subjects: subjects };
+}
+
 export function resolveEndCard(ep = {}) {
   const raw = (ep && (ep.endCard || (ep.endcards && (ep.endcards.used || ep.endcards.file)))) || null;
+  /* no declared card: the channel's fixed assets choose one, by subject and orientation */
+  if (raw == null && ep && ep.subject) {
+    const sel = selectChannelEndCard({ subject: ep.subject, orientation: ep.orientation, registry: ep.__registry });
+    if (sel.ok) return sel.filename;
+    const e = new Error(sel.reason); e.code = sel.code; e.known_subjects = sel.known_subjects || []; throw e;
+  }
   if (typeof raw !== "string") return null;
   const p = raw.trim();
   return p ? p : null;
@@ -67,7 +100,7 @@ export function resolveEndCardStrict(ep, opts = {}) {
   if (!fsImpl || !pathImpl) throw fail("ENDCARD_REGISTRY_UNREADABLE", "resolveEndCardStrict needs fsImpl and pathImpl");
   const registry = opts.registry || readRegistry(opts.registryPath, fsImpl);
 
-  const raw = resolveEndCard(ep);
+  const raw = resolveEndCard({ ...(ep || {}), __registry: opts.registry });
   if (!raw) throw fail("ENDCARD_NOT_DECLARED",
     "episode.json declares no end card (endCard / endcards.used) — the film cannot be assembled without one");
 
