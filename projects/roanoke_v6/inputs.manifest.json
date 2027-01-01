@@ -1,0 +1,283 @@
+{
+ "generated": "2027-01-01",
+ "root": "projects/roanoke_v6",
+ "note": "every input the build needs, inside the repo, with its own sha256. No path here is absolute and nothing is fetched at build time.",
+ "inputs": [
+  {
+   "path": "media/downloads/flow_01_island_aerial-957f2230.mp4",
+   "bytes": 5425430,
+   "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+   "source": "/downloads/flow_01_island_aerial-957f2230.mp4"
+  },
+  {
+   "path": "media/downloads/flow_02_arrival-7b62b85a.mp4",
+   "bytes": 3137748,
+   "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+   "source": "/downloads/flow_02_arrival-7b62b85a.mp4"
+  },
+  {
+   "path": "media/downloads/flow_03_settlement-bd5a9c46.mp4",
+   "bytes": 4927639,
+   "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+   "source": "/downloads/flow_03_settlement-bd5a9c46.mp4"
+  },
+  {
+   "path": "media/downloads/stock/b02_07_foggy_morning.mp4",
+   "bytes": 5163282,
+   "sha256": "9cae3cd21e457427406d887200cfce17c8d14b06d73f7b318b5f333d50a6b203",
+   "source": "/downloads/stock/b02_07_foggy_morning.mp4"
+  },
+  {
+   "path": "media/downloads/stock/b03_06_wooden_boat.mp4",
+   "bytes": 17007968,
+   "sha256": "6bb47542c16c14b351e9b9c9d7c7617c38aba6674bd6914a01099dea9fb54f2e",
+   "source": "/downloads/stock/b03_06_wooden_boat.mp4"
+  },
+  {
+   "path": "media/downloads/stock/b08_03_mud.mp4",
+   "bytes": 53846464,
+   "sha256": "9432064e32725113ed909849f9defbe03e2d46513676c1d64fd689a4b8d1a84b",
+   "source": "/downloads/stock/b08_03_mud.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4",
+   "bytes": 5928468,
+   "sha256": "eb7bc18febdeb23ccdab5a17b21aea0c8c6b1c819b97593cd1ab9fb26ff365f0",
+   "source": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+   "bytes": 29717726,
+   "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
+   "source": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
+   "bytes": 14154322,
+   "sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
+   "source": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "bytes": 43011067,
+   "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
+   "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+   "bytes": 6688351,
+   "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+   "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
+   "bytes": 18331216,
+   "sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
+   "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
+   "bytes": 15785503,
+   "sha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
+   "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4",
+   "bytes": 55684364,
+   "sha256": "d77c44012da270317d33c532e8f4447e12dfb737bcf22297edee4fa88e8389d2",
+   "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__mast-on-ship__pexels-11986678.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+   "bytes": 57782785,
+   "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
+   "source": "/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+   "bytes": 6723893,
+   "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+   "source": "/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
+   "bytes": 16077204,
+   "sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
+   "source": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+   "bytes": 16677970,
+   "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
+   "source": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+   "bytes": 50984457,
+   "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+   "source": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
+   "bytes": 30108986,
+   "sha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
+   "source": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4",
+   "bytes": 21240180,
+   "sha256": "c433dcbd86d7394121b41d1fba10ad35d42cd4d9eff4b9933bef0966f4abd15f",
+   "source": "/downloads/stock_expansion/04_fire_light/fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+   "bytes": 13888538,
+   "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
+   "source": "/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
+   "bytes": 9838247,
+   "sha256": "2b693fd83d4f2966156db5997077980bc6d7c5978f6945c11644711c283ffd4c",
+   "source": "/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+   "bytes": 6867459,
+   "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
+   "source": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
+   "bytes": 26285469,
+   "sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
+   "source": "/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+   "bytes": 8509639,
+   "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
+   "source": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
+   "bytes": 7813545,
+   "sha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
+   "source": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
+   "bytes": 8842717,
+   "sha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
+   "source": "/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
+   "bytes": 2600124,
+   "sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
+   "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
+   "bytes": 6095821,
+   "sha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
+   "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+   "bytes": 9351933,
+   "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
+   "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
+   "bytes": 9320624,
+   "sha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
+   "source": "/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "bytes": 62018030,
+   "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+   "source": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+   "bytes": 47248592,
+   "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+   "source": "/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+   "bytes": 4355787,
+   "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+   "source": "/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+   "bytes": 19205109,
+   "sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
+   "source": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4"
+  },
+  {
+   "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+   "bytes": 31511096,
+   "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
+   "source": "/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4"
+  },
+  {
+   "path": "media/downloads/video-473cf4ea.mp4",
+   "bytes": 2637070,
+   "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+   "source": "/downloads/video-473cf4ea.mp4"
+  },
+  {
+   "path": "media/downloads/video-713faf2b.mp4",
+   "bytes": 4432997,
+   "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+   "source": "/downloads/video-713faf2b.mp4"
+  },
+  {
+   "path": "media/downloads/video-8c99e4f8.mp4",
+   "bytes": 2438399,
+   "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+   "source": "/downloads/video-8c99e4f8.mp4"
+  },
+  {
+   "path": "media/downloads/video-8f04c265.mp4",
+   "bytes": 3662483,
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "source": "/downloads/video-8f04c265.mp4"
+  },
+  {
+   "path": "media/downloads/video-e0557356.mp4",
+   "bytes": 2656341,
+   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+   "source": "/downloads/video-e0557356.mp4"
+  },
+  {
+   "path": "media/downloads/video-e98d4c72.mp4",
+   "bytes": 2961159,
+   "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+   "source": "/downloads/video-e98d4c72.mp4"
+  },
+  {
+   "path": "media/plates/b07.mp4",
+   "bytes": 31226514,
+   "sha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
+   "source": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4"
+  },
+  {
+   "path": "media/plates/b13.mp4",
+   "bytes": 40594880,
+   "sha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
+   "source": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b13.mp4"
+  },
+  {
+   "path": "media/external/music.mp3",
+   "bytes": 14733741,
+   "sha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
+   "source": "/workspace/proof_ep/public/music.mp3"
+  }
+ ]
+}
