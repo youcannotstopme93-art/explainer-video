@@ -23,15 +23,30 @@ export function plateMismatches(ep, epDir) {
   for (const b of ep.blocks || []) {
     const plate = b.plate;
     if (!plate) continue;
-    const m = mats.get(`${b.id}_plate`);
-    if (!m) { out.push({ block: b.id, why: "no material recorded for this block's plate" }); continue; }
-    const a = path.basename(plate), c = path.basename(m.path || "");
-    if (a !== c) { out.push({ block: b.id, why: `block renders ${a} but the record says ${c}` }); continue; }
-    if (b.plateSha256 && m.sha256 && b.plateSha256 !== m.sha256)
-      { out.push({ block: b.id, why: `block hash ${String(b.plateSha256).slice(0, 12)} but the record says ${String(m.sha256).slice(0, 12)}` }); continue; }
+    /* one source per block: the picture comes from a material id, not from a
+     * path. A block that names no material cannot prove which picture it shows. */
+    const id = b.plateMaterial || `${b.id}_plate`;
+    const m = mats.get(id);
+    if (!m) { out.push({ block: b.id, why: `the block's record "${id}" is not in the episode's materials` }); continue; }
+    if (m.superseded === true) { out.push({ block: b.id, why: `the block names "${id}", which is superseded by ${m.superseded_by || "another record"}` }); continue; }
+    const mf = path.isAbsolute(m.path || "") ? m.path : path.resolve(epDir, m.path || "");
+    if (!m.path || !fs.existsSync(mf)) { out.push({ block: b.id, why: `the record "${id}" names ${m.path}, which is not on disk` }); continue; }
+    if (m.sha256 && sha256(mf) !== m.sha256) { out.push({ block: b.id, why: `${path.basename(mf)} on disk is not the hash the record names` }); continue; }
     const f = path.isAbsolute(plate) ? plate : path.resolve(epDir, plate);
-    if (!fs.existsSync(f)) { out.push({ block: b.id, why: `${a} is not on disk` }); continue; }
-    if (m.sha256 && sha256(f) !== m.sha256) out.push({ block: b.id, why: `${a} on disk is not the hash the record names` });
+    if (!fs.existsSync(f)) { out.push({ block: b.id, why: `${path.basename(plate)} is not on disk` }); continue; }
+    /* a block assembled from shots renders a built plate (out/plates/bNN.mp4):
+     * that file is a build artifact, and its own hash is what must be recorded.
+     * Every other block renders the material itself, so the two names must agree. */
+    const built = /(^|[\\/])out[\\/]plates[\\/]/.test(String(plate));
+    if (built) {
+      if (b.plateSha256 && sha256(f) !== b.plateSha256)
+        { out.push({ block: b.id, why: `the built plate ${path.basename(plate)} on disk is not the hash the block records (${String(b.plateSha256).slice(0, 12)})` }); continue; }
+    } else {
+      const a = path.basename(plate), c = path.basename(m.path || "");
+      if (a !== c) { out.push({ block: b.id, why: `block renders ${a} but the record says ${c}` }); continue; }
+      if (b.plateSha256 && m.sha256 && b.plateSha256 !== m.sha256)
+        { out.push({ block: b.id, why: `block hash ${String(b.plateSha256).slice(0, 12)} but the record says ${String(m.sha256).slice(0, 12)}` }); continue; }
+    }
   }
   return out;
 }
@@ -53,6 +68,12 @@ if (b0) {
   if (m) m.path = m.path; // the record stays as it was: only the picture moves
   check("a block whose plate differs from its material is caught", plateMismatches(broken, epDir).length > 0);
 }
+const idBroken = JSON.parse(JSON.stringify(ep));
+const b2 = (idBroken.blocks || []).find((b) => b.plateMaterial);
+if (b2) { b2.plateMaterial = "no_such_material"; check("a block that names a material which does not exist is caught", plateMismatches(idBroken, epDir).length > 0); }
+const supBroken = JSON.parse(JSON.stringify(ep));
+const b3 = (supBroken.blocks || []).find((b) => b.plateMaterial);
+if (b3) { const m = (supBroken.materials || []).find((x) => x.id === b3.plateMaterial); if (m) { m.superseded = true; check("a block that names a superseded record is caught", plateMismatches(supBroken, epDir).length > 0); } }
 const shaBroken = JSON.parse(JSON.stringify(ep));
 const b1 = (shaBroken.blocks || []).find((b) => b.plateSha256);
 if (b1) { b1.plateSha256 = "0".repeat(64); check("a plate hash that disagrees with the record is caught", plateMismatches(shaBroken, epDir).length > 0); }

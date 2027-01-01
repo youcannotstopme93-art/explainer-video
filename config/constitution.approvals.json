@@ -1,159 +1,168 @@
 {
- "approvals": [
-  {
-   "sha256": "72ad6e43799ad52fc40c6c6a62cfee7ec75c5ac15cb3e015f93e04a88bfe835c",
-   "at": "2026-12-28T09:53:00+02:00",
-   "approved_by": "system (engine build) — owner approval pending",
-   "reason": "added four rules the owner's file requires and the constitution lacked: SHOT_LIST_APPROVED, NO_GENERATED_AS_DOCUMENT, NO_WEAK_VIDEO_FOR_RATIO, TEMPLATE_NOT_REPEATED. Each is recorded as a system addition, not an owner decision."
-  },
-  {
-   "sha256": "93e945bddbc1e3fbf71843f1cfcad5ea4e1f72d3e79d63393321bc0c020401ff",
-   "at": "2026-12-29T09:37:00+02:00",
-   "approved_by": "owner via main (telegram 2026-12-29 09:32:13 and 09:34:39 EET)",
-   "reason": "v2.9: every rule carries scope/approved_at/source; SUBSCRIBE_BUTTON carries the owner's clarification (10:00 from 600s up, one appearance only below 600s); new mandatory rule SPEC_SCOPE with check_spec_scope."
-  },
-  {
-   "sha256": "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7",
-   "at": "2026-12-29T09:39:00+02:00",
-   "approved_by": "owner via main (telegram 2026-12-29 09:38:22 EET)",
-   "reason": "v2.10: SUBSCRIBE_BUTTON carries the approved asset and its sha256 (0cb9a5ee…), the rule is recorded as time-based with no spoken condition, and a declared button missing from the film is a FAIL. D14 records the same decision."
-  },
-  {
-   "sha256": "66a82fc5fca43e0d557b2969aa0a61291ab83efe0f2ed7497ebd74e8c484b341",
-   "at": "2026-12-30T11:12:47+02:00",
-   "approved_by": "owner via main (30 December 2026 11:12:47 EET)",
-   "reason": "v2.11: new mandatory rule AUDIO_BUS_MEASURED (the measurement tool measures narrator and SFX bus on the film, adjusts the bus, re-measures, and the gate refuses a mix it cannot measure), and TITLE_SYNC carries the owner-approved 2026-12-29 keyword/±3s clarification that the code already enforced"
-  },
-  {
-   "sha256": "bc6a4ca036b22036499e147d16262f97dc0af6e33d2e2daf9a6edd08f015ab1c",
-   "at": "2026-12-30T11:19:52+02:00",
-   "approved_by": "owner via main (30 December 2026 11:19:52 EET)",
-   "reason": "v2.12: new mandatory rule NO_EPISODE_ABSOLUTE_PATHS (the episode's input lock belongs to the episode; no episode path in the system's own files), and check_assets_sha now reads the lock from the episode directory"
-  },
-  {
-   "sha256": "9deb2763401d04487f623910aefc808fda279ee2e7d88f5f011e45a50524ccf0",
-   "at": "2026-12-30T11:25:36+02:00",
-   "approved_by": "owner via main (30 December 2026 11:25:36 EET)",
-   "reason": "separation of responsibility: the gate measures and rejects only, the adjustment tool is separate and never part of the gate; at most three attempts; approved per-cue ratios never change"
-  },
-  {
-   "sha256": "30d55ba39ffc5849d7f9f6cc41dc48da8bd28fba2b9ee7e0d56dc721e4c82d0a",
-   "at": "2026-12-30T11:30:00+02:00",
-   "approved_by": "system merge on main's instruction (30 December 2026) — the owner's approval of DUPLICATE_MATERIAL and MIX_GATE is CLAIMED by the builder's files and is not verified against the owner's own channel",
-   "reason": "v2.13: merged the builder's two rules and their TITLE_SYNC threshold. MIX_GATE is typed mandatory with check_mix_gate because the builder's copy carried no type and no check. Both rules add checks and remove none; each carries approval_provenance saying the approval is claimed, not verified."
-  },
-  {
-   "sha256": "31c5e5ca2dabae2f40129432e5ccfe868ac1eff58326a07fff9fe5549b008c17",
-   "at": "2026-12-30T11:37:35+02:00",
-   "approved_by": "owner via main (30 December 2026: 11:12:47, 11:06:42, 11:25:36 for MIX_GATE; 03:33 as cited in his 07:39:55 instruction for DUPLICATE_MATERIAL)",
-   "reason": "v2.14: the two merged rules' approvals are confirmed from the owner's channel (they were recorded as claimed in v2.13). Rule text, thresholds and checks are unchanged; only approval_provenance changed."
-  },
-  {
-   "sha256": "5e3ec3b0c8544d7f879b737e728957b4e99b5f54d34cf7ecc8ab77c404154a40",
-   "at": "2026-12-30T20:40:29+02:00",
-   "approved_by": "owner via main (30 December 2026, 20:40:29 EET) — the owner's instruction was relayed as: all seven rules enter the constitution, none is left out; a test that is not implemented is recorded UNVERIFIED, never PASS",
-   "reason": "v2.15: seven new mandatory rules from the owner's 2026-12-30 decision — TITLE_NOT_IN_SCRIPT, SAFE_AREA_10, MAP_FULL_BLEED, ZOOM_TILE_CEILING, TITLE_ELEMENT_NO_OVERLAP, NO_LINE_CROSSES_SPEECH, ELEMENT_VISIBLE_IN_PIXELS — plus RULE_PARITY, which fails the gate when a rule names a check the code lacks or a check has no rule. Three carry real checks, four return UNVERIFIED until the episode schema declares element rects and text line boxes. Three dead check functions were removed (check_black_frames, check_mix_is_new_file, check_music_minus_19db) and the zoom ceiling moved from a literal 40× in engine/map.js to config/map_zoom.json."
-  },
-  {
-   "sha256": "268fa503237dfefa0a0cbbcbc17d7cb4d545a5562fbeb4d2579fdfaa6414c936",
-   "at": "2026-12-30T20:42:19+02:00",
-   "approved_by": "owner via main — رسالة صاحب القناة 314694734 (2026-12-30)",
-   "reason": "v2.16: new mandatory rule PROFESSIONAL_REFERENCE_MAX — 'professional' or 'high level' means the highest reference the owner has seen, not a version that works; it covers maps, tables, timelines, counters, callouts, diagrams and shots. The registry gov/reference_standards.json holds the named reference per type (seeded unset: the owner names them). No existing rule was found that accepts a 'good enough' bar — the numeric floors (1080p, -19 dB) are technical minimums, not aesthetic ones — so nothing was superseded; HUMAN_MATERIAL_FIT is now governed by this rule."
-  },
-  {
-   "sha256": "45072ce42453671907e8912d461c73e0b10baf0cb27b3fe3d2db32cc676562e5",
-   "at": "2026-12-31T06:55:00+02:00",
-   "approved_by": "channel owner (decision 2026-12-31, relayed)",
-   "reason": "GENERATED_VIDEO_ACCOUNTED added (owner order: every generated clip accounted for, none passing silently), and the six owner-decision rules of 2026-12-31 given the scope [\"*\"] the other rules carry — SPEC_SCOPE read their missing scope as a gate failure",
-   "rules": 85
-  },
-  {
-   "sha256": "cb648053ffef3705b669517fe677049b2e6fa11e93c4d96a926b5cc997b828db",
-   "at": "2026-12-31T06:58:00+02:00",
-   "approved_by": "channel owner (decisions 2026-12-31, relayed)",
-   "reason": "GENERATED_VIDEO_ACCOUNTED added; the 2026-12-31 owner-decision rules given scope [\"*\"], approved_at and source, which SPEC_SCOPE requires",
-   "rules": 85
-  },
-  {
-   "sha256": "133d89286ecb4ca340f96079969c713930a9e02b887fb549340f0f969ef55daa",
-   "at": "2026-12-31T07:05:00+02:00",
-   "approved_by": "channel owner (message 318930485, relayed)",
-   "reason": "two declared rules: generated clips enter the registry on arrival and are used only when bound to a real shot; generated native audio is inspected, recorded, evaluated and allowed in the mix (the old 'never in the mix' rule is cancelled)",
-   "rules": 87
-  },
-  {
-   "sha256": "958ec78fd5186021d7b50d62475fe69b639b68831ce4231153d66bb6979265fb",
-   "at": "2026-12-31T08:11:00+02:00",
-   "approved_by": "channel owner (message 319275433, relayed)",
-   "reason": "DELIVERY_HASH_LOCK (what is delivered must be the exact bytes that passed) and GATE_AUDIT_LOG (an auditable record of which gate let what through, with command, exit code and who allowed it)",
-   "rules": 89
-  },
-  {
-   "sha256": "20a8fc45840bc77f5ebf05294aca29db4605d5bc356cf2de8f09dcf9355f9cc2",
-   "at": "2026-12-31T08:13:00+02:00",
-   "approved_by": "channel owner (message 319286276, relayed)",
-   "reason": "creative acceptance standard: VISUAL_RHYTHM (16 cuts/min floor, 28-40 in the first minute), NEGATIVE_SPACE_AUDIT (what should be there and is not, block by block, as a permanent gate check) and CREATIVE_REVIEW_INDEPENDENT (a third review judging pleasure and boredom, separate from the builder and from the technical review)",
-   "rules": 92
-  },
-  {
-   "sha256": "fe0f8e7afb30c579b4c39bdba5cc50b813fa1cf3827753b96e5fa08d7459c44d",
-   "at": "2026-12-31T08:25:00+02:00",
-   "approved_by": "channel owner (messages 319275433 and 319286276, relayed)",
-   "reason": "SHOT_MATERIAL_BOUND: every shot carries the sha256 of the asset it came from, and that asset must be in the central registry; a shot with no known asset, or an unindexed asset, fails the gate",
-   "rules": 93
-  },
-  {
-   "sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
-   "at": "2026-12-31T08:26:00+02:00",
-   "approved_by": "channel owner (message 319275433, relayed)",
-   "reason": "MATERIALS_MANIFEST_COMPLETE: the system-level manifest must cover every indexed asset, and every asset used in the film must carry a stated licence or be the project's own material; unverified stays unverified",
-   "rules": 94
-  },
-  {
-   "sha256": "d4f820526f4ff1ae12decfea2d39a1f0e55ed24a5c55f5cad2ecb578b05b46da",
-   "at": "2026-12-31T11:09:30+02:00",
-   "approved_by": "channel owner (messages 318915590, 318939650, 320484178 — relayed)",
-   "reason": "SOURCE FIELDS ONLY: the five rules whose owner message was unrecorded now carry it (ILLUSTRATION_REQUIRED, ELEMENT_DWELL, SUBSCRIBE_AUDIO_CUE, GENERATED_VIDEO_ACCOUNTED, MATERIALS_MANIFEST_COMPLETE). No rule text changed — see rule_text_digest, identical before and after.",
-   "source_only": true,
-   "previous_sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
-   "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
-   "rules": 94
-  },
-  {
-   "sha256": "6588b34baaa96291b7d63c1db0e4a85ec9d969e0613f9292712be023c869d845",
-   "at": "2026-12-31T11:39:36+02:00",
-   "approved_by": "channel owner (message 320654791 — relayed)",
-   "reason": "TWO RULE CHANGES BY OWNER DECISION: VISUAL_RHYTHM is a quality rule now — the pace is a recorded measurement plus a signal and CREATIVE_REVIEW_INDEPENDENT decides, no automatic rejection; ELEMENT_DWELL loses its fixed minimum and maximum and keeps only 'covers its sentence plus its reading time'. No rule's text changed (rule_text_digest identical to the previous approval).",
-   "source_only": false,
-   "previous_sha256": "d4f820526f4ff1ae12decfea2d39a1f0e55ed24a5c55f5cad2ecb578b05b46da",
-   "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
-   "rules": 94
-  },
-  {
-   "sha256": "73089589b3762cfae49bf4c94e2362371d75217208505c5498c49d63c4902632",
-   "rule_text_digest": "b870c0d904875a1f5826b54f9dc45c4f26946406fdfafb2fd851728498f889ab",
-   "at": "2027-01-01T03:32:00+02:00",
-   "approved_by": "تفسير من إنستنكت لقاعدة المالك المنصوصة، ١ يناير ٢٠٢٧ — مش تعليم جديد من المالك",
-   "reason": "AUDIO_BUS_MEASURED: the rule's own words (10-15 LU under the narrator, closest to 10) describe the effect while it sounds, so the measurement is per cue window against the narrator at that moment, not a whole-film average - the bus is sparse and the film average measures silence. This is Instinct's reading of the owner's stated rule, not a new owner instruction; it is on the list of items to confirm with the owner at the first review. No threshold was lowered.",
-   "confirm_with_owner": true
-  },
-  {
-   "sha256": "1f6704471cb59a404e0ba1ce62c0bdfb2d10f7a193a06a0e3616f058f9a8f6d6",
-   "at": "2027-01-01T10:30:00+02:00",
-   "approved_by": "system (engine build) — owner approval pending",
-   "reason": "added FIXED_ASSETS_PERSISTED with check_fixed_assets_persisted: a received asset must exist as a file in assets/fixed, not only as a hash. A system addition implementing the owner's instruction relayed by main on 2027-01-01; not an owner signature.",
-   "rule_text_digest": "c1d4acbbd8e0be7b2ba8d045c35201a090812e7b9438010dadca33bcea8363a2",
-   "previous_sha256": "73089589b3762cfae49bf4c94e2362371d75217208505c5498c49d63c4902632",
-   "source_only": false
-  },
-  {
-   "sha256": "8f39f37106b879b12590d526292ff845451178deb7fdfcfee5eb3af3cb488e41",
-   "at": "2027-01-01T10:40:00+02:00",
-   "approved_by": "system (engine build) — documentation corrected, owner approval pending",
-   "reason": "wording fix only: FIXED_ASSETS_PERSISTED is recorded as a step in the asset-custody fix accepted 1 Jan 2027, not as project closure or a wider approval; the rule text is unchanged, so the text digest is the same as the previous approval",
-   "rule_text_digest": "c1d4acbbd8e0be7b2ba8d045c35201a090812e7b9438010dadca33bcea8363a2",
-   "previous_sha256": "1f6704471cb59a404e0ba1ce62c0bdfb2d10f7a193a06a0e3616f058f9a8f6d6",
-   "source_only": true
-  }
- ]
+  "approvals": [
+    {
+      "sha256": "72ad6e43799ad52fc40c6c6a62cfee7ec75c5ac15cb3e015f93e04a88bfe835c",
+      "at": "2026-12-28T09:53:00+02:00",
+      "approved_by": "system (engine build) — owner approval pending",
+      "reason": "added four rules the owner's file requires and the constitution lacked: SHOT_LIST_APPROVED, NO_GENERATED_AS_DOCUMENT, NO_WEAK_VIDEO_FOR_RATIO, TEMPLATE_NOT_REPEATED. Each is recorded as a system addition, not an owner decision."
+    },
+    {
+      "sha256": "93e945bddbc1e3fbf71843f1cfcad5ea4e1f72d3e79d63393321bc0c020401ff",
+      "at": "2026-12-29T09:37:00+02:00",
+      "approved_by": "owner via main (telegram 2026-12-29 09:32:13 and 09:34:39 EET)",
+      "reason": "v2.9: every rule carries scope/approved_at/source; SUBSCRIBE_BUTTON carries the owner's clarification (10:00 from 600s up, one appearance only below 600s); new mandatory rule SPEC_SCOPE with check_spec_scope."
+    },
+    {
+      "sha256": "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7",
+      "at": "2026-12-29T09:39:00+02:00",
+      "approved_by": "owner via main (telegram 2026-12-29 09:38:22 EET)",
+      "reason": "v2.10: SUBSCRIBE_BUTTON carries the approved asset and its sha256 (0cb9a5ee…), the rule is recorded as time-based with no spoken condition, and a declared button missing from the film is a FAIL. D14 records the same decision."
+    },
+    {
+      "sha256": "66a82fc5fca43e0d557b2969aa0a61291ab83efe0f2ed7497ebd74e8c484b341",
+      "at": "2026-12-30T11:12:47+02:00",
+      "approved_by": "owner via main (30 December 2026 11:12:47 EET)",
+      "reason": "v2.11: new mandatory rule AUDIO_BUS_MEASURED (the measurement tool measures narrator and SFX bus on the film, adjusts the bus, re-measures, and the gate refuses a mix it cannot measure), and TITLE_SYNC carries the owner-approved 2026-12-29 keyword/±3s clarification that the code already enforced"
+    },
+    {
+      "sha256": "bc6a4ca036b22036499e147d16262f97dc0af6e33d2e2daf9a6edd08f015ab1c",
+      "at": "2026-12-30T11:19:52+02:00",
+      "approved_by": "owner via main (30 December 2026 11:19:52 EET)",
+      "reason": "v2.12: new mandatory rule NO_EPISODE_ABSOLUTE_PATHS (the episode's input lock belongs to the episode; no episode path in the system's own files), and check_assets_sha now reads the lock from the episode directory"
+    },
+    {
+      "sha256": "9deb2763401d04487f623910aefc808fda279ee2e7d88f5f011e45a50524ccf0",
+      "at": "2026-12-30T11:25:36+02:00",
+      "approved_by": "owner via main (30 December 2026 11:25:36 EET)",
+      "reason": "separation of responsibility: the gate measures and rejects only, the adjustment tool is separate and never part of the gate; at most three attempts; approved per-cue ratios never change"
+    },
+    {
+      "sha256": "30d55ba39ffc5849d7f9f6cc41dc48da8bd28fba2b9ee7e0d56dc721e4c82d0a",
+      "at": "2026-12-30T11:30:00+02:00",
+      "approved_by": "system merge on main's instruction (30 December 2026) — the owner's approval of DUPLICATE_MATERIAL and MIX_GATE is CLAIMED by the builder's files and is not verified against the owner's own channel",
+      "reason": "v2.13: merged the builder's two rules and their TITLE_SYNC threshold. MIX_GATE is typed mandatory with check_mix_gate because the builder's copy carried no type and no check. Both rules add checks and remove none; each carries approval_provenance saying the approval is claimed, not verified."
+    },
+    {
+      "sha256": "31c5e5ca2dabae2f40129432e5ccfe868ac1eff58326a07fff9fe5549b008c17",
+      "at": "2026-12-30T11:37:35+02:00",
+      "approved_by": "owner via main (30 December 2026: 11:12:47, 11:06:42, 11:25:36 for MIX_GATE; 03:33 as cited in his 07:39:55 instruction for DUPLICATE_MATERIAL)",
+      "reason": "v2.14: the two merged rules' approvals are confirmed from the owner's channel (they were recorded as claimed in v2.13). Rule text, thresholds and checks are unchanged; only approval_provenance changed."
+    },
+    {
+      "sha256": "5e3ec3b0c8544d7f879b737e728957b4e99b5f54d34cf7ecc8ab77c404154a40",
+      "at": "2026-12-30T20:40:29+02:00",
+      "approved_by": "owner via main (30 December 2026, 20:40:29 EET) — the owner's instruction was relayed as: all seven rules enter the constitution, none is left out; a test that is not implemented is recorded UNVERIFIED, never PASS",
+      "reason": "v2.15: seven new mandatory rules from the owner's 2026-12-30 decision — TITLE_NOT_IN_SCRIPT, SAFE_AREA_10, MAP_FULL_BLEED, ZOOM_TILE_CEILING, TITLE_ELEMENT_NO_OVERLAP, NO_LINE_CROSSES_SPEECH, ELEMENT_VISIBLE_IN_PIXELS — plus RULE_PARITY, which fails the gate when a rule names a check the code lacks or a check has no rule. Three carry real checks, four return UNVERIFIED until the episode schema declares element rects and text line boxes. Three dead check functions were removed (check_black_frames, check_mix_is_new_file, check_music_minus_19db) and the zoom ceiling moved from a literal 40× in engine/map.js to config/map_zoom.json."
+    },
+    {
+      "sha256": "268fa503237dfefa0a0cbbcbc17d7cb4d545a5562fbeb4d2579fdfaa6414c936",
+      "at": "2026-12-30T20:42:19+02:00",
+      "approved_by": "owner via main — رسالة صاحب القناة 314694734 (2026-12-30)",
+      "reason": "v2.16: new mandatory rule PROFESSIONAL_REFERENCE_MAX — 'professional' or 'high level' means the highest reference the owner has seen, not a version that works; it covers maps, tables, timelines, counters, callouts, diagrams and shots. The registry gov/reference_standards.json holds the named reference per type (seeded unset: the owner names them). No existing rule was found that accepts a 'good enough' bar — the numeric floors (1080p, -19 dB) are technical minimums, not aesthetic ones — so nothing was superseded; HUMAN_MATERIAL_FIT is now governed by this rule."
+    },
+    {
+      "sha256": "45072ce42453671907e8912d461c73e0b10baf0cb27b3fe3d2db32cc676562e5",
+      "at": "2026-12-31T06:55:00+02:00",
+      "approved_by": "channel owner (decision 2026-12-31, relayed)",
+      "reason": "GENERATED_VIDEO_ACCOUNTED added (owner order: every generated clip accounted for, none passing silently), and the six owner-decision rules of 2026-12-31 given the scope [\"*\"] the other rules carry — SPEC_SCOPE read their missing scope as a gate failure",
+      "rules": 85
+    },
+    {
+      "sha256": "cb648053ffef3705b669517fe677049b2e6fa11e93c4d96a926b5cc997b828db",
+      "at": "2026-12-31T06:58:00+02:00",
+      "approved_by": "channel owner (decisions 2026-12-31, relayed)",
+      "reason": "GENERATED_VIDEO_ACCOUNTED added; the 2026-12-31 owner-decision rules given scope [\"*\"], approved_at and source, which SPEC_SCOPE requires",
+      "rules": 85
+    },
+    {
+      "sha256": "133d89286ecb4ca340f96079969c713930a9e02b887fb549340f0f969ef55daa",
+      "at": "2026-12-31T07:05:00+02:00",
+      "approved_by": "channel owner (message 318930485, relayed)",
+      "reason": "two declared rules: generated clips enter the registry on arrival and are used only when bound to a real shot; generated native audio is inspected, recorded, evaluated and allowed in the mix (the old 'never in the mix' rule is cancelled)",
+      "rules": 87
+    },
+    {
+      "sha256": "958ec78fd5186021d7b50d62475fe69b639b68831ce4231153d66bb6979265fb",
+      "at": "2026-12-31T08:11:00+02:00",
+      "approved_by": "channel owner (message 319275433, relayed)",
+      "reason": "DELIVERY_HASH_LOCK (what is delivered must be the exact bytes that passed) and GATE_AUDIT_LOG (an auditable record of which gate let what through, with command, exit code and who allowed it)",
+      "rules": 89
+    },
+    {
+      "sha256": "20a8fc45840bc77f5ebf05294aca29db4605d5bc356cf2de8f09dcf9355f9cc2",
+      "at": "2026-12-31T08:13:00+02:00",
+      "approved_by": "channel owner (message 319286276, relayed)",
+      "reason": "creative acceptance standard: VISUAL_RHYTHM (16 cuts/min floor, 28-40 in the first minute), NEGATIVE_SPACE_AUDIT (what should be there and is not, block by block, as a permanent gate check) and CREATIVE_REVIEW_INDEPENDENT (a third review judging pleasure and boredom, separate from the builder and from the technical review)",
+      "rules": 92
+    },
+    {
+      "sha256": "fe0f8e7afb30c579b4c39bdba5cc50b813fa1cf3827753b96e5fa08d7459c44d",
+      "at": "2026-12-31T08:25:00+02:00",
+      "approved_by": "channel owner (messages 319275433 and 319286276, relayed)",
+      "reason": "SHOT_MATERIAL_BOUND: every shot carries the sha256 of the asset it came from, and that asset must be in the central registry; a shot with no known asset, or an unindexed asset, fails the gate",
+      "rules": 93
+    },
+    {
+      "sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
+      "at": "2026-12-31T08:26:00+02:00",
+      "approved_by": "channel owner (message 319275433, relayed)",
+      "reason": "MATERIALS_MANIFEST_COMPLETE: the system-level manifest must cover every indexed asset, and every asset used in the film must carry a stated licence or be the project's own material; unverified stays unverified",
+      "rules": 94
+    },
+    {
+      "sha256": "d4f820526f4ff1ae12decfea2d39a1f0e55ed24a5c55f5cad2ecb578b05b46da",
+      "at": "2026-12-31T11:09:30+02:00",
+      "approved_by": "channel owner (messages 318915590, 318939650, 320484178 — relayed)",
+      "reason": "SOURCE FIELDS ONLY: the five rules whose owner message was unrecorded now carry it (ILLUSTRATION_REQUIRED, ELEMENT_DWELL, SUBSCRIBE_AUDIO_CUE, GENERATED_VIDEO_ACCOUNTED, MATERIALS_MANIFEST_COMPLETE). No rule text changed — see rule_text_digest, identical before and after.",
+      "source_only": true,
+      "previous_sha256": "5c512b9e9af8cfe798cce9c0e0c28f4da07d699bf23ccfdf747cf7b508ba2a45",
+      "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
+      "rules": 94
+    },
+    {
+      "sha256": "6588b34baaa96291b7d63c1db0e4a85ec9d969e0613f9292712be023c869d845",
+      "at": "2026-12-31T11:39:36+02:00",
+      "approved_by": "channel owner (message 320654791 — relayed)",
+      "reason": "TWO RULE CHANGES BY OWNER DECISION: VISUAL_RHYTHM is a quality rule now — the pace is a recorded measurement plus a signal and CREATIVE_REVIEW_INDEPENDENT decides, no automatic rejection; ELEMENT_DWELL loses its fixed minimum and maximum and keeps only 'covers its sentence plus its reading time'. No rule's text changed (rule_text_digest identical to the previous approval).",
+      "source_only": false,
+      "previous_sha256": "d4f820526f4ff1ae12decfea2d39a1f0e55ed24a5c55f5cad2ecb578b05b46da",
+      "rule_text_digest": "dc72e650d88a6bbf212404e8c442bf49a1d6033b8447f37a0126b3ab9d28f5ed",
+      "rules": 94
+    },
+    {
+      "sha256": "73089589b3762cfae49bf4c94e2362371d75217208505c5498c49d63c4902632",
+      "rule_text_digest": "b870c0d904875a1f5826b54f9dc45c4f26946406fdfafb2fd851728498f889ab",
+      "at": "2027-01-01T03:32:00+02:00",
+      "approved_by": "تفسير من إنستنكت لقاعدة المالك المنصوصة، ١ يناير ٢٠٢٧ — مش تعليم جديد من المالك",
+      "reason": "AUDIO_BUS_MEASURED: the rule's own words (10-15 LU under the narrator, closest to 10) describe the effect while it sounds, so the measurement is per cue window against the narrator at that moment, not a whole-film average - the bus is sparse and the film average measures silence. This is Instinct's reading of the owner's stated rule, not a new owner instruction; it is on the list of items to confirm with the owner at the first review. No threshold was lowered.",
+      "confirm_with_owner": true
+    },
+    {
+      "sha256": "1f6704471cb59a404e0ba1ce62c0bdfb2d10f7a193a06a0e3616f058f9a8f6d6",
+      "at": "2027-01-01T10:30:00+02:00",
+      "approved_by": "system (engine build) — owner approval pending",
+      "reason": "added FIXED_ASSETS_PERSISTED with check_fixed_assets_persisted: a received asset must exist as a file in assets/fixed, not only as a hash. A system addition implementing the owner's instruction relayed by main on 2027-01-01; not an owner signature.",
+      "rule_text_digest": "c1d4acbbd8e0be7b2ba8d045c35201a090812e7b9438010dadca33bcea8363a2",
+      "previous_sha256": "73089589b3762cfae49bf4c94e2362371d75217208505c5498c49d63c4902632",
+      "source_only": false
+    },
+    {
+      "sha256": "8f39f37106b879b12590d526292ff845451178deb7fdfcfee5eb3af3cb488e41",
+      "at": "2027-01-01T10:40:00+02:00",
+      "approved_by": "system (engine build) — documentation corrected, owner approval pending",
+      "reason": "wording fix only: FIXED_ASSETS_PERSISTED is recorded as a step in the asset-custody fix accepted 1 Jan 2027, not as project closure or a wider approval; the rule text is unchanged, so the text digest is the same as the previous approval",
+      "rule_text_digest": "c1d4acbbd8e0be7b2ba8d045c35201a090812e7b9438010dadca33bcea8363a2",
+      "previous_sha256": "1f6704471cb59a404e0ba1ce62c0bdfb2d10f7a193a06a0e3616f058f9a8f6d6",
+      "source_only": true
+    },
+    {
+      "sha256": "7fc9229f46cb5d5b9840d9e53d1db2cbb144386c3074a3802a644ac713ea211b",
+      "at": "2027-01-01T11:30:00+02:00",
+      "approved_by": "owner instruction 2027-01-01 (via main) — two rule texts restored/corrected",
+      "reason": "AUDIO_BUS_MEASURED: the 10–15 LU target that entered in commit 171903a had no owner source and is removed; the rule returns to its pre-171903a text (worst speech window + SFX_BALANCE margin). MIX_GATE: the 10 LU floor is the owner decision (chat 2026-12-30 11:17:55); the 15 LU ceiling is marked agent judgement, not an owner decision.",
+      "rule_text_digest": "768463cd68e4316d4429d16bf3a54dbf1b161a77a03be188726cb9226e33753a",
+      "previous_sha256": "8f39f37106b879b12590d526292ff845451178deb7fdfcfee5eb3af3cb488e41",
+      "source_only": false
+    }
+  ]
 }

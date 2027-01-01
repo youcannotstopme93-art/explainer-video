@@ -46,6 +46,9 @@ const runOut = (cmd, args) => new Promise((res, rej) => {
 // measurement. The request stays at the delivery rate rather than inflated.
 const MIX_AUDIO_K = 512;
 export const LEVELS = { impact: -10, opening_hit: -14, riser: -18, whoosh: -22, ui: -24, ambience: -26 };
+/* the owner's list of 2027-01-01 names a reverse impact as an EXTRA -6 on top of
+ * the impact level, not a level of its own */
+export const REVERSE_IMPACT_EXTRA_DB = -6;
 
 export function loadLevels(systemDir) {
   const f = path.join(systemDir || ".", "config", "constitution.json");
@@ -81,6 +84,7 @@ export const DEFAULTS = {
 export function levelFor(event, seconds) {
   let base;
   if (event === "hit") base = LEVELS.impact;
+  else if (event === "reverse_impact" || event === "reverse-impact") base = LEVELS.impact + REVERSE_IMPACT_EXTRA_DB;
   else if (event === "reveal") base = LEVELS.opening_hit;
   else if (event === "map_draw") base = LEVELS.riser;
   else if (event === "document" || event === "transition") base = LEVELS.whoosh;
@@ -493,18 +497,12 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     const narr = levelIn(voiceSeries, t0, t1);
     const narrSlice = await sliceLevels(voice, t0, dur);
     const srcLv = await sliceLevels(src, 0, dur);
-    /* the owner's constant is a homogeneous bed: every cue lands within a few
-     * LU of the same distance under the narrator. The sheet's own levels run
-     * from -10 to -22, which measured as an 8.5 LU spread (10 to 18.5) — one
-     * cue was inaudible under the voice. A cue quieter than the cap is lifted
-     * to the cap; nothing is pushed down, so no impact loses weight. */
-    const distCap = pick("cue_spread_cap_lu", 13);
-    const distCapLu = Number(distCap.value);
+    /* The cue's level is the one the sheet (or the owner's constant) gives it.
+     * There is no spread cap: a default in the code that lifts a quiet cue
+     * changes a level the owner approved, and an unapproved level is not a
+     * level (owner, 2027-01-01). A cue deeper than the narrator is left where
+     * the sheet put it. */
     let cueLevel = c.level_db ?? levelFor(c.event || c.svg || "transition", dur);
-    if (Number.isFinite(distCapLu)) {
-      const floor = -distCapLu - placement.extra_db - busOffset;
-      if (cueLevel < floor) { cueLevel = floor; }
-    }
     const target = cueLevel + placement.extra_db + busOffset;
     const silentWindow = narr.max == null || narr.max <= S.speech_floor_lufs;
     const anchor = silentWindow ? refLevel : narr.max;

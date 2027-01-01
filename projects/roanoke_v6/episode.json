@@ -12,7 +12,7 @@
  "endCardSeconds": 3.008,
  "materials": [
   {
-   "id": "b01_plate",
+   "id": "b01_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
    "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
@@ -24,7 +24,11 @@
    "source_url": "https://www.pexels.com/video/15295580/",
    "link": "https://www.pexels.com/video/15295580/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b01_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
    "id": "b02_plate",
@@ -42,7 +46,7 @@
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
   },
   {
-   "id": "b03_plate",
+   "id": "b03_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
    "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
@@ -54,10 +58,14 @@
    "source_url": "https://www.pexels.com/video/16318779/",
    "link": "https://www.pexels.com/video/16318779/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b03_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
-   "id": "b04_plate",
+   "id": "b04_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
    "sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
@@ -69,7 +77,11 @@
    "source_url": "https://www.pexels.com/video/4036096/",
    "link": "https://www.pexels.com/video/4036096/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b04_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
    "id": "b05_plate",
@@ -115,10 +127,14 @@
    "link": "https://www.pexels.com/video/4888684/",
    "license_documented": true,
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
-   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before"
+   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before",
+   "superseded": true,
+   "superseded_by": "b07_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders b07_plate; this row is the stock clip it replaced — one block, one live plate record"
   },
   {
-   "id": "b07_plate",
+   "id": "b07_plate_stock_superseded",
    "kind": "video",
    "path": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4",
    "sha256": "ec79f6dc38d1e1fbdba6d89f301a4f20ee9988871b80e97d10eb22e092e97bd7",
@@ -130,10 +146,14 @@
    "source_url": null,
    "link": null,
    "bytes": 31155794,
-   "note": "built from 4 shot(s), silent, cut to the block's 30s"
+   "note": "built from 4 shot(s), silent, cut to the block's 30s",
+   "superseded": true,
+   "superseded_by": "b07_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
-   "id": "b08_plate",
+   "id": "b08_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
    "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
@@ -145,7 +165,11 @@
    "source_url": "https://www.pexels.com/video/6487246/",
    "link": "https://www.pexels.com/video/6487246/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b08_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
    "id": "b09_plate",
@@ -221,10 +245,14 @@
    "link": "https://www.pexels.com/video/30493717/",
    "license_documented": true,
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
-   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before"
+   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before",
+   "superseded": true,
+   "superseded_by": "b13_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders b13_plate; this row is the stock clip it replaced — one block, one live plate record"
   },
   {
-   "id": "b13_plate",
+   "id": "b13_plate_stock_superseded",
    "kind": "video",
    "path": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b13.mp4",
    "sha256": "11d1883de741776d9ccb758e762fbffa8862061b3bf395243f4574a416ba2156",
@@ -236,7 +264,11 @@
    "source_url": null,
    "link": null,
    "bytes": 40594880,
-   "note": "built from 3 shot(s), silent, cut to the block's 30s"
+   "note": "built from 3 shot(s), silent, cut to the block's 30s",
+   "superseded": true,
+   "superseded_by": "b13_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
    "id": "b14_plate",
@@ -256,20 +288,22 @@
   {
    "id": "b15_plate",
    "kind": "video",
-   "path": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
-   "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
+   "path": "media/video-dba364f7.mp4",
+   "sha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
    "role": "block plate",
-   "license_status": "STATED",
-   "source_type": "stock_pexels",
+   "license_status": "owner-provided",
+   "source_type": "owner_upload",
    "license": "Pexels License",
-   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source": "owner upload 2027-01-01",
    "source_url": "https://www.pexels.com/video/7062672/",
    "link": "https://www.pexels.com/video/7062672/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "bytes": 4121137,
+   "superseded": false
   },
   {
-   "id": "b16_plate",
+   "id": "b16_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
    "sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
@@ -281,7 +315,11 @@
    "source_url": "https://www.pexels.com/video/6863934/",
    "link": "https://www.pexels.com/video/6863934/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b16_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
    "id": "b17_plate_stock_replaced",
@@ -297,10 +335,14 @@
    "link": "https://www.pexels.com/video/36220244/",
    "license_documented": true,
    "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
-   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before"
+   "note": "replaced 1 Jan 2027 by the generated clip bound to this block; kept as the record of the picture that was there before",
+   "superseded": true,
+   "superseded_by": "b17_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders b17_plate; this row is the stock clip it replaced — one block, one live plate record"
   },
   {
-   "id": "b17_plate",
+   "id": "b17_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/video-e0557356.mp4",
    "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
@@ -312,10 +354,16 @@
    "source_url": null,
    "link": null,
    "bytes": 2656341,
-   "note": "the picture this block actually renders, bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused and is bound to the block whose spoken line it embodies"
+   "note": "the picture this block actually renders, bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused and is bound to the block whose spoken line it embodies",
+   "superseded": true,
+   "superseded_by": "b17_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice",
+   "duplicate_of": "b17_plate",
+   "duplicate_note": "same path and same sha256 as b17_plate — kept as a record, not a second asset"
   },
   {
-   "id": "b18_plate",
+   "id": "b18_plate_stock_superseded",
    "kind": "video",
    "path": "/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
    "sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
@@ -327,7 +375,11 @@
    "source_url": "https://www.pexels.com/video/32391067/",
    "link": "https://www.pexels.com/video/32391067/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b18_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the block renders the generated clip bound in generatedBindings (commit 171903a); this stock record was the earlier choice"
   },
   {
    "id": "b19_plate",
@@ -347,17 +399,19 @@
   {
    "id": "b20_plate",
    "kind": "video",
-   "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
-   "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
+   "path": "media/video-fe6dc819.mp4",
+   "sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
    "role": "block plate",
-   "license_status": "STATED",
-   "source_type": "stock_pexels",
+   "license_status": "owner-provided",
+   "source_type": "owner_upload",
    "license": "Pexels License",
-   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source": "owner upload 2027-01-01",
    "source_url": "https://www.pexels.com/video/8710930/",
    "link": "https://www.pexels.com/video/8710930/",
    "license_documented": true,
-   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page"
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "bytes": 2506830,
+   "superseded": false
   },
   {
    "id": "b21_plate",
@@ -765,7 +819,7 @@
    "link_basis": "the holding's record for the 1590 volume (found by search 31 Dec 19:00); the plate number in the source field identifies the plate inside it"
   },
   {
-   "id": "b01_plate_generated",
+   "id": "b01_plate",
    "kind": "video",
    "path": "/downloads/flow_01_island_aerial-957f2230.mp4",
    "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
@@ -773,14 +827,15 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 5425430,
-   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only",
+   "reason": "b01 is the 1590 landing on a small island — the clip is the island from above, the only shot in the film that shows the whole place at once"
   },
   {
-   "id": "b03_plate_generated",
+   "id": "b03_plate",
    "kind": "video",
    "path": "/downloads/flow_03_settlement-bd5a9c46.mp4",
    "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
@@ -788,14 +843,15 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 4927639,
-   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only",
+   "reason": "b03 is a family leaving its house for empty land to build and plant — the clip is that settlement being built"
   },
   {
-   "id": "b04_plate_generated",
+   "id": "b04_plate",
    "kind": "video",
    "path": "/downloads/flow_02_arrival-7b62b85a.mp4",
    "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
@@ -803,29 +859,32 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 3137748,
-   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only",
+   "reason": "b04 is England sending two ships to look at the coast — the clip is the ships arriving"
   },
   {
-   "id": "b08_plate_generated",
+   "id": "b08_plate",
    "kind": "video",
-   "path": "/downloads/video-8f04c265.mp4",
-   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "path": "media/video-f508b55c.mp4",
+   "sha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
    "role": "block plate",
-   "license_status": "OWN",
-   "source_type": "generated",
+   "license_status": "owner-provided",
+   "source_type": "owner_upload",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "owner upload 2027-01-01",
    "source_url": null,
    "link": null,
-   "bytes": 3662483,
-   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+   "bytes": 3110987,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only",
+   "reason": "b08 is about the houses and the days after — the clip is a thatched village with smoke, the settlement standing",
+   "superseded": false
   },
   {
-   "id": "b16_plate_generated",
+   "id": "b16_plate",
    "kind": "video",
    "path": "/downloads/video-713faf2b.mp4",
    "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
@@ -833,14 +892,15 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 4432997,
-   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only",
+   "reason": "b16 is White finding a sign they were alive when he left — the clip is the shore and marsh he would have walked"
   },
   {
-   "id": "b18_plate_generated",
+   "id": "b18_plate",
    "kind": "video",
    "path": "/downloads/video-e98d4c72.mp4",
    "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
@@ -848,14 +908,15 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 2961159,
-   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only"
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only",
+   "reason": "b18 is the Croatoan tribe on the island — the clip is the word CROATOAN carved in wood"
   },
   {
-   "id": "b13_plate_generated",
+   "id": "b13_plate",
    "kind": "video",
    "path": "/downloads/video-473cf4ea.mp4",
    "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
@@ -863,14 +924,15 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 2637070,
-   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies"
+   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies",
+   "reason": "b13 is the night in the trees: they see a big firelight among the trees and walk toward it — the clip is two men walking with lanterns through dark woods past a big campfire. No modern object in frame (period doublets, wooden ground, open fire)."
   },
   {
-   "id": "b07_plate_generated",
+   "id": "b07_plate",
    "kind": "video",
    "path": "/downloads/video-8c99e4f8.mp4",
    "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
@@ -878,14 +940,15 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 2438399,
-   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies"
+   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies",
+   "reason": "b07 is the landing: the ships carried small boats to get them ashore and they all landed 22 July 1587 — the clip is a man stepping out of a wooden boat onto the shore with the settlement lying in the distance."
   },
   {
-   "id": "b17_plate_generated",
+   "id": "b17_plate",
    "kind": "video",
    "path": "/downloads/video-e0557356.mp4",
    "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
@@ -893,11 +956,70 @@
    "license_status": "OWN",
    "source_type": "generated",
    "license": "ours (generated for this episode)",
-   "source": "generated in-house for Roanoke V6",
+   "source": "generated",
    "source_url": null,
    "link": null,
    "bytes": 2656341,
-   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies"
+   "note": "bound 1 Jan 2027 by owner order: the clip sat in the drop folder unused; it is bound to the block whose spoken line it embodies",
+   "reason": "b17 opens on the arrival by boat, 24 October 1590, after the crossing that cost them anchors — the clip is two men hauling a boat in through the surf. No modern object in frame; the mustard trousers were looked at in a 2x crop and read as oilskin fishing trousers, not modern waterproofs."
+  },
+  {
+   "id": "b08_plate_generated_superseded",
+   "kind": "video",
+   "path": "/downloads/video-8f04c265.mp4",
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "role": "block plate",
+   "license_status": "OWN",
+   "source_type": "generated",
+   "license": "ours (generated for this episode)",
+   "source": "generated",
+   "source_url": null,
+   "link": null,
+   "bytes": 3662483,
+   "note": "restored 1 Jan 2027 by owner decision: the film must carry generated footage, not stock only | id renamed 2027-01-01: a duplicate id made two records indistinguishable; this row is the generated clip replaced by the owner clip",
+   "reason": "b08 is about the houses and the days after — the clip is a thatched village with smoke, the settlement standing",
+   "superseded": true,
+   "superseded_by": "b08_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the owner supplied a replacement clip on 2027-01-01 and it is bound to this block"
+  },
+  {
+   "id": "b15_plate_stock_superseded",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+   "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
+   "role": "block plate",
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/7062672/",
+   "link": "https://www.pexels.com/video/7062672/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b15_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the owner supplied a replacement clip on 2027-01-01 and it is bound to this block"
+  },
+  {
+   "id": "b20_plate_stock_superseded",
+   "kind": "video",
+   "path": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+   "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
+   "role": "block plate",
+   "license_status": "STATED",
+   "source_type": "stock_pexels",
+   "license": "Pexels License",
+   "source": "Pexels (free stock video, free for commercial use, no attribution required)",
+   "source_url": "https://www.pexels.com/video/8710930/",
+   "link": "https://www.pexels.com/video/8710930/",
+   "license_documented": true,
+   "link_basis": "built from the Pexels asset id in the file name; the page could not be fetched from this machine (HTTP 403 on fetch), so the id form is recorded, not a verified page",
+   "superseded": true,
+   "superseded_by": "b20_plate",
+   "superseded_at": "2027-01-01",
+   "superseded_reason": "the owner supplied a replacement clip on 2027-01-01 and it is bound to this block"
   }
  ],
  "blocks": [
@@ -1033,7 +1155,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b01_plate"
   },
   {
    "id": "b02",
@@ -1202,7 +1325,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b02_plate"
   },
   {
    "id": "b03",
@@ -1323,7 +1447,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b03_plate"
   },
   {
    "id": "b04",
@@ -1465,7 +1590,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b04_plate"
   },
   {
    "id": "b05",
@@ -1637,7 +1763,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b05_plate"
   },
   {
    "id": "b06",
@@ -1688,7 +1815,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b06_plate"
   },
   {
    "id": "b07",
@@ -1696,7 +1824,7 @@
    "audioStart": 180,
    "audioEnd": 210,
    "plate": "/workspace/merged_basira/basira/projects/roanoke_v6/out/plates/b07.mp4",
-   "plateSha256": "ec79f6dc38d1e1fbdba6d89f301a4f20ee9988871b80e97d10eb22e092e97bd7",
+   "plateSha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
    "srcFps": 25,
    "titles": [
     {
@@ -1830,15 +1958,16 @@
      "in": 0,
      "why": "a wooden boat on the water, closing the landing"
     }
-   ]
+   ],
+   "plateMaterial": "b07_plate"
   },
   {
    "id": "b08",
    "seconds": 30,
    "audioStart": 210,
    "audioEnd": 240,
-   "plate": "/downloads/video-8f04c265.mp4",
-   "plateSha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "plate": "media/video-f508b55c.mp4",
+   "plateSha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
    "srcFps": 25,
    "titles": [
     {
@@ -1931,7 +2060,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b08_plate"
   },
   {
    "id": "b09",
@@ -2051,7 +2181,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 1253
+   "frameCount": 1253,
+   "plateMaterial": "b09_plate"
   },
   {
    "id": "b10",
@@ -2139,7 +2270,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b10_plate"
   },
   {
    "id": "b11",
@@ -2286,7 +2418,8 @@
     "by": "task agent, frame by frame"
    },
    "plateNote": "replaced: the Genoa harbour clip carries a modern marina, apartment blocks and people in modern clothes. This clip is open water and one ship, checked at 30% and 70% of its length.",
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b11_plate"
   },
   {
    "id": "b12",
@@ -2345,7 +2478,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b12_plate"
   },
   {
    "id": "b13",
@@ -2469,7 +2603,8 @@
      "in": 0,
      "why": "burnt ground and mud underfoot — the line says the fire they saw was old burnt grass and trees, not people waiting; the smoke shot showed no subject and was rejected"
     }
-   ]
+   ],
+   "plateMaterial": "b13_plate"
   },
   {
    "id": "b14",
@@ -2603,15 +2738,16 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 1054
+   "frameCount": 1054,
+   "plateMaterial": "b14_plate"
   },
   {
    "id": "b15",
    "seconds": 30,
    "audioStart": 420,
    "audioEnd": 450,
-   "plate": "/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
-   "plateSha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
+   "plate": "media/video-dba364f7.mp4",
+   "plateSha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
    "srcFps": 25,
    "titles": [
     {
@@ -2685,7 +2821,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b15_plate"
   },
   {
    "id": "b16",
@@ -2768,7 +2905,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b16_plate"
   },
   {
    "id": "b17",
@@ -2934,7 +3072,8 @@
      "in": 0,
      "why": "the boat on open water at the end of the crossing — this block's own approved plate"
     }
-   ]
+   ],
+   "plateMaterial": "b17_plate"
   },
   {
    "id": "b18",
@@ -3060,7 +3199,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b18_plate"
   },
   {
    "id": "b19",
@@ -3154,15 +3294,16 @@
     "note": "a bare hand and a knife carving wood — no modern object in frame",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b19_plate"
   },
   {
    "id": "b20",
    "seconds": 30,
    "audioStart": 570,
    "audioEnd": 600,
-   "plate": "/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
-   "plateSha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
+   "plate": "media/video-fe6dc819.mp4",
+   "plateSha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
    "srcFps": 25,
    "titles": [
     {
@@ -3240,7 +3381,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b20_plate"
   },
   {
    "id": "b21",
@@ -3332,7 +3474,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b21_plate"
   },
   {
    "id": "b22",
@@ -3472,7 +3615,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 485
+   "frameCount": 485,
+   "plateMaterial": "b22_plate"
   },
   {
    "id": "b23",
@@ -3603,7 +3747,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 547
+   "frameCount": 547,
+   "plateMaterial": "b23_plate"
   },
   {
    "id": "b24",
@@ -3735,7 +3880,8 @@
     "by": "task agent, frame by frame"
    },
    "plateNote": "replaced: the mast clip carries steel rigging, a white painted deckhouse and a building at the frame edge. This clip is a wooden boat on open sea, checked at 30% and 70%.",
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b24_plate"
   },
   {
    "id": "b25",
@@ -3852,7 +3998,8 @@
     "by": "task agent, frame by frame"
    },
    "plateNote": "replaced: the farmhouse clip carries a modern agricultural silo. This clip is a hand-built log house in trees, checked at 30% and 70%.",
-   "frameCount": 332
+   "frameCount": 332,
+   "plateMaterial": "b25_plate"
   },
   {
    "id": "b26",
@@ -3918,7 +4065,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b26_plate"
   },
   {
    "id": "b27",
@@ -4033,7 +4181,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b27_plate"
   },
   {
    "id": "b28",
@@ -4158,7 +4307,8 @@
     "note": "reviewed: no modern element in frame (buildings, vehicles, boats, towers, signs)",
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
-   }
+   },
+   "plateMaterial": "b28_plate"
   },
   {
    "id": "b29",
@@ -4301,7 +4451,8 @@
     "by": "task agent, frame by frame"
    },
    "plateNote": "replaced: the cottage clip carries sash windows, hanging baskets, planters and a painted sign. This clip is a stone cottage on a hillside with no modern fitting, checked at 30% and 70%.",
-   "frameCount": 562
+   "frameCount": 562,
+   "plateMaterial": "b29_plate"
   },
   {
    "id": "b30",
@@ -4411,7 +4562,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "frameCount": 750
+   "frameCount": 750,
+   "plateMaterial": "b30_plate"
   },
   {
    "id": "b31",
@@ -4469,7 +4621,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateNote": "replaced: the compass clip carries machined brass gears and a modern window. This clip is an old map and a book by candlelight, checked at 30% and 70%."
+   "plateNote": "replaced: the compass clip carries machined brass gears and a modern window. This clip is an old map and a book by candlelight, checked at 30% and 70%.",
+   "plateMaterial": "b31_plate"
   }
  ],
  "endCard": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
@@ -4622,13 +4775,6 @@
    "reason": "b04 is England sending two ships to look at the coast — the clip is the ships arriving"
   },
   {
-   "block": "b08",
-   "clip": "video-8f04c265.mp4",
-   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
-   "bytes": 3662483,
-   "reason": "b08 is about the houses and the days after — the clip is a thatched village with smoke, the settlement standing"
-  },
-  {
    "block": "b16",
    "clip": "video-713faf2b.mp4",
    "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
@@ -4662,6 +4808,27 @@
    "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
    "bytes": 2656341,
    "reason": "b17 opens on the arrival by boat, 24 October 1590, after the crossing that cost them anchors — the clip is two men hauling a boat in through the surf. No modern object in frame; the mustard trousers were looked at in a 2x crop and read as oilskin fishing trousers, not modern waterproofs."
+  },
+  {
+   "block": "b08",
+   "clip": "video-f508b55c.mp4",
+   "sha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
+   "bytes": 3110987,
+   "reason": "owner-supplied replacement received 2027-01-01 and bound to b08"
+  },
+  {
+   "block": "b15",
+   "clip": "video-dba364f7.mp4",
+   "sha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
+   "bytes": 4121137,
+   "reason": "owner-supplied replacement received 2027-01-01 and bound to b15"
+  },
+  {
+   "block": "b20",
+   "clip": "video-fe6dc819.mp4",
+   "sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
+   "bytes": 2506830,
+   "reason": "owner-supplied replacement received 2027-01-01 and bound to b20"
   }
  ]
 }

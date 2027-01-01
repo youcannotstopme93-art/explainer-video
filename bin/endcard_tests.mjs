@@ -27,7 +27,7 @@ const spec = (src.match(/import \{[^}]*\} from "(\.\.\/engine\/endcard\.mjs)"/) 
 check("basira_v2.mjs imports the resolver", Boolean(spec), spec || "no import");
 check("and the import resolves", Boolean(spec) && fs.existsSync(path.resolve(here, spec)), spec);
 check("and the assemble stage no longer tests the bare ep.endCard", !/if \(EP\.endCard\) \{/.test(src));
-check("and it appends the resolved card", /resolveEndCard\(EP\)/.test(src));
+check("and it appends the card the strict resolver returned", /resolveEndCardStrict\(EP, \{/.test(src) && /parts\.push\(norm\)/.test(src));
 
 console.log(`\nendcard_tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

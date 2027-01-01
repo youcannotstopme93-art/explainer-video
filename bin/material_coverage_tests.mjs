@@ -62,11 +62,29 @@ const ep = (block) => ({ blocks: [block] });
   check("a missing material is refused", !rows[0].ok && rows[0].parts[0].why === "not on disk", formatLine(rows[0]));
 }
 
+
+/* the build now refuses to start until the episode's authoritative closers are
+ * on disk and match their registered sha (owner, 2027-01-01). A fixture that
+ * wants to exercise the coverage gate has to satisfy that precondition first,
+ * with its own synthetic registry — never with a real asset. */
+const cardFor = (dir, name, body) => {
+  const p = path.join(dir, name);
+  fs.writeFileSync(p, body);
+  return p;
+};
+const registryFor = (dir, cardPath) => {
+  const reg = { assets: [{ id: "fixture.card", filename: path.basename(cardPath), sha256: crypto.createHash("sha256").update(fs.readFileSync(cardPath)).digest("hex"), authoritative: true, status: "approved" }] };
+  fs.writeFileSync(path.join(dir, "fixture_registry.json"), JSON.stringify(reg, null, 1));
+  return "fixture_registry.json";
+};
+
 /* 6 · wiring: the render path refuses before it renders anything */
 {
   const dir = path.join(root, "ep_uncovered");
   fs.mkdirSync(dir, { recursive: true });
-  const bad = { id: "fixture_uncovered", fps: 30, blocks: [{ id: "zz_fixture", seconds: 30, srcFps: 25, plate: short, titles: [], elements: [] }], materials: [] };
+  const card = cardFor(dir, "fixture_card.mp4", "synthetic fixture card, not an asset");
+  const reg = registryFor(dir, card);
+  const bad = { id: "fixture_uncovered", registry: reg, endCard: "fixture_card.mp4", fps: 30, blocks: [{ id: "zz_fixture", seconds: 30, srcFps: 25, plate: short, titles: [], elements: [] }], materials: [] };
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify(bad, null, 1));
   const r = spawnSync("node", ["bin/basira.mjs", dir, "--only=render", "--blocks=zz_fixture"], { encoding: "utf8", timeout: 120000 });
   const out = `${r.stdout || ""}${r.stderr || ""}`;
@@ -85,7 +103,9 @@ const ep = (block) => ({ blocks: [block] });
   const dir = path.join(root, "ep_stub");
   fs.mkdirSync(dir, { recursive: true });
   const one = mk("one1.mp4", 1);
-  const ep2 = { id: "fixture_stub", fps: 30, blocks: [{ id: "zz_stub", seconds: 2, srcFps: 25, plate: one, titles: [], elements: [] }], materials: [] };
+  const card2 = cardFor(dir, "fixture_card.mp4", "synthetic fixture card, not an asset");
+  const reg2 = registryFor(dir, card2);
+  const ep2 = { id: "fixture_stub", registry: reg2, endCard: "fixture_card.mp4", fps: 30, blocks: [{ id: "zz_stub", seconds: 2, srcFps: 25, plate: one, titles: [], elements: [] }], materials: [] };
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify(ep2, null, 1));
   const plain = spawnSync("node", ["bin/basira.mjs", dir, "--only=render", "--blocks=zz_stub"], { encoding: "utf8", timeout: 120000 });
   const plainOut = `${plain.stdout || ""}${plain.stderr || ""}`;

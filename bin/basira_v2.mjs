@@ -20,7 +20,7 @@
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
-import { resolveEndCard } from "../engine/endcard.mjs";
+import { resolveEndCardStrict, readRegistry, assertAuthoritativeSet, endcardCacheState } from "../engine/endcard.mjs";
 import { filmAudioBitrateK, filmAudioArgs, prepareFilmAudio } from "../engine/encode_audio.mjs";
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
@@ -37,6 +37,23 @@ import { verifyReport } from "./report.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, "..");
+
+/* The owner's rule (2027-01-01): the build does not start until every
+ * authoritative closer exists and matches its registered sha256. A registry
+ * that cannot be read is a refusal, not an empty list. */
+// an episode may declare its own registry (fixtures do); the system registry is
+// the default, and it is never skipped — a missing declaration is not "no registry"
+const registryPath = () => (EP && EP.registry) ? path.resolve(epDir, EP.registry) : path.join(SYSTEM, "registry", "ASSET_REGISTRY_v2.8.json");
+const CLOSER_SEARCH_DIRS = () => [path.join(SYSTEM, "assets", "fixed", "cards"), path.join(SYSTEM, "assets", "fixed"), path.join(epDir, "public"), epDir];
+function requireAuthoritativeSet() {
+  try {
+    const reg = readRegistry(registryPath(), fs);
+    return assertAuthoritativeSet(reg, { fsImpl: fs, pathImpl: path, searchDirs: CLOSER_SEARCH_DIRS() });
+  } catch (e) {
+    console.error(`FAIL ${e.code || "ENDCARD_REGISTRY_UNREADABLE"}: ${e.message}`);
+    process.exit(1);
+  }
+}
 const args = process.argv.slice(2);
 const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
@@ -364,19 +381,32 @@ async function assembleMix(timing = {}) {
     }
     parts.push(bl);
   }
-  const endCardPath = resolveEndCard(EP);
-  if (endCardPath) {
-    const ec = path.resolve(epDir, endCardPath);
-    if (fs.existsSync(ec)) {
-      const norm = path.join(OUT, "endcard.mp4");
-      // the end card's own sound is kept: the mix plays it over the end card's
-      // seconds, and dropping it here would silence the end of the film
-      if (!fs.existsSync(norm)) await run("ffmpeg", ["-v", "error", "-y", "-i", ec,
-        "-vf", `scale=${W}:${H},fps=${FPS}`, "-c:v", "libx264", "-preset", "medium", "-crf", "17",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", norm]);
-      parts.push(norm);
-    } else log("endCard missing, skipped:", endCardPath);
+  const card = (() => {
+    try {
+      const reg = readRegistry(registryPath(), fs);
+      assertAuthoritativeSet(reg, { fsImpl: fs, pathImpl: path, searchDirs: CLOSER_SEARCH_DIRS() });
+      return resolveEndCardStrict(EP, { fsImpl: fs, pathImpl: path, epDir, registry: reg });
+    } catch (e) {
+      console.error(`FAIL ${e.code || "ENDCARD_REGISTRY_UNREADABLE"}: ${e.message}`);
+      process.exit(1);
+    }
+  })();
+  const ec = card.absPath;
+  const norm = path.join(OUT, "endcard.mp4");
+  // the normalised card is a cache of one source file: if its stamp is absent or
+  // names a different source sha, the cached file is not evidence and is rebuilt
+  const stampPath = path.join(OUT, "endcard.src.json");
+  const cache = endcardCacheState({ fsImpl: fs, normPath: norm, stampPath, srcSha256: card.sha256 });
+  if (cache.state !== "fresh") {
+    log(`endcard: rebuilding the normalised card — ${cache.why}`);
+    // the end card's own sound is kept: the mix plays it over the end card's
+    // seconds, and dropping it here would silence the end of the film
+    await run("ffmpeg", ["-v", "error", "-y", "-i", ec,
+      "-vf", `scale=${W}:${H},fps=${FPS}`, "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+      "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", norm]);
+    fs.writeFileSync(stampPath, JSON.stringify({ src_sha256: card.sha256, id: card.id, normalised_at: new Date().toISOString() }, null, 2) + "\n");
   }
+  parts.push(norm);
   const list = path.join(OUT, "episode.txt");
   fs.writeFileSync(list, parts.map((p) => `file '${p}'`).join("\n") + "\n");
   const master = path.join(OUT, "master.mp4");

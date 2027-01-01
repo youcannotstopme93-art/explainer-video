@@ -24,7 +24,12 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
 
 /* ---- 1. killed run ------------------------------------------------------- */
 {
-  const proj = "/tmp/v6f";
+  /* a self-contained project: a test that depends on /tmp/v6f from an earlier
+   * run fails on a clean machine for a reason that is not the code */
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), "killed-"));
+  fs.mkdirSync(path.join(proj, "out"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "projects", "roanoke_v6", "episode.json"), path.join(proj, "episode.json"));
+  spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-c:a", "aac", path.join(proj, "out/mix.m4a")]);
   const mix = path.join(proj, "out/mix.m4a");
   const before = fs.existsSync(mix) ? sha256(mix) : null;
   const beforeTmp = fs.readdirSync(path.join(proj, "out")).filter((f) => f.endsWith(".tmp"));
@@ -35,6 +40,7 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
     `sha before ${String(before).slice(0, 12)}… after ${String(after).slice(0, 12)}…`);
   rec("killed run leaves no .tmp file", afterTmp.length === 0,
     `${afterTmp.length} tmp file(s)${afterTmp.length ? ": " + afterTmp.join(", ") : ""} (before: ${beforeTmp.length})`);
+  fs.rmSync(proj, { recursive: true, force: true });
 }
 
 /* ---- 2 and 3. resume refusals ------------------------------------------- */
@@ -59,7 +65,7 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
 {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "gate-"));
   fs.mkdirSync(path.join(d, "out"), { recursive: true });
-  fs.copyFileSync("/tmp/v6f/episode.json", path.join(d, "episode.json"));
+  fs.copyFileSync(path.join(ROOT, "projects", "roanoke_v6", "episode.json"), path.join(d, "episode.json"));
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=640x360:r=30:d=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", path.join(d, "out/master.mp4")]);
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-c:a", "aac", path.join(d, "out/mix.m4a")]);
   const mixSha = sha256(path.join(d, "out/mix.m4a"));

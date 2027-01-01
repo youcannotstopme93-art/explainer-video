@@ -31,9 +31,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": true,
-   "local_sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e"
+   "local_sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e",
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h02",
@@ -49,9 +54,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": true,
-   "local_sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414"
+   "local_sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414",
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h03",
@@ -67,9 +77,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h04",
@@ -85,9 +100,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h05",
@@ -103,9 +123,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h06",
@@ -121,9 +146,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h07",
@@ -139,9 +169,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h08",
@@ -157,9 +192,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h09",
@@ -175,9 +215,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": true,
-   "local_sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990"
+   "local_sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990",
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "h10",
@@ -193,9 +238,14 @@
     "seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": true,
-   "local_sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e"
+   "local_sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v01",
@@ -211,9 +261,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v02",
@@ -229,9 +284,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v03",
@@ -247,9 +307,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v04",
@@ -265,9 +330,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v05",
@@ -283,9 +353,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v06",
@@ -301,9 +376,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v07",
@@ -319,9 +399,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v08",
@@ -337,9 +422,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v09",
@@ -355,9 +445,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "v10",
@@ -373,9 +468,14 @@
     "seconds": null
    },
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "superseded",
    "in_custody": false,
-   "local_sha256": null
+   "local_sha256": null,
+   "previous_status": "approved",
+   "superseded": true,
+   "superseded_at": "2027-01-01",
+   "superseded_by": "cand.* (the 20 registered candidate closers)",
+   "superseded_source": "owner decision 2027-01-01 10:38 — the h01-h10 / v01-v10 set is cancelled"
   },
   {
    "id": "asset.logo130",
@@ -490,36 +590,45 @@
    "id": "cand.v01",
    "kind": "closer.vertical",
    "subject": "secrets.fog",
-   "filename": "video-111802fa.mp4",
-   "sha256": "a7128d7828303fb94317de69ee973935f329bec753d3cb30342d123c651cd5b6",
+   "filename": "basira_v_01.mp4",
+   "sha256": "e2748f25ae3a107c5164584a368cb79847b4ccdf831f7429079ded70d8cd9803",
    "bytes": 8043052,
    "spec": {
     "w": 1080,
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "a7128d7828303fb94317de69ee973935f329bec753d3cb30342d123c651cd5b6",
+   "local_sha256": "e2748f25ae3a107c5164584a368cb79847b4ccdf831f7429079ded70d8cd9803",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "أسرار اختفت",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: غابة بضباب",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "a7128d7828303fb94317de69ee973935f329bec753d3cb30342d123c651cd5b6",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_v_01.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v02",
    "kind": "closer.vertical",
    "subject": "world.skyline",
-   "filename": "video-1858670f.mp4",
+   "filename": "basira_v_02.mp4",
    "sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
    "bytes": 2478325,
    "spec": {
@@ -527,28 +636,35 @@
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "مين بيحرك العالم",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: برج/مبنى غامق وقت الغروب",
-   "binding_confidence": "medium"
+   "binding_confidence": "medium",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_v_02.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v03",
    "kind": "closer.vertical",
    "subject": "cosmos.waterfall",
-   "filename": "video-214f6c09.mp4",
+   "filename": "basira_v_03.mp4",
    "sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
    "bytes": 4989022,
    "spec": {
@@ -556,57 +672,73 @@
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "العلوم والكون",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: مياه وشلال وصخور من فوق",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_v_03.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h04",
    "kind": "closer.horizontal",
    "subject": "world.skyline",
-   "filename": "video-231057c5.mp4",
-   "sha256": "53df89f0fb4f12293e7a0da92257100a047c7b06f77a5bb40bd3fa1b278a926e",
+   "filename": "basira_h_04.mp4",
+   "sha256": "8ef7699c7f3c44b2532f5d53762bc25e22a061a7ea8934632773037d0d8268ec",
    "bytes": 5322667,
    "spec": {
     "w": 1920,
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "53df89f0fb4f12293e7a0da92257100a047c7b06f77a5bb40bd3fa1b278a926e",
+   "local_sha256": "8ef7699c7f3c44b2532f5d53762bc25e22a061a7ea8934632773037d0d8268ec",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "مين بيحرك العالم",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: نفق/ممر غامق بنور",
-   "binding_confidence": "medium"
+   "binding_confidence": "medium",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "53df89f0fb4f12293e7a0da92257100a047c7b06f77a5bb40bd3fa1b278a926e",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_h_04.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v05",
    "kind": "closer.vertical",
    "subject": "history.karnak",
-   "filename": "video-349b9528.mp4",
+   "filename": "basira_v_05.mp4",
    "sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
    "bytes": 3565625,
    "spec": {
@@ -614,28 +746,35 @@
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "حكايات من التاريخ",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: أعمدة الكرنك",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_v_05.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v06",
    "kind": "closer.vertical",
    "subject": "secrets.house",
-   "filename": "video-46d83dbd.mp4",
+   "filename": "basira_v_06.mp4",
    "sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
    "bytes": 4709814,
    "spec": {
@@ -643,57 +782,73 @@
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "أسرار اختفت",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: كابينة/بيت غامق تحت مطر",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_v_06.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v07",
    "kind": "closer.vertical",
    "subject": "cosmos.milkyway",
-   "filename": "video-6b7c1d5a.mp4",
-   "sha256": "4a4f72b043a0db82f7c66022ce92a08d84d0bb117b4dad16b7be526f895d9f35",
+   "filename": "basira_v_07.mp4",
+   "sha256": "4d6e0aecad70dfb55761e0ecab0a9395aad8532d47e0ebb81a1c734b98ade1ba",
    "bytes": 4534789,
    "spec": {
     "w": 1080,
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "4a4f72b043a0db82f7c66022ce92a08d84d0bb117b4dad16b7be526f895d9f35",
+   "local_sha256": "4d6e0aecad70dfb55761e0ecab0a9395aad8532d47e0ebb81a1c734b98ade1ba",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "العلوم والكون",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: سماء مرصعة",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "4a4f72b043a0db82f7c66022ce92a08d84d0bb117b4dad16b7be526f895d9f35",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_v_07.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v08",
    "kind": "closer.vertical",
    "subject": "places.river",
-   "filename": "video-78d4aae0.mp4",
+   "filename": "basira_v_08.mp4",
    "sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
    "bytes": 8503407,
    "spec": {
@@ -701,86 +856,111 @@
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "كائنات وأماكن",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: نهر وتلال خضرا",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_v_08.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v09",
    "kind": "closer.vertical",
    "subject": "places.coast",
-   "filename": "video-7f6bcc9f.mp4",
-   "sha256": "21d03610fe956c37339803d1c9aff35cd883015bd9f4e5bf0fb30fcc9c634b9e",
+   "filename": "basira_v_09.mp4",
+   "sha256": "72aa7df61aa693ff7359d3122dfafa54e22db45e26196a6340966a522f8a85e4",
    "bytes": 8040963,
    "spec": {
     "w": 1080,
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "21d03610fe956c37339803d1c9aff35cd883015bd9f4e5bf0fb30fcc9c634b9e",
+   "local_sha256": "72aa7df61aa693ff7359d3122dfafa54e22db45e26196a6340966a522f8a85e4",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "كائنات وأماكن",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: ساحل وتلال ذهبي",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "21d03610fe956c37339803d1c9aff35cd883015bd9f4e5bf0fb30fcc9c634b9e",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_v_09.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v10",
    "kind": "closer.vertical",
    "subject": "world.city",
-   "filename": "video-b5cecc9b.mp4",
-   "sha256": "9157ae5043167d3a1d9763e296823502176691d76a50d0da109f386a18b15c24",
+   "filename": "basira_v_10.mp4",
+   "sha256": "965dea98dd7dceab9519cdd3c504e02e6f79cc35fc580ff5db9bedd37b0ede44",
    "bytes": 4379224,
    "spec": {
     "w": 1080,
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "9157ae5043167d3a1d9763e296823502176691d76a50d0da109f386a18b15c24",
+   "local_sha256": "965dea98dd7dceab9519cdd3c504e02e6f79cc35fc580ff5db9bedd37b0ede44",
    "source": "رسالة 294451436 وما بعدها — رفع صاحب القناة",
    "playlist": "مين بيحرك العالم",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29 04:53",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: مبنى مدينة بالليل",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "9157ae5043167d3a1d9763e296823502176691d76a50d0da109f386a18b15c24",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_v_10.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h11",
    "kind": "closer.horizontal",
    "subject": "cosmos.waterfall",
-   "filename": "video-00cdc39f.mp4",
+   "filename": "basira_h_11.mp4",
    "sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
    "bytes": 8437114,
    "spec": {
@@ -788,28 +968,35 @@
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "العلوم والكون",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: مياه وشلال وصخور من فوق",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_h_11.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h12",
    "kind": "closer.horizontal",
    "subject": "cosmos.milkyway",
-   "filename": "video-0570d3c6.mp4",
+   "filename": "basira_h_12.mp4",
    "sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
    "bytes": 6450437,
    "spec": {
@@ -817,28 +1004,35 @@
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "العلوم والكون",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: سماء مرصعة",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_h_12.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h13",
    "kind": "closer.horizontal",
    "subject": "history.ayutthaya",
-   "filename": "video-12acc3a4.mp4",
+   "filename": "basira_h_13.mp4",
    "sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
    "bytes": 10335003,
    "spec": {
@@ -846,57 +1040,73 @@
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "حكايات من التاريخ",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: معابد أثرية من فوق",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_h_13.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h14",
    "kind": "closer.horizontal",
    "subject": "places.coast",
-   "filename": "video-26f1f959.mp4",
-   "sha256": "bb48695b448277639743c5ed7ff9d4c3814d4d1da429637a0b7fdc0fd4d435d2",
+   "filename": "basira_h_14.mp4",
+   "sha256": "24e47814e9fa997818cad11fa51ed671879194484fb44e34a328e255e5bf1c8d",
    "bytes": 9709651,
    "spec": {
     "w": 1920,
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "bb48695b448277639743c5ed7ff9d4c3814d4d1da429637a0b7fdc0fd4d435d2",
+   "local_sha256": "24e47814e9fa997818cad11fa51ed671879194484fb44e34a328e255e5bf1c8d",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "كائنات وأماكن",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: ساحل وتلال",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "bb48695b448277639743c5ed7ff9d4c3814d4d1da429637a0b7fdc0fd4d435d2",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_h_14.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h15",
    "kind": "closer.horizontal",
    "subject": "places.river",
-   "filename": "video-2e9d9b49.mp4",
+   "filename": "basira_h_15.mp4",
    "sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
    "bytes": 11646062,
    "spec": {
@@ -904,86 +1114,111 @@
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "كائنات وأماكن",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: نهر بمراكب وكوبري",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_h_15.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.v16",
    "kind": "closer.vertical",
    "subject": "history.ayutthaya",
-   "filename": "video-388d1057.mp4",
-   "sha256": "3a77fe9bc6e280c5f2ac73e563098878cdc0118f0deb25fc8f5160a647f7c925",
+   "filename": "basira_v_16.mp4",
+   "sha256": "9bf3c4134e8db527d87160e847bdfde9db58649afbde5a11d00253aa5cfe1d5f",
    "bytes": 6835182,
    "spec": {
     "w": 1080,
     "h": 1920,
     "fps": "30/1",
     "frames": 60,
-    "seconds": 2.0,
+    "seconds": 2,
     "audio_codec": "aac",
     "audio_seconds": 2.005333
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "3a77fe9bc6e280c5f2ac73e563098878cdc0118f0deb25fc8f5160a647f7c925",
+   "local_sha256": "9bf3c4134e8db527d87160e847bdfde9db58649afbde5a11d00253aa5cfe1d5f",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "حكايات من التاريخ",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: معابد أثرية من فوق",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "3a77fe9bc6e280c5f2ac73e563098878cdc0118f0deb25fc8f5160a647f7c925",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_v_16.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h17",
    "kind": "closer.horizontal",
    "subject": "world.city",
-   "filename": "video-87ac88fc.mp4",
-   "sha256": "a7f745007c51c5eba559d3409714ec87aca5653bc68391485f726857ec83b522",
+   "filename": "basira_h_17.mp4",
+   "sha256": "6d6bad00c5bd132536655c8b41ee995f28738c844d4853143a9065c46dd4b9f0",
    "bytes": 6637419,
    "spec": {
     "w": 1920,
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "a7f745007c51c5eba559d3409714ec87aca5653bc68391485f726857ec83b522",
+   "local_sha256": "6d6bad00c5bd132536655c8b41ee995f28738c844d4853143a9065c46dd4b9f0",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "مين بيحرك العالم",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: شارع مدينة بالليل بعربيات",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "a7f745007c51c5eba559d3409714ec87aca5653bc68391485f726857ec83b522",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_h_17.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h18",
    "kind": "closer.horizontal",
    "subject": "secrets.fog",
-   "filename": "video-db57ecc9.mp4",
+   "filename": "basira_h_18.mp4",
    "sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
    "bytes": 7395186,
    "spec": {
@@ -991,57 +1226,73 @@
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "أسرار اختفت",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: شجر كثيف بضباب وسور",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_h_18.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h19",
    "kind": "closer.horizontal",
    "subject": "history.karnak",
-   "filename": "video-e44076e3.mp4",
-   "sha256": "a45802843db81f6f96e3dc9cab430a1c81b80836035c4f536ac9ddbc5a656545",
+   "filename": "basira_h_19.mp4",
+   "sha256": "d529c2269239d10cf30298c66cbd27cf48ca3105aab2083bc4c544de1a87fc98",
    "bytes": 5243015,
    "spec": {
     "w": 1920,
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
-   "local_sha256": "a45802843db81f6f96e3dc9cab430a1c81b80836035c4f536ac9ddbc5a656545",
+   "local_sha256": "d529c2269239d10cf30298c66cbd27cf48ca3105aab2083bc4c544de1a87fc98",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "حكايات من التاريخ",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: جدار حجر منقوش",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "superseded_sha256": "a45802843db81f6f96e3dc9cab430a1c81b80836035c4f536ac9ddbc5a656545",
+   "sha_source": "owner via telegram 2026-01-01 13:06 — النسخة الأحدث",
+   "local_file": "assets/fixed/cards/basira_h_19.mp4",
+   "approved_at": "2027-01-01"
   },
   {
    "id": "cand.h20",
    "kind": "closer.horizontal",
    "subject": "secrets.house",
-   "filename": "video-ff3b7690.mp4",
+   "filename": "basira_h_20.mp4",
    "sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
    "bytes": 3632601,
    "spec": {
@@ -1049,22 +1300,29 @@
     "h": 1080,
     "fps": "30/1",
     "frames": 90,
-    "seconds": 3.0,
+    "seconds": 3,
     "audio_codec": "aac",
     "audio_seconds": 3.008
    },
    "licence": "owner-provided",
-   "status": "received-unverified",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
    "source": "رفع صاحب القناة 2026-12-29",
    "playlist": "أسرار اختفت",
-   "verified_by": "custodian sha256+ffprobe on receipt 2026-12-29",
+   "verified_by": "custodian: sha256 on disk + ffprobe spec, 2027-01-01",
    "open_questions": [
-    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم"
+    "القفلة الرأسية فيها زرار Subscribe — القاعدة المسجلة تقول الريل من غير زرار؛ محتاج حسم",
+    "القفلة فيها زرار Subscribe — بما فيها الرأسية؛ القاعدة القديمة «الريل من غير زرار» بقت متجاوَزة بالأصول المعتمدة (صاحب القناة اتبلّغ)",
+    "محسوم: الزرار والصوت والشكل زى ما هما — ممنوع قص الزرار أو شيل الصوت أو إعادة ترميز؛ صوت القفلة يدخل الميكس كما هو على مستواه (owner 331603159)"
    ],
    "binding_evidence": "visual: مبنى غامق وقت الغروب",
-   "binding_confidence": "high"
+   "binding_confidence": "high",
+   "authoritative": true,
+   "authoritative_since": "2027-01-01",
+   "authoritative_source": "owner decision 2027-01-01 10:38 — the cand.* set is the approved set",
+   "local_file": "assets/fixed/cards/basira_h_20.mp4",
+   "approved_at": "2027-01-01"
   }
  ],
  "system": [
@@ -1292,7 +1550,7 @@
  "usage_rules": {
   "closer.horizontal": {
    "orientation": "1920x1080",
-   "target_duration_s": 3.0,
+   "target_duration_s": 3,
    "fps": "30/1",
    "frames": 90,
    "where": "آخر الفيلم الطويل فقط، بعد آخر سطر، وبعد الأوترو",
@@ -1307,7 +1565,7 @@
   },
   "closer.vertical": {
    "orientation": "1080x1920",
-   "target_duration_s": 2.0,
+   "target_duration_s": 2,
    "where": "آخر الريل فقط، بعد آخر سطر منطوق، من غير أي جملة ختامية",
    "never": [
     "ممنوع في الفيديو الطويل",
@@ -1322,5 +1580,15 @@
    "أي نسخة ببصمة مختلفة تُعامل كأصل مختلف وتُرفض",
    "ممنوع حذف أو استبدال أو تعديل أي أصل معتمد"
   ]
- }
+ },
+ "decisions": [
+  {
+   "date": "2027-01-01",
+   "time": "10:38",
+   "by": "owner",
+   "decision": "the approved closer set is cand.*; the h01-h10 and v01-v10 originals are superseded",
+   "effect": "authoritative:true on 20 cand.* entries; superseded:true + superseded_by on 20 original entries; no entry removed; no file deleted",
+   "scope": "registry only — no build behaviour changed by this record"
+  }
+ ]
 }

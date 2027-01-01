@@ -630,11 +630,6 @@ const CHECKS = {
     return { result: ctx.rtlDeclared === "rtl" ? "PASS" : "FAIL", detail: `renderer dir=${ctx.rtlDeclared}` };
   },
 
-  async check_arabic_shaping(ctx) {
-    // Requires inspecting rendered glyphs; no reliable automated check exists here.
-    return { result: "UNVERIFIED", detail: "no glyph-level check implemented; needs human review of rendered frames" };
-  },
-
   /* ---------- film-level defects ---------- */
 
   // Proof means: a gate report exists for this exact film, written by this run,

@@ -18,8 +18,12 @@ const ROOT = path.resolve(HERE, "..");
 const MOD = process.env.TITLE_ORDER_MODULE || path.join(ROOT, "engine/title_order.js");
 const { titleHTML } = await import(MOD);
 
-const EP = JSON.parse(fs.readFileSync("/tmp/v6f/episode.json", "utf8"));
-const TOK = JSON.parse(fs.readFileSync("/tmp/v6f/words_aligned_forced_20261230.json", "utf8")).tokens;
+/* the episode and its forced alignment live in the repo: a test that reads a
+ * scratch directory from an earlier run fails on a clean machine for a reason
+ * that has nothing to do with the code (owner, 2027-01-01) */
+const PROJ = path.join(ROOT, "projects", "roanoke_v6");
+const EP = JSON.parse(fs.readFileSync(path.join(PROJ, "episode.json"), "utf8"));
+const TOK = JSON.parse(fs.readFileSync(path.join(PROJ, "words_aligned_forced_20261230.json"), "utf8")).tokens;
 const blk = (id) => EP.blocks.find((b) => b.id === id);
 const title = (id, i) => blk(id).titles[i];
 const draw = (id, i) => titleHTML(title(id, i), TOK, { blockStart: blk(id).audioStart });
