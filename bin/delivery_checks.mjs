@@ -90,8 +90,10 @@ const probe = (file, entries) => {
   const under = rows.map((c) => -c.over_voice_db);
   const outside = rows.filter((c) => { const u = -c.over_voice_db; return u < 10 || u > 15; });
   const ok = j && rows.length && !outside.length;
-  add(5, "effects 10-15 LU under the narrator, closest to 10", ok ? "PASS" : (j ? "FAIL" : "UNVERIFIED"),
-    j ? `${rows.length} cue window(s) · median ${j.bus_under_voice_lu} · ${outside.length} outside the band` : "the mix gate produced no measurement");
+  /* the owner, 2027-01-01: an item may not sit at UNVERIFIED for ever — when
+   * there is no measurement the item is FAIL, because nothing proves it. */
+  add(5, "effects 10-15 LU under the narrator, closest to 10", ok ? "PASS" : "FAIL",
+    j ? `${rows.length} cue window(s) · median ${j.bus_under_voice_lu} · ${outside.length} outside the band` : "FAIL: the mix gate produced no measurement");
 }
 
 /* ٦ — the subscribe button at 5:00 and 10:00 with its own sound */
@@ -168,6 +170,27 @@ const probe = (file, entries) => {
   const ok = Math.abs(fps - 30) < 0.01 && Math.abs(d - (blocks + endCard)) <= 0.05;
   add(10, "30 fps and every block as long as its audio", ok ? "PASS" : "FAIL",
     `fps ${fps.toFixed(3)} · film ${d.toFixed(3)}s · blocks ${blocks.toFixed(3)}s + end card ${endCard}s`);
+}
+
+/* ١١ — the frame size, exactly */
+{
+  const v = probe(film, "stream=codec_type,width,height");
+  const s = (v.streams || []).find((x) => x.codec_type === "video") || {};
+  const ok = s.width === 1920 && s.height === 1080;
+  add(11, "the film is 1920x1080 exactly", ok ? "PASS" : "FAIL",
+    `measured ${s.width || "?"}x${s.height || "?"}`);
+}
+
+/* ١٢ — the master's own level, measured on the file */
+{
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", film,
+    "-af", "loudnorm=I=-16:TP=-1.5:print_format=json", "-f", "null", "-"], { encoding: "utf8", timeout: 600000 });
+  const out = String(r.stderr || "");
+  const grab = (k) => { const m = out.match(new RegExp(`"${k}"\\s*:\\s*"?(-?[0-9.]+)"?`)); return m ? Number(m[1]) : null; };
+  const i = grab("input_i"), tp = grab("input_tp");
+  const ok = i != null && tp != null && Math.abs(i + 16) <= 0.5 && tp <= -1.5;
+  add(12, "master -16 LUFS +-0.5 and true peak <= -1.5 dBTP, measured on the file", i == null ? "FAIL" : (ok ? "PASS" : "FAIL"),
+    i == null ? "FAIL: loudnorm produced no reading" : `integrated ${i} LUFS · true peak ${tp} dBTP`);
 }
 
 const failed = items.filter((i) => i.result === "FAIL");
