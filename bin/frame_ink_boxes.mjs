@@ -89,11 +89,17 @@ function measure(film, t, W, H) {
     const o = overlap(bs[i], bs[j]);
     if (o) hits.push({ a: [bs[i].y0, bs[i].y1], b: [bs[j].y0, bs[j].y1], px: o.px });
   }
-  /* the smallest vertical gap between neighbouring boxes, the number the owner
-     means by "a pixel gap" */
+  /* The smallest gap between any two boxes, measured on BOTH axes: a pair
+   * that is far apart horizontally and level vertically is not a -45 px gap,
+   * it is a positive gap. Overlapping on both axes is an intersection and the
+   * gap is 0, never a negative number. (Owner, 2027-01-01: «ممنوع يطلع سالب
+   * لما مفيش تقاطع. الفجوة محورين مش محور واحد».) */
   let minGap = null;
-  for (let i = 0; i < bs.length - 1; i++) {
-    const g = bs[i + 1].y0 - bs[i].y1 - 1;
+  for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+    const a = bs[i], b = bs[j];
+    const dx = Math.max(0, Math.max(a.x0, b.x0) - Math.min(a.x1, b.x1) - 1);
+    const dy = Math.max(0, Math.max(a.y0, b.y0) - Math.min(a.y1, b.y1) - 1);
+    const g = Math.max(dx, dy);
     if (minGap == null || g < minGap) minGap = g;
   }
   return { at: t, boxes: bs, intersections: hits, min_gap_px: minGap, verdict: hits.length ? "FAIL" : "PASS" };
@@ -104,7 +110,10 @@ const asJson = args.includes("--json");
 const pos = args.filter((a) => !a.startsWith("--"));
 const epDir = path.resolve(pos[0] || ".");
 const ep = fs.existsSync(path.join(epDir, "episode.json")) ? JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8")) : null;
-const film = ep ? path.resolve(epDir, "out/episode.mp4") : path.resolve(pos[0]);
+/* the film can be named directly, so the tool can measure a test film that
+ * lives beside the project instead of only out/episode.mp4 */
+const filmArg = (args.find((a) => a.startsWith("--film=")) || "").split("=")[1];
+const film = filmArg ? path.resolve(filmArg) : (ep ? path.resolve(epDir, "out/episode.mp4") : path.resolve(pos[0]));
 const W = (ep && ep.width) || 1920, H = (ep && ep.height) || 1080;
 
 if (args.includes("--titles") && ep) {
@@ -114,14 +123,24 @@ if (args.includes("--titles") && ep) {
   for (const b of ep.blocks || []) for (const t of b.titles || []) {
     const at = b.audioStart + (Number(t.in) + Number(t.out)) / 2;
     if (at < from || at > to) continue;
-    try { rows.push({ block: b.id, text: t.text, gold: t.gold || "", ...measure(film, at, W, H) }); }
-    catch (e) { rows.push({ block: b.id, text: t.text, error: e.message, verdict: "UNVERIFIED" }); }
+    try {
+      const m = measure(film, at, W, H);
+      /* how many titles the episode says are on screen at this instant. Two
+       * declared titles that draw as ONE ink box are on top of each other: the
+       * boxes are joined row by row, so an overlap cannot show up as an
+       * intersection — it disappears into a single box. That is the merge. */
+      const onScreen = (ep.blocks || []).flatMap((x) => (x.titles || []).filter((y) => at >= x.audioStart + Number(y.in) && at <= x.audioStart + Number(y.out))).length;
+      const merged = (m.boxes || []).length < onScreen;
+      /* a merged box is the overlap: two declared titles drawn as one cannot be
+       * told apart on the frame, which is exactly what the rule forbids */
+      rows.push({ block: b.id, text: t.text, gold: t.gold || "", titles_on_frame: onScreen, merged, ...m, verdict: merged ? "FAIL" : m.verdict });
+    } catch (e) { rows.push({ block: b.id, text: t.text, error: e.message, verdict: "UNVERIFIED" }); }
   }
-  const fails = rows.filter((r) => r.verdict === "FAIL");
+  const fails = rows.filter((r) => r.verdict === "FAIL" || r.merged);
   if (asJson) console.log(JSON.stringify({ film, measured: rows.length, fail: fails.length, rows }, null, 1));
   else {
     for (const r of rows) console.log(`${String(r.verdict).padEnd(6)} ${r.block} ${String(r.at).padStart(8)}s boxes ${r.boxes ? r.boxes.length : 0} min gap ${r.min_gap_px}${r.intersections && r.intersections.length ? " INTERSECTIONS " + JSON.stringify(r.intersections) : ""}  «${r.text}»`);
-    console.log(`${rows.length} frames: ${fails.length} with an intersection`);
+    console.log(`${rows.length} frames: ${fails.length} with an intersection or a merged box`);
   }
   process.exit(fails.length ? 1 : 0);
 } else {

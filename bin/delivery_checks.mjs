@@ -124,10 +124,27 @@ const probe = (file, entries) => {
     dEnd == null ? `no end card file to measure (film ${d.toFixed(3)}s)` : `end card ${dEnd.toFixed(3)}s vs ${want}s · film ${d.toFixed(3)}s`);
 }
 
-/* ٨ — no title over another element */
+/* ٨ — no title over another element: measured on the film by the ink tool */
 {
-  add(8, "no title runs over another element", "UNVERIFIED",
-    "frame_ink_boxes --titles decides this; it is run on the film and its rows are the evidence");
+  const tool = path.join(path.dirname(new URL(import.meta.url).pathname), "frame_ink_boxes.mjs");
+  const r = spawnSync("node", [tool, epDir, "--titles", `--film=${film}`, "--json"], { encoding: "utf8", timeout: 600000 });
+  let j = null; try { j = JSON.parse(String(r.stdout).slice(String(r.stdout).indexOf("{"))); } catch {}
+  if (!j) add(8, "no title runs over another element", "UNVERIFIED", `the ink tool produced no rows: ${String(r.stderr || "").slice(-160) || "no output"}`);
+  else {
+    const rows = j.rows || [];
+    const overlaps = rows.filter((x) => (x.intersections || []).length);
+    /* a declared title with no ink on the frame is not a pass either: nothing
+       was drawn where the episode says a title is */
+    const blank = rows.filter((x) => !x.error && !(x.boxes || []).length);
+    const errors = rows.filter((x) => x.error);
+    /* two declared titles drawn as one ink box are on top of each other: the
+     * row carries merged=true, and that is a FAIL, not a pass */
+    const merged = rows.filter((x) => x.merged);
+    const ok = rows.length > 0 && !overlaps.length && !blank.length && !errors.length && !merged.length;
+    add(8, "no title runs over another element", ok ? "PASS" : (rows.length ? "FAIL" : "UNVERIFIED"),
+      `${rows.length} title frame(s) · ${overlaps.length} with an intersection · ${merged.length} merged box(es) · ${blank.length} with no ink · ${errors.length} unreadable`
+      + (overlaps.length ? ` · first: ${overlaps[0].block} ${JSON.stringify(overlaps[0].intersections[0])}` : ""));
+  }
 }
 
 /* ٩ — no element disappears before its sentence ends */
