@@ -65,3 +65,20 @@ are **not** in the approved path: a follow-up commit restores the original text 
 for b13 and b27 goes back to **FAIL** until the owner approves a wording.
 
 Status: `PENDING_OWNER_APPROVAL` — b13 and b27 are not closed.
+
+## Generated titles awaiting the owner's eye
+
+Five titles were added to satisfy the approved gap rule (5 s max). Each is a run of the block's own
+measured words and anchors on a measured content word, but they are new on-screen text and the owner
+has not seen them:
+
+| block | title | in–out |
+|---|---|---|
+| b22 | بدأت من 1947 | 23.84–28.77 |
+| b30 | المجموعة وصلت هناك | 1.64–6.40 |
+| b30 | غياب الدليل مش دليل | 9.74–12.06 |
+| b30 | وفيه كتاب اتنشر سنة 2023 | 25.68–28.00 |
+| b31 | تحرير إيريك كليجهوفر | 0.24–2.36 |
+
+Status: `GENERATED_FROM_SPOKEN_WORDS` — the gap rule passes with them (title_gap_rule_tests 15/15),
+and they stay open for the owner's approval as wording.
