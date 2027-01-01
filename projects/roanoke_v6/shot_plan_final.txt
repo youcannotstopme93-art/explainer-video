@@ -1,0 +1,81 @@
+b01|30s|2 shots
+   flow_01_island_aerial-957f2230.mp4            0.00 ->    5.04  5.04s
+   ships_boats__a-ship-sailing-on-the-sea__     30.00 ->   54.97  24.96s
+b02|30s|2 shots
+   forest_dark__a-foggy-forest-with-trees-a      0.00 ->   10.41  10.41s
+   forest_dark__walking-into-a-foggy-forest      0.00 ->   19.59  19.59s
+b03|30s|4 shots
+   flow_03_settlement-bd5a9c46.mp4               0.00 ->    5.04  5.04s
+   video-8f04c265.mp4                            0.00 ->    5.04  5.04s
+   forest_dark__walking-into-a-foggy-forest     19.59 ->   25.41  5.82s
+   village_houses__a-barn-with-wooden-fence      0.00 ->   14.11  14.11s
+b04|30s|4 shots
+   flow_02_arrival-7b62b85a.mp4                  0.00 ->    5.04  5.04s
+   ships_boats__drone-footage-of-a-ship-sai     30.00 ->   33.56  3.56s
+   sea_waves_coast_fog__water-on-shore-unde     30.00 ->   42.17  12.18s
+   sea_waves_coast_fog__waves-on-a-foggy-sh      0.00 ->    9.23  9.23s
+b07|30s|4 shots
+   video-8c99e4f8.mp4                            0.00 ->    5.03  5.03s
+   sea_waves_coast_fog__dramatic-rocky-coas      0.00 ->    9.07  9.07s
+   b02_07_foggy_morning.mp4                      0.00 ->   12.01  12.01s
+   b03_06_wooden_boat.mp4                        0.00 ->    3.88  3.88s
+b08|30s|2 shots
+   video-f508b55c.mp4                            0.00 ->    5.04  5.04s
+   village_houses__a-barn-with-wooden-fence     14.11 ->   39.08  24.96s
+b11|30s|3 shots
+   ships_boats__a-spanish-galleon-at-genoa-      0.00 ->    8.53  8.53s
+   ships_boats__traditional-fishing-boat-on     24.96 ->   29.33  4.37s
+   b03_06_wooden_boat.mp4                        3.88 ->   20.98  17.10s
+b13|30s|3 shots
+   video-473cf4ea.mp4                            0.00 ->    5.03  5.03s
+   fire_light__mesmerizing-torch-flame-in-d      0.00 ->   16.47  16.47s
+   b08_03_mud.mp4                                0.00 ->    8.49  8.49s
+b15|30s|4 shots
+   video-dba364f7.mp4                            0.00 ->    5.04  5.04s
+   old_wood__carving-in-wood__pexels-119038     30.00 ->   39.13  9.13s
+   old_wood__close-up-footage-of-a-hand-car      0.00 ->   13.30  13.30s
+   b03_06_wooden_boat.mp4                       20.98 ->   23.52  2.54s
+b16|30s|2 shots
+   video-713faf2b.mp4                            0.00 ->    5.04  5.04s
+   forest_dark__dark-forest-trail-between-t      0.00 ->   24.96  24.96s
+b17|30s|3 shots
+   video-e0557356.mp4                            0.00 ->    5.04  5.04s
+   ships_boats__a-ship-sailing-on-the-sea__     54.97 ->   59.48  4.51s
+   b07.mp4                                       0.00 ->   20.45  20.45s
+b18|30s|3 shots
+   video-e98d4c72.mp4                            0.00 ->    5.04  5.04s
+   aerial_coast_island__aerial-view-of-dens      0.00 ->   15.95  15.95s
+   village_houses__a-barn-with-wooden-fence     39.08 ->   48.09  9.02s
+b20|30s|3 shots
+   video-fe6dc819.mp4                            0.00 ->    5.04  5.04s
+   extra_marsh_river__rope-in-forest__pexel     30.00 ->   44.01  14.01s
+   village_houses__a-barn-with-wooden-fence     48.09 ->   59.05  10.96s
+b22|30s|2 shots
+   old_wood__close-up-video-of-wooden-doors      0.00 ->   19.40  19.40s
+   village_houses__a-barn-with-wooden-fence     59.05 ->   69.65  10.60s
+b23|30s|2 shots
+   ships_boats__empty-rowboat-on-a-lakeshor      0.00 ->   21.89  21.89s
+   village_houses__a-barn-with-wooden-fence     69.65 ->   77.76  8.11s
+b25|30s|3 shots
+   paper_maps_ink__old-map-and-book-on-tabl      0.00 ->   13.29  13.29s
+   b07.mp4                                      20.45 ->   30.03  9.58s
+   village_houses__a-barn-with-wooden-fence     77.76 ->   84.89  7.13s
+b26|30s|3 shots
+   village_houses__drone-footage-of-old-woo      0.00 ->    7.61  7.61s
+   village_houses__a-barn-with-wooden-fence     84.89 ->   86.04  1.15s
+   fire_light__a-fire-is-burning-in-the-dar      0.00 ->   21.25  21.25s
+b27|30s|2 shots
+   old_wood__wood-carvings-on-a-door__pexel      0.00 ->   15.10  15.10s
+   fire_light__a-fire-is-burning-in-the-dar     21.25 ->   36.15  14.90s
+b28|30s|2 shots
+   paper_maps_ink__a-burning-candle-by-an-o      0.00 ->   11.24  11.24s
+   fire_light__flames-in-darkness__pexels-1     30.00 ->   48.76  18.76s
+b29|30s|2 shots
+   village_houses__charming-english-cottage      0.00 ->   22.49  22.49s
+   fire_light__video-of-a-bonfire__pexels-7      0.00 ->    7.51  7.51s
+b30|30s|2 shots
+   paper_maps_ink__a-quill-on-top-of-an-ope      0.00 ->   18.62  18.62s
+   fire_light__a-fire-is-burning-in-the-dar     36.15 ->   47.53  11.38s
+b31|20.8s|2 shots
+   paper_maps_ink__elegant-brass-compasses-      0.00 ->   20.00  20.00s
+   fire_light__a-fire-is-burning-in-the-dar     47.53 ->   48.33  0.80s

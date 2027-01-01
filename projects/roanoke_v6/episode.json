@@ -1156,7 +1156,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b01_plate"
+   "plateMaterial": "b01_plate",
+   "shots": [
+    {
+     "path": "media/downloads/flow_01_island_aerial-957f2230.mp4",
+     "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+     "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
+     "seconds": 24.965,
+     "in": 30.0,
+     "why": "plan material 10"
+    }
+   ]
   },
   {
    "id": "b02",
@@ -1326,7 +1342,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b02_plate"
+   "plateMaterial": "b02_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+     "sha256": "0b30d35c7883bdef507b97219a119335cc7e6ad26e102e6f4bea6542fd0a3fec",
+     "seconds": 10.41,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+     "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
+     "seconds": 19.59,
+     "in": 0.0,
+     "why": "plan material 18"
+    }
+   ]
   },
   {
    "id": "b03",
@@ -1448,7 +1480,37 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b03_plate"
+   "plateMaterial": "b03_plate",
+   "shots": [
+    {
+     "path": "media/downloads/flow_03_settlement-bd5a9c46.mp4",
+     "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/video-8f04c265.mp4",
+     "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+     "seconds": 5.035,
+     "in": 0.0,
+     "why": "plan material 41"
+    },
+    {
+     "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+     "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
+     "seconds": 5.817,
+     "in": 19.59,
+     "why": "plan material 18"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 14.113,
+     "in": 0.0,
+     "why": "owner fallback pool material 33"
+    }
+   ]
   },
   {
    "id": "b04",
@@ -1591,7 +1653,37 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b04_plate"
+   "plateMaterial": "b04_plate",
+   "shots": [
+    {
+     "path": "media/downloads/flow_02_arrival-7b62b85a.mp4",
+     "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
+     "sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
+     "seconds": 3.56,
+     "in": 30.0,
+     "why": "plan material 12"
+    },
+    {
+     "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+     "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
+     "seconds": 12.175,
+     "in": 30.0,
+     "why": "plan material 8"
+    },
+    {
+     "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
+     "sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
+     "seconds": 9.23,
+     "in": 0.0,
+     "why": "plan material 9"
+    }
+   ]
   },
   {
    "id": "b05",
@@ -2061,7 +2153,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b08_plate"
+   "plateMaterial": "b08_plate",
+   "shots": [
+    {
+     "path": "media/video-f508b55c.mp4",
+     "sha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 24.965,
+     "in": 14.113,
+     "why": "plan material 33"
+    }
+   ]
   },
   {
    "id": "b09",
@@ -2419,7 +2527,30 @@
    },
    "plateNote": "replaced: the Genoa harbour clip carries a modern marina, apartment blocks and people in modern clothes. This clip is open water and one ship, checked at 30% and 70% of its length.",
    "frameCount": 750,
-   "plateMaterial": "b11_plate"
+   "plateMaterial": "b11_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+     "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+     "seconds": 8.533,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+     "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
+     "seconds": 4.368,
+     "in": 24.965,
+     "why": "plan material 15"
+    },
+    {
+     "path": "media/downloads/stock/b03_06_wooden_boat.mp4",
+     "sha256": "6bb47542c16c14b351e9b9c9d7c7617c38aba6674bd6914a01099dea9fb54f2e",
+     "seconds": 17.099,
+     "in": 3.878,
+     "why": "plan material 5"
+    }
+   ]
   },
   {
    "id": "b12",
@@ -2822,7 +2953,37 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateMaterial": "b15_plate"
+   "plateMaterial": "b15_plate",
+   "shots": [
+    {
+     "path": "media/video-dba364f7.mp4",
+     "sha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
+     "sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
+     "seconds": 9.125,
+     "in": 30.0,
+     "why": "plan material 25"
+    },
+    {
+     "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+     "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
+     "seconds": 13.3,
+     "in": 0.0,
+     "why": "plan material 26"
+    },
+    {
+     "path": "media/downloads/stock/b03_06_wooden_boat.mp4",
+     "sha256": "6bb47542c16c14b351e9b9c9d7c7617c38aba6674bd6914a01099dea9fb54f2e",
+     "seconds": 2.54,
+     "in": 20.977,
+     "why": "plan material 5"
+    }
+   ]
   },
   {
    "id": "b16",
@@ -2906,7 +3067,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b16_plate"
+   "plateMaterial": "b16_plate",
+   "shots": [
+    {
+     "path": "media/downloads/video-713faf2b.mp4",
+     "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
+     "sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
+     "seconds": 24.965,
+     "in": 0.0,
+     "why": "plan material 17"
+    }
+   ]
   },
   {
    "id": "b17",
@@ -3061,16 +3238,23 @@
     {
      "path": "media/downloads/video-e0557356.mp4",
      "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-     "seconds": 5.0347,
+     "seconds": 5.035,
      "in": 0,
-     "why": "the arrival by boat, hauling it in through the surf"
+     "why": "this block's own approved plate"
     },
     {
-     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
-     "sha256": "55f10710c8e845cf6b183aa5318e42f2fcab74ca117b95df0a262374c44a9cff",
-     "seconds": 24.9653,
-     "in": 0,
-     "why": "the boat on open water at the end of the crossing — this block's own approved plate"
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+     "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
+     "seconds": 4.512,
+     "in": 54.965,
+     "why": "plan material 10"
+    },
+    {
+     "path": "media/plates/b07.mp4",
+     "sha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
+     "seconds": 20.453,
+     "in": 0.0,
+     "why": "plan material 44"
     }
    ],
    "plateMaterial": "b17_plate"
@@ -3200,7 +3384,30 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b18_plate"
+   "plateMaterial": "b18_plate",
+   "shots": [
+    {
+     "path": "media/downloads/video-e98d4c72.mp4",
+     "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+     "sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
+     "seconds": 15.949,
+     "in": 0.0,
+     "why": "plan material 36"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 9.016,
+     "in": 39.078,
+     "why": "owner fallback pool material 33"
+    }
+   ]
   },
   {
    "id": "b19",
@@ -3382,7 +3589,30 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateMaterial": "b20_plate"
+   "plateMaterial": "b20_plate",
+   "shots": [
+    {
+     "path": "media/video-fe6dc819.mp4",
+     "sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
+     "seconds": 5.035,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+     "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
+     "seconds": 14.01,
+     "in": 30.0,
+     "why": "plan material 37"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 10.955,
+     "in": 48.094,
+     "why": "owner fallback pool material 33"
+    }
+   ]
   },
   {
    "id": "b21",
@@ -3616,7 +3846,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 485,
-   "plateMaterial": "b22_plate"
+   "plateMaterial": "b22_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
+     "sha256": "b12a3f1d098559faeab44d867ee07e63ca92dc2f5e0327f706b7ac83289f475b",
+     "seconds": 19.4,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 10.6,
+     "in": 59.049,
+     "why": "plan material 33"
+    }
+   ]
   },
   {
    "id": "b23",
@@ -3748,7 +3994,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 547,
-   "plateMaterial": "b23_plate"
+   "plateMaterial": "b23_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
+     "sha256": "79a81cd59361e90e3a5c133a250fbe1cccc0a77a3e0aa1e170bcb5b3527e63ac",
+     "seconds": 21.888,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 8.112,
+     "in": 69.649,
+     "why": "owner fallback pool material 33"
+    }
+   ]
   },
   {
    "id": "b24",
@@ -3999,7 +4261,30 @@
    },
    "plateNote": "replaced: the farmhouse clip carries a modern agricultural silo. This clip is a hand-built log house in trees, checked at 30% and 70%.",
    "frameCount": 332,
-   "plateMaterial": "b25_plate"
+   "plateMaterial": "b25_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
+     "sha256": "c3a3e39166dfc71d3a461553803f47cbbc32a8774f8ac44b0db12542f7bad978",
+     "seconds": 13.29,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/plates/b07.mp4",
+     "sha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
+     "seconds": 9.58,
+     "in": 20.453,
+     "why": "plan material 44"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 7.13,
+     "in": 77.761,
+     "why": "owner fallback pool material 33"
+    }
+   ]
   },
   {
    "id": "b26",
@@ -4066,7 +4351,30 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateMaterial": "b26_plate"
+   "plateMaterial": "b26_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+     "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+     "seconds": 7.608,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+     "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
+     "seconds": 1.146,
+     "in": 84.891,
+     "why": "plan material 33"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+     "seconds": 21.246,
+     "in": 0.0,
+     "why": "owner fallback pool material 19"
+    }
+   ]
   },
   {
    "id": "b27",
@@ -4182,7 +4490,23 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateMaterial": "b27_plate"
+   "plateMaterial": "b27_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
+     "sha256": "880df72b54af97ee83b0c233294e0d1cd70afe3ec7c27621a358ad6852e71e83",
+     "seconds": 15.1,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+     "seconds": 14.9,
+     "in": 21.246,
+     "why": "owner fallback pool material 19"
+    }
+   ]
   },
   {
    "id": "b28",
@@ -4308,7 +4632,23 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateMaterial": "b28_plate"
+   "plateMaterial": "b28_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
+     "sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
+     "seconds": 11.242,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+     "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
+     "seconds": 18.758,
+     "in": 30.0,
+     "why": "plan material 22"
+    }
+   ]
   },
   {
    "id": "b29",
@@ -4452,7 +4792,23 @@
    },
    "plateNote": "replaced: the cottage clip carries sash windows, hanging baskets, planters and a painted sign. This clip is a stone cottage on a hillside with no modern fitting, checked at 30% and 70%.",
    "frameCount": 562,
-   "plateMaterial": "b29_plate"
+   "plateMaterial": "b29_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+     "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+     "seconds": 22.489,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+     "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
+     "seconds": 7.511,
+     "in": 0.0,
+     "why": "plan material 24"
+    }
+   ]
   },
   {
    "id": "b30",
@@ -4563,7 +4919,23 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b30_plate"
+   "plateMaterial": "b30_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
+     "sha256": "4ad01decb7804624681c563e037823db8cbc77bd9da5db1756fca2a26966139d",
+     "seconds": 18.619,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+     "seconds": 11.381,
+     "in": 36.146,
+     "why": "owner fallback pool material 19"
+    }
+   ]
   },
   {
    "id": "b31",
@@ -4622,7 +4994,23 @@
     "by": "task agent, frame by frame"
    },
    "plateNote": "replaced: the compass clip carries machined brass gears and a modern window. This clip is an old map and a book by candlelight, checked at 30% and 70%.",
-   "plateMaterial": "b31_plate"
+   "plateMaterial": "b31_plate",
+   "shots": [
+    {
+     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+     "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
+     "seconds": 20.0,
+     "in": 0,
+     "why": "this block's own approved plate"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+     "seconds": 0.8,
+     "in": 47.527,
+     "why": "owner fallback pool material 19"
+    }
+   ]
   }
  ],
  "unusedGenerated": [
