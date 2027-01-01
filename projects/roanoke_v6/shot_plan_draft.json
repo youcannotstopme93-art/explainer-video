@@ -1,0 +1,288 @@
+{
+ "b01": [
+  {
+   "path": "media/downloads/flow_01_island_aerial-957f2230.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "seconds": 12.4825,
+   "in": 30.0,
+   "why": "plan material 10"
+  }
+ ],
+ "b02": [
+  {
+   "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__a-foggy-forest-with-trees-and-fog__pexels-17428163.mp4",
+   "seconds": 10.41,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
+   "seconds": 9.795,
+   "in": 0.0,
+   "why": "plan material 18"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
+   "seconds": 9.795,
+   "in": 30.0,
+   "why": "plan material 20"
+  }
+ ],
+ "b03": [
+  {
+   "path": "media/downloads/flow_03_settlement-bd5a9c46.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/video-8f04c265.mp4",
+   "seconds": 5.035,
+   "in": 0.0,
+   "why": "plan material 41"
+  }
+ ],
+ "b04": [
+  {
+   "path": "media/downloads/flow_02_arrival-7b62b85a.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
+   "seconds": 3.56,
+   "in": 30.0,
+   "why": "plan material 12"
+  },
+  {
+   "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+   "seconds": 10.7025,
+   "in": 30.0,
+   "why": "plan material 8"
+  },
+  {
+   "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
+   "seconds": 10.7025,
+   "in": 0.0,
+   "why": "plan material 9"
+  }
+ ],
+ "b08": [
+  {
+   "path": "media/video-f508b55c.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  }
+ ],
+ "b11": [
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+   "seconds": 8.533,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
+   "seconds": 4.368,
+   "in": 24.965,
+   "why": "plan material 15"
+  },
+  {
+   "path": "media/downloads/stock/b03_06_wooden_boat.mp4",
+   "seconds": 5.6997,
+   "in": 3.878,
+   "why": "plan material 5"
+  }
+ ],
+ "b15": [
+  {
+   "path": "media/video-dba364f7.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
+   "seconds": 9.125,
+   "in": 30.0,
+   "why": "plan material 25"
+  },
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
+   "seconds": 13.3,
+   "in": 0.0,
+   "why": "plan material 26"
+  }
+ ],
+ "b16": [
+  {
+   "path": "media/downloads/video-713faf2b.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  }
+ ],
+ "b17": [
+  {
+   "path": "media/downloads/video-e0557356.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "seconds": 8.3217,
+   "in": 42.483,
+   "why": "plan material 10"
+  },
+  {
+   "path": "media/plates/b07.mp4",
+   "seconds": 8.3216,
+   "in": 0.0,
+   "why": "plan material 44"
+  }
+ ],
+ "b18": [
+  {
+   "path": "media/downloads/video-e98d4c72.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+   "seconds": 6.2412,
+   "in": 0.0,
+   "why": "plan material 36"
+  }
+ ],
+ "b20": [
+  {
+   "path": "media/video-fe6dc819.mp4",
+   "seconds": 5.035,
+   "in": 0,
+   "why": "this block's own approved plate"
+  }
+ ],
+ "b22": [
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4",
+   "seconds": 19.4,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "seconds": 10.6,
+   "in": 0.0,
+   "why": "plan material 33"
+  }
+ ],
+ "b23": [
+  {
+   "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4",
+   "seconds": 21.888,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+   "seconds": 8.112,
+   "in": 30.0,
+   "why": "plan material 37"
+  }
+ ],
+ "b25": [
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4",
+   "seconds": 13.29,
+   "in": 0,
+   "why": "this block's own approved plate"
+  }
+ ],
+ "b26": [
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+   "seconds": 7.608,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
+   "seconds": 22.392,
+   "in": 10.6,
+   "why": "plan material 33"
+  }
+ ],
+ "b27": [
+  {
+   "path": "media/downloads/stock_expansion/05_old_wood/old_wood__wood-carvings-on-a-door__pexels-8711357.mp4",
+   "seconds": 15.1,
+   "in": 0,
+   "why": "this block's own approved plate"
+  }
+ ],
+ "b28": [
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
+   "seconds": 11.242,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+   "seconds": 9.379,
+   "in": 30.0,
+   "why": "plan material 22"
+  }
+ ],
+ "b29": [
+  {
+   "path": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+   "seconds": 22.489,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
+   "seconds": 7.511,
+   "in": 0.0,
+   "why": "plan material 24"
+  }
+ ],
+ "b30": [
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4",
+   "seconds": 18.619,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
+   "seconds": 5.6905,
+   "in": 6.241,
+   "why": "plan material 36"
+  }
+ ],
+ "b31": [
+  {
+   "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+   "seconds": 20.0,
+   "in": 0,
+   "why": "this block's own approved plate"
+  },
+  {
+   "path": "media/plates/b07.mp4",
+   "seconds": 0.8,
+   "in": 8.322,
+   "why": "plan material 44"
+  }
+ ]
+}

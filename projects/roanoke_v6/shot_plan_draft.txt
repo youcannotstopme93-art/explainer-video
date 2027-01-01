@@ -1,0 +1,79 @@
+SHORTFALLS:
+   b01 12.482s ['flow_02_arrival-7b62b85a.mp4', 'video-8c99e4f8.mp4', 'ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4', 'sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4']
+   b03 19.93s ['video-8f04c265.mp4', 'video-f508b55c.mp4', 'village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4', 'village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4']
+   b08 24.965s ['flow_01_island_aerial-957f2230.mp4', 'old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4', 'video-dba364f7.mp4', 'flow_03_settlement-bd5a9c46.mp4']
+   b11 11.399s ['ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4', 'b03_06_wooden_boat.mp4', 'ships_boats__empty-rowboat-on-a-lakeshore-at-sunset__pexels-12550303.mp4', 'video-e0557356.mp4']
+   b15 2.54s ['video-dba364f7.mp4', 'old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4', 'old_wood__carving-in-wood__pexels-11903824.mp4', 'old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4']
+   b16 24.965s ['video-e98d4c72.mp4', 'old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4', 'old_wood__carving-in-wood__pexels-11903824.mp4', 'flow_01_island_aerial-957f2230.mp4']
+   b17 8.322s ['flow_02_arrival-7b62b85a.mp4', 'ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4', 'b07.mp4', 'sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4']
+   b18 18.724s ['aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4', 'sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4', 'paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4', 'sea_waves_coast_fog__dramatic-rocky-coastline-with-ocean-waves__pexels-4888684.mp4']
+   b20 24.965s ['fire_light__close-up-video-of-burning-wood__pexels-5610288.mp4', 'video-713faf2b.mp4', 'old_wood__carving-in-wood__pexels-11903824.mp4', 'b02_07_foggy_morning.mp4']
+   b25 16.71s ['paper_maps_ink__old-map-and-book-on-table-with-candle__pexels-10480415.mp4', 'paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4', 'paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4', 'paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4']
+   b27 14.9s ['old_wood__wood-carvings-on-a-door__pexels-8711357.mp4', 'old_wood__close-up-video-of-wooden-doors__pexels-7830749.mp4', 'old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4', 'flow_03_settlement-bd5a9c46.mp4']
+   b28 9.379s ['paper_maps_ink__a-quill-on-top-of-an-open-book__pexels-7977624.mp4', 'fire_light__flames-in-darkness__pexels-14090582.mp4', 'paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4', 'fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4']
+   b30 5.691s ['fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4', 'sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4', 'aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4', 'b02_07_foggy_morning.mp4']
+
+PLAN:
+b01 (30.0s) = 17.517s · 2 shots
+    flow_01_island_aerial-957f2230.mp4             in   0.000 dur  5.035
+    ships_boats__a-ship-sailing-on-the-sea__pexe   in  30.000 dur 12.482
+b02 (30.0s) = 30.0s · 3 shots
+    forest_dark__a-foggy-forest-with-trees-and-f   in   0.000 dur 10.410
+    forest_dark__walking-into-a-foggy-forest__pe   in   0.000 dur  9.795
+    fire_light__close-up-shot-of-a-lantern__pexe   in  30.000 dur  9.795
+b03 (30.0s) = 10.07s · 2 shots
+    flow_03_settlement-bd5a9c46.mp4                in   0.000 dur  5.035
+    video-8f04c265.mp4                             in   0.000 dur  5.035
+b04 (30.0s) = 30.0s · 4 shots
+    flow_02_arrival-7b62b85a.mp4                   in   0.000 dur  5.035
+    ships_boats__drone-footage-of-a-ship-sailing   in  30.000 dur  3.560
+    sea_waves_coast_fog__water-on-shore-under-fo   in  30.000 dur 10.703
+    sea_waves_coast_fog__waves-on-a-foggy-shore_   in   0.000 dur 10.703
+b08 (30.0s) = 5.035s · 1 shots
+    video-f508b55c.mp4                             in   0.000 dur  5.035
+b11 (30.0s) = 18.601s · 3 shots
+    ships_boats__a-spanish-galleon-at-genoa-old-   in   0.000 dur  8.533
+    ships_boats__traditional-fishing-boat-on-fog   in  24.965 dur  4.368
+    b03_06_wooden_boat.mp4                         in   3.878 dur  5.700
+b15 (30.0s) = 27.46s · 3 shots
+    video-dba364f7.mp4                             in   0.000 dur  5.035
+    old_wood__carving-in-wood__pexels-11903824.m   in  30.000 dur  9.125
+    old_wood__close-up-footage-of-a-hand-carved-   in   0.000 dur 13.300
+b16 (30.0s) = 5.035s · 1 shots
+    video-713faf2b.mp4                             in   0.000 dur  5.035
+b17 (30.0s) = 21.678s · 3 shots
+    video-e0557356.mp4                             in   0.000 dur  5.035
+    ships_boats__a-ship-sailing-on-the-sea__pexe   in  42.483 dur  8.322
+    b07.mp4                                        in   0.000 dur  8.322
+b18 (30.0s) = 11.276s · 2 shots
+    video-e98d4c72.mp4                             in   0.000 dur  5.035
+    aerial_coast_island__aerial-view-of-dense-fo   in   0.000 dur  6.241
+b20 (30.0s) = 5.035s · 1 shots
+    video-fe6dc819.mp4                             in   0.000 dur  5.035
+b22 (30.0s) = 30.0s · 2 shots
+    old_wood__close-up-video-of-wooden-doors__pe   in   0.000 dur 19.400
+    village_houses__a-barn-with-wooden-fence__pe   in   0.000 dur 10.600
+b23 (30.0s) = 30.0s · 2 shots
+    ships_boats__empty-rowboat-on-a-lakeshore-at   in   0.000 dur 21.888
+    extra_marsh_river__rope-in-forest__pexels-76   in  30.000 dur  8.112
+b25 (30.0s) = 13.29s · 1 shots
+    paper_maps_ink__old-map-and-book-on-table-wi   in   0.000 dur 13.290
+b26 (30.0s) = 30.0s · 2 shots
+    village_houses__drone-footage-of-old-wooden-   in   0.000 dur  7.608
+    village_houses__a-barn-with-wooden-fence__pe   in  10.600 dur 22.392
+b27 (30.0s) = 15.1s · 1 shots
+    old_wood__wood-carvings-on-a-door__pexels-87   in   0.000 dur 15.100
+b28 (30.0s) = 20.621s · 2 shots
+    paper_maps_ink__a-burning-candle-by-an-old-b   in   0.000 dur 11.242
+    fire_light__flames-in-darkness__pexels-14090   in  30.000 dur  9.379
+b29 (30.0s) = 30.0s · 2 shots
+    village_houses__charming-english-cottage-in-   in   0.000 dur 22.489
+    fire_light__video-of-a-bonfire__pexels-70626   in   0.000 dur  7.511
+b30 (30.0s) = 24.309s · 2 shots
+    paper_maps_ink__a-quill-on-top-of-an-open-bo   in   0.000 dur 18.619
+    aerial_coast_island__aerial-view-of-dense-fo   in   6.241 dur  5.691
+b31 (20.8s) = 20.8s · 2 shots
+    paper_maps_ink__elegant-brass-compasses-in-a   in   0.000 dur 20.000
+    b07.mp4                                        in   8.322 dur  0.800
+
+OVERLAPS: none
