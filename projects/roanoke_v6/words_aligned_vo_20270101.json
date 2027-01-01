@@ -30,11 +30,13 @@
   },
   "counts": {
    "words": 2105,
-   "exact": 1374,
+   "exact": 1386,
    "similar": 687,
    "MERGED_FROM_MEASURED_TOKEN": 8,
-   "unverified": 36,
-   "estimated": 0
+   "FUNCTION_UNRESOLVED": 21,
+   "unverified": 3,
+   "estimated": 0,
+   "derived": "generated from tokens by bin/words_alignment_tests.mjs's rule; never hand-written"
   },
   "pass2": {
    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
@@ -44,49 +46,8 @@
    "rule": "a word resolved only when the new pass produced a token whose normalised form is the word itself; nothing is split or estimated"
   },
   "kinds": {
-   "function_unverified": 21,
-   "function_words": [
-    "ما",
-    "اللي",
-    "في",
-    "على",
-    "في",
-    "له",
-    "إن",
-    "ما",
-    "ما",
-    "ما",
-    "على",
-    "في",
-    "ما",
-    "إنها",
-    "في",
-    "لسه",
-    "دي",
-    "زي",
-    "ده",
-    "إنه",
-    "في"
-   ],
-   "content_unverified": 15,
-   "content_words": [
-    "فاضية",
-    "بعدها",
-    "ناس",
-    "هات",
-    "أكل",
-    "وناس",
-    "اتقفل",
-    "يجيلهم",
-    "سي",
-    "آر",
-    "وايت",
-    "عملوا",
-    "كومة",
-    "إنجلترا",
-    "ألبيمارل"
-   ],
-   "rule": "every content word must be measured; a function word may stay unverified but may never anchor a title"
+   "content": 1732,
+   "function": 373
   },
   "pass3": {
    "source": "faster-whisper small int8, initial_prompt = the script sentence (and hotwords), beam_size 5, temperature 0, condition_on_previous_text False, word_timestamps True, vad_filter False",

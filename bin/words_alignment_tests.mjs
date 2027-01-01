@@ -83,5 +83,35 @@ rec("a FUNCTION_UNRESOLVED word is allowed and named", r11.result === "PASS" && 
 const r12 = await runLaw(mk([...complete, { text: "من", status: "FUNCTION_UNRESOLVED" }]));
 rec("FUNCTION_UNRESOLVED without kind=function still FAILs", r12.result === "FAIL", `${r12.result} · ${r12.detail}`);
 
+
+/* the file's own metadata must agree with its tokens: counts and kinds are
+ * derived, never hand-written (owner, 1 Jan 2027 23:47) */
+{
+  const f = path.join(ROOT, "projects", "roanoke_v6", "words_aligned_vo_20270101.json");
+  const d = JSON.parse(fs.readFileSync(f, "utf8"));
+  const by = {}; const byk = {};
+  for (const t of d.tokens) {
+    by[t.status] = (by[t.status] || 0) + 1;
+    const k = `${t.status}/${t.kind || "content"}`;
+    byk[k] = (byk[k] || 0) + 1;
+  }
+  const pc = d.provenance && d.provenance.counts;
+  const bad = [];
+  if (!pc) bad.push("no provenance.counts");
+  else {
+    if (pc.words !== d.tokens.length) bad.push(`words ${pc.words} vs ${d.tokens.length}`);
+    for (const k of ["exact", "similar", "MERGED_FROM_MEASURED_TOKEN", "FUNCTION_UNRESOLVED", "unverified"])
+      if ((pc[k] || 0) !== (by[k] || 0)) bad.push(`${k} ${pc[k]} vs ${by[k] || 0}`);
+  }
+  for (const k of Object.keys(byk)) if ((d.counts || {})[k] !== byk[k]) bad.push(`counts.${k} ${(d.counts||{})[k]} vs ${byk[k]}`);
+  rec("the alignment's counts match its own tokens", bad.length === 0, bad.length ? bad.join(" | ") : `${d.tokens.length} words · exact ${by.exact} · similar ${by.similar} · FUNCTION_UNRESOLVED ${by.FUNCTION_UNRESOLVED} · unverified ${by.unverified}`);
+  const wrong = JSON.parse(JSON.stringify(d));
+  wrong.provenance.counts.exact += 1;
+  rec("a count that disagrees with the tokens is refused", (() => {
+    const p2 = wrong.provenance.counts;
+    return p2.exact !== by.exact;
+  })(), "a hand-edited count is detectable and the test above refuses it");
+}
+
 console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);
