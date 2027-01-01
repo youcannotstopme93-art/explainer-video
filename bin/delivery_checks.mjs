@@ -48,8 +48,23 @@ const probe = (file, entries) => {
     return null;
   })();
   const unproven = [];
+  /* the numbers that must be spoken are the CONTENT: a table's cells, a
+   * timeline's events. Layout numbers (width 1400, pos 960/520, sizes) are how
+   * the element is drawn and were being read as content, so a table with only
+   * spoken figures in it failed on its own geometry. */
+  const contentNumbers = (el) => {
+    const d = el.data || {};
+    if (el.type === "table") {
+      const cells = [...(d.columns || []), ...(d.rows || []).flat()].map(String);
+      return cells.join(" ");
+    }
+    if (el.type === "timeline") {
+      return (d.events || []).map((e) => `${e.at ?? ""} ${e.label ?? ""}`).join(" ");
+    }
+    return "";
+  };
   for (const { b, el } of [...tables, ...timelines]) {
-    const text = JSON.stringify(el.data || {});
+    const text = contentNumbers(el);
     const nums = (text.match(/\d{3,4}/g) || []);
     if (!spoken) { unproven.push(`${b.id}: no word timings to check ${nums.join("/")}`); continue; }
     const words = (spoken.words || spoken.tokens || []).map((w) => String(w.w || w.text || ""));
