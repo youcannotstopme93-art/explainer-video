@@ -1563,16 +1563,24 @@ const CHECKS = {
   async check_words_alignment(ctx) {
     const dir = ctx.epDir;
     if (!dir || !fs.existsSync(dir)) return { result: "UNVERIFIED", detail: "no episode directory, so no alignment to measure" };
-    const f = fs.readdirSync(dir).filter((x) => /^words_aligned_.*\.json$/.test(x)).sort().pop();
-    if (!f) return { result: "UNVERIFIED", detail: "the episode has no words alignment file" };
-    const doc = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const pin = (ctx.ep && ctx.ep.wordsAlignment) || null;
+    if (!pin || !pin.file) return { result: "FAIL", detail: "the episode pins no wordsAlignment {file, sha256} — the build will not run on an unpinned alignment" };
+    const f = path.join(dir, pin.file);
+    if (!fs.existsSync(f)) return { result: "FAIL", detail: `the pinned alignment ${pin.file} is not there` };
+    const sha = sha256(f);
+    if (pin.sha256 && sha !== pin.sha256)
+      return { result: "FAIL", detail: `${pin.file} is not the pinned file (pinned ${String(pin.sha256).slice(0, 12)}, on disk ${sha.slice(0, 12)})` };
+    const doc = JSON.parse(fs.readFileSync(f, "utf8"));
     const toks = Array.isArray(doc.tokens) ? doc.tokens : [];
-    if (!toks.length) return { result: "FAIL", detail: `${f} carries no tokens` };
-    const untimed = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    if (!toks.length) return { result: "FAIL", detail: `${pin.file} carries no tokens` };
     const limit = Number(((ctx.rule && ctx.rule.threshold) || {}).max_untimed_words ?? 0);
+    const untimed = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    const estimated = toks.filter((t) => t.estimated === true);
+    if (estimated.length > limit)
+      return { result: "FAIL", detail: `${pin.file}: ${estimated.length} word(s) carry an estimated time — a time that was not measured on the voice cannot place anything` };
     if (untimed.length > limit)
-      return { result: "FAIL", detail: `${f}: ${untimed.length} of ${toks.length} words have no measured time (limit ${limit}) — no title or element may be placed on this file: ${untimed.slice(0, 3).map((t) => t.text || t.w).join(", ")}` };
-    return { result: "PASS", detail: `${f}: ${toks.length} words, every one with a measured start and end` };
+      return { result: "FAIL", detail: `${pin.file}: ${untimed.length} of ${toks.length} words have no measured time (limit ${limit}) — no title or element may be placed on this file: ${untimed.slice(0, 3).map((t) => t.text || t.w).join(", ")}` };
+    return { result: "PASS", detail: `${pin.file} (sha ${sha.slice(0, 12)}): ${toks.length} words, every one with a measured start and end` };
   },
 
   /* The owner's law (1 Jan 2027): at most 5 s from one title's end to the next

@@ -6938,5 +6938,10 @@
  ],
  "subject": "history.ayutthaya",
  "orientation": "wide",
- "endcard_source": "channel fixed assets — chosen by subject and orientation from the twenty in assets/fixed/cards (owner 1 Jan 2027)"
+ "endcard_source": "channel fixed assets — chosen by subject and orientation from the twenty in assets/fixed/cards (owner 1 Jan 2027)",
+ "wordsAlignment": {
+  "file": "words_aligned_forced_20261230.json",
+  "sha256": "01c3af3bc4198150722ba4c92c586115f0b4f8c07c8174c5d11e82785c6f08d2",
+  "note": "the alignment this episode is built on; the build refuses any other file or a changed one"
+ }
 }
