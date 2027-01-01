@@ -1043,42 +1043,76 @@
      "gold": "",
      "in": 0.28,
      "out": 2.83,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor": {
+      "word": "أغسطس",
+      "at": 0.87
+     }
     },
     {
-     "text": "البيوت",
-     "gold": "لقى",
-     "in": 7.82,
-     "out": 9.29,
-     "source": "episode.ts"
+     "text": "البيوت لسه موجودة",
+     "gold": "البيوت",
+     "in": 8.18,
+     "out": 9.65,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten_from": "البيوت",
+     "anchor": {
+      "word": "البيوت",
+      "at": 8.18
+     }
     },
     {
-     "text": "الخشب",
-     "gold": "مفكوك",
-     "in": 11.46,
-     "out": 13.14,
-     "source": "episode.ts"
+     "text": "الخشب مفكوك سور",
+     "gold": "الخشب",
+     "in": 11.62,
+     "out": 13.05,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "الخشب",
+     "anchor": {
+      "word": "الخشب",
+      "at": 11.62
+     }
     },
     {
-     "text": "سور خشب",
+     "text": "سور خشب عالي",
      "gold": "عالي",
-     "in": 13.2,
-     "out": 14.18,
-     "source": "episode.ts"
+     "in": 13.36,
+     "out": 14.56,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "سور خشب",
+     "anchor": {
+      "word": "سور",
+      "at": 13.36
+     }
     },
     {
-     "text": "المكان",
-     "gold": "فاضي",
-     "in": 14.78,
-     "out": 23.07,
-     "source": "episode.ts"
+     "text": "مبني حوالين المكان",
+     "gold": "المكان",
+     "in": 14.08,
+     "out": 17.08,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "المكان",
+     "anchor": {
+      "word": "مبني",
+      "at": 14.08
+     }
     },
     {
-     "text": "كلمة",
-     "gold": "كرواتوان",
-     "in": 24.44,
-     "out": 29.95,
-     "source": "episode.ts"
+     "text": "كلمة واحدة بحروف",
+     "gold": "واحدة",
+     "in": 24.42,
+     "out": 27.42,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten_from": "كلمة",
+     "anchor": {
+      "word": "كلمة",
+      "at": 24.42
+     }
     }
    ],
    "elements": [
@@ -1175,7 +1209,7 @@
      "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
      "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
      "seconds": 24.965,
-     "in": 30.0,
+     "in": 30,
      "why": "plan material 10"
     }
    ]
@@ -1190,60 +1224,108 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "صليب",
-     "gold": "ارسموا",
-     "in": 5.04,
-     "out": 7.68,
-     "source": "episode.ts"
+     "text": "عنكم ارسموا صليب",
+     "gold": "عنكم",
+     "in": 4.3,
+     "out": 6.94,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "صليب",
+     "anchor": {
+      "word": "عنكم",
+      "at": 4.3
+     }
     },
     {
-     "text": "الصليب",
-     "gold": "ملقاش",
-     "in": 7.74,
-     "out": 8.54,
-     "source": "episode.ts"
+     "text": "الاسم الصليب",
+     "gold": "الصليب",
+     "in": 7.29,
+     "out": 8.49,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "الصليب",
+     "anchor": {
+      "word": "الاسم",
+      "at": 7.29
+     }
     },
     {
-     "text": "جون",
+     "text": "والراجل ده اسمه",
+     "gold": "اسمه",
+     "in": 9.68,
+     "out": 10.88,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "جون",
+     "anchor": {
+      "word": "والراجل",
+      "at": 9.68
+     }
+    },
+    {
+     "text": "وايت وكان حاكم",
      "gold": "وايت",
-     "in": 10.44,
-     "out": 11.24,
-     "source": "episode.ts"
+     "in": 10.73,
+     "out": 12.91,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "حاكم",
+     "anchor": {
+      "word": "وايت",
+      "at": 10.73
+     }
     },
     {
-     "text": "حاكم",
-     "gold": "المستعمرة",
-     "in": 11.54,
-     "out": 13.72,
-     "source": "episode.ts"
-    },
-    {
-     "text": "آخر",
+     "text": "كانت آخر رسالة",
      "gold": "رسالة",
-     "in": 13.78,
-     "out": 14.62,
-     "source": "episode.ts"
+     "in": 13.51,
+     "out": 14.71,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten_from": "آخر",
+     "anchor": {
+      "word": "كانت",
+      "at": 13.51
+     }
     },
     {
-     "text": "ما كانتش",
-     "gold": "معسكر",
-     "in": 16.53,
-     "out": 19.97,
-     "source": "episode.ts"
+     "text": "المستعمرة دي ما كانتش",
+     "gold": "المستعمرة",
+     "in": 15.66,
+     "out": 18.66,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "ما كانتش",
+     "anchor": {
+      "word": "المستعمرة",
+      "at": 15.66
+     }
     },
     {
-     "text": "ستات",
-     "gold": "وأطفال",
-     "in": 20.4,
-     "out": 23.84,
-     "source": "episode.ts"
+     "text": "واحد فيهم ستات",
+     "gold": "ستات",
+     "in": 19.52,
+     "out": 22.52,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "ستات",
+     "anchor": {
+      "word": "واحد",
+      "at": 19.52
+     }
     },
     {
-     "text": "أرض",
-     "gold": "فاضية",
-     "in": 26.22,
-     "out": 29.95,
-     "source": "episode.ts"
+     "text": "سابت بيتها وراحت",
+     "gold": "بيتها",
+     "in": 25.36,
+     "out": 28.36,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "أرض",
+     "anchor": {
+      "word": "سابت",
+      "at": 25.36
+     }
     }
    ],
    "elements": [
@@ -1361,7 +1443,7 @@
      "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__walking-into-a-foggy-forest__pexels-6487246.mp4",
      "sha256": "9fd13a6764ab9c610c20a2627624f23a80a906ffe4bb0faaf568e26f2549f2d2",
      "seconds": 19.59,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 18"
     }
    ]
@@ -1376,54 +1458,96 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وفي نفس",
-     "gold": "الوقت إنجلترا كانت",
-     "in": 4.72,
-     "out": 7.18,
-     "source": "titles_full.json"
-    },
-    {
-     "text": "إسبانيا كانت",
-     "gold": "ماسكة مستعمرات كبيرة",
-     "in": 7.62,
-     "out": 10.7,
+     "text": "تبقى ملكهم وفي",
+     "gold": "ملكهم",
+     "in": 3.99,
+     "out": 6.45,
      "source": "titles_full.json",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "transition",
+     "rewritten_from": "وفي نفس",
+     "anchor": {
+      "word": "تبقى",
+      "at": 3.99
+     }
     },
     {
-     "text": "الجديد والدهب",
-     "gold": "والفضة اللي عندها",
-     "in": 10.76,
-     "out": 13.04,
-     "source": "titles_full.json"
+     "text": "كانت مع إسبانيا",
+     "gold": "إسبانيا",
+     "in": 6.83,
+     "out": 9.83,
+     "source": "titles_full.json",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "إسبانيا كانت",
+     "anchor": {
+      "word": "كانت",
+      "at": 6.83
+     }
     },
     {
-     "text": "وإنجلترا عايزة",
-     "gold": "تبقى لها حتة",
-     "in": 14.28,
-     "out": 15.72,
-     "source": "titles_full.json"
+     "text": "كبيرة في العالم",
+     "gold": "العالم",
+     "in": 10.03,
+     "out": 12.31,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "الجديد والدهب",
+     "anchor": {
+      "word": "كبيرة",
+      "at": 10.03
+     }
     },
     {
-     "text": "والسير والتر",
-     "gold": "رالي خد تصريح",
-     "in": 16.66,
-     "out": 17.92,
-     "source": "titles_full.json"
+     "text": "قوتها وإنجلترا عايزة",
+     "gold": "عايزة",
+     "in": 13.78,
+     "out": 15.22,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "وإنجلترا عايزة",
+     "anchor": {
+      "word": "قوتها",
+      "at": 13.78
+     }
     },
     {
-     "text": "على الرحلات",
-     "gold": "دي وكان بيبيع",
-     "in": 20.64,
-     "out": 22.88,
-     "source": "titles_full.json"
+     "text": "حتة والسير والتر",
+     "gold": "حتة",
+     "in": 16.32,
+     "out": 17.58,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "والسير والتر",
+     "anchor": {
+      "word": "حتة",
+      "at": 16.32
+     }
     },
     {
-     "text": "الحكاية بدأت",
-     "gold": "قبل كده بـ3",
-     "in": 25.02,
-     "out": 29.95,
-     "source": "titles_full.json"
+     "text": "الرحلات دي وكان",
+     "gold": "الرحلات",
+     "in": 20.7,
+     "out": 22.94,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "على الرحلات",
+     "anchor": {
+      "word": "الرحلات",
+      "at": 20.7
+     }
+    },
+    {
+     "text": "هيرجّع دهب الحكاية",
+     "gold": "الحكاية",
+     "in": 24.17,
+     "out": 27.17,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "الحكاية بدأت",
+     "anchor": {
+      "word": "هيرجّع",
+      "at": 24.17
+     }
     }
    ],
    "elements": [
@@ -1499,7 +1623,7 @@
      "path": "media/downloads/video-8f04c265.mp4",
      "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
      "seconds": 5.035,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 41"
     },
     {
@@ -1513,7 +1637,7 @@
      "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
      "sha256": "58ffbccf2bfde949628ee50ab2bb6cbbd8d8f1e596f5a56907dbdb29bea0c4de",
      "seconds": 14.113,
-     "in": 0.0,
+     "in": 0,
      "why": "owner fallback pool material 33"
     }
    ]
@@ -1528,53 +1652,93 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "عن أرض",
-     "gold": "واسعة ومعاهم واحد",
-     "in": 3.02,
-     "out": 4.74,
-     "source": "titles_full.json"
+     "text": "ورجعوا بكلام عن أرض",
+     "gold": "ورجعوا",
+     "in": 2.37,
+     "out": 4.09,
+     "source": "titles_full.json",
+     "purpose": "transition",
+     "rewritten_from": "عن أرض",
+     "anchor": {
+      "word": "ورجعوا",
+      "at": 2.37
+     }
     },
     {
-     "text": "ورجعوا كمان",
-     "gold": "بواحد تاني اسمه",
-     "in": 4.86,
-     "out": 9.1,
-     "source": "titles_full.json"
+     "text": "واحد من اسمه",
+     "gold": "اسمه",
+     "in": 4.53,
+     "out": 7.53,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "ورجعوا كمان",
+     "anchor": {
+      "word": "واحد",
+      "at": 4.53
+     }
     },
     {
-     "text": "وخدوهم إنجلترا",
-     "gold": "واتعلموا الإنجليزي هناك",
+     "text": "وخدوهم إنجلترا واتعلموا",
+     "gold": "إنجلترا",
      "in": 9.8,
-     "out": 13.11,
-     "source": "titles_full.json"
+     "out": 12.8,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "وخدوهم إنجلترا",
+     "anchor": {
+      "word": "وخدوهم",
+      "at": 9.8
+     }
     },
     {
-     "text": "القصر الملكي",
-     "gold": "ورجعوا معاهم في",
-     "in": 13.14,
-     "out": 15.7,
-     "source": "titles_full.json"
+     "text": "وقدّموهم في القصر",
+     "gold": "القصر",
+     "in": 12.5,
+     "out": 15.06,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "القصر الملكي",
+     "anchor": {
+      "word": "وقدّموهم",
+      "at": 12.5
+     }
     },
     {
      "text": "سنة 1585",
      "gold": "وصلت حملة عسكرية",
      "in": 15.76,
      "out": 19.85,
-     "source": "titles_full.json"
+     "source": "titles_full.json",
+     "anchor": {
+      "word": "الرحلات",
+      "at": 14.93
+     }
     },
     {
-     "text": "ورالف لين",
-     "gold": "هو اللي بقى",
-     "in": 21.28,
-     "out": 24.6,
-     "source": "titles_full.json"
+     "text": "ريتشارد جرينفيل ورالف",
+     "gold": "جرينفيل",
+     "in": 20.38,
+     "out": 23.38,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "ورالف لين",
+     "anchor": {
+      "word": "ريتشارد",
+      "at": 20.38
+     }
     },
     {
-     "text": "قعدوا سنة",
-     "gold": "واتخانقوا مع الناس",
-     "in": 24.66,
-     "out": 29.95,
-     "source": "titles_full.json"
+     "text": "كده قعدوا سنة",
+     "gold": "قعدوا",
+     "in": 24.31,
+     "out": 27.31,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "قعدوا سنة",
+     "anchor": {
+      "word": "كده",
+      "at": 24.31
+     }
     }
    ],
    "elements": [
@@ -1672,21 +1836,21 @@
      "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4",
      "sha256": "68850889ef2483c5340ba7e949a2545abebb99e3808a2c8604ad5e8577f31316",
      "seconds": 3.56,
-     "in": 30.0,
+     "in": 30,
      "why": "plan material 12"
     },
     {
      "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
      "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
      "seconds": 12.175,
-     "in": 30.0,
+     "in": 30,
      "why": "plan material 8"
     },
     {
      "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__waves-on-a-foggy-shore__pexels-6863934.mp4",
      "sha256": "8539933bfbd4d1ea3e1fd46185d64b2db6e72b26a06e79b6b243a1c943c804b4",
      "seconds": 9.23,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 9"
     }
    ]
@@ -1701,54 +1865,81 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وبعد ما",
-     "gold": "مشيوا وصل السير",
-     "in": 2.68,
-     "out": 4.941,
-     "source": "titles_full.json"
+     "text": "دريك وبعد مشيوا",
+     "gold": "مشيوا",
+     "in": 1.89,
+     "out": 4.15,
+     "source": "titles_full.json",
+     "purpose": "transition",
+     "rewritten_from": "وبعد ما",
+     "anchor": {
+      "word": "دريك",
+      "at": 1.89
+     }
     },
     {
-     "text": "لقى المكان",
-     "gold": "فاضي فساب 15",
-     "in": 8.36,
-     "out": 14.5,
+     "text": "لكنه المكان فاضي",
+     "gold": "المكان",
+     "in": 7.97,
+     "out": 10.97,
      "source": "titles_full.json",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "confirm",
+     "rewritten_from": "لقى المكان",
+     "anchor": {
+      "word": "لكنه",
+      "at": 7.97
+     }
     },
     {
      "text": "سنة 1587",
      "gold": "الفكرة اتغيّرت",
      "in": 14.56,
      "out": 17.28,
-     "source": "titles_full.json"
+     "source": "titles_full.json",
+     "anchor": {
+      "word": "سنة",
+      "at": 14.68
+     }
     },
     {
-     "text": "المرة دي",
-     "gold": "عايزين ناس تعيش",
-     "in": 17.398,
-     "out": 20.78,
-     "source": "titles_full.json"
+     "text": "الفكرة اتغيّرت المرة",
+     "gold": "الفكرة",
+     "in": 16.78,
+     "out": 19.78,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "المرة دي",
+     "anchor": {
+      "word": "الفكرة",
+      "at": 16.78
+     }
     },
     {
-     "text": "فجمعوا العدد",
-     "gold": "ده وكان فيهم",
-     "in": 20.84,
-     "out": 24.621,
-     "source": "titles_full.json"
+     "text": "مش جيش يحرس",
+     "gold": "يحرس",
+     "in": 20.07,
+     "out": 23.07,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "فجمعوا العدد",
+     "anchor": {
+      "word": "مش",
+      "at": 20.07
+     }
     },
     {
-     "text": "وهدفهم ما",
-     "gold": "كانش رونوك",
-     "in": 26.56,
-     "out": 27.88,
-     "source": "titles_full.json"
-    },
-    {
-     "text": "هدفهم كان",
-     "gold": "خليج تشيسابيك على",
-     "in": 27.94,
-     "out": 29.95,
-     "source": "titles_full.json"
+     "text": "دار وهدفهم ما كانش",
+     "gold": "دار",
+     "in": 26.3,
+     "out": 27.62,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "وهدفهم ما",
+     "anchor": {
+      "word": "دار",
+      "at": 26.3
+     }
     }
    ],
    "elements": [
@@ -1874,11 +2065,17 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "بس",
-     "gold": "الأكل",
-     "in": 18.4,
-     "out": 19.381,
-     "source": "episode.ts"
+     "text": "ملقوش حد بس لقوا",
+     "gold": "ملقوش",
+     "in": 17.73,
+     "out": 18.93,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "بس",
+     "anchor": {
+      "word": "ملقوش",
+      "at": 17.73
+     }
     }
    ],
    "elements": [
@@ -1926,69 +2123,97 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "يكمل",
-     "gold": "شمال",
-     "in": 0,
-     "out": 8.25,
-     "source": "episode.ts"
-    },
-    {
-     "text": "خطة",
-     "gold": "وايت",
-     "in": 14.12,
-     "out": 14.92,
+     "text": "مش طالع شمال",
+     "gold": "طالع",
+     "in": -0.8,
+     "out": 2.2,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
-     "text": "حوالي",
-     "gold": "40 راجل",
-     "in": 15.42,
-     "out": 16.68,
-     "source": "episode.ts"
-    },
-    {
-     "text": "رونوك",
-     "gold": "زيارة",
-     "in": 17,
-     "out": 20.53,
-     "source": "units48_plan",
-     "order": "rest-first"
-    },
-    {
-     "text": "فيرنانديز",
-     "gold": "نزّلهم",
-     "in": 20.56,
-     "out": 21.86,
-     "source": "episode.ts"
-    },
-    {
-     "text": "22 يوليو",
-     "gold": "1587",
-     "in": 23.24,
-     "out": 26.48,
-     "source": "episode.ts"
-    },
-    {
-     "text": "على",
-     "gold": "الشط",
-     "in": 26.58,
-     "out": 27.45,
-     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "يكمل",
      "anchor": {
-      "word": "على",
-      "at": 26.58,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "مش",
+      "at": -0.8
      }
     },
     {
-     "text": "القديم",
-     "gold": "المعسكر",
-     "in": 27.51,
-     "out": 29.94,
+     "text": "وكانت وايت إنه",
+     "gold": "وايت",
+     "in": 13.73,
+     "out": 14.93,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "خطة",
+     "anchor": {
+      "word": "وكانت",
+      "at": 13.73
+     }
+    },
+    {
+     "text": "إنه ياخد حوالي",
+     "gold": "حوالي",
+     "in": 14.93,
+     "out": 16.19,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "حوالي",
+     "anchor": {
+      "word": "إنه",
+      "at": 14.93
+     }
+    },
+    {
+     "text": "راجل بالمركب الصغيرة",
+     "gold": "الصغيرة",
+     "in": 16.31,
+     "out": 19.31,
      "source": "units48_plan",
-     "order": "rest-first"
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "رونوك",
+     "anchor": {
+      "word": "راجل",
+      "at": 16.31
+     }
+    },
+    {
+     "text": "فيرنانديز نزّلهم كلهم",
+     "gold": "فيرنانديز",
+     "in": 20.59,
+     "out": 21.89,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "فيرنانديز",
+     "anchor": {
+      "word": "فيرنانديز",
+      "at": 20.59
+     }
+    },
+    {
+     "text": "نزلوا ٢٢ يوليو",
+     "gold": "يوليو",
+     "in": 22.89,
+     "out": 25.89,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "22 يوليو",
+     "anchor": {
+      "word": "نزلوا",
+      "at": 22.89
+     }
+    },
+    {
+     "text": "نفس المكان المعسكر",
+     "gold": "المعسكر",
+     "in": 26.79,
+     "out": 27.39,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "نفس",
+      "at": 26.79
+     },
+     "purpose": "clarify",
+     "rewritten_from": "على"
     }
    ],
    "elements": [
@@ -2069,60 +2294,96 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "القرية",
-     "gold": "الغلط",
-     "in": 7.62,
-     "out": 10.11,
-     "source": "episode.ts"
-    },
-    {
-     "text": "ناس كانوا",
-     "gold": "أصحابهم",
-     "in": 10.86,
-     "out": 13.04,
-     "source": "episode.ts"
-    },
-    {
-     "text": "مانتيو",
-     "gold": "صلّح العلاقة",
-     "in": 13.1,
-     "out": 14.92,
+     "text": "رجالة اللي جنبهم",
+     "gold": "رجالة",
+     "in": 6.75,
+     "out": 9.24,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
-     "text": "زعيم",
-     "gold": "تاني",
-     "in": 15.09,
-     "out": 20.06,
-     "source": "episode.ts"
-    },
-    {
-     "text": "الـ15",
-     "gold": "واضحة",
-     "in": 21.14,
-     "out": 25.43,
-     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "القرية",
      "anchor": {
-      "word": "الـ15",
-      "at": 21.14,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "رجالة",
+      "at": 6.75
      }
     },
     {
-     "text": "الرسالة",
-     "gold": "مش فاضية",
-     "in": 25.78,
-     "out": 26.62,
-     "source": "episode.ts"
+     "text": "ضربوا ناس كانوا",
+     "gold": "ضربوا",
+     "in": 10.48,
+     "out": 12.66,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "ناس كانوا",
+     "anchor": {
+      "word": "ضربوا",
+      "at": 10.48
+     }
     },
     {
-     "text": "خسرت",
-     "gold": "واحد",
-     "in": 29.2,
-     "out": 29.97,
-     "source": "episode.ts"
+     "text": "وبعد حصل هو اللي",
+     "gold": "حصل",
+     "in": 12.39,
+     "out": 14.21,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "مانتيو",
+     "anchor": {
+      "word": "وبعد",
+      "at": 12.39
+     }
+    },
+    {
+     "text": "العلاقة معاهم تاني",
+     "gold": "العلاقة",
+     "in": 14.46,
+     "out": 17.46,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "زعيم",
+     "anchor": {
+      "word": "العلاقة",
+      "at": 14.46
+     }
+    },
+    {
+     "text": "وهجم الـ١٥ واحد",
+     "gold": "الـ١٥",
+     "in": 20.72,
+     "out": 23.72,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "وهجم",
+      "at": 20.72
+     },
+     "purpose": "clarify",
+     "rewritten_from": "الـ15"
+    },
+    {
+     "text": "واضحة دي مش",
+     "gold": "واضحة",
+     "in": 25,
+     "out": 26.2,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "الرسالة",
+     "anchor": {
+      "word": "واضحة",
+      "at": 25
+     }
+    },
+    {
+     "text": "حساب أول شهر",
+     "gold": "حساب",
+     "in": 28.51,
+     "out": 29.71,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "خسرت",
+     "anchor": {
+      "word": "حساب",
+      "at": 28.51
+     }
     }
    ],
    "elements": [
@@ -2187,56 +2448,98 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "خسارة",
-     "gold": "أول راجل",
-     "in": 0.45,
-     "out": 6.01,
+     "text": "أول شهر المستعمرة",
+     "gold": "المستعمرة",
+     "in": -0.36,
+     "out": 2.64,
      "source": "units48_plan",
-     "order": "key-first"
+     "order": "key-first",
+     "purpose": "transition",
+     "rewritten_from": "خسارة",
+     "anchor": {
+      "word": "أول",
+      "at": -0.36
+     }
     },
     {
-     "text": "وايت",
-     "gold": "ما كانش عايز",
-     "in": 6.04,
-     "out": 7.14,
-     "source": "episode.ts"
+     "text": "وطلبت من وايت",
+     "gold": "وايت",
+     "in": 5.51,
+     "out": 6.71,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "وايت",
+     "anchor": {
+      "word": "وطلبت",
+      "at": 5.51
+     }
     },
     {
-     "text": "ارجع",
+     "text": "واحدة ارجع إنجلترا",
      "gold": "إنجلترا",
-     "in": 7.26,
-     "out": 12.451,
-     "source": "episode.ts"
+     "in": 6.62,
+     "out": 9.62,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten_from": "ارجع",
+     "anchor": {
+      "word": "واحدة",
+      "at": 6.62
+     }
     },
     {
-     "text": "فيرجينيا دير",
-     "gold": "اتولدت",
-     "in": 18.74,
-     "out": 20.1,
-     "source": "episode.ts"
+     "text": "أغسطس اتولدت فيرجينيا",
+     "gold": "فيرجينيا",
+     "in": 18.22,
+     "out": 19.58,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "فيرجينيا دير",
+     "anchor": {
+      "word": "أغسطس",
+      "at": 18.22
+     }
     },
     {
-     "text": "إنجليزية",
-     "gold": "أول مولودة",
+     "text": "طفلة إنجليزية تتولد",
+     "gold": "إنجليزية",
      "in": 20.95,
-     "out": 24.33,
+     "out": 23.95,
      "source": "units48_plan",
-     "order": "rest-first"
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "إنجليزية",
+     "anchor": {
+      "word": "طفلة",
+      "at": 20.95
+     }
     },
     {
-     "text": "اتفق معاهم",
-     "gold": "على علامة",
-     "in": 24.36,
-     "out": 26.551,
-     "source": "episode.ts"
+     "text": "اتفق معاهم على اسم",
+     "gold": "معاهم",
+     "in": 24.39,
+     "out": 26.45,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "اتفق معاهم",
+     "anchor": {
+      "word": "اتفق",
+      "at": 24.39
+     }
     },
     {
-     "text": "شجرة",
-     "gold": "علامة على",
-     "in": 26.6,
-     "out": 29.81,
+     "text": "اسم المكان يتكتب",
+     "gold": "المكان",
+     "in": 26.1,
+     "out": 29.1,
      "source": "units48_plan",
-     "order": "rest-first"
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "شجرة",
+     "anchor": {
+      "word": "اسم",
+      "at": 26.1
+     }
     }
    ],
    "elements": [
@@ -2308,47 +2611,83 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "صليب",
-     "gold": "فوق الاسم",
-     "in": 0.16,
-     "out": 2.35,
-     "source": "episode.ts"
-    },
-    {
-     "text": "فكرة",
-     "gold": "إنهم يسيبوا",
-     "in": 6.48,
-     "out": 11.46,
-     "source": "episode.ts"
-    },
-    {
-     "text": "وايت",
-     "gold": "مشي",
-     "in": 11.52,
-     "out": 12.61,
-     "source": "episode.ts"
-    },
-    {
-     "text": "مستنيه",
-     "gold": "إنجلترا",
-     "in": 17.32,
-     "out": 18.338,
-     "source": "episode.ts"
-    },
-    {
-     "text": "رجع",
-     "gold": "والباب اتقفل",
-     "in": 19.18,
-     "out": 19.98,
+     "text": "ولو كانوا خطر",
+     "gold": "خطر",
+     "in": -0.7,
+     "out": 1.49,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "transition",
+     "rewritten_from": "صليب",
+     "anchor": {
+      "word": "ولو",
+      "at": -0.7
+     }
     },
     {
-     "text": "إنجلترا كانت",
-     "gold": "داخلة",
-     "in": 20.04,
-     "out": 26.86,
-     "source": "episode.ts"
+     "text": "فكرة إنهم يسيبوا",
+     "gold": "يسيبوا",
+     "in": 6.52,
+     "out": 9.52,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "فكرة",
+     "anchor": {
+      "word": "فكرة",
+      "at": 6.52
+     }
+    },
+    {
+     "text": "أغسطس وايت مشي",
+     "gold": "وايت",
+     "in": 10.98,
+     "out": 12.18,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "وايت",
+     "anchor": {
+      "word": "أغسطس",
+      "at": 10.98
+     }
+    },
+    {
+     "text": "مستنيه في إنجلترا",
+     "gold": "إنجلترا",
+     "in": 17.35,
+     "out": 18.55,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مستنيه",
+     "anchor": {
+      "word": "مستنيه",
+      "at": 17.35
+     }
+    },
+    {
+     "text": "حاجة خالص والباب",
+     "gold": "حاجة",
+     "in": 18.31,
+     "out": 19.51,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "رجع",
+     "anchor": {
+      "word": "حاجة",
+      "at": 18.31
+     }
+    },
+    {
+     "text": "والباب اتقفل إنجلترا",
+     "gold": "إنجلترا",
+     "in": 20.25,
+     "out": 23.25,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "إنجلترا كانت",
+     "anchor": {
+      "word": "والباب",
+      "at": 20.25
+     }
     }
    ],
    "elements": [
@@ -2397,46 +2736,68 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وايت",
-     "gold": "منعت أي مركب",
+     "text": "وايت جرّب سنة",
+     "gold": "وايت",
      "in": 0.18,
-     "out": 1.08,
+     "out": 1.38,
      "source": "episode.ts",
      "anchor": {
       "word": "وايت",
-      "at": 0.18,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "at": 0.18
      },
-     "moved_from": "b10"
+     "moved_from": "b10",
+     "purpose": "transition",
+     "rewritten_from": "وايت"
     },
     {
-     "text": "بسفينتين",
+     "text": "١٥٨٨ بسفينتين صغيرين",
      "gold": "صغيرين",
-     "in": 1.9,
-     "out": 5.931,
-     "source": "episode.ts"
+     "in": 2.01,
+     "out": 5.01,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "بسفينتين",
+     "anchor": {
+      "word": "١٥٨٨",
+      "at": 2.01
+     }
     },
     {
      "text": "1590",
      "gold": "رالي",
      "in": 11.68,
      "out": 14.98,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor": {
+      "word": "سفن",
+      "at": 10.78
+     }
     },
     {
-     "text": "رايح",
-     "gold": "الكاريبي",
-     "in": 15.04,
-     "out": 15.961,
-     "source": "episode.ts"
+     "text": "أسطول أكبر رايح",
+     "gold": "أسطول",
+     "in": 14.43,
+     "out": 15.63,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "رايح",
+     "anchor": {
+      "word": "أسطول",
+      "at": 14.43
+     }
     },
     {
-     "text": "مركب اسمها",
-     "gold": "هوبويل",
-     "in": 16.96,
-     "out": 25.211,
-     "source": "episode.ts"
+     "text": "مركب اسمها وكان",
+     "gold": "اسمها",
+     "in": 17,
+     "out": 20,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مركب اسمها",
+     "anchor": {
+      "word": "مركب",
+      "at": 17
+     }
     }
    ],
    "elements": [
@@ -2539,7 +2900,7 @@
      "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
      "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
      "seconds": 8.533,
-     "in": 0.0,
+     "in": 0,
      "why": "period replacement for ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4 (modern element found on the frames)"
     },
     {
@@ -2568,18 +2929,30 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "افتكروا",
-     "gold": "ناس مستنية",
-     "in": 10.86,
-     "out": 13.391,
-     "source": "episode.ts"
+     "text": "فرحوا افتكروا ناس",
+     "gold": "افتكروا",
+     "in": 9.99,
+     "out": 12.52,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "افتكروا",
+     "anchor": {
+      "word": "فرحوا",
+      "at": 9.99
+     }
     },
     {
-     "text": "الطاقم",
-     "gold": "مش عايز يكمل",
-     "in": 27.78,
-     "out": 29.95,
-     "source": "episode.ts"
+     "text": "١١ كانوا فيه",
+     "gold": "١١",
+     "in": 26.96,
+     "out": 29.13,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "الطاقم",
+     "anchor": {
+      "word": "١١",
+      "at": 26.96
+     }
     }
    ],
    "elements": [
@@ -2628,46 +3001,70 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وايت",
-     "gold": "اتقلب",
+     "text": "وايت فضلوا يحاولوا",
+     "gold": "وايت",
      "in": 0.3,
-     "out": 1.29,
+     "out": 1.5,
      "source": "episode.ts",
      "anchor": {
       "word": "وايت",
-      "at": 0.3,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "at": 0.3
      },
-     "moved_from": "b12"
+     "moved_from": "b12",
+     "purpose": "transition",
+     "rewritten_from": "وايت"
     },
     {
-     "text": "مفيش",
-     "gold": "حد رد",
+     "text": "مفيش حد رد",
+     "gold": "مفيش",
      "in": 13.67,
-     "out": 18.54,
-     "source": "episode.ts"
+     "out": 16.67,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مفيش",
+     "anchor": {
+      "word": "مفيش",
+      "at": 13.67
+     }
     },
     {
-     "text": "النار",
-     "gold": "مش نار ناس",
-     "in": 18.98,
-     "out": 23.8,
-     "source": "episode.ts"
+     "text": "النار اللي شافوها",
+     "gold": "النار",
+     "in": 19.05,
+     "out": 22.05,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "النار",
+     "anchor": {
+      "word": "النار",
+      "at": 19.05
+     }
     },
     {
-     "text": "الأمل",
-     "gold": "مش أمل",
-     "in": 24.26,
-     "out": 27.6,
-     "source": "episode.ts"
+     "text": "ناس مستنية الأمل",
+     "gold": "الأمل",
+     "in": 23.49,
+     "out": 26.49,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "الأمل",
+     "anchor": {
+      "word": "ناس",
+      "at": 23.49
+     }
     },
     {
-     "text": "آثار أقدام",
-     "gold": "مش آثارهم",
-     "in": 29.14,
-     "out": 29.94,
-     "source": "episode.ts"
+     "text": "الرملة لقوا آثار",
+     "gold": "الرملة",
+     "in": 28.27,
+     "out": 29.47,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "آثار أقدام",
+     "anchor": {
+      "word": "الرملة",
+      "at": 28.27
+     }
     }
    ],
    "elements": [
@@ -2753,62 +3150,98 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "سي آر أو",
-     "gold": "محفورة",
+     "text": "سي كمّلوا لقوا",
+     "gold": "سي",
      "in": 7.64,
      "out": 9.52,
      "source": "episode.ts",
      "anchor": {
-      "word": "سي آر أو",
-      "at": 7.64,
-      "scope": "moved_to:b14",
-      "at_was_absolute": true
+      "word": "سي",
+      "at": 7.64
+     },
+     "purpose": "transition",
+     "rewritten_from": "سي آر أو"
+    },
+    {
+     "text": "يمين الدخول",
+     "gold": "الدخول",
+     "in": 17.13,
+     "out": 18.33,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "كرواتوان",
+     "anchor": {
+      "word": "يمين",
+      "at": 17.13
      }
     },
     {
-     "text": "كرواتوان",
-     "gold": "على العمود",
-     "in": 17.8,
-     "out": 18.6,
+     "text": "وغياب الصليب مش",
+     "gold": "الصليب",
+     "in": 19.4,
+     "out": 22.05,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "clarify",
+     "rewritten_from": "غياب الصليب",
+     "anchor": {
+      "word": "وغياب",
+      "at": 19.4
+     }
     },
     {
-     "text": "غياب الصليب",
-     "gold": "مش دليل أمان",
-     "in": 18.96,
-     "out": 21.613,
-     "source": "episode.ts"
-    },
-    {
-     "text": "علامة الخطر",
-     "gold": "مش موجودة",
-     "in": 22.74,
-     "out": 23.798,
+     "text": "معناه الخطر اللي اتفقوا",
+     "gold": "الخطر",
+     "in": 22.33,
+     "out": 23.53,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "علامة الخطر",
+     "anchor": {
+      "word": "معناه",
+      "at": 22.33
+     }
     },
     {
-     "text": "حديد ورصاص",
-     "gold": "مرمي في العشب",
-     "in": 26.1,
-     "out": 27.36,
-     "source": "episode.ts"
+     "text": "السور حديد ورصاص",
+     "gold": "السور",
+     "in": 25.71,
+     "out": 26.97,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "حديد ورصاص",
+     "anchor": {
+      "word": "السور",
+      "at": 25.71
+     }
     },
     {
-     "text": "تقيلة",
-     "gold": "أدوات",
-     "in": 27.75,
-     "out": 29.17,
+     "text": "ورصاص وأدوات تقيلة",
+     "gold": "تقيلة",
+     "in": 27.09,
+     "out": 28.51,
      "source": "units48_plan",
-     "order": "rest-first"
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "تقيلة",
+     "anchor": {
+      "word": "ورصاص",
+      "at": 27.09
+     }
     },
     {
-     "text": "المراكب",
-     "gold": "مش موجودة",
-     "in": 29.2,
+     "text": "مرمية في العشب",
+     "gold": "العشب",
+     "in": 28.77,
      "out": 29.97,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "المراكب",
+     "anchor": {
+      "word": "مرمية",
+      "at": 28.77
+     }
     }
    ],
    "elements": [
@@ -2888,42 +3321,72 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "كتبه",
-     "gold": "مقطوعة من الجلد",
-     "in": 11.06,
-     "out": 13.82,
-     "source": "episode.ts"
-    },
-    {
-     "text": "خرايطه",
-     "gold": "مسوّسة",
-     "in": 13.88,
-     "out": 15.28,
+     "text": "وايت نفسه كتبه",
+     "gold": "وايت",
+     "in": 10.39,
+     "out": 13.15,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "transition",
+     "rewritten_from": "كتبه",
+     "anchor": {
+      "word": "وايت",
+      "at": 10.39
+     }
     },
     {
-     "text": "درعه",
-     "gold": "صدأ",
-     "in": 15.34,
-     "out": 17.74,
-     "source": "episode.ts"
-    },
-    {
-     "text": "السكان",
-     "gold": "الأصليين",
-     "in": 17.8,
-     "out": 22.728,
+     "text": "براويز صوره من المطر",
+     "gold": "المطر",
+     "in": 13.2,
+     "out": 14.6,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "خرايطه",
+     "anchor": {
+      "word": "براويز",
+      "at": 13.2
+     }
     },
     {
-     "text": "بس هو",
-     "gold": "كتب إنه فرح",
-     "in": 26.76,
-     "out": 29.95,
+     "text": "المطر ودرعه صدأ",
+     "gold": "المطر",
+     "in": 14.93,
+     "out": 17.33,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "clarify",
+     "rewritten_from": "درعه",
+     "anchor": {
+      "word": "المطر",
+      "at": 14.93
+     }
+    },
+    {
+     "text": "افتكر اللي اللي عملوا",
+     "gold": "افتكر",
+     "in": 17.27,
+     "out": 20.27,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "السكان",
+     "anchor": {
+      "word": "افتكر",
+      "at": 17.27
+     }
+    },
+    {
+     "text": "إنهم هما هو كتب",
+     "gold": "إنهم",
+     "in": 26.02,
+     "out": 29.02,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "بس هو",
+     "anchor": {
+      "word": "إنهم",
+      "at": 26.02
+     }
     }
    ],
    "elements": [
@@ -2972,14 +3435,14 @@
      "path": "media/downloads/stock_expansion/05_old_wood/old_wood__carving-in-wood__pexels-11903824.mp4",
      "sha256": "22181dd993a995c891b793d391566aad7a3cda023b886870201bf3ccd2e548d2",
      "seconds": 9.125,
-     "in": 30.0,
+     "in": 30,
      "why": "plan material 25"
     },
     {
      "path": "media/downloads/stock_expansion/05_old_wood/old_wood__close-up-footage-of-a-hand-carved-door__pexels-8710930.mp4",
      "sha256": "c9510e57b48f131b7c1fb6e029eb85eb0a2aa471dc0a6db047df0906e40efdef",
      "seconds": 13.3,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 26"
     },
     {
@@ -3001,40 +3464,70 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "البحر",
-     "gold": "رأي تاني",
-     "in": 12.28,
-     "out": 13.56,
-     "source": "episode.ts"
-    },
-    {
-     "text": "الحبل",
-     "gold": "اتقطع",
-     "in": 15.2,
-     "out": 17.06,
-     "source": "episode.ts"
-    },
-    {
-     "text": "مرساة",
-     "gold": "تالتة",
-     "in": 17.12,
-     "out": 23.246,
-     "source": "episode.ts"
-    },
-    {
-     "text": "ما شافهمش",
-     "gold": "تاني",
-     "in": 24.96,
-     "out": 27.736,
+     "text": "لكن البحر كان له",
+     "gold": "البحر",
+     "in": 12.08,
+     "out": 13.36,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "transition",
+     "rewritten_from": "البحر",
+     "anchor": {
+      "word": "لكن",
+      "at": 12.08
+     }
     },
     {
-     "text": "إنجلترا",
-     "gold": "رجعوا",
-     "in": 28.3,
-     "out": 29.95,
-     "source": "episode.ts"
+     "text": "رفعوا الحبل خسروا",
+     "gold": "الحبل",
+     "in": 14.47,
+     "out": 16.33,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "الحبل",
+     "anchor": {
+      "word": "رفعوا",
+      "at": 14.47
+     }
+    },
+    {
+     "text": "خسروا مرساة تانية",
+     "gold": "مرساة",
+     "in": 16.75,
+     "out": 19.75,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مرساة",
+     "anchor": {
+      "word": "خسروا",
+      "at": 16.75
+     }
+    },
+    {
+     "text": "فضل معاهم حبل",
+     "gold": "معاهم",
+     "in": 24.11,
+     "out": 26.89,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "ما شافهمش",
+     "anchor": {
+      "word": "فضل",
+      "at": 24.11
+     }
+    },
+    {
+     "text": "مراسي رجعوا إنجلترا",
+     "gold": "إنجلترا",
+     "in": 27.53,
+     "out": 29.18,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "إنجلترا",
+     "anchor": {
+      "word": "مراسي",
+      "at": 27.53
+     }
     }
    ],
    "elements": [
@@ -3086,7 +3579,7 @@
      "path": "media/downloads/stock_expansion/03_forest_dark/forest_dark__dark-forest-trail-between-tall-trees__pexels-4036096.mp4",
      "sha256": "07ad2ca0a45ad5f04a77c41a3521c3421a8de9c62321adb9b635895758ab14f2",
      "seconds": 24.965,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 17"
     }
    ]
@@ -3101,17 +3594,17 @@
    "srcFps": 30,
    "titles": [
     {
-     "text": "وايت",
-     "gold": "ما رجعش",
-     "in": 2.96,
-     "out": 10.78,
+     "text": "جون وايت ولا",
+     "gold": "وايت",
+     "in": 2.72,
+     "out": 5.72,
      "source": "episode.ts",
      "anchor": {
-      "word": "وايت",
-      "at": 2.96,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
+      "word": "جون",
+      "at": 2.72
+     },
+     "purpose": "transition",
+     "rewritten_from": "وايت"
     },
     {
      "text": "1602",
@@ -3119,35 +3612,51 @@
      "in": 10.9,
      "out": 13.062,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
-     "text": "بارثولوميو",
-     "gold": "كان منهم",
-     "in": 15.57,
-     "out": 17.57,
-     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
      "anchor": {
-      "word": "بارثولوميو",
-      "at": 15.57,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "مرة",
+      "at": 10.15
      }
     },
     {
-     "text": "جيلبرت",
-     "gold": "حملة",
-     "in": 17.91,
-     "out": 28.27,
-     "source": "units48_plan",
-     "order": "rest-first"
+     "text": "تانية بقيادة بارثولوميو",
+     "gold": "بارثولوميو",
+     "in": 14.82,
+     "out": 16.82,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "تانية",
+      "at": 14.82
+     },
+     "purpose": "clarify",
+     "rewritten_from": "بارثولوميو"
     },
     {
-     "text": "اسم مكان",
-     "gold": "واسم ناس",
-     "in": 28.3,
-     "out": 29.872,
-     "source": "episode.ts"
+     "text": "الشاطئ وجيلبرت ومعاه",
+     "gold": "الشاطئ",
+     "in": 17.19,
+     "out": 20.19,
+     "source": "units48_plan",
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "جيلبرت",
+     "anchor": {
+      "word": "الشاطئ",
+      "at": 17.19
+     }
+    },
+    {
+     "text": "اسم مكان واسم",
+     "gold": "مكان",
+     "in": 28.37,
+     "out": 29.94,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "اسم مكان",
+     "anchor": {
+      "word": "اسم",
+      "at": 28.37
+     }
     }
    ],
    "elements": [
@@ -3259,7 +3768,7 @@
      "path": "media/plates/b07.mp4",
      "sha256": "20a2e810402e183c2b7350290ca6d90ff88ba471bd46e77327fff6c2315cc193",
      "seconds": 20.453,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 44"
     }
    ],
@@ -3275,53 +3784,57 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "الحفريات",
-     "gold": "على الجزيرة",
+     "text": "الحفريات الجزيرة التسعينيات",
+     "gold": "التسعينيات",
      "in": 12.98,
-     "out": 19.12,
+     "out": 15.98,
      "source": "episode.ts",
      "anchor": {
       "word": "الحفريات",
-      "at": 12.98,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
+      "at": 12.98
+     },
+     "purpose": "transition",
+     "rewritten_from": "الحفريات"
     },
     {
-     "text": "خاتم",
-     "gold": "عليه نقش حيوان",
-     "in": 19.22,
-     "out": 23.3,
+     "text": "الفترة خاتم نقش",
+     "gold": "الفترة",
+     "in": 18.38,
+     "out": 21.38,
      "source": "episode.ts",
      "anchor": {
-      "word": "خاتم",
-      "at": 19.22,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "الفترة",
+      "at": 18.38
+     },
+     "purpose": "clarify",
+     "rewritten_from": "خاتم"
+    },
+    {
+     "text": "ولوح كتابة مقبض",
+     "gold": "مقبض",
+     "in": 22.49,
+     "out": 25.49,
+     "source": "units48_plan",
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "نورمبرج",
+     "anchor": {
+      "word": "ولوح",
+      "at": 22.49
      }
     },
     {
-     "text": "نورمبرج",
-     "gold": "عدّاد",
-     "in": 23.39,
-     "out": 27.71,
-     "source": "units48_plan",
-     "order": "rest-first"
-    },
-    {
-     "text": "نورمبرج",
-     "gold": "ونورمبرج",
-     "in": 27.74,
-     "out": 29.14,
-     "source": "episode.ts"
-    },
-    {
-     "text": "آثار",
-     "gold": "بتشير لإنجليز",
-     "in": 29.2,
-     "out": 29.97,
+     "text": "ونحاس مسبوك في",
+     "gold": "مسبوك",
+     "in": 27.98,
+     "out": 29.05,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "clarify",
+     "rewritten_from": "نورمبرج",
+     "anchor": {
+      "word": "ونحاس",
+      "at": 27.98
+     }
     }
    ],
    "elements": [
@@ -3403,7 +3916,7 @@
      "path": "media/downloads/stock_expansion/12_aerial_coast_island/aerial_coast_island__aerial-view-of-dense-forest-canopy__pexels-32391067.mp4",
      "sha256": "33afade4554df8e93c0149c87083cc1e0bd99113b5a47f840c75f72282d7047f",
      "seconds": 15.949,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 36"
     },
     {
@@ -3425,38 +3938,56 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "سيف وبندقية",
-     "gold": "في المكان",
-     "in": 0,
-     "out": 7.17,
+     "text": "المكان وواحد معاه",
+     "gold": "المكان",
+     "in": 1.69,
+     "out": 4.69,
      "source": "episode.ts",
      "anchor": {
-      "word": "سيف وبندقية",
-      "at": 3.07,
-      "scope": "moved_to:b19",
-      "at_was_absolute": true
+      "word": "المكان",
+      "at": 1.69
+     },
+     "purpose": "transition",
+     "rewritten_from": "سيف وبندقية"
+    },
+    {
+     "text": "لكن لسه مش",
+     "gold": "مش",
+     "in": 7.29,
+     "out": 8.49,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "rewritten_from": "لكن لسه",
+     "anchor": {
+      "word": "لكن",
+      "at": 7.29
      }
     },
     {
-     "text": "لكن لسه",
-     "gold": "مش كفاية",
-     "in": 7.2,
-     "out": 8.29,
-     "source": "episode.ts"
+     "text": "وأغرب حاجة القطع",
+     "gold": "القطع",
+     "in": 11.42,
+     "out": 14.42,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "أغرب حاجة",
+     "anchor": {
+      "word": "وأغرب",
+      "at": 11.42
+     }
     },
     {
-     "text": "أغرب حاجة",
-     "gold": "طبقات أحدث",
-     "in": 11,
-     "out": 16.452,
-     "source": "episode.ts"
-    },
-    {
-     "text": "فضلت مع",
-     "gold": "أصحابها",
-     "in": 17.38,
-     "out": 18.762,
-     "source": "episode.ts"
+     "text": "القطع دي فضلت",
+     "gold": "القطع",
+     "in": 16.69,
+     "out": 18.07,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "فضلت مع",
+     "anchor": {
+      "word": "القطع",
+      "at": 16.69
+     }
     },
     {
      "text": "2025",
@@ -3464,14 +3995,24 @@
      "in": 22.41,
      "out": 23.21,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "anchor": {
+      "word": "فريق",
+      "at": 23.55
+     }
     },
     {
-     "text": "قشور حديد",
-     "gold": "في حفرة",
-     "in": 25.89,
-     "out": 29.882,
-     "source": "episode.ts"
+     "text": "حاجة اسمها قشور",
+     "gold": "حاجة",
+     "in": 25.32,
+     "out": 28.32,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "قشور حديد",
+     "anchor": {
+      "word": "حاجة",
+      "at": 25.32
+     }
     }
    ],
    "elements": [
@@ -3520,46 +4061,82 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "زي النشارة",
-     "gold": "من الحديد",
-     "in": 2.01,
-     "out": 7.342,
-     "source": "episode.ts"
+     "text": "القشور زي على لما",
+     "gold": "القشور",
+     "in": 1.43,
+     "out": 4.43,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "زي النشارة",
+     "anchor": {
+      "word": "القشور",
+      "at": 1.43
+     }
     },
     {
-     "text": "بعض الإنجليز",
-     "gold": "عاشوا وسطهم",
-     "in": 11.53,
-     "out": 12.33,
-     "source": "episode.ts"
+     "text": "يلمّح بعض الإنجليز",
+     "gold": "الإنجليز",
+     "in": 10.87,
+     "out": 12.07,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "بعض الإنجليز",
+     "anchor": {
+      "word": "يلمّح",
+      "at": 10.87
+     }
     },
     {
-     "text": "حرفة",
-     "gold": "زي الحدادة",
-     "in": 14.63,
-     "out": 15.76,
-     "source": "episode.ts"
+     "text": "ومارسوا معاهم حرفة",
+     "gold": "معاهم",
+     "in": 13.93,
+     "out": 15.13,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "حرفة",
+     "anchor": {
+      "word": "ومارسوا",
+      "at": 13.93
+     }
     },
     {
-     "text": "استنتاج",
-     "gold": "مش حقيقة",
-     "in": 16.38,
-     "out": 18.55,
-     "source": "episode.ts"
+     "text": "لكن ده استنتاج",
+     "gold": "استنتاج",
+     "in": 15.99,
+     "out": 18.16,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "استنتاج",
+     "anchor": {
+      "word": "لكن",
+      "at": 15.99
+     }
     },
     {
-     "text": "تشارلز إيوين",
-     "gold": "بيقول: مش كفاية",
-     "in": 20.77,
-     "out": 23.81,
-     "source": "episode.ts"
+     "text": "تشارلز بيقول مش",
+     "gold": "تشارلز",
+     "in": 20.75,
+     "out": 23.72,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "تشارلز إيوين",
+     "anchor": {
+      "word": "تشارلز",
+      "at": 20.75
+     }
     },
     {
-     "text": "أنا عايز",
-     "gold": "أشوف فرن",
-     "in": 23.87,
-     "out": 24.67,
-     "source": "episode.ts"
+     "text": "مش كفاية أنا",
+     "gold": "كفاية",
+     "in": 23,
+     "out": 24.2,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "أنا عايز",
+     "anchor": {
+      "word": "مش",
+      "at": 23
+     }
     }
    ],
    "elements": [
@@ -3608,7 +4185,7 @@
      "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
      "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
      "seconds": 14.01,
-     "in": 30.0,
+     "in": 30,
      "why": "plan material 37"
     },
     {
@@ -3630,52 +4207,70 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "القبيلة",
-     "gold": "مش متحمسة للتجارة",
-     "in": 7,
-     "out": 8.282,
-     "source": "episode.ts"
-    },
-    {
-     "text": "مش بس",
-     "gold": "راحوا هناك؟",
-     "in": 17.56,
-     "out": 21.44,
+     "text": "الحكاية القبيلة الجزيرة",
+     "gold": "الحكاية",
+     "in": 6.24,
+     "out": 7.52,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "transition",
+     "rewritten_from": "القبيلة",
+     "anchor": {
+      "word": "الحكاية",
+      "at": 6.24
+     }
     },
     {
-     "text": "السؤال كمان:",
-     "gold": "قدروا يعيشوا؟",
-     "in": 21.6,
-     "out": 23.67,
+     "text": "واحد مش سهل",
+     "gold": "سهل",
+     "in": 17.24,
+     "out": 20.24,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "مش بس",
+     "anchor": {
+      "word": "واحد",
+      "at": 17.24
+     }
+    },
+    {
+     "text": "هناك السؤال كمان",
+     "gold": "السؤال",
+     "in": 20.95,
+     "out": 23.02,
      "source": "episode.ts",
      "anchor": {
-      "word": "السؤال كمان:",
-      "at": 21.6,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
+      "word": "هناك",
+      "at": 20.95
+     },
+     "purpose": "clarify",
+     "rewritten_from": "السؤال كمان:"
     },
     {
      "text": "جزيرة تانية خالص",
-     "gold": "رونوك نفسها",
+     "gold": "جزيرة",
      "in": 24.26,
-     "out": 26.73,
+     "out": 26.61,
      "source": "episode.ts",
      "anchor": {
-      "word": "جزيرة تانية خالص",
-      "at": 24.26,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
+      "word": "جزيرة",
+      "at": 24.26
+     },
+     "purpose": "clarify",
+     "rewritten_from": "جزيرة تانية خالص"
     },
     {
-     "text": "حفريات",
-     "gold": "على مراحل",
-     "in": 26.76,
-     "out": 29.95,
-     "source": "episode.ts"
+     "text": "نفسها حفريات امتدت",
+     "gold": "حفريات",
+     "in": 26.3,
+     "out": 29.3,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "حفريات",
+     "anchor": {
+      "word": "نفسها",
+      "at": 26.3
+     }
     }
    ],
    "elements": [
@@ -3723,47 +4318,71 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "ورشة العلم",
-     "gold": "من 1585 لـ 1586",
-     "in": 4.54,
-     "out": 5.78,
-     "source": "episode.ts"
-    },
-    {
-     "text": "يواكيم جانز",
-     "gold": "من بوهيميا",
-     "in": 10.79,
-     "out": 13.25,
-     "source": "episode.ts"
-    },
-    {
-     "text": "توماس هاريوت",
-     "gold": "إنجليزي",
-     "in": 13.28,
-     "out": 16.95,
+     "text": "تانية خالص ورشة",
+     "gold": "تانية",
+     "in": 3.82,
+     "out": 5.06,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
-     "text": "حلَل صهر",
-     "gold": "وأنتيمون",
-     "in": 17.05,
-     "out": 18.03,
-     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "ورشة العلم",
      "anchor": {
-      "word": "حلَل صهر",
-      "at": 17.05,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "تانية",
+      "at": 3.82
      }
     },
     {
-     "text": "الحكومة حفرت",
-     "gold": "وأعلنت",
-     "in": 26.16,
-     "out": 29.19,
+     "text": "عالم معادن من بوهيميا",
+     "gold": "بوهيميا",
+     "in": 10.07,
+     "out": 12.53,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "purpose": "clarify",
+     "rewritten_from": "يواكيم جانز",
+     "anchor": {
+      "word": "عالم",
+      "at": 10.07
+     }
+    },
+    {
+     "text": "وعالم إنجليزي اسمه",
+     "gold": "إنجليزي",
+     "in": 12.86,
+     "out": 15.86,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "توماس هاريوت",
+     "anchor": {
+      "word": "وعالم",
+      "at": 12.86
+     }
+    },
+    {
+     "text": "لقوا حلَل صهر",
+     "gold": "حلَل",
+     "in": 16.78,
+     "out": 17.98,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "لقوا",
+      "at": 16.78
+     },
+     "purpose": "clarify",
+     "rewritten_from": "حلَل صهر"
+    },
+    {
+     "text": "القديم وبعدين",
+     "gold": "القديم",
+     "in": 28.77,
+     "out": 31.77,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "الحكومة حفرت",
+     "anchor": {
+      "word": "القديم",
+      "at": 28.77
+     }
     }
    ],
    "elements": [
@@ -3880,32 +4499,56 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "رجعوا حفروا",
-     "gold": "لقوا الورشة",
-     "in": 0.16,
-     "out": 3.6,
-     "source": "episode.ts"
+     "text": "وبعدين رجعوا حفروا",
+     "gold": "رجعوا",
+     "in": -0.36,
+     "out": 2.64,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "رجعوا حفروا",
+     "anchor": {
+      "word": "وبعدين",
+      "at": -0.36
+     }
     },
     {
-     "text": "مترين ونص",
-     "gold": "في مترين ونص",
-     "in": 7.74,
-     "out": 9.46,
-     "source": "episode.ts"
+     "text": "حوالي مترين ونص",
+     "gold": "مترين",
+     "in": 7.31,
+     "out": 9.03,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مترين ونص",
+     "anchor": {
+      "word": "حوالي",
+      "at": 7.31
+     }
     },
     {
-     "text": "متوصل",
-     "gold": "بحيطة خشب",
-     "in": 9.52,
-     "out": 15.11,
-     "source": "episode.ts"
+     "text": "ونص متوصل خشب",
+     "gold": "متوصل",
+     "in": 8.81,
+     "out": 11.81,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "متوصل",
+     "anchor": {
+      "word": "ونص",
+      "at": 8.81
+     }
     },
     {
-     "text": "اتعملت بعد",
-     "gold": "ما المعسكر مشي",
-     "in": 15.14,
-     "out": 17.27,
-     "source": "episode.ts"
+     "text": "والحفر دي اتعملت",
+     "gold": "اتعملت",
+     "in": 14.49,
+     "out": 16.62,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "اتعملت بعد",
+     "anchor": {
+      "word": "والحفر",
+      "at": 14.49
+     }
     },
     {
      "text": "1585",
@@ -3921,27 +4564,45 @@
      }
     },
     {
-     "text": "فيه نشاط",
-     "gold": "حصل في المكان",
-     "in": 18.76,
-     "out": 23.48,
+     "text": "المكان بعد ما المعسكر",
+     "gold": "المعسكر",
+     "in": 19.61,
+     "out": 22.61,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "فيه نشاط",
+     "anchor": {
+      "word": "المكان",
+      "at": 19.61
+     }
     },
     {
-     "text": "المراقبة",
-     "gold": "برج",
-     "in": 23.51,
-     "out": 29.17,
+     "text": "مين استخدم البرج",
+     "gold": "البرج",
+     "in": 22.76,
+     "out": 25.76,
      "source": "units48_plan",
-     "order": "rest-first"
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "المراقبة",
+     "anchor": {
+      "word": "مين",
+      "at": 22.76
+     }
     },
     {
-     "text": "يمكن حد",
-     "gold": "بيستنى مركب",
-     "in": 29.2,
-     "out": 29.97,
-     "source": "episode.ts"
+     "text": "مين مش استنتاج",
+     "gold": "استنتاج",
+     "in": 28.33,
+     "out": 29.53,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "يمكن حد",
+     "anchor": {
+      "word": "مين",
+      "at": 28.33
+     }
     }
    ],
    "elements": [
@@ -4028,47 +4689,81 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "اتجاه تاني",
-     "gold": "بعيد عن الجزيرة",
-     "in": 6.44,
-     "out": 10.1,
-     "source": "episode.ts"
+     "text": "وفيه اتجاه تاني",
+     "gold": "اتجاه",
+     "in": 6.23,
+     "out": 9.23,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "اتجاه تاني",
+     "anchor": {
+      "word": "وفيه",
+      "at": 6.23
+     }
     },
     {
-     "text": "خريطة",
-     "gold": "رسمها وايت",
-     "in": 10.16,
-     "out": 11.74,
-     "source": "episode.ts"
+     "text": "خريطة رسمها وايت",
+     "gold": "وايت",
+     "in": 10.18,
+     "out": 11.65,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "خريطة",
+     "anchor": {
+      "word": "خريطة",
+      "at": 10.18
+     }
     },
     {
      "text": "سنة 2012",
      "gold": "تحت بقعة ورق",
      "in": 11.8,
      "out": 14.41,
-     "source": "episode.ts"
-    },
-    {
-     "text": "البقعة دي",
-     "gold": "زي لزقة",
-     "in": 18.46,
-     "out": 19.26,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor": {
+      "word": "وايت",
+      "at": 10.96
+     }
     },
     {
-     "text": "علامة جغرافية",
-     "gold": "خلّت الباحثين يروحوا",
-     "in": 26.96,
-     "out": 27.76,
-     "source": "episode.ts"
+     "text": "أول نهر",
+     "gold": "أول",
+     "in": 17.64,
+     "out": 18.84,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "البقعة دي",
+     "anchor": {
+      "word": "أول",
+      "at": 17.64
+     }
     },
     {
-     "text": "وتحت البقعة",
-     "gold": "نسخة أصغر",
-     "in": 29.2,
-     "out": 29.97,
-     "source": "episode.ts"
+     "text": "كانت علامة خلّت",
+     "gold": "علامة",
+     "in": 26.67,
+     "out": 27.87,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "علامة جغرافية",
+     "anchor": {
+      "word": "كانت",
+      "at": 26.67
+     }
+    },
+    {
+     "text": "الباحثين يروحوا المكان",
+     "gold": "الباحثين",
+     "in": 28.44,
+     "out": 29.64,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "وتحت البقعة",
+     "anchor": {
+      "word": "الباحثين",
+      "at": 28.44
+     }
     }
    ],
    "elements": [
@@ -4117,7 +4812,7 @@
        "from": {
         "lon": -76.19999999999999,
         "lat": 36.4,
-        "scale": 120.0
+        "scale": 120
        }
       },
       "panel": {
@@ -4166,74 +4861,110 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "باهتة",
-     "gold": "نسخة أصغر",
+     "text": "وتحت البقعة الكبيرة",
+     "gold": "الكبيرة",
      "in": 0.11,
-     "out": 4.29,
+     "out": 3.11,
      "source": "units48_plan",
-     "order": "rest-first"
-    },
-    {
-     "text": "دايرة حمرا",
-     "gold": "يمكن تكون قرية",
-     "in": 4.32,
-     "out": 7.336,
-     "source": "episode.ts"
-    },
-    {
-     "text": "مخطط",
-     "gold": "لمكان تاني",
-     "in": 8.88,
-     "out": 11.25,
-     "source": "episode.ts"
-    },
-    {
-     "text": "80",
-     "gold": "تقول ناس عاشت",
-     "in": 11.35,
-     "out": 12.17,
-     "source": "episode.ts",
+     "order": "rest-first",
+     "purpose": "transition",
+     "rewritten_from": "باهتة",
      "anchor": {
-      "word": "80",
-      "at": 11.35,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "وتحت",
+      "at": 0.11
      }
     },
     {
-     "text": "حفروا هناك",
-     "gold": "في سايت إكس",
-     "in": 13.1,
-     "out": 18.1,
-     "source": "episode.ts"
+     "text": "وفيه دايرة حمرا",
+     "gold": "دايرة",
+     "in": 4.13,
+     "out": 7.13,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "دايرة حمرا",
+     "anchor": {
+      "word": "وفيه",
+      "at": 4.13
+     }
     },
     {
-     "text": "فخار إنجليزي",
-     "gold": "وحاجات معدنية",
-     "in": 19,
-     "out": 21.21,
-     "source": "episode.ts"
+     "text": "يعني هو كان مخطط",
+     "gold": "يعني",
+     "in": 8.11,
+     "out": 10.48,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مخطط",
+     "anchor": {
+      "word": "يعني",
+      "at": 8.11
+     }
     },
     {
-     "text": "فخار",
+     "text": "حوالي ٨٠ كيلومتر",
+     "gold": "حوالي",
+     "in": 10.9,
+     "out": 12.1,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "حوالي",
+      "at": 10.9
+     },
+     "purpose": "clarify",
+     "rewritten_from": "80"
+    },
+    {
+     "text": "جوّه وحفروا هناك",
+     "gold": "جوّه",
+     "in": 12.4,
+     "out": 15.4,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "حفروا هناك",
+     "anchor": {
+      "word": "جوّه",
+      "at": 12.4
+     }
+    },
+    {
+     "text": "لقوا فخار إنجليزي",
      "gold": "إنجليزي",
-     "in": 21.89,
-     "out": 29.53,
-     "source": "units48_plan",
-     "order": "key-first"
+     "in": 18.8,
+     "out": 21.01,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "فخار إنجليزي",
+     "anchor": {
+      "word": "لقوا",
+      "at": 18.8
+     }
     },
     {
-     "text": "الموقع",
-     "gold": "أقل من 12",
-     "in": 29.56,
-     "out": 29.97,
+     "text": "فخار تقول ناس",
+     "gold": "تقول",
+     "in": 21.89,
+     "out": 24.89,
+     "source": "units48_plan",
+     "order": "key-first",
+     "purpose": "clarify",
+     "rewritten_from": "فخار",
+     "anchor": {
+      "word": "فخار",
+      "at": 21.89
+     }
+    },
+    {
+     "text": "تكون عاشت في الموقع",
+     "gold": "الموقع",
+     "in": 28.93,
+     "out": 30.13,
      "source": "episode.ts",
      "anchor": {
-      "word": "الموقع",
-      "at": 29.56,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
+      "word": "تكون",
+      "at": 28.93
+     },
+     "purpose": "clarify",
+     "rewritten_from": "الموقع"
     }
    ],
    "elements": [
@@ -4307,26 +5038,42 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "ده ما يثبتش",
-     "gold": "إن كلهم انتقلوا",
-     "in": 2.38,
-     "out": 6.38,
+     "text": "شخص ناس عادية",
+     "gold": "عادية",
+     "in": 1.6,
+     "out": 4.6,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "transition",
+     "rewritten_from": "ده ما يثبتش",
+     "anchor": {
+      "word": "شخص",
+      "at": 1.6
+     }
     },
     {
      "text": "سنة 1607",
      "gold": "مستعمرة جيمستاون",
      "in": 23.74,
      "out": 28.129,
-     "source": "episode.ts"
+     "source": "episode.ts",
+     "anchor": {
+      "word": "نفس",
+      "at": 23.09
+     }
     },
     {
-     "text": "جون سميث",
-     "gold": "سمع عن قرى",
-     "in": 28.189,
-     "out": 29.97,
-     "source": "episode.ts"
+     "text": "جيمستاون سألوا الناس",
+     "gold": "جيمستاون",
+     "in": 27.49,
+     "out": 29.27,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "جون سميث",
+     "anchor": {
+      "word": "جيمستاون",
+      "at": 27.49
+     }
     }
    ],
    "elements": [
@@ -4368,7 +5115,7 @@
      "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
      "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
      "seconds": 7.608,
-     "in": 0.0,
+     "in": 0,
      "why": "period replacement for village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4 (modern element on the frames)"
     },
     {
@@ -4382,7 +5129,7 @@
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
      "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
      "seconds": 21.246,
-     "in": 0.0,
+     "in": 0,
      "why": "owner fallback pool material 19"
     }
    ]
@@ -4397,39 +5144,55 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "سميث كان أسير",
-     "gold": "عند زعيم كبير",
-     "in": 8.366,
-     "out": 12,
+     "text": "لابسين سميث نفسه",
+     "gold": "سميث",
+     "in": 9.33,
+     "out": 12.33,
      "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "transition",
+     "rewritten_from": "سميث كان أسير",
+     "anchor": {
+      "word": "لابسين",
+      "at": 9.33
+     }
     },
     {
-     "text": "مصدر تاني",
-     "gold": "مش من الخريطة",
-     "in": 15.793,
-     "out": 18.17,
-     "source": "episode.ts"
+     "text": "هدوم إنجليزي وده",
+     "gold": "إنجليزي",
+     "in": 15.46,
+     "out": 17.84,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "rewritten_from": "مصدر تاني",
+     "anchor": {
+      "word": "هدوم",
+      "at": 15.46
+     }
     },
     {
      "text": "سنة 1609",
      "gold": "كلام إنهم اتقتلوا",
      "in": 18.203,
      "out": 24.015,
-     "source": "episode.ts"
-    },
-    {
-     "text": "إسبانيا",
-     "gold": "وضاعت",
-     "in": 29.17,
-     "out": 29.97,
      "source": "episode.ts",
      "anchor": {
-      "word": "إسبانيا",
-      "at": 29.17,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "تاني",
+      "at": 17.46
      }
+    },
+    {
+     "text": "عند سفير إسبانيا",
+     "gold": "إسبانيا",
+     "in": 28.63,
+     "out": 29.83,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "عند",
+      "at": 28.63
+     },
+     "purpose": "clarify",
+     "rewritten_from": "إسبانيا"
     }
    ],
    "elements": [
@@ -4529,37 +5292,43 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "سفير",
-     "gold": "إسبانيا",
-     "in": 1.76,
-     "out": 3.292,
-     "source": "episode.ts"
-    },
-    {
-     "text": "ويليام",
-     "gold": "ستراتشي",
-     "in": 5.09,
-     "out": 6.03,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "ويليام",
-      "at": 5.09,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
-    },
-    {
-     "text": "20",
+     "text": "سنة وسنة",
      "gold": "سنة",
-     "in": 7.1,
-     "out": 10.71,
+     "in": 2.13,
+     "out": 3.66,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "rewritten_from": "سفير",
+     "anchor": {
+      "word": "سنة",
+      "at": 2.13
+     }
+    },
+    {
+     "text": "واحد اسمه ويليام",
+     "gold": "اسمه",
+     "in": 4.46,
+     "out": 5.66,
      "source": "episode.ts",
      "anchor": {
-      "word": "20",
-      "at": 7.1,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
+      "word": "واحد",
+      "at": 4.46
+     },
+     "purpose": "clarify",
+     "rewritten_from": "ويليام"
+    },
+    {
+     "text": "إنهم عاشوا ٢٠",
+     "gold": "عاشوا",
+     "in": 6.47,
+     "out": 9.47,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "إنهم",
+      "at": 6.47
+     },
+     "purpose": "clarify",
+     "rewritten_from": "20"
     }
    ],
    "elements": [
@@ -4656,7 +5425,7 @@
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
      "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
      "seconds": 18.758,
-     "in": 30.0,
+     "in": 30,
      "why": "plan material 22"
     }
    ]
@@ -4671,68 +5440,110 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "سجل",
-     "gold": "بلا",
-     "in": 0.11,
-     "out": 2.25,
+     "text": "راحت هناك مفيش",
+     "gold": "هناك",
+     "in": -0.22,
+     "out": 1.92,
      "source": "units48_plan",
-     "order": "rest-first"
-    },
-    {
-     "text": "مفيش نظرية",
-     "gold": "اتثبتت",
-     "in": 2.28,
-     "out": 5.07,
-     "source": "titles_full.json"
-    },
-    {
-     "text": "مفيش دليل",
-     "gold": "إنه دمّر المستعمرة",
-     "in": 5.13,
-     "out": 8.48,
-     "source": "titles_full.json"
-    },
-    {
-     "text": "اللي اتشاف",
-     "gold": "كان بيوت متفككة",
-     "in": 8.6,
-     "out": 11.06,
-     "source": "titles_full.json"
-    },
-    {
-     "text": "احتمال وارد",
-     "gold": "خصوصًا مع الجفاف",
-     "in": 12.86,
-     "out": 15.6,
-     "source": "titles_full.json"
-    },
-    {
-     "text": "لكن مفيش",
-     "gold": "دليل يثبت إن",
-     "in": 17.29,
-     "out": 18.21,
-     "source": "titles_full.json",
+     "order": "rest-first",
+     "purpose": "transition",
+     "rewritten_from": "سجل",
      "anchor": {
-      "word": "لكن مفيش",
-      "at": 17.29,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "راحت",
+      "at": -0.22
      }
     },
     {
-     "text": "مفيش دليل",
-     "gold": "على هجوم إسباني",
-     "in": 18.24,
-     "out": 20.14,
-     "source": "titles_full.json"
+     "text": "لقيت مفيش نظرية",
+     "gold": "نظرية",
+     "in": 2.09,
+     "out": 4.88,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "مفيش نظرية",
+     "anchor": {
+      "word": "لقيت",
+      "at": 2.09
+     }
     },
     {
-     "text": "الجوع",
-     "gold": "نظرية",
-     "in": 20.17,
-     "out": 29.7,
+     "text": "اتثبتت الإعصار مفيش",
+     "gold": "الإعصار",
+     "in": 4.54,
+     "out": 7.54,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "مفيش دليل",
+     "anchor": {
+      "word": "اتثبتت",
+      "at": 4.54
+     }
+    },
+    {
+     "text": "دمّر المستعمرة اللي وسور",
+     "gold": "المستعمرة",
+     "in": 7.7,
+     "out": 10.16,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "اللي اتشاف",
+     "anchor": {
+      "word": "دمّر",
+      "at": 7.7
+     }
+    },
+    {
+     "text": "الجوع احتمال وارد",
+     "gold": "الجوع",
+     "in": 12.39,
+     "out": 15.13,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "احتمال وارد",
+     "anchor": {
+      "word": "الجوع",
+      "at": 12.39
+     }
+    },
+    {
+     "text": "لكن مفيش دليل",
+     "gold": "مفيش",
+     "in": 17.29,
+     "out": 18.09,
+     "source": "titles_full.json",
+     "anchor": {
+      "word": "لكن",
+      "at": 17.29
+     },
+     "purpose": "clarify",
+     "rewritten_from": "لكن مفيش"
+    },
+    {
+     "text": "مفيش دليل يثبت",
+     "gold": "مفيش",
+     "in": 17.57,
+     "out": 19.47,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "مفيش دليل",
+     "anchor": {
+      "word": "مفيش",
+      "at": 17.57
+     }
+    },
+    {
+     "text": "انتهت كلها بالموت",
+     "gold": "انتهت",
+     "in": 19.69,
+     "out": 22.69,
      "source": "units48_plan",
-     "order": "rest-first"
+     "order": "rest-first",
+     "purpose": "clarify",
+     "rewritten_from": "الجوع",
+     "anchor": {
+      "word": "انتهت",
+      "at": 19.69
+     }
     }
    ],
    "elements": [
@@ -4809,14 +5620,14 @@
      "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
      "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
      "seconds": 22.489,
-     "in": 0.0,
+     "in": 0,
      "why": "period replacement for village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4 (modern element on the frames)"
     },
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
      "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
      "seconds": 7.511,
-     "in": 0.0,
+     "in": 0,
      "why": "plan material 24"
     }
    ]
@@ -4831,47 +5642,45 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "اكتشاف",
-     "gold": "2023",
-     "in": 0.24,
-     "out": 1.48,
+     "text": "مفيش اكتشاف حاسم",
+     "gold": "اكتشاف",
+     "in": -0.09,
+     "out": 1.15,
      "source": "episode.ts",
      "anchor": {
-      "word": "اكتشاف",
-      "at": 0.24,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "مفيش",
+      "at": -0.09
+     },
+     "purpose": "transition",
+     "rewritten_from": "اكتشاف"
+    },
+    {
+     "text": "وصلت مش",
+     "gold": "مش",
+     "in": 12.06,
+     "out": 15.06,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
+     "purpose": "clarify",
+     "rewritten_from": "غياب",
+     "anchor": {
+      "word": "وصلت",
+      "at": 12.06
      }
     },
     {
-     "text": "دي أقوى",
-     "gold": "الاحتمالات خصوصًا مع",
-     "in": 4.18,
-     "out": 9.71,
-     "source": "titles_full.json",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
-     "text": "غياب",
-     "gold": "الدليل",
-     "in": 9.74,
-     "out": 18.11,
-     "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
-     "text": "مجموعة",
-     "gold": "واحدة",
-     "in": 18.14,
-     "out": 28.42,
+     "text": "مش وفيه",
+     "gold": "مش",
+     "in": 17.93,
+     "out": 20.93,
      "source": "episode.ts",
      "anchor": {
-      "word": "مجموعة",
-      "at": 1.58,
-      "scope": "own_block",
-      "at_was_absolute": true
+      "word": "مش",
+      "at": 17.93
      },
-     "moved_from": "b30"
+     "moved_from": "b30",
+     "purpose": "clarify",
+     "rewritten_from": "مجموعة"
     }
    ],
    "elements": [
@@ -4958,18 +5767,30 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وده يفسّر",
-     "gold": "حاجة مهمة إن",
-     "in": 9.843,
-     "out": 18.68,
-     "source": "titles_full.json"
+     "text": "بدل ما يختفوا",
+     "gold": "يختفوا",
+     "in": 9.5,
+     "out": 12.5,
+     "source": "titles_full.json",
+     "purpose": "transition",
+     "rewritten_from": "وده يفسّر",
+     "anchor": {
+      "word": "بدل",
+      "at": 9.5
+     }
     },
     {
-     "text": "إحنا بس",
-     "gold": "لسه مش عارفين",
-     "in": 18.74,
-     "out": 19.641,
-     "source": "titles_full.json"
+     "text": "كانت إجابة إحنا",
+     "gold": "إجابة",
+     "in": 17.91,
+     "out": 19.11,
+     "source": "titles_full.json",
+     "purpose": "clarify",
+     "rewritten_from": "إحنا بس",
+     "anchor": {
+      "word": "كانت",
+      "at": 17.91
+     }
     }
    ],
    "elements": [
@@ -5010,7 +5831,7 @@
     {
      "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
      "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
-     "seconds": 20.0,
+     "seconds": 20,
      "in": 0,
      "why": "this block's own approved plate"
     },
