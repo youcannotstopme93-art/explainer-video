@@ -2190,7 +2190,7 @@
     {
      "text": "المركب وقفت عند رونوك",
      "gold": "رونوك",
-     "in": 14.0,
+     "in": 14,
      "out": 15.75,
      "source": "episode.ts",
      "purpose": "name_or_date",
@@ -2293,7 +2293,8 @@
     "reviewed": "2026-12-31",
     "by": "task agent, frame by frame"
    },
-   "plateMaterial": "b06_plate"
+   "plateMaterial": "b06_plate",
+   "frameCount": 750
   },
   {
    "id": "b07",
@@ -2307,14 +2308,14 @@
     {
      "text": "مش طالع شمال",
      "gold": "طالع",
-     "in": 0.0,
-     "out": 3.0,
+     "in": 0,
+     "out": 3,
      "source": "episode.ts",
      "purpose": "transition",
      "rewritten_from": "يكمل",
      "anchor": {
       "word": "مش",
-      "at": 0.0,
+      "at": 0,
       "cut_offset_s": -0.8,
       "note": "its first word is spoken before the block cut, so the title enters at the cut"
      }
@@ -2680,15 +2681,15 @@
     {
      "text": "أول شهر المستعمرة",
      "gold": "المستعمرة",
-     "in": 0.0,
-     "out": 3.0,
+     "in": 0,
+     "out": 3,
      "source": "units48_plan",
      "order": "key-first",
      "purpose": "transition",
      "rewritten_from": "خسارة",
      "anchor": {
       "word": "أول",
-      "at": 0.0,
+      "at": 0,
       "cut_offset_s": -0.36,
       "note": "its first word is spoken before the block cut, so the title enters at the cut"
      }
@@ -2865,14 +2866,14 @@
     {
      "text": "ولو كانوا خطر",
      "gold": "خطر",
-     "in": 0.0,
+     "in": 0,
      "out": 2.19,
      "source": "episode.ts",
      "purpose": "transition",
      "rewritten_from": "صليب",
      "anchor": {
       "word": "ولو",
-      "at": 0.0,
+      "at": 0,
       "cut_offset_s": -0.7,
       "note": "its first word is spoken before the block cut, so the title enters at the cut"
      }
@@ -3094,7 +3095,7 @@
     {
      "text": "جون وليتل جون وقوارب صغيرة",
      "gold": "جون",
-     "in": 20.0,
+     "in": 20,
      "out": 24.05,
      "source": "episode.ts",
      "purpose": "name_or_date",
@@ -3241,7 +3242,7 @@
     {
      "text": "وأخيراً لقى مركب تمشّيه",
      "gold": "مركب",
-     "in": 0.0,
+     "in": 0,
      "out": 1.95,
      "source": "episode.ts",
      "purpose": "clarify",
@@ -3250,7 +3251,7 @@
     {
      "text": "12 أغسطس 1590",
      "gold": "1590",
-     "in": 2.0,
+     "in": 2,
      "out": 3.95,
      "source": "episode.ts",
      "purpose": "name_or_date",
@@ -3259,7 +3260,7 @@
     {
      "text": "وقفوا عند كرواتوان",
      "gold": "كرواتوان",
-     "in": 4.0,
+     "in": 4,
      "out": 5.85,
      "source": "episode.ts",
      "purpose": "name_or_date",
@@ -3286,7 +3287,7 @@
     {
      "text": "الصبح المراكب ضربت مدافع",
      "gold": "مدافع",
-     "in": 13.0,
+     "in": 13,
      "out": 15.05,
      "source": "episode.ts",
      "purpose": "clarify",
@@ -5206,14 +5207,14 @@
     {
      "text": "وبعدين رجعوا حفروا",
      "gold": "رجعوا",
-     "in": 0.0,
-     "out": 3.0,
+     "in": 0,
+     "out": 3,
      "source": "episode.ts",
      "purpose": "transition",
      "rewritten_from": "رجعوا حفروا",
      "anchor": {
       "word": "وبعدين",
-      "at": 0.0,
+      "at": 0,
       "cut_offset_s": -0.36,
       "note": "its first word is spoken before the block cut, so the title enters at the cut"
      }
@@ -6340,7 +6341,7 @@
     {
      "text": "راحت هناك مفيش",
      "gold": "هناك",
-     "in": 0.0,
+     "in": 0,
      "out": 2.05,
      "source": "units48_plan",
      "order": "rest-first",
@@ -6348,7 +6349,7 @@
      "rewritten_from": "سجل",
      "anchor": {
       "word": "راحت",
-      "at": 0.0,
+      "at": 0,
       "cut_offset_s": -0.22,
       "note": "its first word is spoken before the block cut, so the title enters at the cut"
      },
@@ -6551,12 +6552,12 @@
     {
      "text": "مفيش اكتشاف حاسم",
      "gold": "اكتشاف",
-     "in": 0.0,
+     "in": 0,
      "out": 1.24,
      "source": "episode.ts",
      "anchor": {
       "word": "مفيش",
-      "at": 0.0,
+      "at": 0,
       "cut_offset_s": -0.09,
       "note": "its first word is spoken before the block cut, so the title enters at the cut"
      },
