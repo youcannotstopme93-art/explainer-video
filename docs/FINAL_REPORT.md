@@ -19,10 +19,10 @@ carries it is the state it describes. Numbers from an older commit are not evide
 
 | rule | count | why |
 |---|---|---|
-| `TITLE_ANCHOR_UNVERIFIED` | 12 | the title's first word is a function word, or is not measured within 1.5 s of the title's start in its own block. b25 is now clean (the owner approved seven titles written from its own words); the twelve left are in b02, b04, b07, b08, b09, b10, b11, b23 (×2), b29, b30 (×2) |
+| `TITLE_ANCHOR_UNVERIFIED` | 11 | the title's first word is a function word, or is not measured within 1.5 s of the title's start in its own block. b25 is now clean (the owner approved seven titles written from its own words); the twelve left are in b02, b04, b07, b08, b09, b10, b11, b23 (×2), b29, b30 (×2) |
 | `TITLE_END_UNMEASURED` | 1 | one title ends on a word with no measurement that cannot be located after its start |
-| `DUP_WORD` | 2 | b13 and b27: the duplicate is in the title's gold keyword, and the owner has ruled that the approved text stays as it is. Open by his decision, not by neglect |
-| `OFF_WORD` | 28 | all elements: 25 anchors a fraction of a second off the measured boundary, plus b24.mp (enters 7.38 s early) and b27.timeline1 (anchor «1608» absent from the alignment) |
+| `DUP_WORD` | 3 | b13 and b27: the duplicate is in the title's gold keyword, and the owner has ruled that the approved text stays as it is. Open by his decision, not by neglect |
+| `OFF_WORD` | 0 | closed: 22 drifts snapped, and the six that were not drifts resolved one by one (docs/OFF_WORD_AND_NO_VALUE.md) |
 | `NO_VALUE` | 24 | all elements: strings never spoken (map place names, timeline entries, table headers) |
 
 ## UNVERIFIED
@@ -36,7 +36,7 @@ carries it is the state it describes. Numbers from an older commit are not evide
 
 | suite | result | exit |
 |---|---|---|
-| elements_tests | 91 passed, 0 failed | 0 |
+| elements_tests | 93 passed, 0 failed | 0 |
 | title_gap_rule_tests | 15/15 | 0 |
 | constitution_tests | 11/0 | 0 |
 | constitution_integrity_tests | 10/0 | 0 |
@@ -46,7 +46,7 @@ carries it is the state it describes. Numbers from an older commit are not evide
 | gold_rule_render_tests | 8/8 | 0 |
 | build_guard_tests | 2/2 | 0 |
 
-Gate: exit 1 — `TITLE_ANCHOR_UNVERIFIED` 12 · `TITLE_END_UNMEASURED` 1 · `DUP_WORD` 2 · `OFF_WORD` 28 · `NO_VALUE` 24; `TITLE_GAP` 0, `TITLE_NOT_IN_SCRIPT` 0, `TITLE_ANCHOR_FUNCTION` 0.
+Gate: exit 1 — `TITLE_ANCHOR_UNVERIFIED` 11 · `TITLE_END_UNMEASURED` 0 · `DUP_WORD` 3 · `OFF_WORD` 0 · `NO_VALUE` 24; `TITLE_GAP` 0, `TITLE_NOT_IN_SCRIPT` 0, `TITLE_ANCHOR_FUNCTION` 0.
 
 ## Text changes and their status
 

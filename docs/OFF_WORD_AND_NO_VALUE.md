@@ -121,3 +121,25 @@ Three were **not** snapped because snapping would have been a move, not a correc
 b08.il (its word starts 0.93 s before the block does — the entry would go negative),
 b28.table1 (2.17 s away), b30.il (9.94 s away: the word «وصلت» is only spoken at 872.12 s).
 Together with b24.mp and b27.timeline1 they need individual diagnosis.
+
+## The six that were not drifts — full status
+
+| element | what was wrong | before | after | status |
+|---|---|---|---|---|
+| b06.il | entered 0.781 for a word at 0.74 | anchor.at 150.74 / in 0.781 | anchor.at 150.74 / in 0.74 | FIXED (not failing on 796a5ec) |
+| b30.il | anchored on «وصلت», spoken once at 872.12 s, 9.94 s before the element | anchor «وصلت» at 882.061, in 12.061, out 28.42, duration 16.359 | anchor «وصلت» at 872.12, in 2.12, out 18.479, duration 16.359 | APPLIED as the owner directed |
+| b08.il | its word starts 0.93 s before its block | b07 180–210, b08 210–240, b08.il in 0.771 | b07 180–209.84, b08 209.84–240, b08.il in 0.00 | APPLIED |
+| b24.mp | entered 7.38 s before «عن» | in 0.4, out 29.91 | in 7.79, out 30.00 (clamped to the block end) | APPLIED |
+| b27.timeline1 | anchored on «1608»; the word is spoken as «١٦٠٨» at 785.64 | in 0.96, out 21.9 | in 5.64, out 26.58 | APPLIED |
+| b28.table1 | anchor 2.17 s off «رجالة» | in 0.27, out 29.0 | in 13.14, out 30.00 (clamped) | APPLIED |
+
+b08 boundary proof: b07 now ends at 209.84 and b08 starts there, so the 0.16 s overlap is gone and no
+new one is created; the film still ends at 920.8 s and the block order is unchanged (31 blocks, b01
+first). No element gained or lost time outside its block.
+
+## A consequence the owner has to decide
+
+Moving b30.il onto «وصلت» at 872.12 s put the element's label «وصلت» on screen while the
+owner-approved title «المجموعة وصلت هناك» shows the same word in gold: **DUP_WORD rose 2 → 3**, 4.28 s
+together. Nothing was changed to hide it. The choice is the title's gold keyword («وصلت» → «المجموعة»)
+or the element's label — both are approved design, so both need his word.
