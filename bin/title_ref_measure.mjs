@@ -31,8 +31,29 @@ const { w, h } = dims(file);
 const buf = raw(file);
 const px = (x, y) => { const i = (y * w + x) * 3; return [buf[i], buf[i + 1], buf[i + 2]]; };
 const isGold = ([r, g, b]) => Math.abs(r - 255) <= 24 && Math.abs(g - 196) <= 28 && Math.abs(b - 125) <= 34;
-const isWhite = ([r, g, b]) => r >= 232 && g >= 228 && b >= 214 && Math.abs(r - b) <= 34;
+/* the anti-aliased edge of a glyph is the difference between 98 and 103 px of
+ * ink depending on the plate behind it: a bright sky clips the edge rows out of
+ * a tight mask and the same title measures shorter. The threshold sits at the
+ * edge's colour, not the core's. */
+const isWhite = ([r, g, b]) => r >= 214 && g >= 208 && b >= 194 && Math.abs(r - b) <= 42;
 const luma = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
+
+/* A title glyph carries its own dark shadow; a bright cloud or a pale rock does
+ * not. Requiring a dark neighbour within a few pixels is what separates the
+ * title's ink from a photographic background, and it is why the plain colour
+ * masks gave 90-258 px of "ink" on the reference frames. */
+const dark = new Uint8Array(w * h);
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (luma(px(x, y)) < 70) dark[y * w + x] = 1;
+const hasDarkNear = (x, y, r = 7) => {
+  for (let dy = -r; dy <= r; dy++) {
+    const yy = y + dy; if (yy < 0 || yy >= h) continue;
+    for (let dx = -r; dx <= r; dx++) {
+      const xx = x + dx; if (xx < 0 || xx >= w) continue;
+      if (dark[yy * w + xx]) return true;
+    }
+  }
+  return false;
+};
 
 const y0 = Math.floor(h * 0.60);
 const rows = [];
@@ -40,8 +61,10 @@ for (let y = y0; y < h; y++) {
   let goldRun = 0, bestGold = 0, goldN = 0, whiteN = 0, darkN = 0;
   for (let x = 0; x < w; x++) {
     const p = px(x, y);
-    if (isGold(p)) { goldN++; goldRun++; if (goldRun > bestGold) bestGold = goldRun; } else goldRun = 0;
-    if (isWhite(p)) whiteN++;
+    /* the rule is a line, not a glyph: it carries no shadow, so the run is
+     * counted on the plain gold mask while the text needs the shadow */
+    if (isGold(p)) { goldRun++; if (goldRun > bestGold) bestGold = goldRun; if (hasDarkNear(x, y)) goldN++; } else goldRun = 0;
+    if (isWhite(p) && hasDarkNear(x, y)) whiteN++;
     if (luma(p) < 80) darkN++;
   }
   rows.push({ y, bestGold, goldN, whiteN, darkN });
@@ -61,7 +84,13 @@ const rule = (thin.length ? thin : groups).sort((a, b) => b.rows - a.rows)[0] ||
 
 /* the text: rows with glyph ink above the rule (or anywhere if no rule) */
 const limitY = rule ? rule.y0 - 1 : h;
-const textRows = rows.filter((r) => r.y < limitY && (r.whiteN + r.goldN) > 12 && r.darkN > 4);
+/* the band is measured against the frame's own strongest text row, not against
+ * a fixed pixel count: a dark plate lets faint anti-aliased rows through and a
+ * bright one clips them, and the same title measured 103 px on one and 98 on the
+ * other. A row belongs to the line when it carries a real share of the ink. */
+const above = rows.filter((r) => r.y < limitY);
+const peak = Math.max(1, ...above.map((r) => r.whiteN + r.goldN));
+const textRows = above.filter((r) => (r.whiteN + r.goldN) >= Math.max(6, Math.round(peak * 0.12)));
 const inkTop = textRows.length ? textRows[0].y : null;
 const inkBottom = textRows.length ? textRows[textRows.length - 1].y : null;
 
