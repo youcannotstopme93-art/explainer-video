@@ -1,11 +1,11 @@
 # Audit report
 
-- branch: `basira-system`
-- HEAD: `5217f418d045d071aadc7d78215a933e3b3cfd17`
-- generated: 2027-01-01T12:06:18.394Z
+- branch: `roanoke-v6`
+- HEAD: `8f28fc90415f147c0006854d8bbe3794f57c05f8`
+- generated: 2027-01-01T12:06:45.739Z
 - command: `node bin/audit_report.mjs`
-- working tree: 5 changed path(s)
-- tracked files: 526
+- working tree: clean
+- tracked files: 527
 
 ## Assets in custody
 
@@ -90,7 +90,7 @@
 
 | ext | count |
 | --- | --- |
-| .mjs | 149 |
+| .mjs | 150 |
 | .mp4 | 90 |
 | .json | 70 |
 | .jpg | 64 |
@@ -124,9 +124,5 @@
 ## git status
 
 ```
-D  assets/approved/subscribe_button_approved-66cb9768.mp4
- M projects/roanoke_v6/episode.json
- M registry/ASSET_REGISTRY.json
- M registry/ASSET_REGISTRY_v2.8.json
-?? bin/audit_report.mjs
+(clean)
 ```
