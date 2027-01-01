@@ -98,11 +98,18 @@ const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"))
   const doc = JSON.parse(fs.readFileSync(f, "utf8"));
   const toks = Array.isArray(doc.tokens) ? doc.tokens : [];
   if (!toks.length) throw new Error(`WORDS_ALIGNMENT_COMPLETE: ${pin.file} carries no tokens — nothing can be placed on it`);
-  const untimed = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified" || t.estimated === true);
+  /* Owner's law (1 Jan 2027 23:15): the 100% rule binds CONTENT words. A function
+   * word may stay unverified — FUNCTION_UNRESOLVED — provided it is named and never
+   * anchors anything. This guard was counting all 24 and stopping the build on 21
+   * words the law allows, which is the same disagreement the constitution had. */
+  const untimedAll = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified" || t.status === "FUNCTION_UNRESOLVED" || t.estimated === true);
+  const untimed = untimedAll.filter((t) => t.status !== "FUNCTION_UNRESOLVED" && t.kind !== "function");
+  const fnWords = untimedAll.filter((t) => t.status === "FUNCTION_UNRESOLVED" || t.kind === "function");
   if (untimed.length) {
     const words = untimed.slice(0, 5).map((t) => t.text || t.w || "?").join("، ");
     throw new Error(`words alignment incomplete: ${untimed.length} of ${toks.length} words have no measured time in ${pin.file} (${words}…) — WORDS_ALIGNMENT_COMPLETE: no title or element may be placed on this file`);
   }
+  if (fnWords.length) console.log(`alignment: ${fnWords.length} function word(s) unverified and barred from anchoring (${fnWords.slice(0, 5).map((t) => t.text).join("، ")}…)`);
 }
 // The materials list may be declared explicitly, or live in the default file
 // beside the episode. A declared `materialsSource` is the project saying where
