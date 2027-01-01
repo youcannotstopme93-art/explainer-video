@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240">
 <!-- number + rule + label (Block.tsx Counter) -->
-<text x="180" y="110" text-anchor="middle" font-family="Lemonada, serif" font-size="132" font-weight="700" fill="#fff">1584</text><rect x="105" y="130" width="150" height="2.5" fill="#c9a227"/><text x="180" y="200" text-anchor="middle" font-family="Lemonada, serif" font-size="36" font-weight="600" fill="#fff">سنة</text>
+<text x="180" y="110" text-anchor="middle" font-family="NotoKufiX, serif" font-size="132" font-weight="700" fill="#fff">1584</text><rect x="105" y="130" width="150" height="2.5" fill="#c9a227"/><text x="180" y="200" text-anchor="middle" font-family="NotoKufiX, serif" font-size="36" font-weight="600" fill="#fff">سنة</text>
 </svg>

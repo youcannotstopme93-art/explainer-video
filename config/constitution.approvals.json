@@ -172,6 +172,15 @@
    "rule_text_digest": "152950aadf61b40539f7906a345f93afec7d28bd15d2488b91cab39265b748b8",
    "previous_sha256": "7fc9229f46cb5d5b9840d9e53d1db2cbb144386c3074a3802a644ac713ea211b",
    "source_only": false
+  },
+  {
+   "sha256": "fb116e893c62296dfcc0752a7433f3596de2c745a2c3ff18b15f0026a59a51e5",
+   "at": "2027-01-01T15:19:00+02:00",
+   "approved_by": "owner instruction 2027-01-01 relayed by main — titles are not bound to a number",
+   "reason": "MOTION_PER_MINUTE no longer carries an 8-per-minute target: the owner ruled that no ceiling, minimum or fixed gap governs titles and nothing is padded to reach a figure. The check now measures whether every title is anchored on a spoken word with a measured time.",
+   "rule_text_digest": "a30d0b4aacb35e4121048a0f2f3eadf205c722940d3603db7a8301f69e4a4142",
+   "previous_sha256": "03a1f79f1bec7d10f1e26013303084e1fdfca375da31f4f63e743932004f37cb",
+   "source_only": false
   }
  ]
 }

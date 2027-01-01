@@ -52,9 +52,16 @@ const fakeSystem = (files) => {
 /* ---------- materials and picture ---------- */
 case_("VIDEO_SHARE_60_40", "three video of five materials", { ep: { materials: [{ kind: "video" }, { kind: "video" }, { kind: "video" }, { kind: "image" }, { kind: "image" }] } }, "MEASURED", "60% video");
 case_("VIDEO_SHARE_60_40", "no materials list", { ep: { materials: [] } }, "UNVERIFIED", "no materials");
-case_("MOTION_PER_MINUTE", "twelve events in ninety seconds", { renderReport: { blocks: [{ titles: 6, elements: 6 }] }, duration: 90 }, "MEASURED", "8.0/min");
-case_("MOTION_PER_MINUTE", "three events in a minute", { renderReport: { blocks: [{ titles: 2, elements: 1 }] }, duration: 60 }, "MEASURED", "under the floor");
-case_("MOTION_PER_MINUTE", "no render report", { renderReport: null }, "UNVERIFIED", "no render report");
+/* No number governs titles (owner, 1 Jan 2027): the rule asks whether every
+ * title sits on a word the narration actually speaks, with a measured time. A
+ * count is neither a pass nor a failure here. */
+case_("MOTION_PER_MINUTE", "every title anchored on a spoken word with a measured time",
+  { ep: { blocks: [{ id: "b01", titles: [{ anchor: { word: "روانوك", at: 12.4 } }, { anchor: { word: "سنة", at: 30.1 } }] }] } }, "PASS", "every one anchored");
+case_("MOTION_PER_MINUTE", "a title that names no word from the sentence",
+  { ep: { blocks: [{ id: "b01", titles: [{ anchor: { word: "روانوك", at: 12.4 } }, { text: "بلا مرساة" }] }] } }, "FAIL", "name no word");
+case_("MOTION_PER_MINUTE", "an anchor with no measured time",
+  { ep: { blocks: [{ id: "b01", titles: [{ anchor: { word: "روانوك" } }] }] } }, "FAIL", "no measured time");
+case_("MOTION_PER_MINUTE", "no titles declared", { ep: { blocks: [{ id: "b01", titles: [] }] } }, "UNVERIFIED", "declares no titles");
 case_("ARCHIVE_FRAME", "an archival inset in the episode", { ep: { blocks: [{ elements: [{ svg: "inset_frame" }, { svg: "coins" }] }] } }, "MEASURED", "1 archival");
 case_("ARCHIVE_FRAME", "no archival insert at all", { ep: { blocks: [{ elements: [{ svg: "coins" }] }] } }, "MEASURED", "0 archival");
 case_("MOTION_VARIETY", "three svg types and two templates", { ep: { blocks: [{ elements: [{ svg: "coins", template: "dossier" }, { svg: "house", template: "corkboard" }, { svg: "island" }] }] } }, "MEASURED", "3 distinct svg");

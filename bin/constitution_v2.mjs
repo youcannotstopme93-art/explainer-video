@@ -1499,15 +1499,24 @@ const CHECKS = {
     return { result: "MEASURED", detail: boxed.length ? `${boxed.length} title rules carry a plate` : `${rules.length} title rules, no background plate, no inset box` };
   },
 
+  /* No number governs titles (owner, 1 Jan 2027): the count comes from the
+   * script, there is no ceiling, no minimum and no fixed gap between two titles,
+   * and nothing is padded to reach a figure. So this no longer compares a rate
+   * to a target: it asks, of every title, whether it has a real position in the
+   * sentence — an anchor word the narration actually speaks, with a measured time.
+   */
   async check_motion_per_minute(ctx) {
-    const blocks = (ctx.renderReport && ctx.renderReport.blocks) || [];
-    if (!blocks.length) return { result: "UNVERIFIED", detail: "no render report for this run" };
-    const events = blocks.reduce((a, b) => a + (b.titles || 0) + (b.elements || 0), 0);
-    const minutes = (ctx.duration || 0) / 60;
-    if (!minutes) return { result: "UNVERIFIED", detail: "film duration unknown" };
-    const rate = events / minutes;
-    const target = Number(ctx.rule.threshold ?? 8);
-    return { result: "MEASURED", detail: `${events} title+element events over ${minutes.toFixed(2)} min = ${rate.toFixed(1)}/min (floor ${target})${rate >= target ? "" : " — under the floor"}` };
+    const titles = (ctx.ep && ctx.ep.blocks ? ctx.ep.blocks : []).flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, ...t })));
+    if (!titles.length) return { result: "UNVERIFIED", detail: "the episode declares no titles" };
+    const anchored = titles.filter((t) => t.anchor && t.anchor.word);
+    const timed = anchored.filter((t) => typeof t.anchor.at === "number");
+    const unanchored = titles.filter((t) => !t.anchor || !t.anchor.word);
+    const untimed = anchored.filter((t) => typeof t.anchor.at !== "number");
+    const bad = [];
+    if (unanchored.length) bad.push(`${unanchored.length} title(s) name no word from the sentence: ${unanchored.slice(0, 3).map((t) => `${t.block}/${t.id || t.text || "?"}`).join(", ")}`);
+    if (untimed.length) bad.push(`${untimed.length} title(s) are anchored on a word with no measured time: ${untimed.slice(0, 3).map((t) => `${t.block}/${t.anchor.word}`).join(", ")}`);
+    if (bad.length) return { result: "FAIL", detail: bad.join("; ") };
+    return { result: "PASS", detail: `${titles.length} titles, every one anchored on a word with a measured time — no count, ceiling or gap is enforced` };
   },
 
   async check_motion_variety(ctx) {

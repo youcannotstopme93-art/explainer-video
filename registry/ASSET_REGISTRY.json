@@ -1590,9 +1590,9 @@
    "in_custody": true
   },
   {
-   "id": "font.lemonada",
+   "id": "font.Noto Kufi Arabic",
    "kind": "font",
-   "filename": "lemonada.ttf",
+   "filename": "Noto Kufi Arabic.ttf",
    "sha256": "84134e9e1da7d593839073157980a4d38296d2be10b61469a8f3169204959ad9",
    "bytes": 189204,
    "status": "approved",
@@ -1894,6 +1894,6 @@
   "plate.b31",
   "font.amiri",
   "font.cairo",
-  "font.lemonada"
+  "font.Noto Kufi Arabic"
  ]
 }

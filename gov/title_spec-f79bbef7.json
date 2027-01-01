@@ -4,13 +4,13 @@
  "decided": "2026-12-25T22:55+02:00",
  "source": "owner order relayed by main 2026-12-25 22:51",
  "font": {
-  "family": "Lemonada",
-  "file": "public/Lemonada-Bold.ttf",
+  "family": "Noto Kufi Arabic",
+  "file": "/assets/fonts/noto-kufi-arabic.ttf",
   "weights": [
    900
   ],
   "registration": "FontFace from the file at ONE weight, so no synthesised face can be used",
-  "note": "the file is registered at 700 and 900 today; the 900 request must resolve to the file itself"
+  "note": "locked by the owner on 1 Jan 2027: Noto Kufi Arabic Black is the single title face. The previous entry named Noto Kufi Arabic.ttf at 900, which its own file cannot do — its wght axis stops at 700 — and the file it pointed at was not in the repo."
  },
  "size": {
   "value": 200,

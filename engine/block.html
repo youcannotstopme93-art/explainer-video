@@ -3,7 +3,6 @@
 <style>
 @font-face{font-family:AmiriX;src:url('/assets/fonts/amiri.ttf') format('truetype');}
 @font-face{font-family:CairoX;src:url('/assets/fonts/cairo.ttf') format('truetype');}
-@font-face{font-family:LemonadaX;src:url('/assets/fonts/lemonada.ttf') format('truetype');font-weight:300 700;}
 @font-face{font-family:AlmaraiX;src:url('/assets/fonts/almarai-extrabold.ttf') format('truetype');font-weight:800;}
 html,body{margin:0;background:#050b12;overflow:hidden}
 #c{position:absolute;left:0;top:0}
@@ -15,7 +14,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  * ink anywhere in a title. The gold rule stays, the type is larger and heavier
  * so it reads on a phone, and the count per block is set by the content. */
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;
- font-family:var(--title-font,CairoX);font-weight:var(--title-weight,900);font-synthesis:none;
+ font-family:var(--title-font,NotoKufiX);font-weight:var(--title-weight,900);font-synthesis:none;
  font-size:114px;line-height:1;white-space:nowrap;
  /* D15 (owner, 2026-12-31 06:02): a title is gold and nothing else — the pale
   * line of D01 is retired. Gradient and rule are the values the approved build
@@ -30,7 +29,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  * width, 4-5 px thick, 2-6 px below the glyphs - never above the words. */
 /* the gold line under the title: the approved build's values (36 px, the same
  * gradient), kept because D15 keeps the rule and the gold word */
-.tt .g{display:block;font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:36px;
+.tt .g{display:block;font-family:inherit;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:36px;
  background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
  margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
 .tt .k{color:#f0d47a;border-bottom:5px solid #c9a227;padding-bottom:4px}

@@ -17,6 +17,7 @@
  */
 
 import { SCENES } from "./shapes.js";
+import { TITLE_FONT } from "./title_font.js";
 export const TYPES = ["map", "table", "comparison", "timeline", "counter", "illustration"];
 /* Approved assets are not drawn types: nothing of ours is drawn and no string of
  * ours reaches the screen, so they sit outside TYPES (whose six are the drawn
@@ -24,7 +25,9 @@ export const TYPES = ["map", "table", "comparison", "timeline", "counter", "illu
 export const ASSET_TYPES = ["subscribe_button"];
 
 /* ---- the channel's one voice -------------------------------------------- */
-export const FONT = "LemonadaX";
+/* the channel's one voice: the title face, imported, never re-declared
+ * (owner, 1 Jan 2027 — one definition of a font in the whole title/element path) */
+export const FONT = TITLE_FONT.family;
 export const GOLD_LIGHT = "#f0d47a";
 export const GOLD_DARK = "#c9a227";
 export const INK_WHITE = "#ffffff";
