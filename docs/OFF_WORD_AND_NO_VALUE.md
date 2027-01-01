@@ -86,3 +86,38 @@ remaining cases are titles (b13, b27) and are PENDING_OWNER_APPROVAL.
 Both lists here are element work. Snapping anchors and speaking every label are changes to what is
 on screen and when, so they need the owner's go-ahead before they are made — they are not title
 defects and they are not closed.
+
+## The 22 anchor drifts snapped (owner approved, 2 Jan 2027)
+
+Each element now enters on its measured word instead of a fraction of a second off it. The element's
+duration is unchanged; only its start moved, and never by more than 1.0 s.
+
+| block | element | word | anchor.at was | now |
+|---|---|---|---|---|
+| b01 | b01.mp | فاضي | 18.04 | 17.94 |
+| b03 | b03.il | أغلبهم | 60.87 | 60.66 |
+| b04 | b04.timeline1 | سنة | 106.09 | 105.76 |
+| b05 | b05.cnt | وهو | 125.961 | 125.60 |
+| b05 | b05.mp | الفكرة | 136.781 | 136.16 |
+| b07 | b07.cnt | الرحلة | 185.911 | 185.30 |
+| b09 | b09.il | وناس | 248.931 | 248.82 |
+| b11 | b11.mp | سنة | 308.741 | 308.58 |
+| b12 | b12.il | مركب | 331.381 | 331.18 |
+| b14 | b14.il | طرف | 395.934 | 395.86 |
+| b17 | b17.timeline1 | أكتوبر | 480.57 | 480.26 |
+| b18 | b18.il | ولما | 516.112 | 515.56 |
+| b20 | b20.il | القشور | 571.432 | 570.84 |
+| b22 | b22.il | اللي | 639.412 | 639.20 |
+| b22 | b22.cnt2021 | حملة | 630.11 | 630.04 |
+| b23 | b23.il | طلّعوا | 666.172 | 665.72 |
+| b25 | b25.cnt | تكون | 725.956 | 725.88 |
+| b26 | b26.il | من | 751.086 | 751.02 |
+| b27 | b27.il | جون | 780.956 | 780.46 |
+| b28 | b28.il | سنة | 812.126 | 812.56 |
+| b29 | b29.il | مفيش | 846.861 | 846.54 |
+| b31 | b31.il | وبيجمع | 902.361 | 901.94 |
+
+Three were **not** snapped because snapping would have been a move, not a correction:
+b08.il (its word starts 0.93 s before the block does — the entry would go negative),
+b28.table1 (2.17 s away), b30.il (9.94 s away: the word «وصلت» is only spoken at 872.12 s).
+Together with b24.mp and b27.timeline1 they need individual diagnosis.

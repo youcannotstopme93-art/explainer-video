@@ -1151,8 +1151,8 @@
     {
      "id": "b01.mp",
      "type": "map",
-     "in": 2.77,
-     "out": 28.04,
+     "in": 17.94,
+     "out": 43.21,
      "hold": 10,
      "rect": {
       "x": 360,
@@ -1215,7 +1215,7 @@
      },
      "anchor": {
       "word": "فاضي",
-      "at": 18.04
+      "at": 17.94
      },
      "style": "contour"
     }
@@ -1640,8 +1640,8 @@
     {
      "id": "b03.il",
      "type": "illustration",
-     "in": 0.87,
-     "out": 25.19,
+     "in": 0.66,
+     "out": 24.98,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_algonkin-meal_1590__commons.jpg",
@@ -1658,7 +1658,7 @@
      },
      "anchor": {
       "word": "أغلبهم",
-      "at": 60.87
+      "at": 60.66
      }
     }
    ],
@@ -1837,8 +1837,8 @@
     {
      "id": "b04.timeline1",
      "type": "timeline",
-     "in": 16.09,
-     "out": 25.09,
+     "in": 15.76,
+     "out": 24.76,
      "rect": {
       "x": 360,
       "y": 100,
@@ -1879,7 +1879,7 @@
      },
      "anchor": {
       "word": "سنة",
-      "at": 106.09
+      "at": 105.76
      }
     }
    ],
@@ -2024,8 +2024,8 @@
     {
      "id": "b05.cnt",
      "type": "counter",
-     "in": 5.961,
-     "out": 10.961,
+     "in": 5.6,
+     "out": 10.6,
      "hold": 5,
      "rect": {
       "x": 360,
@@ -2044,14 +2044,14 @@
      },
      "anchor": {
       "word": "وهو",
-      "at": 125.961
+      "at": 125.6
      }
     },
     {
      "id": "b05.mp",
      "type": "map",
-     "in": 16.781,
-     "out": 25.781,
+     "in": 16.16,
+     "out": 25.16,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -2119,7 +2119,7 @@
      },
      "anchor": {
       "word": "الفكرة",
-      "at": 136.781
+      "at": 136.16
      }
     }
    ],
@@ -2440,8 +2440,8 @@
     {
      "id": "b07.cnt",
      "type": "counter",
-     "in": 5.911,
-     "out": 10.911,
+     "in": 5.3,
+     "out": 10.3,
      "hold": 5,
      "rect": {
       "x": 360,
@@ -2459,7 +2459,7 @@
      },
      "anchor": {
       "word": "الرحلة",
-      "at": 185.911
+      "at": 185.3
      }
     }
    ],
@@ -2798,8 +2798,8 @@
     {
      "id": "b09.il",
      "type": "illustration",
-     "in": 8.931,
-     "out": 16.931,
+     "in": 8.82,
+     "out": 16.82,
      "hold": 8,
      "rect": {
       "x": 360,
@@ -2839,7 +2839,7 @@
      },
      "anchor": {
       "word": "وناس",
-      "at": 248.931
+      "at": 248.82
      }
     }
    ],
@@ -3113,8 +3113,8 @@
     {
      "id": "b11.mp",
      "type": "map",
-     "in": 8.741,
-     "out": 30,
+     "in": 8.58,
+     "out": 29.839,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -3189,7 +3189,7 @@
      },
      "anchor": {
       "word": "سنة",
-      "at": 308.741
+      "at": 308.58
      },
      "style": "relief"
     }
@@ -3359,8 +3359,8 @@
     {
      "id": "b12.il",
      "type": "illustration",
-     "in": 1.381,
-     "out": 19.381,
+     "in": 1.18,
+     "out": 19.18,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_indians-fishing_1590__commons.jpg",
@@ -3377,7 +3377,7 @@
      },
      "anchor": {
       "word": "مركب",
-      "at": 331.381
+      "at": 331.18
      }
     }
    ],
@@ -3736,8 +3736,8 @@
     {
      "id": "b14.il",
      "type": "illustration",
-     "in": 5.934,
-     "out": 14.934,
+     "in": 5.86,
+     "out": 14.86,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -3785,7 +3785,7 @@
      },
      "anchor": {
       "word": "طرف",
-      "at": 395.934
+      "at": 395.86
      }
     }
    ],
@@ -4286,8 +4286,8 @@
     {
      "id": "b17.timeline1",
      "type": "timeline",
-     "in": 0.57,
-     "out": 11.6,
+     "in": 0.26,
+     "out": 11.29,
      "rect": {
       "x": 360,
       "y": 100,
@@ -4312,7 +4312,7 @@
      },
      "anchor": {
       "word": "أكتوبر",
-      "at": 480.57
+      "at": 480.26
      }
     }
    ],
@@ -4445,8 +4445,8 @@
     {
      "id": "b18.il",
      "type": "illustration",
-     "in": 6.112,
-     "out": 15.112,
+     "in": 5.56,
+     "out": 14.56,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -4495,7 +4495,7 @@
      },
      "anchor": {
       "word": "ولما",
-      "at": 516.112
+      "at": 515.56
      }
     }
    ],
@@ -4784,8 +4784,8 @@
     {
      "id": "b20.il",
      "type": "illustration",
-     "in": 1.432,
-     "out": 30,
+     "in": 0.84,
+     "out": 29.408,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_how-they-cook-their-fish_1590__commons.jpg",
@@ -4802,7 +4802,7 @@
      },
      "anchor": {
       "word": "القشور",
-      "at": 571.432
+      "at": 570.84
      }
     }
    ],
@@ -5104,8 +5104,8 @@
     {
      "id": "b22.il",
      "type": "illustration",
-     "in": 9.412,
-     "out": 18.412,
+     "in": 9.2,
+     "out": 18.2,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -5146,14 +5146,14 @@
      },
      "anchor": {
       "word": "اللي",
-      "at": 639.412
+      "at": 639.2
      }
     },
     {
      "id": "b22.cnt2021",
      "type": "counter",
-     "in": 0.11,
-     "out": 4.58,
+     "in": 0.04,
+     "out": 4.51,
      "hold": 4,
      "rect": {
       "x": 360,
@@ -5174,7 +5174,7 @@
      },
      "anchor": {
       "word": "حملة",
-      "at": 630.11
+      "at": 630.04
      }
     }
    ],
@@ -5326,8 +5326,8 @@
     {
      "id": "b23.il",
      "type": "illustration",
-     "in": 6.172,
-     "out": 15.172,
+     "in": 5.72,
+     "out": 14.72,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -5366,7 +5366,7 @@
      },
      "anchor": {
       "word": "طلّعوا",
-      "at": 666.172
+      "at": 665.72
      }
     }
    ],
@@ -5681,8 +5681,8 @@
     {
      "id": "b25.cnt",
      "type": "counter",
-     "in": 5.956,
-     "out": 10.956,
+     "in": 5.88,
+     "out": 10.88,
      "hold": 5,
      "rect": {
       "x": 360,
@@ -5700,7 +5700,7 @@
      },
      "anchor": {
       "word": "تكون",
-      "at": 725.956
+      "at": 725.88
      }
     }
    ],
@@ -5854,8 +5854,8 @@
     {
      "id": "b26.il",
      "type": "illustration",
-     "in": 1.086,
-     "out": 19.086,
+     "in": 1.02,
+     "out": 19.02,
      "hold": 18,
      "source": {
       "line": "archive: debry1590_pl-XXI_p098_idolorum-temple__wellcome.jpg",
@@ -5872,7 +5872,7 @@
      },
      "anchor": {
       "word": "من",
-      "at": 751.086
+      "at": 751.02
      }
     }
    ],
@@ -6007,8 +6007,8 @@
     {
      "id": "b27.il",
      "type": "illustration",
-     "in": 0.956,
-     "out": 29.95,
+     "in": 0.46,
+     "out": 29.454,
      "hold": 18.834,
      "source": {
       "line": "archive: debry_engraving_old-man-in-winter-clothes_1590__commons.jpg",
@@ -6025,7 +6025,7 @@
      },
      "anchor": {
       "word": "جون",
-      "at": 780.956
+      "at": 780.46
      }
     },
     {
@@ -6206,8 +6206,8 @@
     {
      "id": "b28.il",
      "type": "illustration",
-     "in": 2.126,
-     "out": 27,
+     "in": 2.56,
+     "out": 27.434,
      "hold": 24.874,
      "source": {
       "line": "archive: debry_engraving_algonkin-ritual-02_1590__commons.jpg",
@@ -6224,7 +6224,7 @@
      },
      "anchor": {
       "word": "سنة",
-      "at": 812.126
+      "at": 812.56
      }
     },
     {
@@ -6429,8 +6429,8 @@
     {
      "id": "b29.il",
      "type": "illustration",
-     "in": 6.861,
-     "out": 15.861,
+     "in": 6.54,
+     "out": 15.54,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -6480,7 +6480,7 @@
      },
      "anchor": {
       "word": "مفيش",
-      "at": 846.861
+      "at": 846.54
      }
     }
    ],
@@ -6750,8 +6750,8 @@
     {
      "id": "b31.il",
      "type": "illustration",
-     "in": 2.361,
-     "out": 20.361,
+     "in": 1.94,
+     "out": 19.94,
      "hold": 18,
      "source": {
       "line": "archive: roanoke-island-1917_book-illustration__commons.jpg",
@@ -6767,7 +6767,7 @@
      },
      "anchor": {
       "word": "وبيجمع",
-      "at": 902.361
+      "at": 901.94
      }
     }
    ],
