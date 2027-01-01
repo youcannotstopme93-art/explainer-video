@@ -38,8 +38,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 .tt .k{color:#f0d47a}   /* the rule is drawn from GOLD_RULE, not from a border */
 .tt .w{color:#FAF7EF}   /* the rest of the line is white; only the keyword is gold (owner, 2027-01-01) */
 .tt.num{font-size:196px;letter-spacing:-1px}
-.tt .grule{position:absolute;pointer-events:none;background:linear-gradient(90deg,var(--gold-rule-a),var(--gold-rule-b));
- box-shadow:0 0 10px rgba(201,162,39,.35)}
+.tt .grule{position:absolute;pointer-events:none}
 #logo{position:absolute;left:56px;top:44px;width:130px;height:130px}
 </style></head>
 <body>
@@ -128,49 +127,60 @@ const tEls=(B.titles||[]).map(t=>{
     if(w0>1030) size=Math.max(72,Math.floor(BASE*1030/w0));
     const w=measure(size);
     if(w>1130) window.TITLE_ORDER.tooLong.push({block:BID,text:t.text,gold:t.gold,width:Math.round(w),size});
-    /* the gold rule: under the keyword, GOLD_RULE.gap_from_ink_px from the INK.
-     * The line box is not the ink — measured on a frame, a gap set from the box
-     * looked like 30 px instead of 6. Canvas gives the glyph box for this size. */
+    /* The gold part AND its rule are drawn into one canvas copy and placed as
+     * one image. That is the only way the distance is exact: the rule sits
+     * GOLD_RULE.gap_from_ink_px lit rows below the last lit row of the gold
+     * part's own ink inside that canvas, so wherever the canvas lands on the
+     * page — integer or fractional — the two move together and the frame
+     * measures the same gap. Rulers that failed on real frames: the line box
+     * (30 px), the font metric (9 px), the DOM box + canvas raster (3 px).
+     * The gold part is the digits here, and Latin digits do not share the
+     * Arabic words' glyph metrics, so nothing but its own ink can be the ruler. */
     const kw=d.querySelector('.k');
     if(kw && GOLD_RULE.side==='below'){
+      const text=kw.textContent;
       const cv=document.createElement('canvas').getContext('2d');
       cv.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
-      const m=cv.measureText(kw.textContent.trim());
-      /* the DOM baseline, measured, not derived: a zero-size inline-block with
-       * vertical-align:baseline has its bottom edge exactly on the baseline. The
-       * canvas font box is not the line box — deriving it from font metrics put
-       * the rule 4 px low on a rendered frame. */
-      const probe=document.createElement('span');
-      probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
-      kw.appendChild(probe);
-      const baseline=probe.getBoundingClientRect().bottom;
-      probe.remove();
-      const kr=kw.getBoundingClientRect(), dr=d.getBoundingClientRect();
-      /* the ink bottom comes from a rasterised copy of the same keyword, in the
-       * same face and size: the font metric (actualBoundingBoxDescent) runs 3 px
-       * past the last pixel the glyphs actually light up, and the rule was
-       * measured 9 px from the ink instead of 6. Rasterising uses the same
-       * definition of "ink" the frame measurement uses — a lit pixel. */
-      const off=document.createElement('canvas');
-      off.width=Math.ceil(kr.width)+24; off.height=Math.ceil(size*3);
+      const m=cv.measureText(text);
+      const PAD=8, ascent=Math.ceil(m.fontBoundingBoxAscent), descent=Math.ceil(m.fontBoundingBoxDescent);
+      const cw=Math.ceil(m.width)+PAD*2, ch=ascent+descent+PAD*2;
+      const off=document.createElement('canvas'); off.width=cw; off.height=ch;
       const octx=off.getContext('2d');
-      octx.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
-      octx.textBaseline='alphabetic'; octx.fillStyle='#000';
-      const base=Math.ceil(size*1.6);
-      octx.fillText(kw.textContent.trim(), 12, base);
-      const data=octx.getImageData(0,0,off.width,off.height).data;
-      let lastRow=base;
-      for(let r=off.height-1;r>=0;r--){ let hit=false; for(let c=0;c<off.width;c++){ if(data[(r*off.width+c)*4+3]>40){hit=true;break;} } if(hit){lastRow=r;break;} }
-      const inkBottom=(baseline-dr.top)+(lastRow-base);   /* in the title's own coordinates */
-      const rule=document.createElement('div');
-      rule.className='grule';
-      rule.style.left=(kr.left-dr.left)+'px';
-      rule.style.width=kr.width+'px';
-      rule.style.height=GOLD_RULE.thickness_px+'px';
-      /* the gap is counted in EMPTY PIXEL ROWS between the last lit row of the keyword
-       * and the first row of the rule — the same count the frame measurement makes. */
-      rule.style.top=(Math.floor(inkBottom)+1+GOLD_RULE.gap_from_ink_px)+'px';
-      d.appendChild(rule);
+      octx.font=cv.font; octx.textBaseline='alphabetic';
+      const grad=octx.createLinearGradient(0,0,cw,0);
+      grad.addColorStop(0,GOLD_RULE.gradient[0]); grad.addColorStop(1,GOLD_RULE.gradient[1]);
+      octx.fillStyle=grad;
+      octx.fillText(text,PAD,PAD+ascent);
+      /* the lit pixels of that copy are the ruler */
+      const data=octx.getImageData(0,0,cw,ch).data;
+      let top=-1,bottom=-1,left=cw,right=-1;
+      for(let y=0;y<ch;y++){ for(let x=0;x<cw;x++){ if(data[(y*cw+x)*4+3]>40){
+        if(top<0) top=y; bottom=y; if(x<left) left=x; if(x>right) right=x; } } }
+      if(bottom>0){
+        octx.fillStyle=grad;
+        octx.fillRect(left, bottom+1+GOLD_RULE.gap_from_ink_px, right-left+1, GOLD_RULE.thickness_px);
+        /* the copy must sit on the SAME baseline as the text it replaces: a
+         * zero-size inline-block with vertical-align:baseline has its bottom
+         * edge exactly on that baseline. Placing the copy by the span's box top
+         * put it 20 px low and shifted on the first frame. */
+        const probe=document.createElement('span');
+        probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+        kw.appendChild(probe);
+        const baselinePage=probe.getBoundingClientRect().bottom;
+        probe.remove();
+        const kr=kw.getBoundingClientRect(), dr=d.getBoundingClientRect();
+        const img=document.createElement('canvas');
+        img.width=cw; img.height=ch;
+        img.getContext('2d').drawImage(off,0,0);
+        img.className='grule';
+        /* the copy is placed so its own text lands exactly where the span's text
+         * was: the canvas draws the baseline at PAD+ascent from its top. */
+        img.style.left=(kr.left-dr.left-PAD)+'px';
+        img.style.top=(baselinePage-dr.top-(PAD+ascent))+'px';
+        img.style.width=cw+'px'; img.style.height=ch+'px';
+        kw.style.color='transparent'; kw.style.textShadow='none';   /* the canvas copy is the visible gold part, and its shadow goes with it */
+        d.appendChild(img);
+      }
     }
   })();
   return {el:d,t};
