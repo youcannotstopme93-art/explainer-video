@@ -429,6 +429,34 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
      JSON.stringify(bad.map((r) => ({ measured: r.measured, start: r.start }))));
 }
 
+
+// the gate resolves the anchor inside the block too: a word spoken only in another
+// block does not carry a title here
+{
+  const d = path.join(dir, "anchor-cross");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify({ tokens: [
+    { text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 },     // block 1 only
+    { text: "حاكم", status: "exact", kind: "content", start: 32, end: 32.4 },   // block 2
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const mk = (name, text, at) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 30, audioStart: 0, titles: [], elements: [], plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } },
+               { id: "b02", seconds: 30, audioStart: 30, titles: [{ id: "t1", text, in: at, out: at + 2 }], elements: [], plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: a title anchored on its own block's measured word is not refused", !mk("cross-ok", "حاكم", 2).includes("TITLE_ANCHOR_UNVERIFIED"));
+  ok("negative: a title anchored on a word spoken only in another block is refused", mk("cross-bad", "وايت", 2).includes("TITLE_ANCHOR_UNVERIFIED"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

@@ -269,8 +269,20 @@ for (const b of EP.blocks || []) {
   }
   for (const tt of EP.blocks.flatMap((b) => (b.titles || []).map((t) => ({ block: b.id, a0: Number(b.audioStart) || 0, bEnd: (Number(b.audioStart) || 0) + Number(b.seconds ?? 1e9), ...t })))) {
     const w = nw(tt.text).split(" ")[0];
-    if (banned.has(w)) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", a word the alignment never measured`, null);
-    else if (fnWords.has(w)) fail("TITLE_ANCHOR_FUNCTION", tt.block, "title", `"${tt.text}" anchors on "${w}", a function word: a title's anchor must be a noun, verb or number`, null);
+    /* The anchor is a token, not a word in a set: the one this title sits on, on
+     * the absolute timeline, inside this block. A word measured elsewhere in the
+     * film is not this title's anchor (owner, 2 Jan 2027 01:23). */
+    const absIn = tt.a0 + Number(tt.in ?? 0);
+    let anchorTok = null, near = 1e9;
+    for (const t of toks) {
+      if (nw(t.text) !== w) continue;
+      if (!Number.isFinite(t.start)) continue;
+      if (t.start < tt.a0 - 0.001 || t.start > tt.bEnd) continue;
+      const d = Math.abs(t.start - absIn);
+      if (d < near) { near = d; anchorTok = t; }
+    }
+    if (!anchorTok) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", which is not a measured word inside this block`, null);
+    else if (anchorTok.kind === "function") fail("TITLE_ANCHOR_FUNCTION", tt.block, "title", `"${tt.text}" anchors on "${w}", a function word: a title's anchor must be a noun, verb or number`, null);
 
     /* owner, 1 Jan 2027 23:21: a title whose last word was never measured runs
      * to the first measured word after it in the script — no estimated time and
@@ -280,7 +292,6 @@ for (const b of EP.blocks || []) {
     const lastW = words[words.length - 1];
     /* absolute seconds, and only this block's words: tt.in is block-relative */
     const a0 = tt.a0;
-    const absIn = a0 + Number(tt.in ?? 0);
     const bEnd = tt.bEnd;
     let a = -1, best = 1e9;
     for (let i = 0; i < toks.length; i++) {
