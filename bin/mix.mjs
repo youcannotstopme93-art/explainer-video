@@ -398,12 +398,12 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   const libDir = path.join(systemDir, "assets", "sfx");
   const stemDir = path.join(outDir, "audio", "cues");
   fs.mkdirSync(stemDir, { recursive: true });
-  // a mix that fails must not leave the previous mix and report looking like the
-  // output of this run: both are removed before anything is measured
-  for (const f of ["mix.m4a", "audio_report.json", "audio/sfx_bus.wav", "audio/mix_sum.wav"]) {
-    const p = path.join(outDir, f);
-    if (fs.existsSync(p)) fs.rmSync(p, { force: true });
-  }
+  /* Outputs are committed, never cleared up front. An earlier version removed
+   * mix.m4a and audio_report.json at the start "so a failed run cannot look like
+   * this run's output". The effect was the opposite of the intent: a run killed
+   * at the two-minute mark left the project with NO mix and NO report, and the
+   * evidence of the previous mix was gone. Everything below writes to a .tmp
+   * path and renames only after the new file is complete. */
 
   const words = loadWords(epDir);
   const voiceSeries = await shortTermSeries(voice);
@@ -694,6 +694,13 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     }
   }
   const outFile = path.join(outDir, "mix.m4a");
+  const outTmp = outFile.replace(/\.m4a$/, ".tmp.m4a");
+  const reportFile = path.join(outDir, "audio_report.json");
+  const reportTmp = reportFile.replace(/\.json$/, ".tmp.json");
+  /* the chain that actually produced out/mix.m4a is recorded with the report, so
+     a later stage can refuse a mix made without the limiter instead of trusting
+     that whoever ran it used the current code */
+  const mixChain = [];
   const lnArgs = `I=${target}:TP=${tp}:LRA=11`;
   let measured = null;
   try {
@@ -711,14 +718,15 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
    * and -16.0 / -1.7 on ebur128. bin/master_limit.mjs re-measures and corrects
    * the gain for a different master. */
   const limited = `${pass2},volume=0.03dB,alimiter=limit=0.77:level=false:attack=5:release=50`;
+  mixChain.push(limited);
   await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", limited, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`,
-      "-aac_coder", "twoloop", "-aac_is", "0", "-aac_pns", "0", "-aac_ms", "0", "-cutoff", "20000", outFile]);
-  const mixDur = await probeDuration(outFile);
+      "-aac_coder", "twoloop", "-aac_is", "0", "-aac_pns", "0", "-aac_ms", "0", "-cutoff", "20000", outTmp]);
+  const mixDur = await probeDuration(outTmp);
 
-  const mixLoud = await loudnessSummary(outFile);
-  const clip = await clippingSamples(outFile);
+  const mixLoud = await loudnessSummary(outTmp);
+  const clip = await clippingSamples(outTmp);
   const busSeries = await shortTermSeries(busFile);
-  const mixSeries = await shortTermSeries(outFile);
+  const mixSeries = await shortTermSeries(outTmp);
   // the mastering gain moves the whole mix, so the added energy of the sfx is
   // measured on the sum before loudnorm, where nothing has been re-levelled
   const sumSeries = await shortTermSeries(sumFile);
@@ -747,7 +755,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   let cursor = 0;
   for (const b of ep.blocks || []) {
     const secs = b.seconds || 0;
-    if (secs > 0) blocks.push({ id: b.id, from_s: +cursor.toFixed(2), to_s: +(cursor + secs).toFixed(2), max_peak_db: (await sliceLevels(outFile, cursor, secs)).peak });
+    if (secs > 0) blocks.push({ id: b.id, from_s: +cursor.toFixed(2), to_s: +(cursor + secs).toFixed(2), max_peak_db: (await sliceLevels(outTmp, cursor, secs)).peak });
     cursor += secs;
   }
 
@@ -781,7 +789,7 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     at: new Date().toISOString(),
     run_id: opts.runId || null,
     episode: ep.id,
-    mix: { file: path.relative(epDir, outFile), sha256: sha256(outFile), integrated_lufs: mixLoud.integrated,
+    mix: { file: path.relative(epDir, outFile), sha256: sha256(outTmp), chain: mixChain.join(",") , integrated_lufs: mixLoud.integrated,
       true_peak_db: mixLoud.truePeak, lra_lu: mixLoud.lra, peak_db: +clip.peakDb.toFixed(2),
       clipping_samples: clip.clip, cues: cues.length },
     sfx_bus: { file: path.relative(epDir, busFile), sha256: sha256(busFile),
@@ -813,7 +821,19 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
     voice_untouched: sha256(voice) === voiceSha,
     cue_sheet_sha256: sha256(opts.cueSheet || path.join(outDir, "sfx-cues.json")),
   };
-  fs.writeFileSync(path.join(outDir, "audio_report.json"), JSON.stringify(report, null, 2));
+  /* commit: the new mix replaces the old one only now, complete and measured;
+     the report is committed the same way, so the pair on disk always matches */
+  fs.renameSync(outTmp, outFile);
+  fs.writeFileSync(reportTmp, JSON.stringify(report, null, 2));
+  fs.renameSync(reportTmp, reportFile);
+  /* a premaster that a later run may resume from is recorded with its own
+     fingerprint, so a resume can prove it is resuming the same material */
+  if (premaster !== sumFile) {
+    fs.writeFileSync(path.join(outDir, "audio", "stage_premaster.json"),
+      JSON.stringify({ premaster: path.relative(epDir, premaster), sha256: sha256(premaster),
+        bytes: fs.statSync(premaster).size, seconds: +masterDur.toFixed(3),
+        chain: mixChain.join(","), at: new Date().toISOString() }, null, 1));
+  }
 
   return { file: outFile, sha256: report.mix.sha256, cues: cues.length, integrated: report.mix.integrated_lufs,
     truePeak: report.mix.true_peak_db, voiceSha, voiceUntouched: report.voice_untouched,

@@ -370,8 +370,9 @@ async function assembleEncode() {
     const now = sha256(mixed);
     const recorded = (rep.mix || {}).sha256;
     if (!recorded || recorded !== now) throw new Error(`encode: out/mix.m4a is not the mix in audio_report.json (file ${now.slice(0,12)} vs report ${String(recorded).slice(0,12)}) — re-run --only=mix`);
-    const chain = String((rep.loudnorm || {}).chain || (rep.mix || {}).chain || "");
-    if (chain && !/alimiter/.test(chain)) throw new Error("encode: the measured mix was made without the limiter — re-run --only=mix");
+    const chain = String((rep.mix || {}).chain || (rep.loudnorm || {}).chain || "");
+    if (!chain) throw new Error("encode: the mix on disk carries no recorded chain — the limiter cannot be proven, re-run --only=mix");
+    if (!/alimiter/.test(chain)) throw new Error("encode: the measured mix was made without the limiter — re-run --only=mix");
   }
   // the master's own length, so the mix can be padded to it and the gate can
   // compare the film to it afterwards
