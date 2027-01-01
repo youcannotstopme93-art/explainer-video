@@ -90,10 +90,11 @@ const probe = (file, entries) => {
   const under = rows.map((c) => -c.over_voice_db);
   const outside = rows.filter((c) => { const u = -c.over_voice_db; return u < 10 || u > 15; });
   const ok = j && rows.length && !outside.length;
-  /* the owner, 2027-01-01: an item may not sit at UNVERIFIED for ever — when
-   * there is no measurement the item is FAIL, because nothing proves it. */
-  add(5, "effects 10-15 LU under the narrator, closest to 10", ok ? "PASS" : "FAIL",
-    j ? `${rows.length} cue window(s) · median ${j.bus_under_voice_lu} · ${outside.length} outside the band` : "FAIL: the mix gate produced no measurement");
+  /* the owner, 2027-01-01: UNVERIFIED is not turned into FAIL by the tool —
+   * that is his decision to make. The measurement stays in the detail, the
+   * verdict stays UNVERIFIED when nothing was measured. */
+  add(5, "effects 10-15 LU under the narrator, closest to 10", ok ? "PASS" : (j ? "FAIL" : "UNVERIFIED"),
+    j ? `${rows.length} cue window(s) · median ${j.bus_under_voice_lu} · ${outside.length} outside the band` : "the mix gate produced no measurement — measured: none");
 }
 
 /* ٦ — the subscribe button at 5:00 and 10:00 with its own sound */
@@ -102,8 +103,14 @@ const probe = (file, entries) => {
   const r = spawnSync("node", [tool, epDir, `--film=${film}`], { encoding: "utf8", timeout: 180000 });
   const out = String(r.stdout || "") + String(r.stderr || "");
   const line = out.split("\n").find((l) => l.includes("SUBSCRIBE_BUTTON")) || "";
+  /* the button rule answers for itself: PASS, FAIL, or UNVERIFIED when the
+   * film is shorter than 05:00 and the rule places no appearance inside it.
+   * An uncovered case is carried through as UNVERIFIED, never turned into FAIL
+   * (owner, 2027-01-01). */
   const ok = /SUBSCRIBE_BUTTON:\s*PASS/.test(line);
-  add(6, "subscribe button at 5:00 and 10:00 with its own sound", ok ? "PASS" : "FAIL", line.trim().slice(0, 220) || "no verdict");
+  const uncovered = /SUBSCRIBE_BUTTON:\s*UNVERIFIED/.test(line);
+  add(6, "subscribe button at 5:00 and 10:00 with its own sound", ok ? "PASS" : (uncovered ? "UNVERIFIED" : "FAIL"),
+    (uncovered ? "NOT COVERED — " : "") + (line.trim().slice(0, 220) || "no verdict"));
 }
 
 /* ٧ — the end card is 3.008 s with its sound */
@@ -183,13 +190,19 @@ const probe = (file, entries) => {
 
 /* ١٢ — the master's own level, measured on the file */
 {
-  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", film,
+  /* -vn: the level is an audio measurement, and decoding 923 s of 1080p
+   * video just to read the audio took minutes instead of seconds (measured). */
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-vn", "-i", film,
     "-af", "loudnorm=I=-16:TP=-1.5:print_format=json", "-f", "null", "-"], { encoding: "utf8", timeout: 600000 });
   const out = String(r.stderr || "");
   const grab = (k) => { const m = out.match(new RegExp(`"${k}"\\s*:\\s*"?(-?[0-9.]+)"?`)); return m ? Number(m[1]) : null; };
   const i = grab("input_i"), tp = grab("input_tp");
-  const ok = i != null && tp != null && Math.abs(i + 16) <= 0.5 && tp <= -1.5;
-  add(12, "master -16 LUFS +-0.5 and true peak <= -1.5 dBTP, measured on the file", i == null ? "FAIL" : (ok ? "PASS" : "FAIL"),
+  /* A-19 as approved: -16 LUFS and a true peak at or under -1.5 dBTP, with no
+   * margin. The +-0.5 was an addition of ours and is removed (2027-01-01). */
+  /* no margin: the reading must be -16.00 (half a hundredth of tolerance is
+   * the printed precision, not a band) and the peak at or under -1.5. */
+  const ok = i != null && tp != null && Math.abs(i + 16) < 0.005 && tp <= -1.5;
+  add(12, "master -16 LUFS and true peak <= -1.5 dBTP, measured on the file", i == null ? "FAIL" : (ok ? "PASS" : "FAIL"),
     i == null ? "FAIL: loudnorm produced no reading" : `integrated ${i} LUFS · true peak ${tp} dBTP`);
 }
 
