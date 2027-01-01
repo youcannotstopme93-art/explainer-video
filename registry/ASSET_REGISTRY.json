@@ -479,12 +479,16 @@
    "bytes": 2511097,
    "spec": {},
    "licence": "owner-provided",
-   "status": "missing",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
    "source": "LOCK_INPUTS.json entry",
    "verified_by": "custodian sha256 on receipt 2026-12-29 04:38",
-   "status_note": "declared received and in_custody, but no file on disk under assets/fixed/ (disk search of /workspace /downloads /tmp /home found none, 1 Jan 2027). The original hash is kept; absence is a refusal, never a pass."
+   "local_file": "assets/fixed/reference/map_1150.png",
+   "recovered_from": "assets/fixed/reference/roanoke_hook_FULL_v23_1080.mp4",
+   "recovered_frame": 1150,
+   "recovered_at": "2027-01-01",
+   "recovery_note": "frame 1150 of the reference video, extracted with ffmpeg select=eq(n\\,1150); the bytes hash to the value the registry recorded, so this is the original frame, not a lookalike"
   },
   {
    "id": "reference_v23_frame_fence",
@@ -495,12 +499,16 @@
    "bytes": 1646418,
    "spec": {},
    "licence": "owner-provided",
-   "status": "missing",
+   "status": "approved",
    "in_custody": true,
    "local_sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
    "source": "LOCK_INPUTS.json entry",
    "verified_by": "custodian sha256 on receipt 2026-12-29 04:38",
-   "status_note": "declared received and in_custody, but no file on disk under assets/fixed/ (disk search of /workspace /downloads /tmp /home found none, 1 Jan 2027). The original hash is kept; absence is a refusal, never a pass."
+   "local_file": "assets/fixed/reference/fence_350.png",
+   "recovered_from": "assets/fixed/reference/roanoke_hook_FULL_v23_1080.mp4",
+   "recovered_frame": 350,
+   "recovered_at": "2027-01-01",
+   "recovery_note": "frame 350 of the reference video, extracted with ffmpeg select=eq(n\\,350); the bytes hash to the value the registry recorded, so this is the original frame, not a lookalike"
   },
   {
    "id": "reference_v23_frame_village",

@@ -193,6 +193,20 @@
    "sha256": "09d095c3eb55e1a36a67f6c8815a91da74ed47eec140b6b217f7e1fbe25a1a4b",
    "bytes": 13745436,
    "source": "registry v2.9, copied into the store 2027-01-01"
+  },
+  {
+   "id": "map_1150.png",
+   "file": "reference/map_1150.png",
+   "sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
+   "bytes": 2511097,
+   "recovered_from": "assets/fixed/reference/roanoke_hook_FULL_v23_1080.mp4"
+  },
+  {
+   "id": "fence_350.png",
+   "file": "reference/fence_350.png",
+   "sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
+   "bytes": 1646418,
+   "recovered_from": "assets/fixed/reference/roanoke_hook_FULL_v23_1080.mp4"
   }
  ]
 }

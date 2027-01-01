@@ -16,10 +16,12 @@ const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
  * (the 20 closers were supplied on 1 Jan 2027 and are kept). The positive case is
  * the store built below, not the repo. */
 {
+  /* The two reference frames were recovered from the reference video in the repo
+   * (frames 1150 and 350) and hash to the values the registry recorded, so the real
+   * repo now holds every received asset. The refusal is still exercised, on the
+   * synthetic stores below — a check that only ever passes proves nothing. */
   const r = fixedAssetsPersisted({ sys: root });
-  check("the real repo is refused while received assets exist only as hashes", r.result === "FAIL" && /exist only as a hash/.test(r.detail), r.detail.slice(0, 160));
-  const named = /reference_v23_frame_map|reference_v23_frame_fence/.test(r.detail);
-  check("the refusal names the assets that are not kept", named, r.detail.slice(0, 120));
+  check("the real repo holds every received asset", r.result === "PASS", r.detail.slice(0, 160));
 }
 
 /* 2 · a receipt with a hash and no file is refused */
@@ -68,8 +70,15 @@ const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
   const g = await import("./guards/fixed_assets_persist.mjs");
   check("the guard says in code that it is not a constitutional rule", g.NOT_A_CONSTITUTION_RULE === true);
   const r5 = g.runGuard({ sys: root });
-  check("the guard refuses the real repo and names the missing asset", r5.result === "FAIL"
-    && r5.lines.some((l) => /^MISSING_ASSET: reference_v23_frame_map \(map_1150\.png\)$/.test(l)), r5.lines.join(" | ").slice(0, 160));
+  check("the guard passes the real repo and names no missing asset", r5.result === "PASS" && r5.lines.length === 0, r5.lines.join(" | ") || r5.detail.slice(0, 120));
+  const tmpMissing = fs.mkdtempSync(path.join(os.tmpdir(), "guardmiss_"));
+  fs.mkdirSync(path.join(tmpMissing, "registry"), { recursive: true });
+  fs.mkdirSync(path.join(tmpMissing, STORE), { recursive: true });
+  fs.writeFileSync(path.join(tmpMissing, REGISTRY), JSON.stringify({ assets: [{ id: "zz", sha256: "ab".repeat(32), in_custody: true, filename: "zz.mp4" }] }));
+  fs.writeFileSync(path.join(tmpMissing, MANIFEST), JSON.stringify({ assets: [] }));
+  const r6 = g.runGuard({ sys: tmpMissing });
+  check("the guard still refuses a repo that is missing an asset, by name", r6.result === "FAIL"
+    && r6.lines.some((l) => /^MISSING_ASSET: zz \(zz\.mp4\)$/.test(l)), r6.lines.join(" | "));
 }
 
 process.exit(fails ? 1 : 0);
