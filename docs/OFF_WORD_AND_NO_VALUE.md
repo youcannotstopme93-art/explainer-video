@@ -1,0 +1,88 @@
+# OFF_WORD and NO_VALUE — which side each failure belongs to
+
+Read from the gate's own report on origin/roanoke-v6, not from memory. Every entry below is an
+ELEMENT failure; there is not one title in either list.
+
+## OFF_WORD — 28 failures, all elements
+
+- anchor.at is not on a measured word boundary: **25** — the element enters a fraction of a second off the word it names. The fix is to snap the anchor to the measured boundary, which moves when that element appears on screen.
+- something else: **3**
+  - b06 b06.il: enters at 0.781, its word "بعد" starts at 0.74 (delta 0.041s)
+  - b24 b24.mp: enters at 0.4, its word "عن" starts at 7.78 (delta -7.38s)
+  - b27 b27.timeline1: anchor "1608" is not in the alignment for 780-810
+
+| block | element | detail |
+|---|---|---|
+| b01 | b01.mp | anchor.at 18.04 is not a word boundary for "فاضي" (boundaries: 17.94) |
+| b03 | b03.il | anchor.at 60.87 is not a word boundary for "أغلبهم" (boundaries: 60.66) |
+| b04 | b04.timeline1 | anchor.at 106.09 is not a word boundary for "سنة" (boundaries: 105.76, 115.4, 119.18) |
+| b05 | b05.cnt | anchor.at 125.961 is not a word boundary for "وهو" (boundaries: 125.6) |
+| b05 | b05.mp | anchor.at 136.781 is not a word boundary for "الفكرة" (boundaries: 136.16) |
+| b06 | b06.il | enters at 0.781, its word "بعد" starts at 0.74 (delta 0.041s) |
+| b07 | b07.cnt | anchor.at 185.911 is not a word boundary for "الرحلة" (boundaries: 185.3) |
+| b08 | b08.il | anchor.at 210.771 is not a word boundary for "وبعدها" (boundaries: 209.84, 221.8, 226.4) |
+| b09 | b09.il | anchor.at 248.931 is not a word boundary for "وناس" (boundaries: 248.82) |
+| b11 | b11.mp | anchor.at 308.741 is not a word boundary for "سنة" (boundaries: 300.78, 308.58) |
+| b12 | b12.il | anchor.at 331.381 is not a word boundary for "مركب" (boundaries: 331.18) |
+| b14 | b14.il | anchor.at 395.934 is not a word boundary for "طرف" (boundaries: 395.86) |
+| b17 | b17.timeline1 | anchor.at 480.57 is not a word boundary for "أكتوبر" (boundaries: 480.26) |
+| b18 | b18.il | anchor.at 516.112 is not a word boundary for "ولما" (boundaries: 515.56, 519.42) |
+| b20 | b20.il | anchor.at 571.432 is not a word boundary for "القشور" (boundaries: 570.06, 570.84, 596.66) |
+| b22 | b22.il | anchor.at 639.412 is not a word boundary for "اللي" (boundaries: 639.2) |
+| b22 | b22.cnt2021 | anchor.at 630.11 is not a word boundary for "حملة" (boundaries: 630.04) |
+| b23 | b23.il | anchor.at 666.172 is not a word boundary for "طلّعوا" (boundaries: 665.72) |
+| b24 | b24.mp | enters at 0.4, its word "عن" starts at 7.78 (delta -7.38s) |
+| b25 | b25.cnt | anchor.at 725.956 is not a word boundary for "تكون" (boundaries: 725.88, 748.86) |
+| b26 | b26.il | anchor.at 751.086 is not a word boundary for "من" (boundaries: 751.02) |
+| b27 | b27.il | anchor.at 780.956 is not a word boundary for "جون" (boundaries: 780.46) |
+| b27 | b27.timeline1 | anchor "1608" is not in the alignment for 780-810 |
+| b28 | b28.il | anchor.at 812.126 is not a word boundary for "سنة" (boundaries: 810.64, 812.56, 817.46) |
+| b28 | b28.table1 | anchor.at 820.97 is not a word boundary for "رجالة" (boundaries: 823.14) |
+| b29 | b29.il | anchor.at 846.861 is not a word boundary for "مفيش" (boundaries: 840.48, 843.18, 846.54, 857.7, 863.24, 870.02) |
+| b30 | b30.il | anchor.at 882.061 is not a word boundary for "وصلت" (boundaries: 872.12) |
+| b31 | b31.il | anchor.at 902.361 is not a word boundary for "وبيجمع" (boundaries: 901.94) |
+
+## NO_VALUE — 24 failures, all elements
+
+Every one is a string drawn by an element (map labels, timeline entries, table headers and cells)
+that was never spoken. Two kinds:
+
+- place names on maps: رونوك · كيب هاتيراس · لندن · فرجينيا · جيمستاون
+- timeline and table text: 1584 · 1587 · 1588 · 1589 · 1590 · 1607 · 1608 · الأرمادا · أسطول أكبر · مفيش سفن · الفئة · العدد · الباقى · اللى نجوا · منهم رجالة · أكتوبر — جون وايت · بعث يدوّر عليهم · قبلها بـ3 سنين · الفكرة اتغيّرت
+
+| block | element | string |
+|---|---|---|
+| b01 | b01.mp | on screen "رونوك" is in neither the script line nor the block's spoken words: "18 أغسطس 1590 لقى البيوت الخشب مفكوك سور خشب عالي المكان فاضي كلمة كرواتوان" |
+| b01 | b01.mp | on screen "كيب هاتيراس" is in neither the script line nor the block's spoken words: "18 أغسطس 1590 لقى البيوت الخشب مفكوك سور خشب عالي المكان فاضي كلمة كرواتوان" |
+| b04 | b04.timeline1 | on screen "1584" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "قبلها بـ3 سنين" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "1587" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "الفكرة اتغيّرت" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "1588" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "الأرمادا" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "1589" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "مفيش سفن" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "1590" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b04 | b04.timeline1 | on screen "أسطول أكبر" is in neither the script line nor the block's spoken words: "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام عن أرض واسعة ومعاهم واحد من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقد موهم في القصر الملكي ورجعوا معاهم في الرحلات اللي بعدها سنة ١٥٨٥ وصلت حملة عسكرية بقيادة ريتشارد جرينفيل ورالف لين هو اللي بقى حاكم المستعمرة بعد كده قعدوا سنة" |
+| b11 | b11.mp | on screen "لندن" is in neither the script line nor the block's spoken words: "بسفينتين صغيرين 1590 رالي رايح الكاريبي مركب اسمها هوبويل" |
+| b17 | b17.timeline1 | on screen "أكتوبر — جون وايت" is in neither the script line nor the block's spoken words: "وصلوا ٢٤ أكتوبر ١٥٩٠ جون وايت ما شافهمش تاني ولا شاف بنته ولا شاف حفيدته ورالي نفسه بعت يدو ر عليهم كذا مرة بعد كده مرة سنة ١٦٠٢ والمركب ما وصلتش وفي نفس الفترة حملة تانية بقيادة بارثولوميو جيلبرت نزلت الشاطئ وجيلبرت ومعاه أربعة من رجاله اتقتلوا والباقي رجع إنجلترا ووايت ما رجعش" |
+| b17 | b17.timeline1 | on screen "بعث يدوّر عليهم" is in neither the script line nor the block's spoken words: "وصلوا ٢٤ أكتوبر ١٥٩٠ جون وايت ما شافهمش تاني ولا شاف بنته ولا شاف حفيدته ورالي نفسه بعت يدو ر عليهم كذا مرة بعد كده مرة سنة ١٦٠٢ والمركب ما وصلتش وفي نفس الفترة حملة تانية بقيادة بارثولوميو جيلبرت نزلت الشاطئ وجيلبرت ومعاه أربعة من رجاله اتقتلوا والباقي رجع إنجلترا ووايت ما رجعش" |
+| b24 | b24.mp | on screen "رونوك" is in neither the script line nor the block's spoken words: "اتجاه تاني بعيد عن الجزيرة خريطة رسمها وايت سنة 2012 تحت بقعة ورق البقعة دي زي لزقة علامة جغرافية خلّت الباحثين يروحوا وتحت البقعة نسخة أصغر" |
+| b24 | b24.mp | on screen "فرجينيا" is in neither the script line nor the block's spoken words: "اتجاه تاني بعيد عن الجزيرة خريطة رسمها وايت سنة 2012 تحت بقعة ورق البقعة دي زي لزقة علامة جغرافية خلّت الباحثين يروحوا وتحت البقعة نسخة أصغر" |
+| b27 | b27.timeline1 | on screen "1607" is in neither the script line nor the block's spoken words: "المستعمرة القديمة جون سميث سمع عن قرى فيها ناس لابسين هدوم إنجليزي وعلى خريطة اترسمت سنة ١٦٠٨ فيه ملاحظة هنا فيه ٤ رجالة لابسين جم من رونوك سميث نفسه كان أسير عند زعيم كبير هناك وسمع منه إن فيه ناس لابسين هدوم إنجليزي وده كلام من مصدر تاني مش من الخريطة وبعدها" |
+| b27 | b27.timeline1 | on screen "جيمستاون" is in neither the script line nor the block's spoken words: "المستعمرة القديمة جون سميث سمع عن قرى فيها ناس لابسين هدوم إنجليزي وعلى خريطة اترسمت سنة ١٦٠٨ فيه ملاحظة هنا فيه ٤ رجالة لابسين جم من رونوك سميث نفسه كان أسير عند زعيم كبير هناك وسمع منه إن فيه ناس لابسين هدوم إنجليزي وده كلام من مصدر تاني مش من الخريطة وبعدها" |
+| b28 | b28.table1 | on screen "الفئة" is in neither the script line nor the block's spoken words: "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية" |
+| b28 | b28.table1 | on screen "العدد" is in neither the script line nor the block's spoken words: "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية" |
+| b28 | b28.table1 | on screen "اللى نجوا" is in neither the script line nor the block's spoken words: "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية" |
+| b28 | b28.table1 | on screen "منهم رجالة" is in neither the script line nor the block's spoken words: "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية" |
+| b28 | b28.table1 | on screen "الباقى" is in neither the script line nor the block's spoken words: "وسنة ١٦١٢ واحد اسمه ويليام ستراتشي كتب إنهم عاشوا ٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد ما سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية" |
+
+## What this means
+
+The titles are clean of both rules: TITLE_GAP 0, TITLE_END_UNMEASURED 0, TITLE_ANCHOR_FUNCTION 0,
+TITLE_NOT_IN_SCRIPT 0, and 283 of 283 titles anchor on a measured content word. DUP_WORD's two
+remaining cases are titles (b13, b27) and are PENDING_OWNER_APPROVAL.
+
+Both lists here are element work. Snapping anchors and speaking every label are changes to what is
+on screen and when, so they need the owner's go-ahead before they are made — they are not title
+defects and they are not closed.
