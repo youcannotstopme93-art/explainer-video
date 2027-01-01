@@ -5160,10 +5160,64 @@
      }
     },
     {
+     "text": "الـ115 كلهم انتقلوا هناك",
+     "gold": "الـ115",
+     "in": 5.61,
+     "out": 7.29,
+     "source": "episode.ts",
+     "purpose": "name_or_date",
+     "generated": "fills a gap from the words spoken there"
+    },
+    {
+     "text": "ولا بيقول لنا حصل لباقي المستعمرة",
+     "gold": "المستعمرة",
+     "in": 7.53,
+     "out": 9.63,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a gap from the words spoken there"
+    },
+    {
+     "text": "بس مفيش عضم بشري ولا قبور ولا مباني",
+     "gold": "قبور",
+     "in": 10.13,
+     "out": 12.8,
+     "source": "episode.ts",
+     "purpose": "confirm",
+     "generated": "fills a gap from the words spoken there"
+    },
+    {
+     "text": "الحاجات عن طريق التجارة",
+     "gold": "التجارة",
+     "in": 15.13,
+     "out": 17.2,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a gap from the words spoken there"
+    },
+    {
+     "text": "يعني حتى الدليل ينفع يبقى له معنيين",
+     "gold": "الدليل",
+     "in": 17.46,
+     "out": 20.16,
+     "source": "episode.ts",
+     "purpose": "clarify",
+     "generated": "fills a gap from the words spoken there"
+    },
+    {
+     "text": "وبعد سنين جم ناس",
+     "gold": "سنين",
+     "in": 20.75,
+     "out": 22.1,
+     "source": "episode.ts",
+     "purpose": "transition",
+     "generated": "fills a gap from the words spoken there"
+    },
+    {
      "text": "سنة 1607",
      "gold": "1607",
      "in": 23.74,
-     "out": 27.49,
+     "out": 27.45,
      "source": "episode.ts",
      "anchor": {
       "word": "نفس",
