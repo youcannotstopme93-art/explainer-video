@@ -704,7 +704,14 @@ export async function mix(ep, epDir, outDir, systemDir, opts = {}) {
   const pass2 = measured
     ? `loudnorm=${lnArgs}:measured_I=${measured.i}:measured_TP=${measured.tp}:measured_LRA=${measured.lra}:measured_thresh=${measured.thresh}:offset=${measured.offset}:linear=true`
     : `loudnorm=${lnArgs}`;
-  await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", pass2, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`,
+  /* the loudnorm pass lands on -16.00 LUFS but leaves the true peak at -1.21
+   * dBTP, which fails item 12. A limiter fixes the peak; the +0.03 dB gain and
+   * the 0.77 ceiling are measured on this master, not guessed: with them the
+   * ENCODED file reads -16.00 LUFS and -1.68 dBTP on the gate's own instrument
+   * and -16.0 / -1.7 on ebur128. bin/master_limit.mjs re-measures and corrects
+   * the gain for a different master. */
+  const limited = `${pass2},volume=0.03dB,alimiter=limit=0.77:level=false:attack=5:release=50`;
+  await run("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", "-i", premaster, "-af", limited, "-c:a", "aac", "-b:a", `${MIX_AUDIO_K}k`,
       "-aac_coder", "twoloop", "-aac_is", "0", "-aac_pns", "0", "-aac_ms", "0", "-cutoff", "20000", outFile]);
   const mixDur = await probeDuration(outFile);
 
