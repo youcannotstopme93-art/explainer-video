@@ -1247,9 +1247,14 @@ export function scriptStem(word) {
   }
   return w;
 }
+/* Digits: the screen shows Latin digits (owner's design) while the script writes
+ * Arabic-Indic ones. The comparison folds both forms to one before matching, so
+ * the rule stays literal and the display stays Latin (owner, 1 Jan 2027 23:28). */
 export function titleInScript(script, title) {
-  const words = String(script || "").split(/[^\w\u0621-\u064A\u0660-\u0669]+/).filter(Boolean).map(scriptStem);
-  const parts = String(title || "").split(/\s+/).filter(Boolean).map(scriptStem);
+  const fold = (x) => String(x).replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+                                     .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+  const words = fold(script || "").split(/[^\w\u0621-\u064A\u0660-\u0669]+/).filter(Boolean).map(scriptStem);
+  const parts = fold(title || "").split(/\s+/).filter(Boolean).map(scriptStem);
   if (!words.length || !parts.length) return false;
   const set = new Set(words);
   return parts.every((p) => set.has(p));
