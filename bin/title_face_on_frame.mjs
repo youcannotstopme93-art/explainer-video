@@ -67,8 +67,15 @@ try {
     return goldMask(grayBand(p), BAND.w, BAND.h);
   };
   const onFace = await shoot("title_face");
-  await page.evaluate(() => document.documentElement.style.setProperty("--title-font", "CairoX"));
-  await page.waitForTimeout(150);
+  /* The control has to change what the canvas DRAWS, not a CSS variable: a canvas
+   * does not inherit CSS, so setting --title-font moved nothing and the "control"
+   * came back identical to the title face (both 0.9963). The control now serves a
+   * different font file for the title face's URL and reloads the page, so the
+   * expected layer is drawn with Cairo and the comparison means something. */
+  await page.route("**/noto-kufi-arabic.ttf*", (route) =>
+    route.fulfill({ path: path.join(SYSTEM, "assets", "fonts", "cairo.ttf"), contentType: "font/ttf" }));
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
   const onControl = await shoot("control_cairo");
 
   const film = goldMask(grayBand(filmPng), BAND.w, BAND.h);
