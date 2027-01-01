@@ -5,8 +5,9 @@
  *
  * It draws the title layer of the repo's own fixture block in the real renderer,
  * screenshots it, and measures the three numbers the owner locked on 2027-01-01:
- * the gap from the GOLD PART'S OWN INK (6 px), the thickness (5 px), and the
- * length (the gold ink's width). Then it doctors the same frame — the rule band
+ * the gap from the GOLD PART'S OWN INK (6 px), the thickness (2.5 px, which a
+ * frame shows as 2 or 3 lit rows), and the rule's own width (290 px) with the
+ * rule centred on the gold ink — not the ink's width, and not the line's. Then it doctors the same frame — the rule band
  * moved down four rows — and proves the measurement refuses it. A check that has
  * never refused is unproven.
  */

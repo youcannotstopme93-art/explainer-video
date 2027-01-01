@@ -48,7 +48,7 @@ ok("the converter detector does not fire on a comparison",
  * title_order and dwell_rule fold digits to match a title against the script;
  * elements.js formats a counter's number for drawing, and its output is Latin
  * (toLocaleString("en-US")). */
-const CONVERTING_FILES = "digits.js,dwell_rule.js,elements.js,title_order.js,title_rules.js";
+const CONVERTING_FILES = "digits.js,dwell_rule.js,elements.js,title_order.js,title_rules.js,title_useful.js";
 ok("the files that normalise digits are exactly the known five", (() => {
   const dir = path.join(HERE, "..", "engine");
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js"));

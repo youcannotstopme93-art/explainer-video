@@ -9,16 +9,15 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
 #stage svg{position:absolute;left:0;top:0;overflow:visible}
 #titles{position:absolute;left:0;right:0;bottom:238px;height:260px;pointer-events:none}
-/* D15_TITLE_GOLD_ONLY (owner, 2026-12-31): a title is gold and nothing else.
- * The white line above the gold word is cancelled for good — there is no white
- * ink anywhere in a title. The gold rule stays, the type is larger and heavier
- * so it reads on a phone, and the count per block is set by the content. */
+/* TITLE COLOUR (owner, 2027-01-01): the line is WHITE and only the important
+ * word is gold. This replaces D15's gold-only title of 2026-12-31, which is
+ * retired — there is no rule that forbids white ink in a title any more. The
+ * gold rule keeps its own approved form, defined only in engine/gold_rule.js. */
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;
  font-family:var(--title-font,NotoKufiX);font-weight:var(--title-weight,900);font-synthesis:none;
  font-size:114px;line-height:1;white-space:nowrap;
- /* D15 (owner, 2026-12-31 06:02): a title is gold and nothing else — the pale
-  * line of D01 is retired. Gradient and rule are the values the approved build
-  * carried; the size stays the larger one D15 asked for. */
+ /* The line's colour comes from the approved design above (white); the gold is
+  * the keyword's own colour, set on .tt .k. */
  /* The owner's order of 2027-01-01 replaces D15's gold-only title: the line is
   * WHITE and only the important word is gold. The gold rule under that word
   * stays exactly as it was (its own definition is still open — four of them are
@@ -30,8 +29,9 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  * white #FAF7EF, and only the keyword in peach #FFC47D. No gradient across the
  * line, no second line, no box. The gold rule sits UNDER the keyword, its own
  * width, 4-5 px thick, 2-6 px below the glyphs - never above the words. */
-/* the gold line under the title: the approved build's values (36 px, the same
- * gradient), kept because D15 keeps the rule and the gold word */
+/* .tt .g is the small gold LINE of text under a title (a 36 px type size), not
+ * the gold rule. The rule's numbers live in engine/gold_rule.js and nowhere
+ * else; nothing here sets the rule's distance, thickness or width. */
 .tt .g{display:block;font-family:inherit;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:36px;
  background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
  margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
