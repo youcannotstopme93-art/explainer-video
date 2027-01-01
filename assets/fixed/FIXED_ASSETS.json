@@ -1,0 +1,49 @@
+{
+ "what": "permanent store for the channel's fixed assets: an asset is kept here as a file, not as a hash",
+ "rule": "a received asset is copied here the day it arrives; a sha256 on its own is not custody",
+ "created": "2027-01-01",
+ "assets": [
+  {
+   "id": "h01",
+   "file": "cards/basira_h_01_secrets_fog_wide-6b4c516c.mp4",
+   "sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e",
+   "bytes": 7398501
+  },
+  {
+   "id": "h02",
+   "file": "cards/basira_h_02_secrets_house_wide-20644c37.mp4",
+   "sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414",
+   "bytes": 5325982
+  },
+  {
+   "id": "h09",
+   "file": "cards/basira_h_09_history_karnak_wide-109941fe.mp4",
+   "sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990",
+   "bytes": 5246330
+  },
+  {
+   "id": "h10",
+   "file": "cards/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+   "sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
+   "bytes": 10338318
+  },
+  {
+   "id": "asset.logo130",
+   "file": "logo130.png",
+   "sha256": "1fe87a7e1a3a7d69ff07e814703cd833d42656beb05ea6ebed49596228f63cf4",
+   "bytes": 35294
+  },
+  {
+   "id": "asset.subscribe_button_approved",
+   "file": "subscribe_button_approved-66cb9768.mp4",
+   "sha256": "0cb9a5eeb80798d2b6b6b15551e907d91b6896ee8eaa48f52f0509ee428e6aa9",
+   "bytes": 75924
+  },
+  {
+   "id": "asset.endcard_own_audio",
+   "file": "endcard_own_audio.m4a",
+   "sha256": "913a659cbd007b1b8e8484325cbd85f4c7782557f1a7ef61cfc01754e4d45a07",
+   "bytes": 122443
+  }
+ ]
+}
