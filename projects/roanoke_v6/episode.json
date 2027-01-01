@@ -864,7 +864,7 @@
     {
      "id": "b01.mp",
      "type": "map",
-     "in": 18.04,
+     "in": 2.77,
      "out": 28.04,
      "hold": 10,
      "rect": {
@@ -1202,7 +1202,7 @@
      "id": "b03.il",
      "type": "illustration",
      "in": 0.87,
-     "out": 18.87,
+     "out": 25.19,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_algonkin-meal_1590__commons.jpg",
@@ -1259,7 +1259,7 @@
      "text": "وخدوهم إنجلترا",
      "gold": "واتعلموا الإنجليزي هناك",
      "in": 9.8,
-     "out": 13.08,
+     "out": 13.11,
      "source": "titles_full.json"
     },
     {
@@ -1568,7 +1568,7 @@
      "id": "b06.il",
      "type": "illustration",
      "in": 0.781,
-     "out": 18.781,
+     "out": 29.95,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_chief-of-virginia_1590__commons.jpg",
@@ -1610,21 +1610,8 @@
      "text": "يكمل",
      "gold": "شمال",
      "in": 0,
-     "out": 7.92,
+     "out": 8.25,
      "source": "episode.ts"
-    },
-    {
-     "text": "على",
-     "gold": "الشط",
-     "in": 26.58,
-     "out": 27.38,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "على",
-      "at": 26.58,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
     },
     {
      "text": "خطة",
@@ -1642,6 +1629,13 @@
      "source": "episode.ts"
     },
     {
+     "text": "رونوك",
+     "gold": "زيارة",
+     "in": 17,
+     "out": 20.59,
+     "source": "units48_plan"
+    },
+    {
      "text": "فيرنانديز",
      "gold": "نزّلهم",
      "in": 20.56,
@@ -1654,6 +1648,26 @@
      "in": 23.24,
      "out": 26.48,
      "source": "episode.ts"
+    },
+    {
+     "text": "على",
+     "gold": "الشط",
+     "in": 26.58,
+     "out": 27.45,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "على",
+      "at": 26.58,
+      "scope": "own_block",
+      "at_was_absolute": true
+     }
+    },
+    {
+     "text": "القديم",
+     "gold": "المعسكر",
+     "in": 27.51,
+     "out": 29.94,
+     "source": "units48_plan"
     }
    ],
    "elements": [
@@ -1746,7 +1760,7 @@
      "text": "الرسالة",
      "gold": "مش فاضية",
      "in": 25.78,
-     "out": 26.58,
+     "out": 26.62,
      "source": "episode.ts"
     },
     {
@@ -1762,7 +1776,7 @@
      "id": "b08.il",
      "type": "illustration",
      "in": 0.771,
-     "out": 18.771,
+     "out": 29.17,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_burning-of-aquascogoc_1590__commons.jpg",
@@ -1802,6 +1816,13 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "أول راجل",
+     "gold": "خسارة",
+     "in": 0.45,
+     "out": 6.05,
+     "source": "units48_plan"
+    },
+    {
      "text": "وايت",
      "gold": "ما كانش عايز",
      "in": 6.04,
@@ -1823,11 +1844,25 @@
      "source": "episode.ts"
     },
     {
+     "text": "إنجليزية",
+     "gold": "أول مولودة",
+     "in": 20.95,
+     "out": 24.36,
+     "source": "units48_plan"
+    },
+    {
      "text": "اتفق معاهم",
      "gold": "على علامة",
      "in": 24.36,
      "out": 26.551,
      "source": "episode.ts"
+    },
+    {
+     "text": "شجرة",
+     "gold": "علامة على",
+     "in": 26.6,
+     "out": 29.81,
+     "source": "units48_plan"
     }
    ],
    "elements": [
@@ -1900,7 +1935,7 @@
      "text": "صليب",
      "gold": "فوق الاسم",
      "in": 0.16,
-     "out": 2.291,
+     "out": 2.35,
      "source": "episode.ts"
     },
     {
@@ -1945,7 +1980,7 @@
      "id": "b10.il",
      "type": "illustration",
      "in": 0.861,
-     "out": 18.861,
+     "out": 29.74,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_how-they-build-boats_1590__commons.jpg",
@@ -2032,7 +2067,7 @@
      "id": "b11.mp",
      "type": "map",
      "in": 8.741,
-     "out": 17.741,
+     "out": 30,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -2194,7 +2229,7 @@
      "text": "وايت",
      "gold": "اتقلب",
      "in": 0.3,
-     "out": 1.2,
+     "out": 1.29,
      "source": "episode.ts",
      "anchor": {
       "word": "وايت",
@@ -2208,7 +2243,7 @@
      "text": "مفيش",
      "gold": "حد رد",
      "in": 13.67,
-     "out": 18.12,
+     "out": 18.54,
      "source": "episode.ts"
     },
     {
@@ -2291,6 +2326,19 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "سي آر أو",
+     "gold": "محفورة",
+     "in": 7.64,
+     "out": 9.52,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "سي آر أو",
+      "at": 7.64,
+      "scope": "moved_to:b14",
+      "at_was_absolute": true
+     }
+    },
+    {
      "text": "كرواتوان",
      "gold": "على العمود",
      "in": 17.8,
@@ -2321,24 +2369,18 @@
      "source": "episode.ts"
     },
     {
+     "text": "تقيلة",
+     "gold": "أدوات",
+     "in": 27.75,
+     "out": 29.28,
+     "source": "units48_plan"
+    },
+    {
      "text": "المراكب",
      "gold": "مش موجودة",
      "in": 29.2,
      "out": 30,
      "source": "episode.ts"
-    },
-    {
-     "text": "سي آر أو",
-     "gold": "محفورة",
-     "in": 7.64,
-     "out": 9.02,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "سي آر أو",
-      "at": 7.64,
-      "scope": "moved_to:b14",
-      "at_was_absolute": true
-     }
     }
    ],
    "elements": [
@@ -2459,7 +2501,7 @@
      "id": "b15.il",
      "type": "illustration",
      "in": 0.588,
-     "out": 18.588,
+     "out": 27.58,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_algonkin-dress-02_1590__commons.jpg",
@@ -2615,6 +2657,13 @@
      }
     },
     {
+     "text": "جيلبرت",
+     "gold": "حملة",
+     "in": 17.91,
+     "out": 28.32,
+     "source": "units48_plan"
+    },
+    {
      "text": "اسم مكان",
      "gold": "واسم ناس",
      "in": 28.3,
@@ -2749,6 +2798,13 @@
     },
     {
      "text": "نورمبرج",
+     "gold": "عدّاد",
+     "in": 23.39,
+     "out": 27.76,
+     "source": "units48_plan"
+    },
+    {
+     "text": "نورمبرج",
      "gold": "ونورمبرج",
      "in": 27.74,
      "out": 29.14,
@@ -2840,6 +2896,19 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "سيف وبندقية",
+     "gold": "في المكان",
+     "in": 0,
+     "out": 7.19,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "سيف وبندقية",
+      "at": 3.07,
+      "scope": "moved_to:b19",
+      "at_was_absolute": true
+     }
+    },
+    {
      "text": "لكن لسه",
      "gold": "مش كفاية",
      "in": 7.2,
@@ -2874,19 +2943,6 @@
      "in": 25.89,
      "out": 29.882,
      "source": "episode.ts"
-    },
-    {
-     "text": "سيف وبندقية",
-     "gold": "في المكان",
-     "in": 0,
-     "out": 7.19,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "سيف وبندقية",
-      "at": 3.07,
-      "scope": "moved_to:b19",
-      "at_was_absolute": true
-     }
     }
    ],
    "elements": [
@@ -2894,7 +2950,7 @@
      "id": "b19.il",
      "type": "illustration",
      "in": 1.689,
-     "out": 19.689,
+     "out": 26.22,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_a-chiefe-herowan_1590__commons.jpg",
@@ -2981,7 +3037,7 @@
      "id": "b20.il",
      "type": "illustration",
      "in": 1.432,
-     "out": 19.432,
+     "out": 30,
      "hold": 18,
      "source": {
       "line": "archive: debry_engraving_how-they-cook-their-fish_1590__commons.jpg",
@@ -3027,10 +3083,18 @@
      "source": "episode.ts"
     },
     {
+     "text": "مش بس",
+     "gold": "راحوا هناك؟",
+     "in": 17.56,
+     "out": 21.44,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+    },
+    {
      "text": "السؤال كمان:",
      "gold": "قدروا يعيشوا؟",
      "in": 21.6,
-     "out": 23.38,
+     "out": 23.67,
      "source": "episode.ts",
      "anchor": {
       "word": "السؤال كمان:",
@@ -3040,18 +3104,10 @@
      }
     },
     {
-     "text": "مش بس",
-     "gold": "راحوا هناك؟",
-     "in": 17.56,
-     "out": 21.44,
-     "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
-    },
-    {
      "text": "جزيرة تانية خالص",
      "gold": "رونوك نفسها",
      "in": 24.26,
-     "out": 26.66,
+     "out": 26.73,
      "source": "episode.ts",
      "anchor": {
       "word": "جزيرة تانية خالص",
@@ -3119,19 +3175,6 @@
      "source": "episode.ts"
     },
     {
-     "text": "حلَل صهر",
-     "gold": "وأنتيمون",
-     "in": 17.05,
-     "out": 18.03,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "حلَل صهر",
-      "at": 17.05,
-      "scope": "own_block",
-      "at_was_absolute": true
-     }
-    },
-    {
      "text": "يواكيم جانز",
      "gold": "من بوهيميا",
      "in": 10.79,
@@ -3147,10 +3190,23 @@
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
+     "text": "حلَل صهر",
+     "gold": "وأنتيمون",
+     "in": 17.05,
+     "out": 18.03,
+     "source": "episode.ts",
+     "anchor": {
+      "word": "حلَل صهر",
+      "at": 17.05,
+      "scope": "own_block",
+      "at_was_absolute": true
+     }
+    },
+    {
      "text": "الحكومة حفرت",
      "gold": "وأعلنت",
      "in": 26.16,
-     "out": 27.06,
+     "out": 29.19,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     }
@@ -3226,7 +3282,7 @@
      "text": "رجعوا حفروا",
      "gold": "لقوا الورشة",
      "in": 0.16,
-     "out": 3.332,
+     "out": 3.6,
      "source": "episode.ts"
     },
     {
@@ -3240,7 +3296,7 @@
      "text": "متوصل",
      "gold": "بحيطة خشب",
      "in": 9.52,
-     "out": 15.08,
+     "out": 15.11,
      "source": "episode.ts"
     },
     {
@@ -3249,14 +3305,6 @@
      "in": 15.14,
      "out": 17.27,
      "source": "episode.ts"
-    },
-    {
-     "text": "فيه نشاط",
-     "gold": "حصل في المكان",
-     "in": 18.76,
-     "out": 23.498,
-     "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
     {
      "text": "1585",
@@ -3270,6 +3318,21 @@
       "scope": "own_block",
       "at_was_absolute": true
      }
+    },
+    {
+     "text": "فيه نشاط",
+     "gold": "حصل في المكان",
+     "in": 18.76,
+     "out": 23.498,
+     "source": "episode.ts",
+     "anchor_unverified": "its words are not spoken inside its block or either neighbour"
+    },
+    {
+     "text": "المراقبة",
+     "gold": "برج",
+     "in": 23.51,
+     "out": 29.35,
+     "source": "units48_plan"
     },
     {
      "text": "يمكن حد",
@@ -3392,8 +3455,8 @@
     {
      "id": "b24.mp",
      "type": "map",
-     "in": 7.792,
-     "out": 16.792,
+     "in": 0.4,
+     "out": 29.91,
      "hold": 9,
      "rect": {
       "x": 360,
@@ -3477,6 +3540,13 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "باهتة",
+     "gold": "نسخة أصغر",
+     "in": 0.11,
+     "out": 4.37,
+     "source": "units48_plan"
+    },
+    {
      "text": "دايرة حمرا",
      "gold": "يمكن تكون قرية",
      "in": 4.32,
@@ -3488,13 +3558,6 @@
      "gold": "لمكان تاني",
      "in": 8.88,
      "out": 11.25,
-     "source": "episode.ts"
-    },
-    {
-     "text": "حفروا هناك",
-     "gold": "في سايت إكس",
-     "in": 13.1,
-     "out": 18.1,
      "source": "episode.ts"
     },
     {
@@ -3511,11 +3574,25 @@
      }
     },
     {
+     "text": "حفروا هناك",
+     "gold": "في سايت إكس",
+     "in": 13.1,
+     "out": 18.1,
+     "source": "episode.ts"
+    },
+    {
      "text": "فخار إنجليزي",
      "gold": "وحاجات معدنية",
      "in": 19,
      "out": 21.21,
      "source": "episode.ts"
+    },
+    {
+     "text": "إنجليزي",
+     "gold": "فخار",
+     "in": 21.89,
+     "out": 29.98,
+     "source": "units48_plan"
     },
     {
      "text": "الموقع",
@@ -3683,7 +3760,7 @@
      "id": "b27.il",
      "type": "illustration",
      "in": 0.956,
-     "out": 19.79,
+     "out": 29.95,
      "hold": 18.834,
      "source": {
       "line": "archive: debry_engraving_old-man-in-winter-clothes_1590__commons.jpg",
@@ -3758,6 +3835,13 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "سفير",
+     "gold": "إسبانيا",
+     "in": 1.76,
+     "out": 3.292,
+     "source": "episode.ts"
+    },
+    {
      "text": "ويليام",
      "gold": "ستراتشي",
      "in": 5.09,
@@ -3769,13 +3853,6 @@
       "scope": "own_block",
       "at_was_absolute": true
      }
-    },
-    {
-     "text": "سفير",
-     "gold": "إسبانيا",
-     "in": 1.76,
-     "out": 3.292,
-     "source": "episode.ts"
     },
     {
      "text": "20",
@@ -3820,7 +3897,7 @@
      "id": "b28.table1",
      "type": "table",
      "in": 10.97,
-     "out": 16.97,
+     "out": 29.78,
      "rect": {
       "x": 360,
       "y": 100,
@@ -3875,6 +3952,13 @@
    "srcFps": 25,
    "titles": [
     {
+     "text": "سجل",
+     "gold": "بلا",
+     "in": 0.11,
+     "out": 2.45,
+     "source": "units48_plan"
+    },
+    {
      "text": "مفيش نظرية",
      "gold": "اتثبتت",
      "in": 2.28,
@@ -3896,10 +3980,17 @@
      "source": "titles_full.json"
     },
     {
+     "text": "احتمال وارد",
+     "gold": "خصوصًا مع الجفاف",
+     "in": 12.86,
+     "out": 15.6,
+     "source": "titles_full.json"
+    },
+    {
      "text": "لكن مفيش",
      "gold": "دليل يثبت إن",
      "in": 17.29,
-     "out": 18.14,
+     "out": 18.21,
      "source": "titles_full.json",
      "anchor": {
       "word": "لكن مفيش",
@@ -3909,18 +4000,18 @@
      }
     },
     {
-     "text": "احتمال وارد",
-     "gold": "خصوصًا مع الجفاف",
-     "in": 12.86,
-     "out": 15.6,
-     "source": "titles_full.json"
-    },
-    {
      "text": "مفيش دليل",
      "gold": "على هجوم إسباني",
      "in": 18.24,
      "out": 20.141,
      "source": "titles_full.json"
+    },
+    {
+     "text": "الجوع",
+     "gold": "نظرية",
+     "in": 20.17,
+     "out": 29.7,
+     "source": "units48_plan"
     }
    ],
    "elements": [
@@ -4017,7 +4108,7 @@
      "text": "دي أقوى",
      "gold": "الاحتمالات خصوصًا مع",
      "in": 4.18,
-     "out": 5.24,
+     "out": 9.71,
      "source": "titles_full.json",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
@@ -4025,7 +4116,7 @@
      "text": "غياب",
      "gold": "الدليل",
      "in": 9.74,
-     "out": 10.54,
+     "out": 18.11,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour"
     },
@@ -4033,7 +4124,7 @@
      "text": "مجموعة",
      "gold": "واحدة",
      "in": 18.14,
-     "out": 19.04,
+     "out": 28.42,
      "source": "episode.ts",
      "anchor": {
       "word": "مجموعة",
@@ -4049,7 +4140,7 @@
      "id": "b30.il",
      "type": "illustration",
      "in": 12.061,
-     "out": 21.061,
+     "out": 28.42,
      "hold": 9,
      "rect": {
       "x": 360,

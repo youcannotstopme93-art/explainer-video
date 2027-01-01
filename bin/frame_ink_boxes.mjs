@@ -20,7 +20,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-const GOLD = [216, 184, 80];
+/* Two golds are on screen and both are ink: the peach keyword #FFC47D that
+ * block.html draws for titles, and the darker #D8B850 the timeline, counter and
+ * table strokes use. Masking only #D8B850 made the tool blind to every title —
+ * a title overlapping another element measured as "no ink at all". */
+const GOLDS = [[255, 196, 125], [216, 184, 80]];
 const SCALE = 2;               // analyse at half resolution: 960x540
 const ROW_JOIN = 8;            // px at analysis scale: same line if this close
 const MIN_H = 2, MIN_W = 3;    // ignore specks
@@ -36,7 +40,8 @@ function boxes(buf, w, h) {
   const mask = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 3;
-    if (Math.abs(buf[i] - GOLD[0]) <= 16 && Math.abs(buf[i + 1] - GOLD[1]) <= 16 && Math.abs(buf[i + 2] - GOLD[2]) <= 20) mask[y * w + x] = 1;
+    const near = GOLDS.some((g) => Math.abs(buf[i] - g[0]) <= 16 && Math.abs(buf[i + 1] - g[1]) <= 16 && Math.abs(buf[i + 2] - g[2]) <= 20);
+    if (near) mask[y * w + x] = 1;
   }
   /* connected components, 4-neighbour, iterative */
   const seen = new Uint8Array(w * h), comps = [];
@@ -75,6 +80,24 @@ function boxes(buf, w, h) {
     .sort((a, b) => a.y0 - b.y0);
 }
 
+/* Parts of one word are one object: a diacritic, a dot or a hamza sits a few
+ * pixels above its own letters and overlaps them horizontally. Without this
+ * merge the tool reported a word against its own dot as an intersection — a
+ * FAIL on a title that is perfectly clean. Two different objects (a title and a
+ * counter, a title and a rule 48 px below it) are further apart than this. */
+function mergeSameWord(bs) {
+  const out = [];
+  for (const b of bs) {
+    const host = out.find((o) => Math.min(o.x1, b.x1) - Math.max(o.x0, b.x0) > 0
+      && Math.max(o.y0, b.y0) - Math.min(o.y1, b.y1) <= 12);
+    if (host) {
+      host.x0 = Math.min(host.x0, b.x0); host.x1 = Math.max(host.x1, b.x1);
+      host.y0 = Math.min(host.y0, b.y0); host.y1 = Math.max(host.y1, b.y1); host.px += b.px;
+    } else out.push({ ...b });
+  }
+  return out.sort((a, b) => a.y0 - b.y0);
+}
+
 const overlap = (a, b) => {
   const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) + 1;
   const h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) + 1;
@@ -83,7 +106,7 @@ const overlap = (a, b) => {
 
 function measure(film, t, W, H) {
   const { buf, w, h } = rawAt(film, t, W, H);
-  const bs = boxes(buf, w, h);
+  const bs = mergeSameWord(boxes(buf, w, h));
   const hits = [];
   for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
     const o = overlap(bs[i], bs[j]);
