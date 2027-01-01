@@ -1,0 +1,248 @@
+{
+ "kind": "title-reference-dbcooper",
+ "version": 2,
+ "measured_with": "bin/title_ref_measure.mjs",
+ "recorded_shape_v1": {
+  "lines": 1,
+  "rule_thickness_px": [
+   4,
+   5
+  ],
+  "rule_from_bottom_px": [
+   170,
+   204
+  ],
+  "ink_height_px": [
+   93,
+   112
+  ],
+  "shadow_px": [
+   4,
+   6
+  ]
+ },
+ "frames": [
+  {
+   "file": "/downloads/dbc_1080_0000-ba701a4a.jpg",
+   "sha256": "5c4c00f469b19b0804c1b48e880a575a9383baabc1fe7c08c2cb70f3ea1f0e51",
+   "bytes": 214530,
+   "rule": {
+    "top": 874,
+    "bottom": 875,
+    "thickness": 2,
+    "from_bottom": 204
+   },
+   "ink_height_px": 86,
+   "lines": 1,
+   "shadow_px": 10
+  },
+  {
+   "file": "/downloads/dbc_1080_0160-1ce71004.jpg",
+   "sha256": "b4241e3f13578a32f47ba902ae4dffc971e2c097c03de926932bba3e51b028d5",
+   "bytes": 286697,
+   "rule": {
+    "top": 904,
+    "bottom": 907,
+    "thickness": 4,
+    "from_bottom": 172
+   },
+   "ink_height_px": 120,
+   "lines": 1,
+   "shadow_px": 11
+  },
+  {
+   "file": "/downloads/dbc_1080_0239-4ccf5704.jpg",
+   "sha256": "e94263b356d2911f9371b9e54c47e24a37c28e091bdda48023526326d893f5e0",
+   "bytes": 406098,
+   "rule": {
+    "top": 886,
+    "bottom": 889,
+    "thickness": 4,
+    "from_bottom": 190
+   },
+   "ink_height_px": 93,
+   "lines": 1,
+   "shadow_px": 5
+  },
+  {
+   "file": "/downloads/dbc_1080_0320-2cdf79e9.jpg",
+   "sha256": "a54a31d5ad05bc1ce417e33be94dd22403d1e70b745fa1a2853c9a460cde1dc2",
+   "bytes": 240154,
+   "rule": {
+    "top": 902,
+    "bottom": 905,
+    "thickness": 4,
+    "from_bottom": 174
+   },
+   "ink_height_px": 106,
+   "lines": 2,
+   "shadow_px": 7
+  },
+  {
+   "file": "/downloads/dbc_1080_0399-6b2a8578.jpg",
+   "sha256": "9f4a206b12907c82e252a4dadcd782adad27475869cda922635d45d22cedd421",
+   "bytes": 369887,
+   "rule": {
+    "top": 880,
+    "bottom": 883,
+    "thickness": 4,
+    "from_bottom": 196
+   },
+   "ink_height_px": 100,
+   "lines": 1,
+   "shadow_px": 7
+  },
+  {
+   "file": "/downloads/dbc_1080_0480-29d963f7.jpg",
+   "sha256": "17943e76ce48e40a157cedf105bdb0096dd0466e3b3e793ed9efa06926b77290",
+   "bytes": 232394,
+   "rule": {
+    "top": 910,
+    "bottom": 913,
+    "thickness": 4,
+    "from_bottom": 166
+   },
+   "ink_height_px": 113,
+   "lines": 1,
+   "shadow_px": 9
+  },
+  {
+   "file": "/downloads/dbc_1080_0565-59916e40.jpg",
+   "sha256": "b3977c1adaa3b68fde93ca1e01a2a4a42c7a4aa5cbcf3ec493be67dd221f0272",
+   "bytes": 352448,
+   "rule": {
+    "top": 886,
+    "bottom": 889,
+    "thickness": 4,
+    "from_bottom": 190
+   },
+   "ink_height_px": 101,
+   "lines": 1,
+   "shadow_px": 5
+  },
+  {
+   "file": "/downloads/dbc_1080_0639-a2a3b7b2.jpg",
+   "sha256": "c33861c74681eaf22a184581bf2512d8ef21c595b69cffd79317a640a8f1e118",
+   "bytes": 328482,
+   "rule": {
+    "top": 904,
+    "bottom": 907,
+    "thickness": 4,
+    "from_bottom": 172
+   },
+   "ink_height_px": 118,
+   "lines": 1,
+   "shadow_px": 13
+  },
+  {
+   "file": "/downloads/dbc_1080_0680-e56ad862.jpg",
+   "sha256": "df11396b1ea9201b68a58f9ce850423491a802bafc0478de0d1b3920dfbe56ad",
+   "bytes": 280320,
+   "rule": {
+    "top": 904,
+    "bottom": 907,
+    "thickness": 4,
+    "from_bottom": 172
+   },
+   "ink_height_px": 113,
+   "lines": 1,
+   "shadow_px": 10
+  },
+  {
+   "file": "/downloads/dbc_1080_0720-ec5c6dbb.jpg",
+   "sha256": "0a8df565f965f1000961997ba10615060291cbbc4d29c8f3562783be977eaf46",
+   "bytes": 833309,
+   "rule": {
+    "top": 906,
+    "bottom": 909,
+    "thickness": 4,
+    "from_bottom": 170
+   },
+   "ink_height_px": 106,
+   "lines": 1,
+   "shadow_px": 10
+  },
+  {
+   "file": "/downloads/dbc_1080_0801-412aa0bf.jpg",
+   "sha256": "71c773c2d2490fa1a876b811c4c9a27ce6380b20b9db29bdccdbd6c21d874c44",
+   "bytes": 395234,
+   "rule": {
+    "top": 904,
+    "bottom": 907,
+    "thickness": 4,
+    "from_bottom": 172
+   },
+   "ink_height_px": 107,
+   "lines": 1,
+   "shadow_px": 10
+  },
+  {
+   "file": "/downloads/dbc_1080_0872-377f5ed4.jpg",
+   "sha256": "e094f52a6b18b9fdaecbe055c332170cd130bce7c5d30657966635547f51dd05",
+   "bytes": 404553,
+   "rule": {
+    "top": 912,
+    "bottom": 915,
+    "thickness": 4,
+    "from_bottom": 164
+   },
+   "ink_height_px": 102,
+   "lines": 1,
+   "shadow_px": 11
+  },
+  {
+   "file": "/downloads/dbc_1080_0900-63b8cf78.jpg",
+   "sha256": "aa787ba95e5d92725b9dc367d55c1cecad456b5f64fc3c9b75cd3f2d155dc815",
+   "bytes": 132885,
+   "rule": {
+    "top": 912,
+    "bottom": 915,
+    "thickness": 4,
+    "from_bottom": 164
+   },
+   "ink_height_px": 142,
+   "lines": 1,
+   "shadow_px": 4
+  },
+  {
+   "file": "/downloads/dbc_1080_0940-5c52312a.jpg",
+   "sha256": "008c6c48725647d1a981d4057662ed27d8e001d01b18c40a79ade1ebdcebfe28",
+   "bytes": 458127,
+   "rule": {
+    "top": 886,
+    "bottom": 889,
+    "thickness": 4,
+    "from_bottom": 190
+   },
+   "ink_height_px": 96,
+   "lines": 1,
+   "shadow_px": 5
+  }
+ ],
+ "measured_range_v2": {
+  "ink_height_px": [
+   86,
+   142
+  ],
+  "rule_thickness_px": [
+   2,
+   4
+  ],
+  "rule_from_bottom_px": [
+   164,
+   204
+  ],
+  "shadow_px": [
+   4,
+   13
+  ],
+  "lines": [
+   1,
+   2
+  ]
+ },
+ "provenance": {
+  "source": "frames supplied by the owner via the main agent on 2027-01-01 (14 frames, 1920x1080, from the DB Cooper episode on the channel)",
+  "note": "nothing on disk independently proves which video these came from; the provenance is the owner-supplied message, not a file signature"
+ }
+}
