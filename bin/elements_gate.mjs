@@ -34,6 +34,13 @@ const TOL = 1 / 30 + 1e-6;   // one frame: an element enters on the word, not ne
 
 function pickAlignment(dir, explicit) {
   if (explicit) return path.resolve(explicit);
+  /* the episode pins its alignment: that file is the source of truth for every
+   * word an element or a title stands on (owner, 1 Jan 2027 23:29) */
+  try {
+    const ep = JSON.parse(fs.readFileSync(path.join(dir, "episode.json"), "utf8"));
+    if (ep.wordsAlignment && ep.wordsAlignment.file && fs.existsSync(path.join(dir, ep.wordsAlignment.file)))
+      return path.join(dir, ep.wordsAlignment.file);
+  } catch {}
   for (const f of ["words_aligned_forced_seq2.json"]) {
     const p = path.join(dir, f);
     if (fs.existsSync(p)) return p;
@@ -161,9 +168,14 @@ for (const b of EP.blocks || []) {
        * witness. A title whose words are in the script but have no exact token
        * is UNVERIFIED with its reason — the alignment did not confirm the word,
        * it did not deny it. */
-      if (b.script && titleInScript(b.script, tt.text)) {
+      /* Owner decision 1 Jan 2027 23:29: the source of truth for a title's
+       * words is what was actually spoken — the pinned alignment — not a written
+       * script file that can be truncated. */
+      const spokenText = tokens.filter((t) => t.start != null && t.start >= b.audioStart && t.start <= b.audioEnd)
+                               .map((t) => t.text).join(" ");
+      if ((spokenText && titleInScript(spokenText, tt.text)) || (b.script && titleInScript(b.script, tt.text))) {
         unverified.push({ block: b.id, title: tt.text, at: +(b.audioStart + Number(tt.in)).toFixed(2),
-          why: "in the block's script; the alignment has no exact token for it — unverified, not absent" });
+          why: "in the block's spoken words; the alignment has no exact token for it — unverified, not absent" });
         continue;
       }
       const near = tokens.filter((t) => t.start != null && t.start >= b.audioStart + Number(tt.in) - 0.8
