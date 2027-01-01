@@ -1,0 +1,2628 @@
+{
+ "definition": "وحدة = كلام تحت عنوان واحد، أو كلام بلا عنوان. السكريبت بلا نقاط ولا فواصل ولا أسطر (٠ فى كل بلوك)، فالجملة مش مقروءة من النص.",
+ "film_seconds": 920.8,
+ "units": 260,
+ "with_element": 212,
+ "without_element": 48,
+ "seconds_without_element": 141.3,
+ "units_by_type": {
+  "title": 148,
+  "table": 0,
+  "timeline": 0,
+  "map": 16,
+  "counter": 8,
+  "comparison": 0,
+  "illustration": 122
+ },
+ "elements_present_in_blocks": {
+  "title": 158,
+  "table": 0,
+  "timeline": 0,
+  "map": 4,
+  "counter": 4,
+  "comparison": 0,
+  "illustration": 25
+ },
+ "rows": [
+  {
+   "block": "b01",
+   "from": 0,
+   "to": 0.28,
+   "seconds": 0.28,
+   "text": "في",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b01",
+   "from": 0.28,
+   "to": 2.73,
+   "seconds": 2.45,
+   "text": "١٨ أغسطس ١٥٩٠",
+   "title": "1590",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b01",
+   "from": 2.97,
+   "to": 7.11,
+   "seconds": 4.14,
+   "text": "راجل نزل من مركب على جزيرة صغيرة وكان بيدور على بنته وحفيدته",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b01",
+   "from": 8.18,
+   "to": 9.32,
+   "seconds": 1.14,
+   "text": "البيوت لسه موجودة",
+   "title": "البيوت / لقى",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b01",
+   "from": 9.77,
+   "to": 10.97,
+   "seconds": 1.2,
+   "text": "بس مش زي ما سابها",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b01",
+   "from": 11.62,
+   "to": 12.7,
+   "seconds": 1.08,
+   "text": "الخشب مفكوك",
+   "title": "الخشب / مفكوك",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b01",
+   "from": 13.36,
+   "to": 14.35,
+   "seconds": 0.99,
+   "text": "سور خشب عالي مبني",
+   "title": "سور خشب / عالي",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b01",
+   "from": 14.38,
+   "to": 14.8,
+   "seconds": 0.42,
+   "text": "حوالين",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b01",
+   "from": 14.8,
+   "to": 23.19,
+   "seconds": 8.39,
+   "text": "المكان ومحصّن زي القلاع والمكان فاضي ومفيهوش حد وعلى عمود على يمين الباب على ارتفاع حوالي متر",
+   "title": "المكان / فاضي",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b01",
+   "from": 23.19,
+   "to": 24.75,
+   "seconds": 1.56,
+   "text": "ونص محفورة كلمة",
+   "title": "",
+   "element_types": "map",
+   "has_element": true
+  },
+  {
+   "block": "b01",
+   "from": 24.75,
+   "to": 29.72,
+   "seconds": 4.97,
+   "text": "واحدة بحروف كبيرة وهو كان لهم حاجة قبل ما يمشي",
+   "title": "كلمة / كرواتوان",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 30.23,
+   "to": 35.41,
+   "seconds": 5.18,
+   "text": "لو سبتوا المكان ده اكتبوا اسم المكان اللي رحتوه ولو مشيتوا غصب عنكم ارسموا",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 35.41,
+   "to": 37.74,
+   "seconds": 2.33,
+   "text": "صليب فوق الاسم الاسم",
+   "title": "صليب / ارسموا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 38.7,
+   "to": 40.52,
+   "seconds": 1.82,
+   "text": "الصليب والراجل ده اسمه",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 40.52,
+   "to": 41.15,
+   "seconds": 0.63,
+   "text": "جون وايت",
+   "title": "جون / وايت",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 41.3,
+   "to": 41.57,
+   "seconds": 0.27,
+   "text": "وكان",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 41.57,
+   "to": 43.78,
+   "seconds": 2.21,
+   "text": "حاكم المستعمرة والكلمة دي كانت",
+   "title": "حاكم / المستعمرة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 43.84,
+   "to": 44.89,
+   "seconds": 1.05,
+   "text": "آخر رسالة سابوها",
+   "title": "آخر / رسالة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 44.89,
+   "to": 46.53,
+   "seconds": 1.64,
+   "text": "وراهم المستعمرة دي",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 46.53,
+   "to": 49.88,
+   "seconds": 3.35,
+   "text": "ما كانتش معسكر جيش كانوا حوالي ١١٥ واحد",
+   "title": "ما كانتش / معسكر",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 50.15,
+   "to": 50.42,
+   "seconds": 0.27,
+   "text": "فيهم",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 50.42,
+   "to": 53.9,
+   "seconds": 3.48,
+   "text": "ستات وأطفال وناس جاية تبدأ حياة مش تحارب",
+   "title": "ستات / وأطفال",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 54.28,
+   "to": 56.29,
+   "seconds": 2.01,
+   "text": "يعني زي عيلة كبيرة سابت بيتها وراحت",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b02",
+   "from": 56.32,
+   "to": 59.68,
+   "seconds": 3.36,
+   "text": "أرض فاضية تعيش ناس تبني وتزرع وواحدة",
+   "title": "أرض / فاضية",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 60.87,
+   "to": 64.68,
+   "seconds": 3.81,
+   "text": "أغلبهم من لندن ناس عاديين وبيحلموا بأرض تبقى ملكهم",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 65.21,
+   "to": 67.5,
+   "seconds": 2.29,
+   "text": "وفي نفس الوقت إنجلترا كانت متخانقة",
+   "title": "وفي نفس / الوقت إنجلترا كانت",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 67.49,
+   "to": 67.7,
+   "seconds": 0.21,
+   "text": "مع",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 67.7,
+   "to": 70.81,
+   "seconds": 3.11,
+   "text": "إسبانيا إسبانيا كانت ماسكة مستعمرات كبيرة في العالم",
+   "title": "إسبانيا كانت / ماسكة مستعمرات كبيرة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 70.81,
+   "to": 72.94,
+   "seconds": 2.13,
+   "text": "الجديد والدهب والفضة عندها",
+   "title": "الجديد والدهب / والفضة اللي عندها",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 73.09,
+   "to": 74.29,
+   "seconds": 1.2,
+   "text": "كانوا بيزوّدوا قوتها",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 74.73,
+   "to": 75.95,
+   "seconds": 1.22,
+   "text": "وإنجلترا عايزة",
+   "title": "وإنجلترا عايزة / تبقى لها حتة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 75.96,
+   "to": 76.74,
+   "seconds": 0.78,
+   "text": "تبقى لها حتة",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 77.15,
+   "to": 77.99,
+   "seconds": 0.84,
+   "text": "والسير والتر",
+   "title": "والسير والتر / رالي خد تصريح",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 77.99,
+   "to": 78.23,
+   "seconds": 0.24,
+   "text": "على",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 80.7,
+   "to": 83.15,
+   "seconds": 2.45,
+   "text": "الرحلات دي وكان بيبيع للمستثمرين",
+   "title": "على الرحلات / دي وكان بيبيع",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b03",
+   "from": 83.15,
+   "to": 84.89,
+   "seconds": 1.74,
+   "text": "حلم إن ده هيرجّع دهب",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b03",
+   "from": 85.6,
+   "to": 89,
+   "seconds": 3.4,
+   "text": "الحكاية بدأت قبل كده بـ٣ سنين سنة ١٥٨٤",
+   "title": "الحكاية بدأت / قبل كده بـ3",
+   "element_types": "title+counter",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 90.06,
+   "to": 93.06,
+   "seconds": 3,
+   "text": "إنجلترا بعتت مركبين يشوفوا الساحل ورجعوا بكلام",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 93.06,
+   "to": 94.86,
+   "seconds": 1.8,
+   "text": "عن أرض واسعة ومعاهم واحد",
+   "title": "عن أرض / واسعة ومعاهم واحد",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 94.86,
+   "to": 99.44,
+   "seconds": 4.58,
+   "text": "من كرواتوان اسمه مانتيو ورجعوا كمان بواحد تاني اسمه وانشيز",
+   "title": "ورجعوا كمان / بواحد تاني اسمه",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 99.8,
+   "to": 103.13,
+   "seconds": 3.33,
+   "text": "وخدوهم إنجلترا واتعلموا الإنجليزي هناك وقدّموهم في",
+   "title": "وخدوهم إنجلترا / واتعلموا الإنجليزي هناك",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 103.13,
+   "to": 103.43,
+   "seconds": 0.3,
+   "text": "القصر",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 103.43,
+   "to": 105.74,
+   "seconds": 2.31,
+   "text": "الملكي ورجعوا معاهم في الرحلات بعدها",
+   "title": "القصر الملكي / ورجعوا معاهم في",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 106.09,
+   "to": 110.26,
+   "seconds": 4.17,
+   "text": "سنة ١٥٨٥ وصلت حملة عسكرية بقيادة",
+   "title": "سنة 1585 / وصلت حملة عسكرية",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 110.38,
+   "to": 111.28,
+   "seconds": 0.9,
+   "text": "ريتشارد جرينفيل",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b04",
+   "from": 111.61,
+   "to": 114.52,
+   "seconds": 2.91,
+   "text": "ورالف لين هو اللي بقى حاكم المستعمرة بعد كده",
+   "title": "ورالف لين / هو اللي بقى",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b04",
+   "from": 115.08,
+   "to": 119.44,
+   "seconds": 4.36,
+   "text": "قعدوا سنة واتخانقوا مع الناس اللي حواليهم وجاعوا ومشيوا سنة",
+   "title": "قعدوا سنة / واتخانقوا مع الناس",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 121.23,
+   "to": 122.19,
+   "seconds": 0.96,
+   "text": "مع فرانسيس دريك",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b05",
+   "from": 122.72,
+   "to": 125.21,
+   "seconds": 2.49,
+   "text": "وبعد ما مشيوا وصل السير ريتشارد",
+   "title": "وبعد ما / مشيوا وصل السير",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 125.21,
+   "to": 128.33,
+   "seconds": 3.12,
+   "text": "جرينفيل وهو راجع بأكل للمستعمرة لكنه",
+   "title": "",
+   "element_types": "counter",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 128.36,
+   "to": 133.67,
+   "seconds": 5.31,
+   "text": "لقى المكان فاضي فساب ١٥ رونوك عشان يفضل الإنجليز موجودين هناك",
+   "title": "لقى المكان / فاضي فساب 15",
+   "element_types": "title+counter",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 134.68,
+   "to": 137.71,
+   "seconds": 3.03,
+   "text": "سنة ١٥٨٧ الفكرة اتغيّرت",
+   "title": "سنة 1587 / الفكرة اتغيّرت",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 138.06,
+   "to": 140.94,
+   "seconds": 2.88,
+   "text": "المرة دي عايزين ناس تعيش مش جيش يحرس",
+   "title": "المرة دي / عايزين ناس تعيش",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 141.41,
+   "to": 144.77,
+   "seconds": 3.36,
+   "text": "فجمعوا العدد ده وكان فيهم إلينور بنت جون وايت",
+   "title": "فجمعوا العدد / ده وكان فيهم",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 145.04,
+   "to": 146.57,
+   "seconds": 1.53,
+   "text": "وجوزها أنانياس دار",
+   "title": "",
+   "element_types": "map",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 147.25,
+   "to": 148.15,
+   "seconds": 0.9,
+   "text": "وهدفهم ما كانش",
+   "title": "وهدفهم ما / كانش رونوك",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b05",
+   "from": 148.02,
+   "to": 149.67,
+   "seconds": 1.65,
+   "text": "رونوك هدفهم كان خليج",
+   "title": "هدفهم كان / خليج تشيسابيك على",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b06",
+   "from": 150.3,
+   "to": 168.33,
+   "seconds": 18.03,
+   "text": "على بعد حوالي ١٤٥ كيلومتر شمال والمشروع اسمه الرسمي كان مدينة رالي يعني مستعمرة بحاكم ومجلس وقوانين حاجة تفضل بس الرحلة ما وصلتش لآخرها المركب وقفت عند رونوك تسأل عن الـ١٥ واحد ملقوش حد",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b06",
+   "from": 168.69,
+   "to": 169.44,
+   "seconds": 0.75,
+   "text": "بس لقوا عضم",
+   "title": "بس / الأكل",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b06",
+   "from": 169.8,
+   "to": 179.65,
+   "seconds": 9.85,
+   "text": "ووايت افتكر واحد منهم وهنا الملاح سايمون فيرنانديز قال كلمة واحدة مش هكمّل قال إن الموسم اتأخر وإنه مش طالع",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b07",
+   "from": 180.63,
+   "to": 188.25,
+   "seconds": 7.62,
+   "text": "ليه بالظبط مفيش حد يعرف اللي أكيد إنه قال كده ورفض يكمل الرحلة كانت ٣ سفن واحدة كبيرة",
+   "title": "يكمل / شمال",
+   "element_types": "title+counter",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 188.43,
+   "to": 194.12,
+   "seconds": 5.69,
+   "text": "وواحدة أصغر وواحدة صغيرة سريعة ومعاهم قوارب صغيرة بتنزل بيها الشط وكانت",
+   "title": "",
+   "element_types": "counter",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 194.12,
+   "to": 194.84,
+   "seconds": 0.72,
+   "text": "خطة وايت",
+   "title": "خطة / وايت",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 194.93,
+   "to": 195.47,
+   "seconds": 0.54,
+   "text": "إنه ياخد",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b07",
+   "from": 195.47,
+   "to": 197,
+   "seconds": 1.53,
+   "text": "حوالي ٤٠ راجل بالمركب",
+   "title": "حوالي / 40 راجل",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 197,
+   "to": 200.59,
+   "seconds": 3.59,
+   "text": "الصغيرة يزور رونوك وبعدين يكمل شمال بس",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b07",
+   "from": 200.59,
+   "to": 202.3,
+   "seconds": 1.71,
+   "text": "فيرنانديز نزّلهم كلهم",
+   "title": "فيرنانديز / نزّلهم",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 202.89,
+   "to": 203.31,
+   "seconds": 0.42,
+   "text": "نزلوا",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b07",
+   "from": 203.31,
+   "to": 205.74,
+   "seconds": 2.43,
+   "text": "٢٢ يوليو ١٥٨٧",
+   "title": "22 يوليو / 1587",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 206.58,
+   "to": 207.45,
+   "seconds": 0.87,
+   "text": "على نفس المكان",
+   "title": "على / الشط",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b07",
+   "from": 207.51,
+   "to": 209.94,
+   "seconds": 2.43,
+   "text": "المعسكر القديم سابه وصلّحوا البيوت",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b08",
+   "from": 210.77,
+   "to": 217.62,
+   "seconds": 6.85,
+   "text": "وبعدها بأيام واحد منهم اسمه جورج هاو اتقتل وهو بيدور على أكل ووايت ردّ بعت رجالة يهجموا على",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 217.62,
+   "to": 220.01,
+   "seconds": 2.39,
+   "text": "القرية اللي جنبهم بس ضربوا القرية الغلط",
+   "title": "القرية / الغلط",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 220.48,
+   "to": 221.08,
+   "seconds": 0.6,
+   "text": "ضربوا ناس",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 221.08,
+   "to": 223.17,
+   "seconds": 2.09,
+   "text": "كانوا أصحابهم وبعد اللي حصل",
+   "title": "ناس كانوا / أصحابهم",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 223.1,
+   "to": 225.09,
+   "seconds": 1.99,
+   "text": "مانتيو هو اللي صلّح العلاقة معاهم",
+   "title": "مانتيو / صلّح العلاقة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 225.09,
+   "to": 230.48,
+   "seconds": 5.39,
+   "text": "تاني وقبل كل ده واحد من القبيلة الصديقة كان بيحكي لهم إن زعيم تاني جمع قبائل",
+   "title": "زعيم / تاني",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 230.72,
+   "to": 231.14,
+   "seconds": 0.42,
+   "text": "وهجم",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b08",
+   "from": 231.14,
+   "to": 235.33,
+   "seconds": 4.19,
+   "text": "الـ١٥ واحد اللي سابهم المعسكر القديم يعني الرسالة كانت واضحة",
+   "title": "الـ15 / واضحة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 235.78,
+   "to": 236.62,
+   "seconds": 0.84,
+   "text": "الأرض دي مش",
+   "title": "الرسالة / مش فاضية",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b08",
+   "from": 236.62,
+   "to": 238.87,
+   "seconds": 2.25,
+   "text": "فاضية وكل واحد فيها عنده حساب",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b08",
+   "from": 239.26,
+   "to": 239.91,
+   "seconds": 0.65,
+   "text": "وفي أول",
+   "title": "خسرت / واحد",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b09",
+   "from": 240.45,
+   "to": 246.05,
+   "seconds": 5.6,
+   "text": "المستعمرة خسرت واحد من ناسها وخسرت ثقة الناس اللي حواليها والناس خافت وطلبت من",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b09",
+   "from": 246.05,
+   "to": 246.92,
+   "seconds": 0.87,
+   "text": "وايت حاجة واحدة",
+   "title": "وايت / ما كانش عايز",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b09",
+   "from": 247.31,
+   "to": 252.78,
+   "seconds": 5.47,
+   "text": "ارجع إنجلترا وناس تساعد وايت ما كانش عايز بنته هناك وحفيدته",
+   "title": "ارجع / إنجلترا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b09",
+   "from": 252.78,
+   "to": 258.73,
+   "seconds": 5.95,
+   "text": "لسه مولودة ١٣ أغسطس مانتيو اتعمّد وبقى لورد رونوك أغسطس",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b09",
+   "from": 258.79,
+   "to": 260.88,
+   "seconds": 2.09,
+   "text": "اتولدت فيرجينيا دير أول",
+   "title": "فيرجينيا دير / اتولدت",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b09",
+   "from": 260.95,
+   "to": 264.36,
+   "seconds": 3.41,
+   "text": "طفلة إنجليزية تتولد في أمريكا وقبل ما يمشي",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b09",
+   "from": 264.39,
+   "to": 266.67,
+   "seconds": 2.28,
+   "text": "اتفق معاهم على علامة اسم المكان",
+   "title": "اتفق معاهم / على علامة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b09",
+   "from": 266.6,
+   "to": 269.81,
+   "seconds": 3.21,
+   "text": "اللي هيروحوه يتكتب على شجرة أو على باب ولو كانوا",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b10",
+   "from": 270.47,
+   "to": 272.35,
+   "seconds": 1.88,
+   "text": "صليب فوق الاسم وهو كتب",
+   "title": "صليب / فوق الاسم",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 272.35,
+   "to": 276.48,
+   "seconds": 4.13,
+   "text": "إنهم كانوا مستعدين يتحركوا حوالي ٨٠ كيلومتر جوّه البر يعني",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 276.52,
+   "to": 281.55,
+   "seconds": 5.03,
+   "text": "فكرة إنهم يسيبوا الجزيرة كانت على الطاولة قبل ما يمشي وفي ٢٧ أغسطس",
+   "title": "فكرة / إنهم يسيبوا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 281.82,
+   "to": 282.51,
+   "seconds": 0.69,
+   "text": "وايت مشي",
+   "title": "وايت / مشي",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 282.95,
+   "to": 287.35,
+   "seconds": 4.39,
+   "text": "ساب بنته وحفيدته والبنت عندها حوالي ٩ أيام بس اللي كان",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 287.35,
+   "to": 288.56,
+   "seconds": 1.21,
+   "text": "مستنيه في إنجلترا حاجة",
+   "title": "مستنيه / إنجلترا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 288.56,
+   "to": 289.24,
+   "seconds": 0.68,
+   "text": "تانية خالص",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 289.18,
+   "to": 289.94,
+   "seconds": 0.76,
+   "text": "رجع",
+   "title": "رجع / والباب اتقفل",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 290.25,
+   "to": 296.92,
+   "seconds": 6.67,
+   "text": "والباب اتقفل إنجلترا كانت داخلة حرب مع إسبانيا سنة ١٥٨٨ الأرمادا",
+   "title": "إنجلترا كانت / داخلة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b10",
+   "from": 296.92,
+   "to": 299.44,
+   "seconds": 2.52,
+   "text": "والملكة منعت أي مركب من البلد إنه يمشي",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b11",
+   "from": 300.18,
+   "to": 301.08,
+   "seconds": 0.9,
+   "text": "وايت جرّب سنة",
+   "title": "وايت / منعت أي مركب",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 302.01,
+   "to": 306.11,
+   "seconds": 4.1,
+   "text": "١٥٨٨ بسفينتين صغيرين في الطريق عليهم وقتلوا ناس",
+   "title": "بسفينتين / صغيرين",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 306.11,
+   "to": 311.7,
+   "seconds": 5.59,
+   "text": "من الطاقم وسرقوا الأكل ورجعوا سنة ١٥٨٩ مفيش سفن وفي",
+   "title": "",
+   "element_types": "map",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 312.37,
+   "to": 315.06,
+   "seconds": 2.69,
+   "text": "١٥٩٠ رالي رتّب له مكان أسطول أكبر",
+   "title": "1590 / رالي",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 315.18,
+   "to": 316.64,
+   "seconds": 1.46,
+   "text": "رايح الكاريبي وايت",
+   "title": "رايح / الكاريبي",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 316.64,
+   "to": 316.98,
+   "seconds": 0.34,
+   "text": "كان على",
+   "title": "",
+   "element_types": "map",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 317,
+   "to": 325.4,
+   "seconds": 8.4,
+   "text": "مركب اسمها وكان معاهم في الأسطول جون وليتل جون وقوارب صغيرة يعني ٣",
+   "title": "مركب اسمها / هوبويل",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b11",
+   "from": 325.4,
+   "to": 329.71,
+   "seconds": 4.31,
+   "text": "سنين كاملة قاعدة لوحدها من غير حد يجيلهم ومن غير رسالة",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b12",
+   "from": 330.24,
+   "to": 340.41,
+   "seconds": 10.17,
+   "text": "وأخيراً مركب تمشّيه ١٢ أغسطس ١٥٩٠ وقفوا عند ١٥ أغسطس شافوا دخان على فرحوا",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b12",
+   "from": 340.91,
+   "to": 343.36,
+   "seconds": 2.45,
+   "text": "افتكروا إن فيه ناس مستنية الصبح",
+   "title": "افتكروا / ناس مستنية",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b12",
+   "from": 343.81,
+   "to": 357.71,
+   "seconds": 13.9,
+   "text": "المراكب ضربت مدافع عشان الصوت يوصل للمستعمرة لو فيه حد سامع ١٧ أغسطس نزلوا بالقوارب تاني وفي الطريق من القوارب اتقلب وسط الأمواج عند مدخل الشاطئ وغرق ٧ من أصل ١١ كانوا فيه",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b12",
+   "from": 358.21,
+   "to": 359.62,
+   "seconds": 1.41,
+   "text": "والطاقم قال إنه مش عايز يكمل",
+   "title": "الطاقم / مش عايز يكمل",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b13",
+   "from": 360.3,
+   "to": 361.29,
+   "seconds": 0.99,
+   "text": "وايت والكابتن فضلوا",
+   "title": "وايت / اتقلب",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b13",
+   "from": 361.29,
+   "to": 372.87,
+   "seconds": 11.58,
+   "text": "يحاولوا يقنعوهم لحد ما رجعوا ركبوا تاني وبالليل شافوا نور نار كبير في وسط الشجر راحوا ناحيته وضربوا البوق وغنّوا أغاني إنجليزية مألوفة ونادوا عليهم بصوت حنين",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b13",
+   "from": 373.67,
+   "to": 378.54,
+   "seconds": 4.87,
+   "text": "مفيش حد رد في ١٨ أغسطس نزلوا وأول حاجة لقوها",
+   "title": "مفيش / حد رد",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b13",
+   "from": 378.81,
+   "to": 379.05,
+   "seconds": 0.24,
+   "text": "هي",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b13",
+   "from": 379.05,
+   "to": 384.3,
+   "seconds": 5.25,
+   "text": "النار اللي شافوها بالليل حشيش وشجر قديم محروق مش نار ناس مستنية",
+   "title": "النار / مش نار ناس",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b13",
+   "from": 384.8,
+   "to": 387.5,
+   "seconds": 2.7,
+   "text": "الأمل اللي ظهر لهم من بعيد طلع مش أمل",
+   "title": "الأمل / مش أمل",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b13",
+   "from": 387.97,
+   "to": 389.14,
+   "seconds": 1.17,
+   "text": "وعلى الرملة لقوا",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b13",
+   "from": 389.2,
+   "to": 389.98,
+   "seconds": 0.78,
+   "text": "آثار أقدام أهل",
+   "title": "آثار أقدام / مش آثارهم",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 390.64,
+   "to": 397.36,
+   "seconds": 6.72,
+   "text": "مش آثارهم وكان اليوم ده عيد ميلاد حفيدته التالت بالظبط وعلى شجرة على طرف الرملة محفورة",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 397.64,
+   "to": 399.52,
+   "seconds": 1.88,
+   "text": "سي كمّلوا",
+   "title": "سي آر أو / محفورة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 399.87,
+   "to": 407.85,
+   "seconds": 7.97,
+   "text": "لقوا البيوت مفكوكة مش مهدومة خشب متشال وسور عالي مبني من جذوع كبيرة وعلى العمود اللي على يمين الدخول",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 409.4,
+   "to": 411.5,
+   "seconds": 2.1,
+   "text": "وغياب الصليب مش دليل إنهم مشيوا بأمان",
+   "title": "غياب الصليب / مش دليل أمان",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 411.88,
+   "to": 412.98,
+   "seconds": 1.1,
+   "text": "هو بس معناه علامة",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b14",
+   "from": 412.96,
+   "to": 413.83,
+   "seconds": 0.87,
+   "text": "الخطر اللي اتفقوا",
+   "title": "علامة الخطر / مش موجودة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 413.83,
+   "to": 416.16,
+   "seconds": 2.33,
+   "text": "عليها ما كانتش موجودة وجوه السور",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b14",
+   "from": 416.34,
+   "to": 417.72,
+   "seconds": 1.38,
+   "text": "حديد ورصاص",
+   "title": "حديد ورصاص / مرمي في العشب",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b14",
+   "from": 417.75,
+   "to": 419.28,
+   "seconds": 1.53,
+   "text": "وأدوات تقيلة مرمية في",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b14",
+   "from": 419.28,
+   "to": 419.61,
+   "seconds": 0.33,
+   "text": "العشب",
+   "title": "المراكب / مش موجودة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b15",
+   "from": 420.02,
+   "to": 431.02,
+   "seconds": 11,
+   "text": "الحاجات اللي مش هتتشال والمراكب مش موجودة ولا المدافع الصغيرة اللي كان سايبها معاهم ولقوا حوالي ٥ صناديق مدفونة مفتوحة ٣ منهم بتوع وايت نفسه",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b15",
+   "from": 431.46,
+   "to": 433.98,
+   "seconds": 2.52,
+   "text": "كتبه مقطوعة من الجلد براويز صوره",
+   "title": "كتبه / مقطوعة من الجلد",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b15",
+   "from": 434.42,
+   "to": 435.36,
+   "seconds": 0.94,
+   "text": "مسوّسة من المطر",
+   "title": "خرايطه / مسوّسة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b15",
+   "from": 435.66,
+   "to": 437.83,
+   "seconds": 2.17,
+   "text": "ودرعه صدأ ووايت افتكر اللي",
+   "title": "درعه / صدأ",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b15",
+   "from": 439.08,
+   "to": 443.24,
+   "seconds": 4.16,
+   "text": "بينهم اللي عملوا كده وإنهم استغلوا غياب المستعمرين",
+   "title": "السكان / الأصليين",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b15",
+   "from": 443.3,
+   "to": 447.28,
+   "seconds": 3.98,
+   "text": "وفتشوا المكان لكن مفيش دليل قاطع إنهم هما بس",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b15",
+   "from": 447.28,
+   "to": 449.58,
+   "seconds": 2.3,
+   "text": "في وسط كله هو كتب إنه فرح",
+   "title": "بس هو / كتب إنه فرح",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 450.47,
+   "to": 462.35,
+   "seconds": 11.88,
+   "text": "لأنه لقى علامة إنهم كانوا عايشين وقت ما مشيوا وكان فاضل ليلة واحدة بس وكان ممكن وايت يوصل للإجابة اللي مستنيها بقاله ٣ سنين الصبح كانوا هيحاولوا يروحوا كرواتوان لكن",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 462.35,
+   "to": 463.46,
+   "seconds": 1.11,
+   "text": "البحر كان له رأي تاني",
+   "title": "البحر / رأي تاني",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 464.05,
+   "to": 465.2,
+   "seconds": 1.15,
+   "text": "بس لما رفعوا المرساة",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 465.55,
+   "to": 467.14,
+   "seconds": 1.59,
+   "text": "الحبل اتقطع خسروا",
+   "title": "الحبل / اتقطع",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 467.14,
+   "to": 473.73,
+   "seconds": 6.59,
+   "text": "مرساة تانية والتيار بدأ يزقّها ناحية الشاطئ رموا مرساة تالتة والجو وحش والمية خلصت",
+   "title": "مرساة / تالتة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 474.11,
+   "to": 475.19,
+   "seconds": 1.08,
+   "text": "فضل معاهم حبل",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b16",
+   "from": 475.19,
+   "to": 477.92,
+   "seconds": 2.73,
+   "text": "واحد ومرساة واحدة من أصل ٤ مراسي",
+   "title": "ما شافهمش / تاني",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b16",
+   "from": 478.42,
+   "to": 479.97,
+   "seconds": 1.55,
+   "text": "رجعوا إنجلترا وصلوا",
+   "title": "إنجلترا / رجعوا",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b17",
+   "from": 480.57,
+   "to": 483.29,
+   "seconds": 2.72,
+   "text": "أكتوبر ١٥٩٠ جون وايت",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b17",
+   "from": 483.2,
+   "to": 490.9,
+   "seconds": 7.7,
+   "text": "ما شافهمش تاني ولا شاف بنته ولا شاف ورالي نفسه بعت يدوّر عليهم كذا مرة بعد كده مرة سنة",
+   "title": "وايت / ما رجعش",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b17",
+   "from": 490.88,
+   "to": 491.68,
+   "seconds": 0.8,
+   "text": "١٦٠٢",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b17",
+   "from": 492.07,
+   "to": 493.21,
+   "seconds": 1.14,
+   "text": "والمركب ما وصلتش",
+   "title": "1602 / المركب ما وصلتش",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b17",
+   "from": 493.63,
+   "to": 495.57,
+   "seconds": 1.94,
+   "text": "نفس الفترة حملة تانية بقيادة",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b17",
+   "from": 495.57,
+   "to": 497.55,
+   "seconds": 1.98,
+   "text": "بارثولوميو جيلبرت نزلت الشاطئ",
+   "title": "بارثولوميو / كان منهم",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b17",
+   "from": 497.91,
+   "to": 508.32,
+   "seconds": 10.41,
+   "text": "وجيلبرت ومعاه أربعة من رجاله اتقتلوا والباقي رجع إنجلترا ووايت ما رجعش أمريكا بس الحكاية خلصتش كرواتوان دي إيه أصلاً كرواتوان",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b17",
+   "from": 508.37,
+   "to": 509.84,
+   "seconds": 1.47,
+   "text": "اسم مكان واسم ناس",
+   "title": "اسم مكان / واسم ناس",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b18",
+   "from": 510.59,
+   "to": 522.42,
+   "seconds": 11.83,
+   "text": "اسمها دلوقتي هاتيراس وكانت قبيلة كرواتوان عايشة عليها ومانتيو كان منهم ولما وايت لقى الكلمة فهم إنهم راحوا هناك بس هو ما وصلش فالسؤال بقى راحوا فعلاً",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b18",
+   "from": 522.98,
+   "to": 528.83,
+   "seconds": 5.85,
+   "text": "الحفريات الجزيرة من التسعينيات وبعدها من ٢٠٠٩ طلّعت حاجات إنجليزية من نفس الفترة",
+   "title": "الحفريات / على الجزيرة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b18",
+   "from": 529.22,
+   "to": 533.18,
+   "seconds": 3.96,
+   "text": "خاتم نقش حيوان زجاج شبابيك قلم ولوح كتابة",
+   "title": "خاتم / عليه نقش حيوان",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b18",
+   "from": 533.39,
+   "to": 537.76,
+   "seconds": 4.37,
+   "text": "مقبض سيف زناد بندقية عدّاد نورمبرج زي اللي اتلقى في رونوك",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b18",
+   "from": 537.98,
+   "to": 539.62,
+   "seconds": 1.64,
+   "text": "ونحاس مسبوك يعني",
+   "title": "نورمبرج / ونورمبرج",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b18",
+   "from": 539.62,
+   "to": 539.77,
+   "seconds": 0.15,
+   "text": "فيه في",
+   "title": "آثار / بتشير لإنجليز",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 541.69,
+   "to": 547.2,
+   "seconds": 5.51,
+   "text": "المكان وواحد معاه سيف وبندقية وده بيخلّي احتمال إن إنجليز عاشوا في المكان أقوى",
+   "title": "سيف وبندقية / في المكان",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 547.29,
+   "to": 548.55,
+   "seconds": 1.26,
+   "text": "لكن لسه مش كفاية نحدد",
+   "title": "لكن لسه / مش كفاية",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 548.55,
+   "to": 550.36,
+   "seconds": 1.81,
+   "text": "هويتهم أو نربطهم بمستعمري",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 551.42,
+   "to": 556.51,
+   "seconds": 5.09,
+   "text": "وأغرب حاجة القطع دي ظهرت في طبقات أحدث من الفترة دي وده بيفتح احتمال",
+   "title": "أغرب حاجة / طبقات أحدث",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 556.5,
+   "to": 557.38,
+   "seconds": 0.88,
+   "text": "إن القطع دي",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 557.38,
+   "to": 559.18,
+   "seconds": 1.8,
+   "text": "فضلت مع أصحابها فترة طويلة",
+   "title": "فضلت مع / أصحابها",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 559.42,
+   "to": 562.42,
+   "seconds": 3,
+   "text": "قبل ما توصل للمكان لقوها فيه سنة",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 562.42,
+   "to": 562.88,
+   "seconds": 0.46,
+   "text": "٢٠٢٥",
+   "title": "2025 / فريق مارك هورتون",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b19",
+   "from": 563.55,
+   "to": 565.92,
+   "seconds": 2.37,
+   "text": "فريق بروفيسور مارك هورتون حاجة اسمها",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b19",
+   "from": 565.92,
+   "to": 569.7,
+   "seconds": 3.78,
+   "text": "قشور حديد بتطلع من طرق الحديد حفرة تحت",
+   "title": "قشور حديد / في حفرة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 570.06,
+   "to": 572.33,
+   "seconds": 2.27,
+   "text": "قشور محار القشور دي زي",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 572.26,
+   "to": 577.43,
+   "seconds": 5.17,
+   "text": "النشارة اللي بتقع على الأرض لما حد ينشر خشب بس دي حديد سخن بيتخبط",
+   "title": "زي النشارة / من الحديد",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 577.4,
+   "to": 581.52,
+   "seconds": 4.12,
+   "text": "بالمطرقة وبيتناثر منه حتت صغيرة وهو شايف إن يلمّح إن",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 581.56,
+   "to": 582.64,
+   "seconds": 1.08,
+   "text": "بعض الإنجليز عاشوا",
+   "title": "بعض الإنجليز / عاشوا وسطهم",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 582.64,
+   "to": 584.65,
+   "seconds": 2.01,
+   "text": "وسط الكرواتوان ومارسوا معاهم",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 584.65,
+   "to": 585.66,
+   "seconds": 1.01,
+   "text": "حرفة زي الحدادة",
+   "title": "حرفة / زي الحدادة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 585.99,
+   "to": 586.38,
+   "seconds": 0.39,
+   "text": "لكن ده",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 586.38,
+   "to": 589.04,
+   "seconds": 2.66,
+   "text": "استنتاج من الأدلة اللي معاهم مش حقيقة محسومة",
+   "title": "استنتاج / مش حقيقة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 589.04,
+   "to": 591.17,
+   "seconds": 2.13,
+   "text": "وفيه بروفيسور تاني تشارلز",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 591.18,
+   "to": 593.6,
+   "seconds": 2.42,
+   "text": "إيوين بيقول مش كفاية",
+   "title": "تشارلز إيوين / بيقول: مش كفاية",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 594.01,
+   "to": 594.97,
+   "seconds": 0.96,
+   "text": "أنا عايز أشوف",
+   "title": "أنا عايز / أشوف فرن",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b20",
+   "from": 595.03,
+   "to": 599.75,
+   "seconds": 4.72,
+   "text": "فرن وممكن تكون القشور دي من ناس تانيين خالص والكلام ده لسه ما",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b21",
+   "from": 600.14,
+   "to": 606.75,
+   "seconds": 6.61,
+   "text": "في مجلة علمية يعني دليل قوي بس مش دليل قاطع وفيه حاجة كمان بتصعّب الحكاية",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b21",
+   "from": 607.17,
+   "to": 608.31,
+   "seconds": 1.14,
+   "text": "القبيلة اللي الجزيرة",
+   "title": "القبيلة / مش متحمسة للتجارة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b21",
+   "from": 608.31,
+   "to": 617.6,
+   "seconds": 9.29,
+   "text": "دي لما الإنجليز جم أول مرة ما كانوش متحمسين للتجارة معاهم والجزيرة نفسها صغيرة وفقيرة وجماعة بحجم ١١٥ واحد",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b21",
+   "from": 617.87,
+   "to": 621.34,
+   "seconds": 3.47,
+   "text": "مش سهل تعيش عليها فالسؤال مش بس راحوا هناك",
+   "title": "مش بس / راحوا هناك؟",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b21",
+   "from": 621.6,
+   "to": 623.67,
+   "seconds": 2.07,
+   "text": "السؤال كمان قدروا يعيشوا هناك",
+   "title": "السؤال كمان: / قدروا يعيشوا؟",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b21",
+   "from": 623.72,
+   "to": 624.24,
+   "seconds": 0.52,
+   "text": "وفي",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b21",
+   "from": 624.26,
+   "to": 626.84,
+   "seconds": 2.58,
+   "text": "جزيرة تانية خالص هي جزيرة رونوك نفسها",
+   "title": "جزيرة تانية خالص / رونوك نفسها",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b21",
+   "from": 627.05,
+   "to": 629.46,
+   "seconds": 2.41,
+   "text": "حفريات امتدت على مراحل من ٢٠١٧",
+   "title": "حفريات / على مراحل",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b22",
+   "from": 630.11,
+   "to": 634.58,
+   "seconds": 4.47,
+   "text": "وحملة ٢٠٢١ كانت آخرها وكانت بتدور على حاجة تانية خالص",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b22",
+   "from": 634.88,
+   "to": 636.06,
+   "seconds": 1.18,
+   "text": "ورشة العلم بتاعة",
+   "title": "ورشة العلم / من 1585 لـ 1586",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b22",
+   "from": 636.06,
+   "to": 640.79,
+   "seconds": 4.73,
+   "text": "١٥٨٥ و١٥٨٦ اللي كان فيها عالم معادن",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b22",
+   "from": 640.79,
+   "to": 643.73,
+   "seconds": 2.94,
+   "text": "من بوهيميا اسمه يواكيم جانز وعالم إنجليزي",
+   "title": "يواكيم جانز / من بوهيميا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b22",
+   "from": 643.76,
+   "to": 647.04,
+   "seconds": 3.28,
+   "text": "اسمه توماس هاريوت بيختبروا تراب ومعادن لقوا",
+   "title": "توماس هاريوت / إنجليزي",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b22",
+   "from": 647.05,
+   "to": 648.31,
+   "seconds": 1.26,
+   "text": "حلَل صهر ومعدن",
+   "title": "حلَل صهر / وأنتيمون",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b22",
+   "from": 648.31,
+   "to": 659.19,
+   "seconds": 10.88,
+   "text": "اسمه أنتيمون وطوب محروق وأدوات كانت بتستخدم في صهر المعادن الحفرية الحصن القديم",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 660.27,
+   "to": 663.6,
+   "seconds": 3.33,
+   "text": "رجعوا حفروا سنة ١٩٩١ ولقوا ورشة",
+   "title": "رجعوا حفروا / لقوا الورشة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 663.6,
+   "to": 668.06,
+   "seconds": 4.46,
+   "text": "العلم دي أول مرة وفي ٢٠٢١ طلّعوا برج مراقبة حوالي مترين",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 668.06,
+   "to": 669.26,
+   "seconds": 1.2,
+   "text": "ونص مترين ونص",
+   "title": "مترين ونص / في مترين ونص",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 669.53,
+   "to": 675.12,
+   "seconds": 5.59,
+   "text": "متوصل بحيطة خشب بورشة كبيرة وتحت البرج حوالي ٣ حفر نار والحفر دي",
+   "title": "متوصل / بحيطة خشب",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 675.12,
+   "to": 675.54,
+   "seconds": 0.42,
+   "text": "اتعملت",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 675.54,
+   "to": 676.38,
+   "seconds": 0.84,
+   "text": "بعد معسكر",
+   "title": "اتعملت بعد / ما المعسكر مشي",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 677.37,
+   "to": 678.06,
+   "seconds": 0.69,
+   "text": "١٥٨٥ مشي",
+   "title": "1585 / بس احتمال",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 678.38,
+   "to": 678.76,
+   "seconds": 0.38,
+   "text": "يعني",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b23",
+   "from": 679,
+   "to": 683.51,
+   "seconds": 4.51,
+   "text": "نشاط في المكان بعد ما المعسكر الأصلي مشي لكن لسه مش معروف مين استخدم",
+   "title": "فيه نشاط / حصل في المكان",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b23",
+   "from": 683.51,
+   "to": 689.35,
+   "seconds": 5.84,
+   "text": "البرج ولا إمتى بالظبط مش عارفين مين مش استنتاج",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b24",
+   "from": 690.6,
+   "to": 696.47,
+   "seconds": 5.87,
+   "text": "يمكن حد كان بيستنى مركب جاية من إنجلترا ويمكن رجالة مانتيو ولّعوا نار هناك للتدفئة وفيه",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b24",
+   "from": 696.47,
+   "to": 700.16,
+   "seconds": 3.69,
+   "text": "اتجاه تاني خالص بعيد عن الجزيرة وفي البريتيش ميوزيم فيه",
+   "title": "اتجاه تاني / بعيد عن الجزيرة",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b24",
+   "from": 700.18,
+   "to": 701.65,
+   "seconds": 1.47,
+   "text": "خريطة رسمها وايت بنفسه",
+   "title": "خريطة / رسمها وايت",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b24",
+   "from": 702.06,
+   "to": 704.7,
+   "seconds": 2.64,
+   "text": "سنة ٢٠١٢ لقوا تحت ورق ملزوقة",
+   "title": "سنة 2012 / تحت بقعة ورق",
+   "element_types": "title+map",
+   "has_element": true
+  },
+  {
+   "block": "b24",
+   "from": 704.7,
+   "to": 708.18,
+   "seconds": 3.48,
+   "text": "عليها حصن مرسوم بلون أحمر وأزرق عند أول نهر",
+   "title": "",
+   "element_types": "map",
+   "has_element": true
+  },
+  {
+   "block": "b24",
+   "from": 708.52,
+   "to": 709.76,
+   "seconds": 1.24,
+   "text": "البقعة",
+   "title": "البقعة دي / زي لزقة",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b24",
+   "from": 709.91,
+   "to": 717,
+   "seconds": 7.08,
+   "text": "زي ما حد يلزق على ورقة عشان يخبي كلمة تحتها والخريطة ما كانتش دليل إن المستعمرة انتقلت هناك هي كانت",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b24",
+   "from": 717,
+   "to": 717.84,
+   "seconds": 0.84,
+   "text": "علامة جغرافية",
+   "title": "علامة جغرافية / خلّت الباحثين يروحوا",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b24",
+   "from": 718.11,
+   "to": 719.61,
+   "seconds": 1.5,
+   "text": "خلّت الباحثين يروحوا المكان",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b25",
+   "from": 720.11,
+   "to": 724.37,
+   "seconds": 4.26,
+   "text": "وتحت البقعة الكبيرة فيه نسخة أصغر باهتة من نفس الشكل وفيه",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b25",
+   "from": 724.37,
+   "to": 727.7,
+   "seconds": 3.33,
+   "text": "دايرة حمرا تحتها يمكن تكون من الناس الأصليين",
+   "title": "دايرة حمرا / يمكن تكون قرية",
+   "element_types": "title+counter",
+   "has_element": true
+  },
+  {
+   "block": "b25",
+   "from": 728.11,
+   "to": 728.89,
+   "seconds": 0.78,
+   "text": "يعني هو كان",
+   "title": "",
+   "element_types": "counter",
+   "has_element": true
+  },
+  {
+   "block": "b25",
+   "from": 728.89,
+   "to": 731.35,
+   "seconds": 2.46,
+   "text": "مخطط لمكان تاني على بعد حوالي",
+   "title": "مخطط / لمكان تاني",
+   "element_types": "title+counter",
+   "has_element": true
+  },
+  {
+   "block": "b25",
+   "from": 731.35,
+   "to": 731.8,
+   "seconds": 0.45,
+   "text": "٨٠",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b25",
+   "from": 731.8,
+   "to": 732.4,
+   "seconds": 0.6,
+   "text": "كيلومتر",
+   "title": "80 / تقول ناس عاشت",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b25",
+   "from": 732.4,
+   "to": 732.76,
+   "seconds": 0.36,
+   "text": "جوّه",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b25",
+   "from": 733.17,
+   "to": 738.39,
+   "seconds": 5.22,
+   "text": "وحفروا هناك من ٢٠١٢ لـ٢٠١٧ في مكان اسمه دلوقتي سايت إكس",
+   "title": "حفروا هناك / في سايت إكس",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b25",
+   "from": 738.8,
+   "to": 739.01,
+   "seconds": 0.21,
+   "text": "لقوا",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b25",
+   "from": 739.01,
+   "to": 741.82,
+   "seconds": 2.81,
+   "text": "فخار إنجليزي وحاجات معدنية وكمية",
+   "title": "فخار إنجليزي / وحاجات معدنية",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b25",
+   "from": 741.89,
+   "to": 749.98,
+   "seconds": 8.09,
+   "text": "فخار تقول إن فيه ناس عاشت هناك مش عدّوا عدّي والمؤسسة اللي بتحفر هناك بتقدّر إن المجموعة اللي ممكن تكون عاشت في الموقع",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b26",
+   "from": 750.4,
+   "to": 752.65,
+   "seconds": 2.25,
+   "text": "كانت أقل من ١٢ شخص ناس",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b26",
+   "from": 752.65,
+   "to": 756.57,
+   "seconds": 3.92,
+   "text": "عادية مش عساكر بس ده يثبتش إن الـ١١٥ كلهم",
+   "title": "ده ما يثبتش / إن كلهم انتقلوا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b26",
+   "from": 756.57,
+   "to": 773.78,
+   "seconds": 17.21,
+   "text": "انتقلوا هناك ولا بيقول لنا إيه حصل لباقي المستعمرة بس مفيش عضم بشري ولا قبور ولا مباني واللي بيحموا يمكن الحاجات دي عن طريق التجارة يعني حتى الدليل ده ينفع يبقى له معنيين وبعد سنين جم ناس وسألوا نفس السؤال",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b26",
+   "from": 774.25,
+   "to": 778.12,
+   "seconds": 3.87,
+   "text": "سنة ١٦٠٧ لما الإنجليز عملوا مستعمرة جيمستاون",
+   "title": "سنة 1607 / مستعمرة جيمستاون",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b26",
+   "from": 778.45,
+   "to": 779.98,
+   "seconds": 1.53,
+   "text": "سألوا الناس هناك عن المستعمرة",
+   "title": "جون سميث / سمع عن قرى",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b27",
+   "from": 780.96,
+   "to": 788.52,
+   "seconds": 7.56,
+   "text": "جون سميث سمع عن قرى فيها ناس لابسين هدوم إنجليزي وعلى خريطة اترسمت سنة ١٦٠٨ فيه ملاحظة هنا فيه",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b27",
+   "from": 788.52,
+   "to": 792.04,
+   "seconds": 3.52,
+   "text": "٤ رجالة لابسين جم من رونوك سميث نفسه كان",
+   "title": "سميث كان أسير / عند زعيم كبير",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b27",
+   "from": 792.04,
+   "to": 796.18,
+   "seconds": 4.14,
+   "text": "أسير عند زعيم كبير هناك وسمع منه إن فيه لابسين هدوم إنجليزي",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b27",
+   "from": 796.5,
+   "to": 798.21,
+   "seconds": 1.71,
+   "text": "وده كلام من مصدر تاني مش من",
+   "title": "مصدر تاني / مش من الخريطة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b27",
+   "from": 798.21,
+   "to": 804.62,
+   "seconds": 6.41,
+   "text": "الخريطة وبعدها سنة ١٦٠٩ وصل إنجلترا كلام إنهم والخريطة",
+   "title": "سنة 1609 / كلام إنهم اتقتلوا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b27",
+   "from": 804.62,
+   "to": 809.65,
+   "seconds": 5.03,
+   "text": "اللي فيها الملاحظة اتبعتت إنجلترا وضاعت وفضل منها نسخة عند سفير إسبانيا",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b28",
+   "from": 810.36,
+   "to": 810.62,
+   "seconds": 0.26,
+   "text": "تاني",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b28",
+   "from": 812.13,
+   "to": 813.98,
+   "seconds": 1.85,
+   "text": "سنة وسنة ١٦١٢",
+   "title": "سفير / إسبانيا",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b28",
+   "from": 814.46,
+   "to": 815.09,
+   "seconds": 0.63,
+   "text": "واحد اسمه",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b28",
+   "from": 815.09,
+   "to": 815.93,
+   "seconds": 0.84,
+   "text": "ويليام ستراتشي",
+   "title": "ويليام / ستراتشي",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b28",
+   "from": 816.17,
+   "to": 817.1,
+   "seconds": 0.93,
+   "text": "كتب إنهم عاشوا",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b28",
+   "from": 817.1,
+   "to": 820.67,
+   "seconds": 3.57,
+   "text": "٢٠ سنة مع قبيلة وبعدها هجم عليهم زعيم كبير",
+   "title": "20 / سنة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b28",
+   "from": 820.97,
+   "to": 839.78,
+   "seconds": 18.81,
+   "text": "ونجا حوالي ٧ بس ٤ رجالة وولدان وست مفيش حاجة مادية تأكد الكلام ده وفيه حاجة كمان الحكومة في إنجلترا بعد سمعت كلام القتل ده كتبت ورقة تعليمات لجيمستاون إنهم يسيبوا مكانهم ويروحوا منطقة تانية قريبة من نهر تشووان الحملة اللي",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 840.11,
+   "to": 842.45,
+   "seconds": 2.34,
+   "text": "هناك مفيش سجل بيقول هي لقيت",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b29",
+   "from": 842.44,
+   "to": 845.17,
+   "seconds": 2.73,
+   "text": "إيه مفيش نظرية اتثبتت",
+   "title": "مفيش نظرية / اتثبتت",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 845.67,
+   "to": 848.72,
+   "seconds": 3.05,
+   "text": "الإعصار مفيش دليل دمّر المستعمرة",
+   "title": "مفيش دليل / إنه دمّر المستعمرة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 849.07,
+   "to": 850.96,
+   "seconds": 1.89,
+   "text": "اللي اتشاف كان بيوت متفككة",
+   "title": "اللي اتشاف / كان بيوت متفككة",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 851.14,
+   "to": 852.87,
+   "seconds": 1.73,
+   "text": "وسور جديد الجوع",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 853.4,
+   "to": 855.92,
+   "seconds": 2.52,
+   "text": "احتمال وارد خصوصًا مع الجفاف الشديد",
+   "title": "احتمال وارد / خصوصًا مع الجفاف",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 855.92,
+   "to": 856.85,
+   "seconds": 0.93,
+   "text": "اللي ضرب المنطقة",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b29",
+   "from": 857.29,
+   "to": 858.25,
+   "seconds": 0.96,
+   "text": "لكن مفيش دليل",
+   "title": "لكن مفيش / دليل يثبت إن",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 858.25,
+   "to": 860.17,
+   "seconds": 1.92,
+   "text": "يثبت إن المستعمرة انتهت",
+   "title": "مفيش دليل / على هجوم إسباني",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b29",
+   "from": 860.17,
+   "to": 869.7,
+   "seconds": 9.53,
+   "text": "كلها بالموت من الجوع الإسبان مفيش دليل على هجوم إسباني على المستعمرة تشيسابيك ده لكن لحد دلوقتي",
+   "title": "",
+   "element_types": "",
+   "has_element": false
+  },
+  {
+   "block": "b30",
+   "from": 870.24,
+   "to": 871.5,
+   "seconds": 1.26,
+   "text": "اكتشاف حاسم يثبت",
+   "title": "اكتشاف / 2023",
+   "element_types": "title",
+   "has_element": true
+  },
+  {
+   "block": "b30",
+   "from": 871.52,
+   "to": 898.42,
+   "seconds": 26.9,
+   "text": "إن المجموعة وصلت مع الدليل مش وفيه في كتاب اتنشر سنة ٢٠٢٣ اسمه",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b31",
+   "from": 900.32,
+   "to": 909.86,
+   "seconds": 9.54,
+   "text": "تحرير وبيجمع أبحاث مجموعة من الباحثين ومن الاتجاهات اللي بتناقشها إن المستعمرين ممكن يكونوا اتفرقوا على أكتر من مكان بدل ما",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  },
+  {
+   "block": "b31",
+   "from": 909.86,
+   "to": 918.63,
+   "seconds": 8.77,
+   "text": "يختفوا كلهم مرة واحدة وده يفسّر حاجة مهمة إن كل دليل بيلاقوه دلوقتي بيلاقوه مكان مختلف والكلمة اللي سابوها كانت إجابة",
+   "title": "وده يفسّر / حاجة مهمة إن",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b31",
+   "from": 918.92,
+   "to": 919.67,
+   "seconds": 0.75,
+   "text": "إحنا بس لسه",
+   "title": "إحنا بس / لسه مش عارفين",
+   "element_types": "title+illustration",
+   "has_element": true
+  },
+  {
+   "block": "b31",
+   "from": 919.67,
+   "to": 920.54,
+   "seconds": 0.87,
+   "text": "مش عارفين نقراها",
+   "title": "",
+   "element_types": "illustration",
+   "has_element": true
+  }
+ ]
+}

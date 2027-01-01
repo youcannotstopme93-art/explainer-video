@@ -152,15 +152,22 @@ const probe = (file, entries) => {
 
 /* ١٠ — 30 fps and every block as long as its audio */
 {
-  const v = probe(film, "streams=codec_type,r_frame_rate");
+  /* ffprobe's entry name is `stream`, not `streams`: with `streams=` the
+   * writer returns empty objects and the fps reads 0.000 — that is how this
+   * item first reported a false FAIL on a 30 fps film (measured 2027-01-01). */
+  const v = probe(film, "stream=codec_type,r_frame_rate");
   const s = (v.streams || []).find((x) => x.codec_type === "video") || {};
   const [num, den] = String(s.r_frame_rate || "0/1").split("/").map(Number);
   const fps = den ? num / den : 0;
   const d = Number((probe(film, "format=duration").format || {}).duration || 0);
   const blocks = (ep.blocks || []).reduce((a, b) => a + (Number(b.seconds) || 30), 0);
-  const ok = Math.abs(fps - 30) < 0.01 && Math.abs(d - blocks) <= 0.05;
+  /* the delivered film ends with its end card, so its length is the blocks
+   * plus the end card — comparing against the blocks alone failed a correct
+   * 923.808 s film by exactly the 3.008 s card (measured 2027-01-01). */
+  const endCard = Number(ep.endCardSeconds || 3.008);
+  const ok = Math.abs(fps - 30) < 0.01 && Math.abs(d - (blocks + endCard)) <= 0.05;
   add(10, "30 fps and every block as long as its audio", ok ? "PASS" : "FAIL",
-    `fps ${fps.toFixed(3)} · film ${d.toFixed(3)}s · blocks ${blocks.toFixed(3)}s`);
+    `fps ${fps.toFixed(3)} · film ${d.toFixed(3)}s · blocks ${blocks.toFixed(3)}s + end card ${endCard}s`);
 }
 
 const failed = items.filter((i) => i.result === "FAIL");
