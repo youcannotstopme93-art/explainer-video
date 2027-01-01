@@ -119,7 +119,12 @@ function project(name, elements) {
        * about the elements, so their plate carries the review a real one carries */
       plateReview: { verdict: "clean", note: "fixture plate: reviewed, no modern element in frame", reviewed: "2027-01-01", by: "test fixture" } }],
   }));
-  fs.writeFileSync(path.join(d, "words_aligned_forced_seq2.json"), JSON.stringify({ kind: "test", tokens }));
+  const alFile = path.join(d, "words_aligned_forced_seq2.json");
+  fs.writeFileSync(alFile, JSON.stringify({ kind: "test", tokens }));
+  const sha = createHash("sha256").update(fs.readFileSync(alFile)).digest("hex");
+  const ep = JSON.parse(fs.readFileSync(path.join(d, "episode.json"), "utf8"));
+  ep.wordsAlignment = { file: "words_aligned_forced_seq2.json", sha256: sha };
+  fs.writeFileSync(path.join(d, "episode.json"), JSON.stringify(ep));
   return d;
 }
 const clean = TYPES.map((t, i) => ({ ...good[t], in: 1 + i * 3.6, out: 4.6 + i * 3.6, anchor: { word: good[t].anchor.word, at: 1 + i * 3.6 } }));
@@ -356,6 +361,31 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   };
   ok("positive: an element on a measured word is not refused for its anchor", !mk("el-ok", "وايت", 2).includes("OFF_WORD"));
   ok("negative: an element anchored on an unmeasured function word is refused", mk("el-fn", "في", 1).includes("OFF_WORD"));
+}
+
+
+// the pin: a changed alignment file blocks the gate, a matching one does not
+{
+  const d = path.join(dir, "pin");
+  fs.mkdirSync(d, { recursive: true });
+  const al = { kind: "test", tokens: [{ text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 }] };
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify(al));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const mk = (name, pinSha) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: pinSha },
+      blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, titles: [], elements: [],
+        plateReview: { verdict: "clean", note: "fixture plate", reviewed: "2027-01-01", by: "test fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: the pinned alignment passes the pin check", !mk("pin-ok", sha).includes("ALIGNMENT_PIN"));
+  ok("negative: a changed alignment file is refused, with no fallback", mk("pin-bad", "0".repeat(64)).includes("ALIGNMENT_PIN"));
 }
 
 console.log(JSON.stringify({ pass, fail, dir }));

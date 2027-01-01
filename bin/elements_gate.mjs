@@ -19,6 +19,7 @@
  * it broke, so a diagnosis here is reproducible instead of a claim.
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS, titleInScript } from "../engine/elements.js";
@@ -38,24 +39,25 @@ function pickAlignment(dir, explicit) {
    * word an element or a title stands on (owner, 1 Jan 2027 23:29) */
   try {
     const ep = JSON.parse(fs.readFileSync(path.join(dir, "episode.json"), "utf8"));
-    if (ep.wordsAlignment && ep.wordsAlignment.file && fs.existsSync(path.join(dir, ep.wordsAlignment.file)))
-      return path.join(dir, ep.wordsAlignment.file);
-  } catch {}
-  for (const f of ["words_aligned_forced_seq2.json"]) {
-    const p = path.join(dir, f);
-    if (fs.existsSync(p)) return p;
-  }
-  const pick = (re) => fs.readdirSync(dir).filter((f) => re.test(f))
-    .map((f) => ({ f: path.join(dir, f), m: fs.statSync(path.join(dir, f)).mtimeMs }))
-    .sort((a, b) => b.m - a.m)[0];
-  const f = pick(/^words_aligned_forced.*\.json$/) || pick(/^words_aligned_real.*\.json$/);
-  return f ? f.f : null;
+    const pin = ep.wordsAlignment;
+    if (pin && pin.file) {
+      const f = path.join(dir, pin.file);
+      if (!fs.existsSync(f)) return { error: `the pinned alignment ${pin.file} is not there` };
+      const sha = crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+      if (pin.sha256 && sha !== pin.sha256) return { error: `the pinned alignment ${pin.file} is not the pinned file (pinned ${String(pin.sha256).slice(0,12)}, on disk ${sha.slice(0,12)})` };
+      return f;
+    }
+    return { error: "the episode pins no wordsAlignment" };
+  } catch (e) { return { error: `the episode's pin could not be read: ${e.message}` }; }
+  return { error: "no pinned alignment" };
 }
 
 const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"));
 const KEEP = loadKeep(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
 const MIN_GAP = Number(KEEP.min_gap_s || 8);
-const alignFile = pickAlignment(epDir, opt("alignment", null));
+const pickRes = pickAlignment(epDir, opt("alignment", null));
+const pinError = typeof pickRes === "string" ? null : (pickRes && pickRes.error) || "no pinned alignment";
+const alignFile = typeof pickRes === "string" ? pickRes : null;
 const align = alignFile && fs.existsSync(alignFile) ? JSON.parse(fs.readFileSync(alignFile, "utf8")) : null;
 const tokens = align ? (align.tokens || []).filter((t) => typeof t.start === "number") : [];
 
@@ -67,6 +69,8 @@ const failures = [];
 const warnings = [];
 const unverified = [];
 const fail = (rule, block, id, detail, measured) => failures.push({ rule, block, id, detail, measured });
+/* no silent fallback: a missing pin, a wrong pin or a changed file blocks the gate */
+if (pinError) fail("ALIGNMENT_PIN", "-", "episode", pinError, null);
 
 const types = Object.fromEntries(TYPES.map((t) => [t, 0]));
 let elements = 0;
