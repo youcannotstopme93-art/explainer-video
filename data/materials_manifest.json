@@ -101455,5 +101455,13 @@
    "licence_status": "OWN_OR_DERIVED",
    "provenance": null
   }
+ ],
+ "superseded_references": [
+  {
+   "superseded_asset": "basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+   "superseded_by": "assets/fixed/cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
+   "reason": "the owner replaced the four older cards with the twenty (telegram 331595412 + 331812870); the old file is out of the tree and stays in git history",
+   "source": "owner via main, 1 Jan 2027"
+  }
  ]
 }

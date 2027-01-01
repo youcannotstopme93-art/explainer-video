@@ -24,6 +24,7 @@ import { resolveEndCardStrict, readRegistry, assertAuthoritativeSet, endcardCach
 import { filmAudioBitrateK, filmAudioArgs, prepareFilmAudio } from "../engine/encode_audio.mjs";
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
+import { assertCovered } from "./material_coverage.mjs";
 import { journalName } from "../engine/gate_journal.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -362,6 +363,9 @@ async function assembleMix(timing = {}) {
   // left alone here — the encode stage owns it.
   // a mix's own outputs are always rebuilt by this run, so they are never
   // checkpoints: no sourceTime here, they go whether they are fresh or not
+  // assembly consumes the end card, so the approved set is a precondition here
+  // and nowhere earlier: a block render is not a delivery (owner, 2027-01-01)
+  requireAuthoritativeSet();
   const cleaned = cleanStage({ outDir: OUT, stage: "mix", filmName: EP.fileName || "episode.mp4", forceClean: args.includes("--force-clean") });
   for (const f of cleaned.removed) log(`stale artefact removed: ${path.join(path.basename(OUT), f)}`);
   for (const f of cleaned.forced) log(`--force-clean removed: ${path.join(path.basename(OUT), f)}`);
@@ -485,6 +489,21 @@ async function assembleEncode() {
   const mixed = path.join(OUT, "mix.m4a");
   const audio = fs.existsSync(mixed) ? mixed : path.resolve(epDir, EP.approvedAudio || "");
   if (!audio || !fs.existsSync(audio)) throw new Error("encode: no mix and no approved audio to mux");
+  /* A mix on disk is only the mix the report describes. If out/mix.m4a is older
+   * than the report that measured it — or was produced before the limiter was in
+   * the chain — the film would be muxed with audio no gate ever measured. The
+   * encode refuses a stale mix instead of shipping it. */
+  if (audio === mixed) {
+    const repPath = path.join(OUT, "audio_report.json");
+    if (!fs.existsSync(repPath)) throw new Error("encode: out/mix.m4a has no audio_report.json — re-run --only=mix");
+    const rep = JSON.parse(fs.readFileSync(repPath, "utf8"));
+    const now = sha256(mixed);
+    const recorded = (rep.mix || {}).sha256;
+    if (!recorded || recorded !== now) throw new Error(`encode: out/mix.m4a is not the mix in audio_report.json (file ${now.slice(0,12)} vs report ${String(recorded).slice(0,12)}) — re-run --only=mix`);
+    const chain = String((rep.mix || {}).chain || (rep.loudnorm || {}).chain || "");
+    if (!chain) throw new Error("encode: the mix on disk carries no recorded chain — the limiter cannot be proven, re-run --only=mix");
+    if (!/alimiter/.test(chain)) throw new Error("encode: the measured mix was made without the limiter — re-run --only=mix");
+  }
   // the master's own length, so the mix can be padded to it and the gate can
   // compare the film to it afterwards
   const masterSeconds = await new Promise((res) => {
@@ -1011,6 +1030,13 @@ if (only === "frames") {
   for (const b of EP.blocks) if (sel.includes(b)) await frames(b);
   fs.writeFileSync(path.join(epDir, "episode.json"), JSON.stringify(EP, null, 1));
 }
+/* the render itself refuses a block that its shots cannot fill: no extension,
+ * no freeze, no black (owner, 1 Jan 2027) */
+if (only === "all" || only === "render") {
+  const cov = assertCovered(EP, epDir, sel.map((b) => b.id));
+  report.coverage = { ok: cov.ok, blocks: cov.rows.map((r) => ({ block: r.block, seconds: r.seconds, covered: r.covered, missing: r.missing })) };
+  if (!cov.ok) process.exit(1);
+}
 if (only === "all" || only === "render") {
   const { server, port } = await startServer({ systemRoot: SYSTEM, projectDir: epDir });
   const browser = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
@@ -1105,6 +1131,15 @@ if (fs.existsSync(film) && !args.includes("--no-audio-bus")) {
     log(`audio bus: the measurement could not run — ${e.message}`);
   }
 }
+/* The coverage verdict belongs to delivery, not to the render: the renderer
+ * extends the last frame so a block is never black, and this check refuses to
+ * let that extension pass as coverage (owner, 1 Jan 2027). */
+let coverageOk = true;
+if (only === "all" || only === "gate") {
+  const cov = assertCovered(EP, epDir, null);
+  coverageOk = cov.ok;
+  report.coverage = { ok: cov.ok, blocks: cov.rows.map((r) => ({ block: r.block, seconds: r.seconds, covered: r.covered, missing: r.missing })) };
+}
 if (only === "all" || only === "gate") report.gate = await gate(film);
 report.output = fs.existsSync(film) ? { path: path.relative(epDir, film), sha256: sha256(film), bytes: fs.statSync(film).size } : null;
 // a gate-only run must not erase a render report it did not produce: if this run
@@ -1126,6 +1161,13 @@ if (report.gate && report.gate.decision !== "PASS") {
   process.exitCode = 1;
 }
 
+// a coverage verdict that only appears in the report is not a refusal: if the
+// blocks cannot be filled by their shots, the run fails even when the gate
+// itself said PASS (owner, 2027-01-01 — a recorded false is not a gate)
+if (!coverageOk) {
+  log(`coverage FAIL: ${(report.coverage.blocks || []).filter((b) => !b.covered).length} block(s) short of their length — the run exits non-zero`);
+  process.exitCode = 1;
+}
 // a report that contradicts itself is a failed run
 if (report.gate && report.gate.self_check && report.gate.self_check.result === "FAIL") {
   log(`gate report self-check FAILED: ${report.gate.self_check.detail}`);

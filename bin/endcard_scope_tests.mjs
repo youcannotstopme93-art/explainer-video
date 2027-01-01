@@ -9,6 +9,17 @@ import path from "node:path";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
 
+
+/* The engine that actually runs: the entry file, plus any local engine it imports.
+ * bin/basira.mjs is a shim once the runner points at v2, and a source check has to
+ * read the code that runs, not the shim. */
+function engineFiles(here) {
+  const entry = "basira.mjs";
+  const src = fs.readFileSync(path.join(here, entry), "utf8");
+  const imported = [...src.matchAll(/import "\.\/([A-Za-z0-9_]+\.mjs)"/g)].map((m) => m[1]);
+  return [entry, ...imported];
+}
+
 let pass = 0, fail = 0;
 const ok = (n, c, d = "") => { if (c) { pass++; console.log(`PASS ${n}`); } else { fail++; console.log(`FAIL ${n}${d ? " — " + d : ""}`); } };
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "endcard-scope-"));
@@ -75,7 +86,8 @@ spawnSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320
 
 /* 4 — no assembly path bypasses the gate */
 {
-  const src = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "basira.mjs"), "utf8");
+  const here2 = path.dirname(new URL(import.meta.url).pathname);
+  const src = engineFiles(here2).map((f) => fs.readFileSync(path.join(here2, f), "utf8")).join("\n");
   {
     const start = src.indexOf("async function assembleMix(");
     const gateAt = src.indexOf("requireAuthoritativeSet();", start);

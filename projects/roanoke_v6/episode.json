@@ -4625,7 +4625,6 @@
    "plateMaterial": "b31_plate"
   }
  ],
- "endCard": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
  "unusedGenerated": [
   {
    "name": "video-37130f7f.mp4",
@@ -4641,7 +4640,6 @@
   }
  ],
  "endcards": {
-  "used": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
   "seconds": 3.008,
   "note": "the end card is the delivered card: BASIRA lockup, the episode tagline, the subscribe button"
  },
@@ -4830,5 +4828,8 @@
    "bytes": 2506830,
    "reason": "owner-supplied replacement received 2027-01-01 and bound to b20"
   }
- ]
+ ],
+ "subject": "history.ayutthaya",
+ "orientation": "wide",
+ "endcard_source": "channel fixed assets — chosen by subject and orientation from the twenty in assets/fixed/cards (owner 1 Jan 2027)"
 }

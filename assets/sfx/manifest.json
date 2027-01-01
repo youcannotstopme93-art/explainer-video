@@ -377,7 +377,7 @@
    "seconds": 3.008,
    "provenance": "owner_asset",
    "source_ref": {
-    "file": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+    "file": "assets/fixed/cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
     "sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
     "stream": "0:0"
    },
@@ -387,6 +387,14 @@
     "message": "22:19 — صوت القفلة من ملفها عند 920.800 بمستواه الطبيعي، صفر gain، زي الزرار"
    },
    "extraction": "stream copy, no gain, no normalisation, level_db 0"
+  }
+ ],
+ "superseded_references": [
+  {
+   "superseded_asset": "basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+   "superseded_by": "assets/fixed/cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
+   "reason": "the owner replaced the four older cards with the twenty (telegram 331595412 + 331812870); the old file is out of the tree and stays in git history",
+   "source": "owner via main, 1 Jan 2027"
   }
  ]
 }

@@ -5,7 +5,6 @@
  "height": 1080,
  "approvedAudio": "public/music.mp3",
  "approvedAudioSha256": "3a8b2d38fedb1a3500ba12a8775c78b8f51e00d6d15a8ed57fcda1b014d1c214",
- "endCard": "public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
  "endCardSeconds": 3.008,
  "motionPerMinute": 8,
  "videoBitrateK": 3500,
@@ -3678,5 +3677,8 @@
   ],
   "liftPx": 30
  },
- "materialsSourceError": "materialsSource \"materials_manifest.json\" is declared but not on disk"
+ "materialsSourceError": "materialsSource \"materials_manifest.json\" is declared but not on disk",
+ "subject": "history.ayutthaya",
+ "orientation": "wide",
+ "endcard_source": "channel fixed assets — chosen by subject and orientation from the twenty in assets/fixed/cards"
 }

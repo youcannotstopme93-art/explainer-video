@@ -733,6 +733,11 @@
   "word_start": 920.8,
   "sync_ms": 0,
   "level_basis": "source:public/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4#stream0 (no gain)",
-  "level_source": "asset itself — 0 dB, unity"
+  "level_source": "asset itself — 0 dB, unity",
+  "level_basis_superseded": {
+   "measured_on": "basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
+   "card_now": "basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
+   "note": "the level was measured on the superseded card; the card the build uses is the central one named here, and this change does not re-measure it"
+  }
  }
 ]

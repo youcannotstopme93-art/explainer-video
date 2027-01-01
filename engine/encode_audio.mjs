@@ -64,7 +64,7 @@ export function truePeakOf(run, file) {
  * Prepare the film's audio at `out`, limited to `ceilingDb` true peak.
  * `run` is a spawn helper that returns { status, stderr }.
  */
-export function prepareFilmAudio({ run, input, out, ceilingDb = -1.5, sampleRate = 48000, attempts = 3, log = () => {} }) {
+export function prepareFilmAudio({ run, input, out, ceilingDb = -1.5, sampleRate = 48000, attempts = 3, codecMarginDb = 0.25, log = () => {} }) {
   const ceiling = Number(ceilingDb);
   let limitDb = ceiling - 0.15;                       // first aim, 0.15 dB under the rule
   for (let i = 1; i <= attempts; i++) {
@@ -75,8 +75,10 @@ export function prepareFilmAudio({ run, input, out, ceilingDb = -1.5, sampleRate
     const tp = truePeakOf(run, out);
     log(`[encode] film audio attempt ${i}: limit ${limitDb.toFixed(2)} dBFS -> measured TP ${tp == null ? "unmeasured" : tp} dBTP (ceiling ${ceiling})`);
     if (tp == null) throw new Error("the prepared audio could not be measured — a film whose peak is unknown is not shipped");
-    if (tp <= ceiling + 0.01) return { file: out, true_peak_db: tp, limit_db: +limitDb.toFixed(2), attempts: i };
-    limitDb -= (tp - ceiling) + 0.05;
+    /* the film is not shipped as PCM: the AAC encode adds its own overshoot, so the
+     * prepared file must land under the ceiling by that margin, not on it */
+    if (tp <= ceiling - codecMarginDb + 0.01) return { file: out, true_peak_db: tp, limit_db: +limitDb.toFixed(2), attempts: i, codec_margin_db: codecMarginDb };
+    limitDb -= (tp - (ceiling - codecMarginDb)) + 0.05;
   }
   throw new Error(`the film's audio could not be held under ${ceiling} dBTP in ${attempts} attempts`);
 }

@@ -153,9 +153,14 @@ const call = (f) => resolveEndCardStrict(f.ep, { fsImpl: fs, pathImpl: path, epD
 
 // 6 — wiring: both entry points gate the build and bind the cached card to its source sha
 {
-  for (const f of ["../bin/basira.mjs", "../bin/basira_v2.mjs"]) {
-    const src = fs.readFileSync(new URL(f, import.meta.url), "utf8");
-    const base = path.basename(f);
+  const hereDir = path.dirname(new URL(import.meta.url).pathname);
+  const entrySrc = fs.readFileSync(path.join(hereDir, "basira.mjs"), "utf8");
+  /* an engine is a file that builds the assembly; a one-line shim is not one */
+  const engines = ["basira.mjs", ...[...entrySrc.matchAll(/import "\.\/([A-Za-z0-9_]+\.mjs)"/g)].map((m) => m[1])]
+    .filter((f) => /async function assembleMix\(/.test(fs.readFileSync(path.join(hereDir, f), "utf8")));
+  ok("6 there is at least one engine that builds the assembly", engines.length >= 1, engines.join(", "));
+  for (const base of engines) {
+    const src = fs.readFileSync(path.join(hereDir, base), "utf8");
     ok(`6 ${base} imports the strict resolver and the set gate`, /import \{ resolveEndCardStrict, readRegistry, assertAuthoritativeSet, endcardCacheState \}/.test(src));
     ok(`6 ${base} calls resolveEndCardStrict(EP`, /resolveEndCardStrict\(EP, \{/.test(src));
     ok(`6 ${base} refuses the whole set before it builds`, /assertAuthoritativeSet\(reg, \{ fsImpl: fs, pathImpl: path, searchDirs: CLOSER_SEARCH_DIRS\(\) \}\)/.test(src));
@@ -163,7 +168,7 @@ const call = (f) => resolveEndCardStrict(f.ep, { fsImpl: fs, pathImpl: path, epD
     ok(`6 ${base} binds the cached card to the source sha through endcardCacheState`, /endcardCacheState\(\{ fsImpl: fs, normPath: norm, stampPath, srcSha256: card\.sha256 \}\)/.test(src));
     ok(`6 ${base} has no silent skip`, !/endCard missing, skipped/.test(src));
   }
-  const src = fs.readFileSync(new URL("../bin/basira.mjs", import.meta.url), "utf8");
+  const src = engines.map((f) => fs.readFileSync(path.join(hereDir, f), "utf8")).join("\n");
   ok("6 the closer gate sits in assembly, not in the render path (owner, 2027-01-01)",
     /async function assembleMix\(timing = \{\}\) \{/.test(src) && !/if \(only === "all" \|\| only === "render"\) \{\s*\n\s*requireAuthoritativeSet\(\);/.test(src));
 }
