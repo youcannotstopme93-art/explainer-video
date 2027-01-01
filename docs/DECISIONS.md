@@ -85,6 +85,13 @@
 - **الأثر:** `episode.json` materials + bindings (السجلات القديمة superseded).
 - **الحالة:** VERIFIED للتسجيل والربط. **UNVERIFIED** لإزالة الصوت (لسه ما اتعملتش).
 
+## D-013 — بروتوكول التشغيل إلزامى وبيتحمّل مع بداية الجلسة
+- **النص:** الأدوار (أنا المنفّذ، صاحب المشروع صاحب الاعتماد) · الكلام المنقول مش حقيقة من غير مصدر محدد · مصدر الحقيقة هو ملفات المشروع المعتمدة والـgit والـhashes ونتائج التشغيل · الإنتاج قبل الكلام · ممنوع طلب معلومة موثّقة. التفصيل: `docs/OPERATING_PROTOCOL.md`.
+- **المصدر:** owner — Telegram 332212591، 2027-01-01 14:19 EET (عبر نقل main). **الرسالة نفسها ماتقريتش فى الجلسة دى** — النص اللى فى `docs/OPERATING_PROTOCOL.md` هو صياغتى لنقل main، مش نسخة من الرسالة.
+- **التاريخ:** 2027-01-01.
+- **الأثر:** `docs/OPERATING_PROTOCOL.md` · `AGENTS.md` · `CLAUDE.md` · `.cursor/rules/operating-protocol.mdc` · `bin/protocol_sync.mjs` · `bin/protocol_boot.mjs` · `bin/protocol_audit.mjs` · `bin/operating_protocol_tests.mjs` · `bin/guards/operating_protocol.mjs` · `scripts/install.sh` · `docs/RULES.md`.
+- **الحالة:** VERIFIED للتعليم (رقم الرسالة) · **UNVERIFIED — agent judgement** للصياغة (مفيش نص الرسالة عندى).
+
 ## تعارضات مسجّلة (مش محسومة منى)
 - **T-001:** «الحد 15 LU» — D-003 بيقول اجتهاد، لكن نص `MIX_GATE` القديم كان بيقدمه كجزء من قاعدة معتمدة. اتسجل، والحالة على الحد الأعلى: UNVERIFIED.
 - **T-002:** «15 فيديو» — التركيبة اتثبتت من كلام صاحب القناة (9+3+3)، ومفيش مستند مكتوب ليها. المرجع: `episode.json` نفسه + `docs/VIDEO_*` مش موجود.

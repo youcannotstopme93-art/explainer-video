@@ -21,19 +21,29 @@ the film's own bytes. Nothing is estimated from a duration or read from a manife
 | `registry/ASSET_REGISTRY.json` | every approved asset by id and full sha256 |
 | `registry/MANIFEST_INPUTS.json` | the governing inputs and their hashes |
 | `assets/` | fonts, reference frames, the logo, the subscribe button |
+| `docs/OPERATING_PROTOCOL.md` | the operating protocol: roles, what counts as a source, what a claim needs. `AGENTS.md`, `CLAUDE.md` and `.cursor/rules/operating-protocol.mdc` are generated from it |
+| `bin/protocol_boot.mjs` | session start: loads the protocol and fails if a loaded copy is stale |
+| `bin/protocol_audit.mjs` | lints a report: a claim with no command, exit code or source fails |
 
 ## Requirements
 
 - Node 22 or newer. Running the gate needs no npm packages.
 - ffmpeg and ffprobe on PATH, built with libx264.
-- Playwright Chromium for rendering and the title layer.
+- Playwright Chromium for rendering and the title layer: `playwright-core` resolved from
+  `PLAYWRIGHT_PATH` or `config.json` `playwrightPath`, and a browser binary from
+  `CHROME_PATH` or `config.json` `chromePath` when it is set, otherwise Playwright's own
+  Chromium — the same two settings `engine/browser.mjs` reads.
+- Python 3.8 or newer, standard library only, for `bin/verify_assets.py`.
 
-`scripts/install.sh` checks each of these and names the one that is missing.
+`scripts/install.sh` checks every one of these and names the one that is missing. It
+checks and does not install: nothing is downloaded or changed, and a missing requirement
+exits 1 instead of being reported as ready. `bin/install_check_tests.mjs` removes each
+requirement in turn and fails if the removal goes unnoticed.
 
 ## Run
 
 ```sh
-scripts/install.sh                              # check the environment
+scripts/install.sh                              # check the environment, then load the protocol
 python3 bin/verify_assets.py --selftest         # the asset tool must reject tampering
 node bin/basira_v2.mjs <episodeDir>             # render, mix, encode, assemble, gate
 node bin/basira_v2.mjs <episodeDir> --gate-only # gate an already rendered film
