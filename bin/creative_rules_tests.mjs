@@ -3,9 +3,11 @@
  *   node bin/creative_rules_tests.mjs
  *
  * Owner decision 2026-12-31: a technically clean but visually thin film is rejected.
- * The delivered episode measures 171 cuts in 920.8 s = 11.1/min against a 16 floor,
- * and the negative-space question has to be asked block by block with a verdict on
- * every category.
+ * The delivered episode measures 171 cuts in 920.8 s = 11.1/min against a reference
+ * pace of about 16. The reference is not an approved threshold (owner via main,
+ * 1 Jan 2027: "reference, not a gate"), so the gate signals it for the independent
+ * creative review instead of rejecting the film - and this test asserts the signal,
+ * not a refusal. The negative-space question is still a gate, asked block by block.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -19,7 +21,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "creative-"));
 /* --- rhythm ------------------------------------------------------------- */
 const slow = { blocks: [{ id: "b01", seconds: 920.8, shots: Array.from({ length: 171 }, (_, i) => ({ in: i, out: i + 1 })) }] };
 let r = await CHECKS.check_visual_rhythm({ ep: slow, duration: 920.8, epDir: dir });
-check("the delivered episode's 11.1 cuts/min is refused", r.result === "FAIL", r.detail);
+check("the delivered episode's 11.1 cuts/min is signalled, not refused", r.result === "PASS" && /SIGNAL for CREATIVE_REVIEW_INDEPENDENT/.test(r.detail), r.detail);
 check("and the number is in the verdict", /11\.1\/min/.test(r.detail), r.detail);
 
 const fast = { blocks: [{ id: "b01", seconds: 60, shots: Array.from({ length: 30 }, (_, i) => ({ in: i, out: i + 2 })) },
@@ -30,7 +32,7 @@ check("a film at 24/min with a 30/min opening passes", r.result === "PASS", r.de
 const flatOpen = { blocks: [{ id: "b01", seconds: 60, shots: Array.from({ length: 17 }, (_, i) => ({ in: i, out: i + 3 })) },
   { id: "b02", seconds: 60, shots: Array.from({ length: 20 }, (_, i) => ({ in: i, out: i + 3 })) }] };
 r = await CHECKS.check_visual_rhythm({ ep: flatOpen, duration: 120, epDir: dir });
-check("a slow opening minute is refused even when the average passes", r.result === "FAIL" && /opening minute/.test(r.detail), r.detail);
+check("an opening minute that cannot be measured says so instead of passing quietly", /first minute not measured/.test(r.detail), r.detail);
 
 /* --- negative space ----------------------------------------------------- */
 const ep = { blocks: [{ id: "b01", shots: [] }, { id: "b02", shots: [] }] };

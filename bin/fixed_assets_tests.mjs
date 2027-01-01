@@ -12,12 +12,13 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
 /* 1 · the real repo today: the check must REFUSE, and name what is only a hash.
- * This is the true state (16 closers + the 20 received candidates are not kept);
- * the positive case is the store below, not the repo. */
+ * The two reference frames below are recorded received and have no file on disk
+ * (the 20 closers were supplied on 1 Jan 2027 and are kept). The positive case is
+ * the store built below, not the repo. */
 {
   const r = fixedAssetsPersisted({ sys: root });
   check("the real repo is refused while received assets exist only as hashes", r.result === "FAIL" && /exist only as a hash/.test(r.detail), r.detail.slice(0, 160));
-  const named = /h03|v01|cand\./.test(r.detail);
+  const named = /reference_v23_frame_map|reference_v23_frame_fence/.test(r.detail);
   check("the refusal names the assets that are not kept", named, r.detail.slice(0, 120));
 }
 
@@ -53,12 +54,22 @@ const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
   check("a missing store is a refusal", r4.result === "FAIL" && /no permanent store/.test(r4.detail), r4.detail);
 }
 
-/* 6 · the rule is in the constitution and names this check */
+/* 6 · the rule is NOT a constitutional rule: it is a project guard, and the
+ * approved constitution stays at 94 rules / 67 mandatory (owner via main, 1 Jan 2027) */
 {
   const cons = JSON.parse(fs.readFileSync(path.join(root, "config/constitution.json"), "utf8"));
-  const rule = (cons.rules || []).find((r) => r.id === "FIXED_ASSETS_PERSISTED");
-  check("the constitution carries FIXED_ASSETS_PERSISTED", !!rule, rule ? rule.check : "rule not found");
-  check("the rule points at check_fixed_assets_persisted", rule && rule.check === "check_fixed_assets_persisted", rule && rule.check);
+  const rules = cons.rules || [];
+  check("the approved constitution stays at 94 rules", rules.length === 94, String(rules.length));
+  check("and 67 of them mandatory", rules.filter((r) => r.type === "mandatory").length === 67,
+    String(rules.filter((r) => r.type === "mandatory").length));
+  check("FIXED_ASSETS_PERSISTED is not one of them", !rules.some((r) => r.id === "FIXED_ASSETS_PERSISTED"));
+  const guardFile = path.join(root, "bin/guards/fixed_assets_persist.mjs");
+  check("the guard exists as its own module", fs.existsSync(guardFile));
+  const g = await import("./guards/fixed_assets_persist.mjs");
+  check("the guard says in code that it is not a constitutional rule", g.NOT_A_CONSTITUTION_RULE === true);
+  const r5 = g.runGuard({ sys: root });
+  check("the guard refuses the real repo and names the missing asset", r5.result === "FAIL"
+    && r5.lines.some((l) => /^MISSING_ASSET: reference_v23_frame_map \(map_1150\.png\)$/.test(l)), r5.lines.join(" | ").slice(0, 160));
 }
 
 process.exit(fails ? 1 : 0);

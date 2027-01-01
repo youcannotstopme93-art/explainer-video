@@ -1376,10 +1376,13 @@ const CHECKS = {
         { encoding: "utf8", maxBuffer: 1 << 26, timeout: 120000 });
       if (r.status === 0) firstCuts = (String(r.stderr).match(/pts_time:/g) || []).length;
     }
+    /* 16 and 28 are REFERENCE paces, not approved gates (owner via main, 1 Jan 2027:
+     * "reference, not a gate"). They raise a SIGNAL for CREATIVE_REVIEW_INDEPENDENT;
+     * they never reject the film on their own. */
     const signal = [];
     if (perMin < 16) signal.push(`${perMin}/min is below the reference pace of about 16`);
     if (firstCuts != null && dur >= 60 && firstCuts < 28) signal.push(`the first minute is ${firstCuts} pieces, below the reference 28-40`);
-    const detail = `${cuts} pieces over ${dur.toFixed(1)}s = ${perMin}/min${firstCuts != null ? ` · first minute ${firstCuts}` : ""} · measured from ${source}`
+    const detail = `${cuts} pieces over ${dur.toFixed(1)}s = ${perMin}/min${firstCuts != null ? ` · first minute ${firstCuts}` : " · first minute not measured (no film)"} · measured from ${source}`
       + (signal.length ? ` · SIGNAL for CREATIVE_REVIEW_INDEPENDENT: ${signal.join("; ")} — a reference, not a rejection` : " · at or above the reference pace");
     return { result: "PASS", detail };
   },

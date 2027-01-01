@@ -46,12 +46,13 @@ export function fixedAssetsPersisted({ sys }) {
     kept.set(h, p);
   }
   const orphans = [];
+  const missing = [];
   for (const a of received) {
     const h = a.local_sha256 || a.sha256;
-    if (!h) { orphans.push(`${a.id}: received with no hash at all`); continue; }
-    if (!kept.has(h)) orphans.push(`${a.id} (${String(h).slice(0, 12)})`);
+    if (!h) { orphans.push(`${a.id}: received with no hash at all`); missing.push({ id: a.id, file: a.filename || null, reason: "received with no hash at all" }); continue; }
+    if (!kept.has(h)) { orphans.push(`${a.id} (${String(h).slice(0, 12)})`); missing.push({ id: a.id, file: a.filename || null, sha256: h }); }
   }
-  if (wrong.length) return { result: "FAIL", detail: `the permanent store disagrees with itself: ${wrong.slice(0, 4).join("; ")}` };
-  if (orphans.length) return { result: "FAIL", detail: `${orphans.length} received asset(s) exist only as a hash — no file in ${STORE} carries it: ${orphans.slice(0, 6).join(", ")}` };
-  return { result: "PASS", detail: `${received.length} received asset(s) have a file in ${STORE} whose hash is the recorded one` };
+  if (wrong.length) return { result: "FAIL", missing: wrong.map((w) => ({ id: String(w).split(":")[0], file: null, reason: w })), detail: `the permanent store disagrees with itself: ${wrong.slice(0, 4).join("; ")}` };
+  if (orphans.length) return { result: "FAIL", missing, detail: `${orphans.length} received asset(s) exist only as a hash — no file in ${STORE} carries it: ${orphans.slice(0, 6).join(", ")}` };
+  return { result: "PASS", missing: [], detail: `${received.length} received asset(s) have a file in ${STORE} whose hash is the recorded one` };
 }

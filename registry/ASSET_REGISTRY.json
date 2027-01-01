@@ -435,11 +435,12 @@
    "bytes": 13745436,
    "spec": {},
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "missing",
    "in_custody": true,
    "local_sha256": "09d095c3eb55e1a36a67f6c8815a91da74ed47eec140b6b217f7e1fbe25a1a4b",
    "source": "LOCK_INPUTS.json entry",
-   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38",
+   "status_note": "declared received and in_custody, but no file on disk under assets/fixed/ (disk search of /workspace /downloads /tmp /home found none, 1 Jan 2027). The original hash is kept; absence is a refusal, never a pass."
   },
   {
    "id": "reference_v23_frame_map",
@@ -450,11 +451,12 @@
    "bytes": 2511097,
    "spec": {},
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "missing",
    "in_custody": true,
    "local_sha256": "966c92989611edc536baab4fe0cf08d2547ecb3eb0e5f0d8653b96c34a33f62d",
    "source": "LOCK_INPUTS.json entry",
-   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38",
+   "status_note": "declared received and in_custody, but no file on disk under assets/fixed/ (disk search of /workspace /downloads /tmp /home found none, 1 Jan 2027). The original hash is kept; absence is a refusal, never a pass."
   },
   {
    "id": "reference_v23_frame_fence",
@@ -465,11 +467,12 @@
    "bytes": 1646418,
    "spec": {},
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "missing",
    "in_custody": true,
    "local_sha256": "a9665696a545e61497ca5109a307fa7279a153e517fb722d18e28d0aaa3da948",
    "source": "LOCK_INPUTS.json entry",
-   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38",
+   "status_note": "declared received and in_custody, but no file on disk under assets/fixed/ (disk search of /workspace /downloads /tmp /home found none, 1 Jan 2027). The original hash is kept; absence is a refusal, never a pass."
   },
   {
    "id": "reference_v23_frame_village",
@@ -480,11 +483,12 @@
    "bytes": 1065767,
    "spec": {},
    "licence": "owner-provided",
-   "status": "approved",
+   "status": "missing",
    "in_custody": true,
    "local_sha256": "11e3960322954233ea15a42118e552ab15fdf3c2d82e290ce07bad6f6c1a69ff",
    "source": "LOCK_INPUTS.json entry",
-   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38"
+   "verified_by": "custodian sha256 on receipt 2026-12-29 04:38",
+   "status_note": "declared received and in_custody, but no file on disk under assets/fixed/ (disk search of /workspace /downloads /tmp /home found none, 1 Jan 2027). The original hash is kept; absence is a refusal, never a pass."
   },
   {
    "id": "cand.v01",
