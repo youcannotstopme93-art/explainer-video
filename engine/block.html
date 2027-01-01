@@ -8,23 +8,25 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 #c{position:absolute;left:0;top:0}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
 #stage svg{position:absolute;left:0;top:0;overflow:visible}
-#titles{position:absolute;left:0;right:0;bottom:108px;height:260px;pointer-events:none}
+#titles{position:absolute;left:0;right:0;bottom:238px;height:260px;pointer-events:none}
 /* D15_TITLE_GOLD_ONLY (owner, 2026-12-31): a title is gold and nothing else.
  * The white line above the gold word is cancelled for good — there is no white
  * ink anywhere in a title. The gold rule stays, the type is larger and heavier
  * so it reads on a phone, and the count per block is set by the content. */
-.tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;font-family:LemonadaX;font-weight:700;
- font-variation-settings:'wght' 700;font-synthesis:none;
- font-size:84px;background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;
- color:transparent;-webkit-text-stroke:0;line-height:1.12;
- filter:drop-shadow(0 4px 10px rgba(0,0,0,.95)) drop-shadow(0 10px 34px rgba(0,0,0,.85))}
-.tt.num{font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-size:196px;letter-spacing:-1px;-webkit-text-stroke:0}
-.tt .g{display:block;font-family:LemonadaX;font-weight:700;font-variation-settings:'wght' 700;font-synthesis:none;font-size:48px;
- background:linear-gradient(90deg,#c9a227,#f0d47a);-webkit-background-clip:text;background-clip:text;color:transparent;
- margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
-.tt.num .g{font-family:LemonadaX;font-size:108px}
-.tt .r{display:block;width:290px;height:2.5px;background:linear-gradient(90deg,#c9a227,#f0d47a);margin:0 auto 18px;
- box-shadow:0 0 16px rgba(201,162,39,.5)}
+.tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;
+ font-family:CairoX;font-weight:900;font-synthesis:none;
+ font-size:114px;line-height:1;white-space:nowrap;
+ color:#FAF7EF;-webkit-text-stroke:0;
+ text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55);
+ filter:none}
+/* the DB Cooper reference (measured on that episode's frames): ONE line, warm
+ * white #FAF7EF, and only the keyword in peach #FFC47D. No gradient across the
+ * line, no second line, no box. The gold rule sits UNDER the keyword, its own
+ * width, 4-5 px thick, 2-6 px below the glyphs - never above the words. */
+.tt .k{color:#FFC47D;border-bottom:5px solid #FFC47D;padding-bottom:4px}
+.tt .w{color:#FAF7EF}
+.tt.num{font-size:196px;letter-spacing:-1px}
+.tt .r{display:none}
 #logo{position:absolute;left:56px;top:44px;width:130px;height:130px}
 </style></head>
 <body>
@@ -68,7 +70,7 @@ const tEls=(B.titles||[]).map(t=>{
   const d=document.createElement('div'); d.className='tt';
   const isNum=/^[0-9][0-9,.:٪%\s]*$/.test(t.text.trim());
   if(isNum) d.classList.add('num');
-  d.innerHTML=`<span class="r"></span>`+`<div class="w">${t.text}</div>`+(t.gold?`<div class="g">${t.gold}</div>`:'');
+  d.innerHTML=`<span class="k">${t.text}</span>`+(t.gold?` <span class="w">${t.gold}</span>`:'');
   titlesEl.appendChild(d);
   return {el:d,t};
 });
