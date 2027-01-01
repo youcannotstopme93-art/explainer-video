@@ -102,6 +102,11 @@ for(const f of ['/project/words_aligned_filled.json','/project/words_aligned_for
   try{ const j=await (await fetch(f)).json(); const w=j.tokens||j.words||[]; if(w.length){ TWORDS=w; break; } }catch(e){}
 }
 window.TITLE_ORDER={ordered:0,unverified:[],tooLong:[],source:TWORDS.length?'words':'none'};
+/* A canvas does not wait for a web font the way the DOM does: drawn before the
+ * face has loaded, it silently falls back and the title changes shape. The face
+ * is loaded and ready before the first title is drawn (owner, 2027-01-01). */
+try{ await document.fonts.load(`${TITLE_FONT.weight} ${TITLE_FONT.size}px ${TITLE_FONT.family}`); }catch(e){}
+try{ await document.fonts.ready; }catch(e){}
 const tEls=(B.titles||[]).map(t=>{
   /* On-screen numbers are Latin (owner rule, 1 Jan 2027). The renderer draws a
    * title as the project writes it, so a title carrying Arabic-Indic digits
@@ -127,63 +132,73 @@ const tEls=(B.titles||[]).map(t=>{
     if(w0>1030) size=Math.max(72,Math.floor(BASE*1030/w0));
     const w=measure(size);
     if(w>1130) window.TITLE_ORDER.tooLong.push({block:BID,text:t.text,gold:t.gold,width:Math.round(w),size});
-    /* The gold part AND its rule are drawn into one canvas copy and placed as
-     * one image. That is the only way the distance is exact: the rule sits
-     * GOLD_RULE.gap_from_ink_px lit rows below the last lit row of the gold
-     * part's own ink inside that canvas, so wherever the canvas lands on the
-     * page — integer or fractional — the two move together and the frame
-     * measures the same gap. Rulers that failed on real frames: the line box
-     * (30 px), the font metric (9 px), the DOM box + canvas raster (3 px).
-     * The gold part is the digits here, and Latin digits do not share the
-     * Arabic words' glyph metrics, so nothing but its own ink can be the ruler. */
-    const kw=d.querySelector('.k');
-    if(kw && GOLD_RULE.side==='below'){
-      const text=kw.textContent;
-      const cv=document.createElement('canvas').getContext('2d');
-      cv.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
-      const m=cv.measureText(text);
-      const PAD=8, ascent=Math.ceil(m.fontBoundingBoxAscent), descent=Math.ceil(m.fontBoundingBoxDescent);
-      const cw=Math.ceil(m.width)+PAD*2, ch=ascent+descent+PAD*2;
-      const off=document.createElement('canvas'); off.width=cw; off.height=ch;
-      const octx=off.getContext('2d');
-      octx.font=cv.font; octx.textBaseline='alphabetic';
-      const grad=octx.createLinearGradient(0,0,cw,0);
-      grad.addColorStop(0,GOLD_RULE.gradient[0]); grad.addColorStop(1,GOLD_RULE.gradient[1]);
-      octx.fillStyle=grad;
-      octx.fillText(text,PAD,PAD+ascent);
-      /* the lit pixels of that copy are the ruler */
-      const data=octx.getImageData(0,0,cw,ch).data;
-      let top=-1,bottom=-1,left=cw,right=-1;
-      for(let y=0;y<ch;y++){ for(let x=0;x<cw;x++){ if(data[(y*cw+x)*4+3]>40){
-        if(top<0) top=y; bottom=y; if(x<left) left=x; if(x>right) right=x; } } }
+    /* The title is drawn ONCE, as the element's only content, in one canvas:
+     * the white words, the gold word, and the rule under it. Measured on real
+     * frames: drawing only the gold part in a copy duplicated the line, because
+     * on a real title the gold element carries the whole line; and a rule placed
+     * from any box (line box, span box, font metric) missed the ink by 3-30 px.
+     * Inside one canvas the rule is 6 lit rows below the gold part's own ink by
+     * construction, and there is exactly one copy of the words. */
+    const lineText=(t.text||""), goldWord=(t.gold||"");
+    if(goldWord && lineText.includes(goldWord) && GOLD_RULE.side==='below'){
+      const probe=document.createElement('canvas').getContext('2d');
+      probe.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
+      const i=lineText.indexOf(goldWord);
+      const pre=lineText.slice(0,i).trim(), post=lineText.slice(i+goldWord.length).trim();
+      const sp=probe.measureText(" ").width;
+      const wPre=pre?probe.measureText(pre).width+sp:0;
+      const wGold=probe.measureText(goldWord).width;
+      const wPost=post?probe.measureText(post).width+sp:0;
+      const m=probe.measureText(lineText);
+      const asc=Math.ceil(m.fontBoundingBoxAscent), desc=Math.ceil(m.fontBoundingBoxDescent);
+      /* the rule is centred on the gold word and is 290 px wide whatever the word
+       * is, so the canvas needs half a rule of padding on each side or the rule's
+       * ends fall outside it and are clipped (measured: a 290 px rule read 272). */
+      const PADX=20+Math.ceil(GOLD_RULE.width_px/2), PADY=10;
+      /* the canvas must hold the rule as well as the words: a 290 px rule under a
+       * short gold word is wider than the line, and a canvas sized to the words
+       * clipped 18 px off the rule's dark end (measured on b03: a 290 px rule
+       * read 272 on the frame). */
+      const textW=wPre+wGold+wPost;
+      const CW=Math.ceil(Math.max(textW,GOLD_RULE.width_px))+PADX*2;
+      const CH=asc+desc+PADY*2+GOLD_RULE.gap_from_ink_px+GOLD_RULE.thickness_px+6;
+      const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH;
+      const c=cv.getContext('2d');
+      /* Arabic runs right to left: the first word is drawn at the right edge and
+       * each part steps leftwards. Drawing them left to right reversed the
+       * sentence on the first frame (b03 read "عايزة قوتها وإنجلترا"). */
+      c.font=probe.font; c.textBaseline='alphabetic'; c.direction='rtl'; c.textAlign='right';
+      /* the DOM title carried a 2 px drop shadow and a soft glow; canvas does not
+       * inherit CSS, so without this the same face and weight LOOK different
+       * (the owner spotted it on the first canvas frame). */
+      c.shadowColor='rgba(0,0,0,0.9)'; c.shadowBlur=6; c.shadowOffsetY=2;
+      const base=PADY+asc;
+      let x=(CW+textW)/2;   /* the line is centred in a canvas that may be wider */
+      c.fillStyle='#FAF7EF';
+      if(pre){ c.fillText(pre,x,base); x-=probe.measureText(pre).width+sp; }
+      c.fillStyle=GOLD_RULE.gradient[1];
+      c.fillText(goldWord,x,base);
+      x-=wGold;
+      c.fillStyle='#FAF7EF';
+      if(post){ c.fillText(post,x-sp,base); }
+      /* the gold part's own lit pixels are the ruler */
+      const data=c.getImageData(0,0,CW,CH).data;
+      let top=-1,bottom=-1,left=CW,right=-1;
+      for(let y=0;y<CH;y++){ for(let xx=0;xx<CW;xx++){ const o=(y*CW+xx)*4;
+        if(data[o+3]>40 && data[o]>200 && data[o+1]>170 && data[o+2]<170){
+          if(top<0) top=y; bottom=y; if(xx<left) left=xx; if(xx>right) right=xx; } } }
       if(bottom>0){
-        /* the rule keeps its original small form and only its DISTANCE is the
-         * approved one: 290 x 2.5, centred on the gold ink, 6 lit rows below it. */
-        octx.fillStyle=grad;
+        const grad=c.createLinearGradient(0,0,CW,0);
+        grad.addColorStop(0,GOLD_RULE.gradient[0]); grad.addColorStop(1,GOLD_RULE.gradient[1]);
+        c.fillStyle=grad;
         const rw=GOLD_RULE.width_px, rx=Math.round((left+right+1)/2-rw/2);
-        octx.fillRect(rx, bottom+1+GOLD_RULE.gap_from_ink_px, rw, GOLD_RULE.thickness_px);
-        /* the copy must sit on the SAME baseline as the text it replaces: a
-         * zero-size inline-block with vertical-align:baseline has its bottom
-         * edge exactly on that baseline. Placing the copy by the span's box top
-         * put it 20 px low and shifted on the first frame. */
-        const probe=document.createElement('span');
-        probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
-        kw.appendChild(probe);
-        const baselinePage=probe.getBoundingClientRect().bottom;
-        probe.remove();
-        const kr=kw.getBoundingClientRect(), dr=d.getBoundingClientRect();
-        const img=document.createElement('canvas');
-        img.width=cw; img.height=ch;
-        img.getContext('2d').drawImage(off,0,0);
-        img.className='grule';
-        /* the copy is placed so its own text lands exactly where the span's text
-         * was: the canvas draws the baseline at PAD+ascent from its top. */
-        img.style.left=(kr.left-dr.left-PAD)+'px';
-        img.style.top=(baselinePage-dr.top-(PAD+ascent))+'px';
-        img.style.width=cw+'px'; img.style.height=ch+'px';
-        kw.style.color='transparent'; kw.style.textShadow='none';   /* the canvas copy is the visible gold part, and its shadow goes with it */
-        d.appendChild(img);
+        c.shadowColor='transparent'; c.shadowBlur=0; c.shadowOffsetY=0;
+        c.fillRect(rx, Math.round(bottom+1+GOLD_RULE.gap_from_ink_px), rw, GOLD_RULE.thickness_px);
       }
+      cv.style.display='block'; cv.style.margin='0 auto';
+      d.innerHTML='';
+      d.style.background='none';
+      d.appendChild(cv);
     }
   })();
   return {el:d,t};

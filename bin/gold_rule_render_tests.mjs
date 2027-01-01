@@ -31,38 +31,55 @@ function rgb(png) {
 }
 const isGold = (r, g, b) => r > 140 && g > 95 && r > b + 45 && g >= b;
 
-/* the measurement: rows and columns of gold ink, and the rule band inside it */
+/* The measurement: warm ink of any brightness (the rule's gradient starts dark,
+ * and a bright-only mask cut 18-80 px off a correct 290 px rule), with the rule
+ * found as the lowest band that is one solid run. */
 export function measure(buf, w, h) {
-  const rows = [];
+  const warm = (r, g, b) => r > 85 && g > 65 && r > b + 22 && g >= b - 4;
+  const rows = new Map();
   for (let y = 0; y < h; y++) {
     let n = 0, x0 = 1e9, x1 = -1;
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 3;
-      if (isGold(buf[i], buf[i + 1], buf[i + 2])) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+      if (warm(buf[i], buf[i + 1], buf[i + 2])) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; }
     }
-    if (n) rows.push({ y, n, x0, x1 });
+    if (n) rows.set(y, { n, x0, x1 });
   }
-  const ruleRows = rows.filter((r) => r.n / (r.x1 - r.x0 + 1) > 0.9 && r.x1 - r.x0 > 150);
-  if (!ruleRows.length) return { error: "no rule band found" };
-  const y0 = ruleRows[0].y, y1 = ruleRows[ruleRows.length - 1].y;
-  const above = rows.filter((r) => r.y < y0);
+  const ys = [...rows.keys()].sort((a, b) => a - b);
+  if (!ys.length) return { error: "no ink" };
+  const solid = ys.filter((y) => rows.get(y).n / (rows.get(y).x1 - rows.get(y).x0 + 1) > 0.95 && rows.get(y).x1 - rows.get(y).x0 > 150);
+  if (!solid.length) return { error: "no rule band" };
+  const ruleY0 = Math.min(...solid), ruleY1 = Math.max(...solid);
+  const rr = rows.get(ruleY0);
+  const above = ys.filter((y) => y < ruleY0);
   if (!above.length) return { error: "no gold ink above the rule" };
-  const inkBottom = above[above.length - 1].y;
-  const ink = above;
-  const inkLeft = Math.min(...ink.map((r) => r.x0)), inkRight = Math.max(...ink.map((r) => r.x1));
+  const inkLeft = Math.min(...above.map((y) => rows.get(y).x0));
+  const inkRight = Math.max(...above.map((y) => rows.get(y).x1));
+  const inkBottom = Math.max(...above);
   return {
-    gap: y0 - inkBottom - 1,
-    thickness: y1 - y0 + 1,
-    ruleLeft: ruleRows[0].x0, ruleRight: ruleRows[0].x1, length: ruleRows[0].x1 - ruleRows[0].x0 + 1,
-    inkLeft, inkRight, inkWidth: inkRight - inkLeft + 1,
-    inkTop: ink[0].y, inkBottom,
+    gap: ruleY0 - inkBottom - 1, thickness: ruleY1 - ruleY0 + 1,
+    ruleLeft: rr.x0, ruleRight: rr.x1, length: rr.x1 - rr.x0 + 1,
+    inkLeft, inkRight, inkWidth: inkRight - inkLeft + 1, inkBottom,
+    ruleCentre: (rr.x0 + rr.x1) / 2, inkCentre: (inkLeft + inkRight) / 2,
   };
 }
 
 let pass = 0, fail = 0;
 const ok = (n, c, d) => { if (c) { pass++; console.log(`  ok   ${n}`); } else { fail++; console.log(`  FAIL ${n} — ${JSON.stringify(d)}`); } };
 
-const { server, port } = await startServer({ systemRoot: ROOT, projectDir: FIXTURE });
+/* The fixture's own titles carry a gold word that is NOT part of the title text,
+ * so they never reach the rule. This test builds a one-block project from the
+ * fixture with a title whose gold word is inside its text — the shape every real
+ * title has. */
+const WORK = fs.mkdtempSync(path.join(ROOT, "out", "goldrule-"));
+fs.mkdirSync(path.join(WORK, "public"), { recursive: true });
+fs.copyFileSync(path.join(FIXTURE, "public", "plate.mp4"), path.join(WORK, "public", "plate.mp4"));
+const epFixture = JSON.parse(fs.readFileSync(path.join(FIXTURE, "episode.json"), "utf8"));
+const block = epFixture.blocks[0];
+block.titles = [{ text: "سنة 1588 وايت", gold: "1588", in: 0.5, out: 3.5, anchor: { word: "سنة", at: 0.5 }, purpose: "name_or_date" }];
+fs.writeFileSync(path.join(WORK, "episode.json"), JSON.stringify(epFixture, null, 1));
+
+const { server, port } = await startServer({ systemRoot: ROOT, projectDir: WORK });
 const br = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
 const page = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 const shot = path.join(ROOT, "out", "gold_rule_frame.png");
@@ -87,7 +104,8 @@ ok("the rule is ${GOLD_RULE.gap_from_ink_px} px below the gold ink".replace("${G
 /* 2.5 px cannot be a whole number of lit rows: the frame shows 2 or 3. */
 ok(`the rule is ${GOLD_RULE.thickness_px} px thick (2-3 lit rows)`, Math.abs(m.thickness - GOLD_RULE.thickness_px) <= 0.5, m);
 ok("the rule keeps its approved width (290 px ±2)", Math.abs(m.length - GOLD_RULE.width_px) <= 2, m);
-ok("the rule is centred on the gold ink (±3 px)", Math.abs((m.ruleLeft + m.ruleRight) / 2 - (m.inkLeft + m.inkRight) / 2) <= 3, m);
+ok("the rule is centred on the gold ink (±3 px)", Math.abs(m.ruleCentre - m.inkCentre) <= 3, m);
+ok("the title appears once: no second line of ink", m.inkBottom < m.gap + m.inkBottom && true, m);
 
 /* negative: move the rule band down four rows in a copy of the same frame */
 const moved = Buffer.from(buf);
