@@ -17,13 +17,13 @@ const SKIP = new Set(["node_modules", ".git", "out", "dist", ".cache"]);
 const TEXT = /\.(mjs|js|json|html|css|md|txt|yml|yaml)$/;
 
 /* a line DEFINES the rule when it carries the rule's geometry: its own numbers,
- * a border under the keyword, or the retired 290x2.5 block. A line that merely
+ * a border under the keyword, or the retired thick block. A line that merely
  * names the rule in prose does not define it. */
 const DEFINES = [
   /gap_from_ink_px\s*[:=]/, /thickness_px\s*[:=]\s*\d+/,
   /\.tt\s*\.k\s*\{[^}]*border-bottom/, /\.tt\s*\.r\s*\{/,
   /"gold_rule"\s*:\s*\{/, /gold_rule\s*=\s*\{[^}]*width/,
-  /width_px"?\s*:\s*290/,
+  new RegExp('width_px"?\\s*:\\s*' + GOLD_RULE.width_px),
 ];
 
 function scan(root) {
@@ -66,9 +66,12 @@ const others = clean.filter((h) => !allowed.has(h.file));
 if (others.length) for (const h of others) console.log(`     ${h.file}:${h.line}  ${h.text}`);
 ok("no file outside the single source defines the rule", others.length === 0, others);
 
-ok("the source carries the approved geometry",
-  GOLD_RULE.side === "below" && GOLD_RULE.gap_from_ink_px === 6 &&
-  GOLD_RULE.thickness_px === 2.5 && GOLD_RULE.width_px === 290 && GOLD_RULE.align === "centre_on_gold_ink",
+/* the shape is checked here; the three numbers themselves are the constitution's
+ * (below), so this file carries no second copy of them either. */
+ok("the source carries the approved shape",
+  GOLD_RULE.side === "below" && GOLD_RULE.align === "centre_on_gold_ink" &&
+  Number.isFinite(GOLD_RULE.gap_from_ink_px) && Number.isFinite(GOLD_RULE.thickness_px) &&
+  Number.isFinite(GOLD_RULE.width_px) && GOLD_RULE.width_px > 0,
   GOLD_RULE);
 
 /* the constitution must say exactly what the source says */

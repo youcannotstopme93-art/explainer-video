@@ -155,14 +155,15 @@ const tEls=(B.titles||[]).map(t=>{
       const wPost=post?probe.measureText(post).width+sp:0;
       const m=probe.measureText(lineText);
       const asc=Math.ceil(m.fontBoundingBoxAscent), desc=Math.ceil(m.fontBoundingBoxDescent);
-      /* the rule is centred on the gold word and is 290 px wide whatever the word
-       * is, so the canvas needs half a rule of padding on each side or the rule's
-       * ends fall outside it and are clipped (measured: a 290 px rule read 272). */
+      /* the rule is centred on the gold word and keeps its fixed width whatever
+       * the word is, so the canvas needs half a rule of padding on each side or the
+       * rule's ends fall outside it and are clipped (measured on a frame: a full
+       * rule read short until the padding went in). */
       const PADX=20+Math.ceil(GOLD_RULE.width_px/2), PADY=10;
-      /* the canvas must hold the rule as well as the words: a 290 px rule under a
+      /* the canvas must hold the rule as well as the words: the rule under a
        * short gold word is wider than the line, and a canvas sized to the words
-       * clipped 18 px off the rule's dark end (measured on b03: a 290 px rule
-       * read 272 on the frame). */
+       * clipped the rule's dark end (measured on b03: 18 px off, and the rule read
+       * short on the frame). */
       const textW=wPre+wGold+wPost;
       const CW=Math.ceil(Math.max(textW,GOLD_RULE.width_px))+PADX*2;
       const CH=asc+desc+PADY*2+GOLD_RULE.gap_from_ink_px+GOLD_RULE.thickness_px+6;
