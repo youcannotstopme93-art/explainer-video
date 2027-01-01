@@ -1256,13 +1256,14 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "لو سبتوا المكان اكتبوا اسم المكان",
-     "gold": "سبتوا",
+     "text": "سبتوا المكان ده اكتبوا اسم المكان",
+     "gold": "المكان",
      "in": 0.23,
      "out": 3.31,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 6.9s"
+     "generated": "fills a gap over 6.9s",
+     "rewritten_from": "لو سبتوا المكان اكتبوا اسم المكان"
     },
     {
      "text": "عنكم ارسموا صليب",
@@ -2306,13 +2307,13 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "مش طالع شمال",
-     "gold": "طالع",
+     "text": "مفيش حد يعرف",
+     "gold": "يعرف",
      "in": 0,
      "out": 3,
      "source": "episode.ts",
      "purpose": "transition",
-     "rewritten_from": "يكمل",
+     "rewritten_from": "مش طالع شمال",
      "anchor": {
       "word": "مش",
       "at": 0,
@@ -2515,13 +2516,14 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وبعدها بأيام واحد منهم اسمه جورج هاو",
-     "gold": "وبعدها",
+     "text": "بأيام واحد منهم اسمه جورج هاو",
+     "gold": "جورج",
      "in": 0.77,
      "out": 4.21,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 9.4s"
+     "generated": "fills a gap over 9.4s",
+     "rewritten_from": "وبعدها بأيام واحد منهم اسمه جورج هاو"
     },
     {
      "text": "رجالة اللي جنبهم",
@@ -2864,13 +2866,13 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "ولو كانوا خطر",
-     "gold": "خطر",
+     "text": "صليب فوق الاسم",
+     "gold": "صليب",
      "in": 0,
      "out": 2.19,
      "source": "episode.ts",
      "purpose": "transition",
-     "rewritten_from": "صليب",
+     "rewritten_from": "ولو كانوا خطر",
      "anchor": {
       "word": "ولو",
       "at": 0,
@@ -5216,13 +5218,13 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "وبعدين رجعوا حفروا",
-     "gold": "رجعوا",
+     "text": "رجعوا حفروا سنة 1991",
+     "gold": "1991",
      "in": 0,
      "out": 3,
      "source": "episode.ts",
      "purpose": "transition",
-     "rewritten_from": "رجعوا حفروا",
+     "rewritten_from": "وبعدين رجعوا حفروا",
      "anchor": {
       "word": "وبعدين",
       "at": 0,
@@ -6350,14 +6352,14 @@
    "srcFps": 25,
    "titles": [
     {
-     "text": "راحت هناك مفيش",
-     "gold": "هناك",
+     "text": "مفيش سجل بيقول",
+     "gold": "سجل",
      "in": 0,
      "out": 2.05,
      "source": "units48_plan",
      "order": "rest-first",
      "purpose": "transition",
-     "rewritten_from": "سجل",
+     "rewritten_from": "راحت هناك مفيش",
      "anchor": {
       "word": "راحت",
       "at": 0,
