@@ -4,30 +4,6 @@
  "created": "2027-01-01",
  "assets": [
   {
-   "id": "h01",
-   "file": "cards/basira_h_01_secrets_fog_wide-6b4c516c.mp4",
-   "sha256": "dba17391b311c7ea7d6e798556f31900eaa7429b0abe59aa80974b9ae014533e",
-   "bytes": 7398501
-  },
-  {
-   "id": "h02",
-   "file": "cards/basira_h_02_secrets_house_wide-20644c37.mp4",
-   "sha256": "47403df4d693b6f3466ad86cbfb2d8c8bf1a9d251b2428dcc6db00c01030e414",
-   "bytes": 5325982
-  },
-  {
-   "id": "h09",
-   "file": "cards/basira_h_09_history_karnak_wide-109941fe.mp4",
-   "sha256": "dde8fa72b32771c08a041b69e77696de23f834f6eabf93ae49b2cc133d4e3990",
-   "bytes": 5246330
-  },
-  {
-   "id": "h10",
-   "file": "cards/basira_h_10_history_ayutthaya_wide-5c5af0e1.mp4",
-   "sha256": "c55c8d89b7dd0945eebdc19c333fcee6aa2cb587545cd605c8eefa99bcf1033e",
-   "bytes": 10338318
-  },
-  {
    "id": "asset.logo130",
    "file": "logo130.png",
    "sha256": "1fe87a7e1a3a7d69ff07e814703cd833d42656beb05ea6ebed49596228f63cf4",
@@ -53,7 +29,7 @@
   },
   {
    "id": "v01",
-   "file": "cards/basira_v_01.mp4",
+   "file": "cards/basira_v_01_secrets_fog_vertical-e2748f25.mp4",
    "sha256": "e2748f25ae3a107c5164584a368cb79847b4ccdf831f7429079ded70d8cd9803",
    "bytes": 8043052,
    "registry_id": "cand.v01",
@@ -61,7 +37,7 @@
   },
   {
    "id": "v02",
-   "file": "cards/basira_v_02.mp4",
+   "file": "cards/basira_v_02_world_skyline_vertical-1c5a370b.mp4",
    "sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
    "bytes": 2478325,
    "registry_id": "cand.v02",
@@ -69,7 +45,7 @@
   },
   {
    "id": "v03",
-   "file": "cards/basira_v_03.mp4",
+   "file": "cards/basira_v_03_cosmos_waterfall_vertical-80dce79b.mp4",
    "sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
    "bytes": 4989022,
    "registry_id": "cand.v03",
@@ -77,7 +53,7 @@
   },
   {
    "id": "h04",
-   "file": "cards/basira_h_04.mp4",
+   "file": "cards/basira_h_04_world_skyline_wide-8ef7699c.mp4",
    "sha256": "8ef7699c7f3c44b2532f5d53762bc25e22a061a7ea8934632773037d0d8268ec",
    "bytes": 5322667,
    "registry_id": "cand.h04",
@@ -85,7 +61,7 @@
   },
   {
    "id": "v05",
-   "file": "cards/basira_v_05.mp4",
+   "file": "cards/basira_v_05_history_karnak_vertical-b48272f5.mp4",
    "sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
    "bytes": 3565625,
    "registry_id": "cand.v05",
@@ -93,7 +69,7 @@
   },
   {
    "id": "v06",
-   "file": "cards/basira_v_06.mp4",
+   "file": "cards/basira_v_06_secrets_house_vertical-a3de16f8.mp4",
    "sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
    "bytes": 4709814,
    "registry_id": "cand.v06",
@@ -101,7 +77,7 @@
   },
   {
    "id": "v07",
-   "file": "cards/basira_v_07.mp4",
+   "file": "cards/basira_v_07_cosmos_milkyway_vertical-4d6e0aec.mp4",
    "sha256": "4d6e0aecad70dfb55761e0ecab0a9395aad8532d47e0ebb81a1c734b98ade1ba",
    "bytes": 4534789,
    "registry_id": "cand.v07",
@@ -109,7 +85,7 @@
   },
   {
    "id": "v08",
-   "file": "cards/basira_v_08.mp4",
+   "file": "cards/basira_v_08_places_river_vertical-10f556e4.mp4",
    "sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
    "bytes": 8503407,
    "registry_id": "cand.v08",
@@ -117,7 +93,7 @@
   },
   {
    "id": "v09",
-   "file": "cards/basira_v_09.mp4",
+   "file": "cards/basira_v_09_places_coast_vertical-72aa7df6.mp4",
    "sha256": "72aa7df61aa693ff7359d3122dfafa54e22db45e26196a6340966a522f8a85e4",
    "bytes": 8040963,
    "registry_id": "cand.v09",
@@ -125,7 +101,7 @@
   },
   {
    "id": "v10",
-   "file": "cards/basira_v_10.mp4",
+   "file": "cards/basira_v_10_world_city_vertical-965dea98.mp4",
    "sha256": "965dea98dd7dceab9519cdd3c504e02e6f79cc35fc580ff5db9bedd37b0ede44",
    "bytes": 4379224,
    "registry_id": "cand.v10",
@@ -133,7 +109,7 @@
   },
   {
    "id": "h11",
-   "file": "cards/basira_h_11.mp4",
+   "file": "cards/basira_h_11_cosmos_waterfall_wide-863a49b5.mp4",
    "sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
    "bytes": 8437114,
    "registry_id": "cand.h11",
@@ -141,7 +117,7 @@
   },
   {
    "id": "h12",
-   "file": "cards/basira_h_12.mp4",
+   "file": "cards/basira_h_12_cosmos_milkyway_wide-243f3127.mp4",
    "sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
    "bytes": 6450437,
    "registry_id": "cand.h12",
@@ -149,7 +125,7 @@
   },
   {
    "id": "h13",
-   "file": "cards/basira_h_13.mp4",
+   "file": "cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4",
    "sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
    "bytes": 10335003,
    "registry_id": "cand.h13",
@@ -157,7 +133,7 @@
   },
   {
    "id": "h14",
-   "file": "cards/basira_h_14.mp4",
+   "file": "cards/basira_h_14_places_coast_wide-24e47814.mp4",
    "sha256": "24e47814e9fa997818cad11fa51ed671879194484fb44e34a328e255e5bf1c8d",
    "bytes": 9709651,
    "registry_id": "cand.h14",
@@ -165,7 +141,7 @@
   },
   {
    "id": "h15",
-   "file": "cards/basira_h_15.mp4",
+   "file": "cards/basira_h_15_places_river_wide-32e49ed5.mp4",
    "sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
    "bytes": 11646062,
    "registry_id": "cand.h15",
@@ -173,7 +149,7 @@
   },
   {
    "id": "v16",
-   "file": "cards/basira_v_16.mp4",
+   "file": "cards/basira_v_16_history_ayutthaya_vertical-9bf3c413.mp4",
    "sha256": "9bf3c4134e8db527d87160e847bdfde9db58649afbde5a11d00253aa5cfe1d5f",
    "bytes": 6835182,
    "registry_id": "cand.v16",
@@ -181,7 +157,7 @@
   },
   {
    "id": "h17",
-   "file": "cards/basira_h_17.mp4",
+   "file": "cards/basira_h_17_world_city_wide-6d6bad00.mp4",
    "sha256": "6d6bad00c5bd132536655c8b41ee995f28738c844d4853143a9065c46dd4b9f0",
    "bytes": 6637419,
    "registry_id": "cand.h17",
@@ -189,7 +165,7 @@
   },
   {
    "id": "h18",
-   "file": "cards/basira_h_18.mp4",
+   "file": "cards/basira_h_18_secrets_fog_wide-f44c73c8.mp4",
    "sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
    "bytes": 7395186,
    "registry_id": "cand.h18",
@@ -197,7 +173,7 @@
   },
   {
    "id": "h19",
-   "file": "cards/basira_h_19.mp4",
+   "file": "cards/basira_h_19_history_karnak_wide-d529c226.mp4",
    "sha256": "d529c2269239d10cf30298c66cbd27cf48ca3105aab2083bc4c544de1a87fc98",
    "bytes": 5243015,
    "registry_id": "cand.h19",
@@ -205,7 +181,7 @@
   },
   {
    "id": "h20",
-   "file": "cards/basira_h_20.mp4",
+   "file": "cards/basira_h_20_secrets_house_wide-5931ce87.mp4",
    "sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
    "bytes": 3632601,
    "registry_id": "cand.h20",

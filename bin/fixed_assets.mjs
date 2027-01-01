@@ -27,7 +27,10 @@ export function fixedAssetsPersisted({ sys }) {
   let reg;
   try { reg = JSON.parse(fs.readFileSync(regFile, "utf8")); }
   catch (e) { return { result: "UNVERIFIED", detail: `${REGISTRY} is unreadable: ${e.message}` }; }
-  const received = (reg.assets || []).filter((a) => a && (a.in_custody === true || a.local_sha256));
+  /* A superseded asset that was removed on purpose has a recorded successor and is
+   * not a custody failure; anything else received must still be a file. */
+  const received = (reg.assets || []).filter((a) => a && (a.in_custody === true || a.local_sha256)
+    && !(a.removed_from_tree === true && a.superseded_by));
   if (!received.length) return { result: "UNVERIFIED", detail: "the registry lists no received asset" };
 
   const manFile = path.join(sys, MANIFEST);
