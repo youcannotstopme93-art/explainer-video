@@ -33,8 +33,9 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "0fdbac80e4d0d9f4f042307b8843ddd186669baeec340f9be42bb250320b9d7a", rules: 97, mandatory: 70, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "60630fa377ee7a26270d12b79f8494bced8e92ae2f6a87499a6e062989330b8c", rules: 98, mandatory: 71, quality: 19, human: 8 };
 export const PINNED_TYPES = {
+  TITLE_GAP: "mandatory",
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
   "SAFE_AREA_10": "mandatory",
@@ -1553,6 +1554,32 @@ const CHECKS = {
     const bad = blocks.flatMap((b) => redundantTitles(b));
     if (bad.length) return { result: "FAIL", detail: `${bad.length} title(s) repeat what is already on screen: ${bad.slice(0, 4).map((x) => `${x.block} "${x.title}" vs ${x.element}`).join(", ")}` };
     return { result: "PASS", detail: `${titles.length} titles, none repeats an element on screen at the same moment` };
+  },
+
+  /* The owner's law (1 Jan 2027): at most 5 s from one title's end to the next
+   * title's start on the episode's real timeline, and no two titles on screen at
+   * once. Measured by engine/title_timeline.js — the same timeline the gate and the
+   * tests read — so the number cannot drift between them. */
+  async check_title_gap(ctx) {
+    const { titleTimeline } = await import(path.join(ctx.systemDir, "engine", "title_timeline.js"));
+    const th = (ctx.rule && ctx.rule.threshold) || {};
+    const maxGap = Number(th.max_gap_seconds);
+    const maxOverlap = Number(th.max_overlap_seconds ?? 0);
+    if (!Number.isFinite(maxGap)) return { result: "UNVERIFIED", detail: "the rule carries no max_gap_seconds to measure against" };
+    const tl = titleTimeline(ctx.ep || {});
+    if (!tl.titles.length) return { result: "UNVERIFIED", detail: "the episode declares no titles" };
+    const bad = [];
+    const over = tl.gaps.filter((g) => g.gap > maxGap);
+    if (over.length) {
+      const worst = over.reduce((a, b) => (b.gap > a.gap ? b : a));
+      bad.push(`${over.length} gap(s) over ${maxGap}s, longest ${worst.gap.toFixed(2)}s (${worst.prev.block} «${worst.prev.text}» ${worst.prev.out.toFixed(2)} → ${worst.next.block} «${worst.next.text}» ${worst.next.in.toFixed(2)})`);
+    }
+    if (tl.max_overlap > maxOverlap) {
+      const worst = tl.overlaps.reduce((a, b) => (b.overlap > a.overlap ? b : a));
+      bad.push(`${tl.overlaps.length} overlap(s), worst ${worst.overlap.toFixed(2)}s (${worst.prev.block} «${worst.prev.text}» vs ${worst.next.block} «${worst.next.text}»)`);
+    }
+    if (bad.length) return { result: "FAIL", detail: bad.join("; ") };
+    return { result: "PASS", detail: `${tl.titles.length} titles, longest gap ${tl.max_gap.toFixed(2)}s (limit ${maxGap}s), no overlap` };
   },
 
   async check_motion_per_minute(ctx) {

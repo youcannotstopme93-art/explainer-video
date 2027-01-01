@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS, titleInScript } from "../engine/elements.js";
 import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
 import { MAX_GAP_SECONDS, uncoveredSpans } from "../engine/gate_limits.js";
+import { titleTimeline, MAX_TITLE_GAP_SECONDS } from "../engine/title_timeline.js";
 
 const args = process.argv.slice(2);
 const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
@@ -227,6 +228,26 @@ for (const b of EP.blocks || []) {
     if (ar.test(s)) fail("AR_DIGITS", b.id, "title", `Arabic-Indic digits: ${s}`, s);
   }
   for (const el of els) for (const s of stringsOf(el)) if (ar.test(s)) fail("AR_DIGITS", b.id, el.id || "?", `Arabic-Indic digits: ${s}`, s);
+}
+
+/* ---- 6 · the title layer's own timeline (owner, 1 Jan 2027) ----
+ * At most MAX_TITLE_GAP_SECONDS from one title's end to the next title's start,
+ * across the whole episode and across block cuts, and no two titles on screen at
+ * once. Measured by engine/title_timeline.js — the same timeline the constitution
+ * rule TITLE_GAP reads, so the gate and the law cannot disagree. */
+{
+  const tl = titleTimeline(EP);
+  const limit = Number(opt("max-title-gap", String(MAX_TITLE_GAP_SECONDS)));
+  for (const g of tl.gaps) {
+    if (g.gap > limit) fail("TITLE_GAP", g.next.block, "title",
+      `«${g.prev.text}» ends ${g.prev.out.toFixed(2)}, «${g.next.text}» starts ${g.next.in.toFixed(2)} — ${g.gap.toFixed(2)}s with no title, limit ${limit}s`, +g.gap.toFixed(2));
+  }
+  /* same-block pairs are already reported above; here only the ones that span a cut */
+  for (const o of tl.overlaps) {
+    if (o.prev.block === o.next.block) continue;
+    fail("TITLE_OVERLAP", o.next.block, "title",
+      `«${o.prev.text}» ${o.prev.out.toFixed(2)} overlaps «${o.next.text}» ${o.next.in.toFixed(2)} by ${o.overlap.toFixed(2)}s across the cut`, +o.overlap.toFixed(2));
+  }
 }
 
 const report = {

@@ -19,6 +19,9 @@ import crypto from "node:crypto";
 
 const sha256 = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+/* the episode this test builds its throwaway project from; override it to prove the
+ * guard below refuses a project that never reaches the gate */
+const EPISODE = process.env.MIX_TEST_EPISODE || path.join(ROOT, "projects", "roanoke_v6", "episode.json");
 const results = [];
 const rec = (name, pass, detail) => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name} — ${detail}`); };
 
@@ -28,7 +31,7 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
    * run fails on a clean machine for a reason that is not the code */
   const proj = fs.mkdtempSync(path.join(os.tmpdir(), "killed-"));
   fs.mkdirSync(path.join(proj, "out"), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "projects", "roanoke_v6", "episode.json"), path.join(proj, "episode.json"));
+  fs.copyFileSync(EPISODE, path.join(proj, "episode.json"));
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-c:a", "aac", path.join(proj, "out/mix.m4a")]);
   const mix = path.join(proj, "out/mix.m4a");
   const before = fs.existsSync(mix) ? sha256(mix) : null;
@@ -65,10 +68,23 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
 {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "gate-"));
   fs.mkdirSync(path.join(d, "out"), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "projects", "roanoke_v6", "episode.json"), path.join(d, "episode.json"));
+  fs.copyFileSync(EPISODE, path.join(d, "episode.json"));
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=640x360:r=30:d=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", path.join(d, "out/master.mp4")]);
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-c:a", "aac", path.join(d, "out/mix.m4a")]);
   const mixSha = sha256(path.join(d, "out/mix.m4a"));
+
+  /* The two cases below can only measure the gate if the run reaches it. A broken
+   * episode makes the run die in episode.json preflight first, and then a missing
+   * gate sentence looks like a gate defect when it is a data defect: that is how
+   * this test read 4/6 for weeks while the gate was fine. So say which one it is. */
+  const pre = spawnSync("node", ["bin/basira.mjs", d, "--only=encode"], { cwd: ROOT, encoding: "utf8" });
+  const preMsg = `${pre.stdout}\n${pre.stderr}`;
+  const preflightBroke = /episode\.json preflight failed/.test(preMsg);
+  rec("the gate's test project gets past episode preflight",
+    !preflightBroke,
+    preflightBroke
+      ? `episode preflight refused the run, so the gate below is untested: ${(preMsg.match(/preflight failed:[\s\S]{0,160}/) || ["(no text)"])[0].replace(/\n/g, " ")}`
+      : "reached the encode gate");
 
   // 4: the historical state — a mix on disk and no report that matches it
   const r4 = spawnSync("node", ["bin/basira.mjs", d, "--only=encode"], { cwd: ROOT, encoding: "utf8" });

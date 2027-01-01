@@ -223,6 +223,15 @@
    "at": "2027-01-01T16:09:00+02:00",
    "approved_by": "owner (decisions relayed by main agent, 2027-01-01)",
    "reason": "New mandatory rule TITLE_USEFUL: a title that repeats an element's own words on screen at the same moment fails; repetition over time is not rejected."
+  },
+  {
+   "sha256": "60630fa377ee7a26270d12b79f8494bced8e92ae2f6a87499a6e062989330b8c",
+   "rule_text_digest": "42d6bdef89046d2bbe7a7ed7d8c9ccfc475b057b65c8975238eef10ca3066110",
+   "previous_sha256": "0fdbac80e4d0d9f4f042307b8843ddd186669baeec340f9be42bb250320b9d7a",
+   "source_only": false,
+   "at": "2027-01-01T16:38:00+02:00",
+   "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
+   "reason": "New mandatory rule TITLE_GAP: at most 5 s between one title's end and the next title's start on the episode's real timeline, and zero overlap between titles; applies to any episode, not only Roanoke. The 5 s limit replaces the 10 s the owner had not fixed yet."
   }
  ]
 }
