@@ -44,6 +44,12 @@
    "file": "endcard_own_audio.m4a",
    "sha256": "913a659cbd007b1b8e8484325cbd85f4c7782557f1a7ef61cfc01754e4d45a07",
    "bytes": 122443
+  },
+  {
+   "id": "reference_v23_frame_village",
+   "file": "reference/village_250.png",
+   "sha256": "11e3960322954233ea15a42118e552ab15fdf3c2d82e290ce07bad6f6c1a69ff",
+   "bytes": 1065767
   }
  ]
 }

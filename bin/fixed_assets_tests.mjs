@@ -1,0 +1,64 @@
+/* The custody rule must refuse a receipt that is only a hash, and pass a store
+ * that actually holds the files. Both halves, or it proves nothing. */
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import crypto from "node:crypto";
+import { fixedAssetsPersisted, STORE, MANIFEST, REGISTRY } from "./fixed_assets.mjs";
+
+let fails = 0;
+const check = (n, ok, d) => { console.log(`${ok ? "PASS" : "FAIL"} ${n}${d ? ` — ${d}` : ""}`); if (!ok) fails++; };
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
+
+/* 1 · the real repo today: the check must REFUSE, and name what is only a hash.
+ * This is the true state (16 closers + the 20 received candidates are not kept);
+ * the positive case is the store below, not the repo. */
+{
+  const r = fixedAssetsPersisted({ sys: root });
+  check("the real repo is refused while received assets exist only as hashes", r.result === "FAIL" && /exist only as a hash/.test(r.detail), r.detail.slice(0, 160));
+  const named = /h03|v01|cand\./.test(r.detail);
+  check("the refusal names the assets that are not kept", named, r.detail.slice(0, 120));
+}
+
+/* 2 · a receipt with a hash and no file is refused */
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fixed_"));
+  fs.mkdirSync(path.join(tmp, "registry"), { recursive: true });
+  fs.mkdirSync(path.join(tmp, STORE), { recursive: true });
+  const body = Buffer.from("not really a card");
+  const h = sha(body);
+  fs.writeFileSync(path.join(tmp, REGISTRY), JSON.stringify({ assets: [
+    { id: "h01", sha256: h, local_sha256: h, in_custody: true } ] }));
+  fs.writeFileSync(path.join(tmp, MANIFEST), JSON.stringify({ assets: [] }));
+  const r = fixedAssetsPersisted({ sys: tmp });
+  check("a received asset with only a hash is refused", r.result === "FAIL" && /exist only as a hash/.test(r.detail), r.detail);
+
+  /* 3 · put the file in the store and the same registry passes */
+  fs.writeFileSync(path.join(tmp, STORE, "h01.mp4"), body);
+  fs.writeFileSync(path.join(tmp, MANIFEST), JSON.stringify({ assets: [{ id: "h01", file: "h01.mp4", sha256: h }] }));
+  const r2 = fixedAssetsPersisted({ sys: tmp });
+  check("the same receipt passes once the file is in the store", r2.result === "PASS", r2.detail);
+
+  /* 4 · a file whose bytes changed is refused, even though it is present */
+  fs.writeFileSync(path.join(tmp, STORE, "h01.mp4"), Buffer.from("different bytes"));
+  const r3 = fixedAssetsPersisted({ sys: tmp });
+  check("a store file whose hash no longer matches is refused", r3.result === "FAIL" && /disagrees with itself|not the manifest/.test(r3.detail), r3.detail);
+
+  /* 5 · no store at all is refused, not UNVERIFIED */
+  const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), "fixed2_"));
+  fs.mkdirSync(path.join(tmp2, "registry"), { recursive: true });
+  fs.writeFileSync(path.join(tmp2, REGISTRY), JSON.stringify({ assets: [{ id: "h01", sha256: h, local_sha256: h, in_custody: true }] }));
+  const r4 = fixedAssetsPersisted({ sys: tmp2 });
+  check("a missing store is a refusal", r4.result === "FAIL" && /no permanent store/.test(r4.detail), r4.detail);
+}
+
+/* 6 · the rule is in the constitution and names this check */
+{
+  const cons = JSON.parse(fs.readFileSync(path.join(root, "config/constitution.json"), "utf8"));
+  const rule = (cons.rules || []).find((r) => r.id === "FIXED_ASSETS_PERSISTED");
+  check("the constitution carries FIXED_ASSETS_PERSISTED", !!rule, rule ? rule.check : "rule not found");
+  check("the rule points at check_fixed_assets_persisted", rule && rule.check === "check_fixed_assets_persisted", rule && rule.check);
+}
+
+process.exit(fails ? 1 : 0);

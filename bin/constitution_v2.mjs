@@ -13,6 +13,7 @@
  *   human     → PENDING_REVIEW             (never blocks the gate; blocks approval)
  */
 import fs from "node:fs";
+import { fixedAssetsPersisted } from "./fixed_assets.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn, spawnSync } from "node:child_process";
@@ -1961,6 +1962,11 @@ const CHECKS = {
     return bad.length
       ? { result: "FAIL", detail: `mutation paths found: ${bad.join("; ")}` }
       : { result: "PASS", detail: `no upload or channel-mutation path in ${roots.length} code roots` };
+  },
+
+  async check_fixed_assets_persisted(ctx) {
+    const sys = ctx.systemDir || path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+    return fixedAssetsPersisted({ sys });
   },
 
   async check_endcards(ctx) {

@@ -1714,6 +1714,22 @@
    ],
    "approved_at": "2026-12-31",
    "source": "قرار صاحب القناة ٢٠٢٦-١٢-٣١ (رسالة 319275433، منقولة عبر المساعد؛ رسالة 318915590 (منقولة عبر المساعد))"
+  },
+  {
+   "id": "FIXED_ASSETS_PERSISTED",
+   "type": "mandatory",
+   "section": "القفلات وزر الاشتراك",
+   "text": "أى أصل يوصل من صاحب القناة يتنسخ للمخزن الدائم فى نفس يوم وصوله؛ البصمة تثبت الوجود ولا تحفظ الملف، واستلام بلا نسخة دائمة مرفوض",
+   "threshold": null,
+   "check": "check_fixed_assets_persisted",
+   "origin": "owner_via_main",
+   "origin_date": "2027-01-01",
+   "origin_reason": "صاحب القناة: «الاستلام ميعتبرش مكتمل بالبصمة لوحدها» — عشرون قفلة اتسجلوا in_custody بالبصمة والملفات ضاعت",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2027-01-01",
+   "source": "owner instruction relayed by main, 2027-01-01"
   }
  ],
  "type_decisions": [
