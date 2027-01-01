@@ -1,6 +1,6 @@
 {
  "constitution": "دستور إنتاج بصيرة",
- "version": "2.17",
+ "version": "2.18",
  "source_file": "BASIRA_CONSTITUTION_v3-3eed0072.txt",
  "source_sha256": "9a619218b9a8deeb3712f132a3a94c5bb85c996fbcf036374aeb7e786db6892b",
  "note": "هذا الملف هو المصدر الحاكم لقائمة فحوص البوابة. البوابة تبني فحوصها من هنا ولا تعرف أي قاعدة مكتوبة في الكود. | غياب الميتاداتا من ملف مش دليل على إن مفيش رخصة: الحالة الصحيحة للمجهول هي EXEMPT_OWNER_APPROVED أو UNVERIFIED، مش FAIL ولا اتهام. الاستثناء EXEMPT_OWNER_APPROVED محدود بحلقة رونوك والمواد القديمة ومينفعش يتورّث لحلقة تانية. — v2.8: SFX_BALANCE (measured cue levels, ducking in speech, clipping, audio report)",
@@ -1805,6 +1805,24 @@
    ],
    "approved_at": "2027-01-01",
    "source": "owner decision relayed by main, 1 Jan 2027 (message at 16:37)"
+  },
+  {
+   "id": "WORDS_ALIGNMENT_COMPLETE",
+   "type": "mandatory",
+   "section": "العناوين",
+   "text": "أي ملف كلمات متزامن فيه كلمة من غير وقت (بداية أو نهاية) = FAIL، والشغل كله يتوقف: مفيش عناوين ولا عناصر بتتحط على ملف ناقص. السبب: التوقيت المقدّر في المناطق الناقصة بيدّي عناوين في المكان الغلط، وده بيوصل للفيلم. التغطية المطلوبة ١٠٠٪ من كلمات السكريبت، والفحص على الملف اللي الحلقة بتستخدمه فعلاً.",
+   "threshold": {
+    "max_untimed_words": 0
+   },
+   "check": "check_words_alignment",
+   "origin": "owner_decision",
+   "origin_date": "2027-01-01",
+   "origin_reason": "صاحب المشروع ١ يناير ٢٠٢٧: ملف كلمات فيه كلمة من غير وقت يوقف الشغل، بعد ما ظهر إن المحاذاة الحالية ناقصة ٤٩٤ كلمة والتوقيتات في المناطق الناقصة غلط",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2027-01-01",
+   "source": "owner decision relayed by main, 1 Jan 2027 (16:55)"
   }
  ],
  "type_decisions": [

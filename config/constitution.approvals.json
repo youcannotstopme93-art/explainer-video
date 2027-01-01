@@ -232,6 +232,15 @@
    "at": "2027-01-01T16:38:00+02:00",
    "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
    "reason": "New mandatory rule TITLE_GAP: at most 5 s between one title's end and the next title's start on the episode's real timeline, and zero overlap between titles; applies to any episode, not only Roanoke. The 5 s limit replaces the 10 s the owner had not fixed yet."
+  },
+  {
+   "sha256": "0f74ff7f414c371f277ab7bc7e9274e200021e6bad43369b6e7659eb94171719",
+   "rule_text_digest": "269c64c72a4cfa0341b7f92da5cff6b7678a044da4167fb9e7cf7a5e8cff5a55",
+   "previous_sha256": "60630fa377ee7a26270d12b79f8494bced8e92ae2f6a87499a6e062989330b8c",
+   "source_only": false,
+   "at": "2027-01-01T16:56:00+02:00",
+   "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
+   "reason": "New mandatory rule WORDS_ALIGNMENT_COMPLETE: any words alignment with a word that has no measured time fails and stops the build; no title or element may be placed on an incomplete alignment."
   }
  ]
 }

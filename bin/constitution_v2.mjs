@@ -33,8 +33,9 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "60630fa377ee7a26270d12b79f8494bced8e92ae2f6a87499a6e062989330b8c", rules: 98, mandatory: 71, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "0f74ff7f414c371f277ab7bc7e9274e200021e6bad43369b6e7659eb94171719", rules: 99, mandatory: 72, quality: 19, human: 8 };
 export const PINNED_TYPES = {
+  WORDS_ALIGNMENT_COMPLETE: "mandatory",
   TITLE_GAP: "mandatory",
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
@@ -1554,6 +1555,24 @@ const CHECKS = {
     const bad = blocks.flatMap((b) => redundantTitles(b));
     if (bad.length) return { result: "FAIL", detail: `${bad.length} title(s) repeat what is already on screen: ${bad.slice(0, 4).map((x) => `${x.block} "${x.title}" vs ${x.element}`).join(", ")}` };
     return { result: "PASS", detail: `${titles.length} titles, none repeats an element on screen at the same moment` };
+  },
+
+  /* The owner's law (1 Jan 2027): an alignment with a word that has no time is a
+   * stopped build. An estimated time in a hole puts a title in the wrong place,
+   * and that reaches the film. */
+  async check_words_alignment(ctx) {
+    const dir = ctx.epDir;
+    if (!dir || !fs.existsSync(dir)) return { result: "UNVERIFIED", detail: "no episode directory, so no alignment to measure" };
+    const f = fs.readdirSync(dir).filter((x) => /^words_aligned_.*\.json$/.test(x)).sort().pop();
+    if (!f) return { result: "UNVERIFIED", detail: "the episode has no words alignment file" };
+    const doc = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const toks = Array.isArray(doc.tokens) ? doc.tokens : [];
+    if (!toks.length) return { result: "FAIL", detail: `${f} carries no tokens` };
+    const untimed = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    const limit = Number(((ctx.rule && ctx.rule.threshold) || {}).max_untimed_words ?? 0);
+    if (untimed.length > limit)
+      return { result: "FAIL", detail: `${f}: ${untimed.length} of ${toks.length} words have no measured time (limit ${limit}) — no title or element may be placed on this file: ${untimed.slice(0, 3).map((t) => t.text || t.w).join(", ")}` };
+    return { result: "PASS", detail: `${f}: ${toks.length} words, every one with a measured start and end` };
   },
 
   /* The owner's law (1 Jan 2027): at most 5 s from one title's end to the next
