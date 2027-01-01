@@ -1256,6 +1256,13 @@ export function titleInScript(script, title) {
   const words = fold(script || "").split(/[^\w\u0621-\u064A\u0660-\u0669]+/).filter(Boolean).map(scriptStem);
   const parts = fold(title || "").split(/\s+/).filter(Boolean).map(scriptStem);
   if (!words.length || !parts.length) return false;
-  const set = new Set(words);
-  return parts.every((p) => set.has(p));
+  /* the title must be the script's own words, in the script's own order and with
+   * its repetitions — a run of consecutive words, not a bag of words (owner,
+   * 1 Jan 2027 23:47: a Set let a scrambled title through). */
+  for (let i = 0; i + parts.length <= words.length; i++) {
+    let ok = true;
+    for (let j = 0; j < parts.length; j++) if (words[i + j] !== parts[j]) { ok = false; break; }
+    if (ok) return true;
+  }
+  return false;
 }

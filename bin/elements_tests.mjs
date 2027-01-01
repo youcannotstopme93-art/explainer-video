@@ -32,6 +32,9 @@ const good = {
 for (const t of TYPES) ok(`contract ${t} accepts a valid element`, validateElement(good[t]).length === 0, JSON.stringify(validateElement(good[t])));
 ok("all six types are covered", Object.keys(good).length === TYPES.length);
 
+ok("script match: the title's words must be in the script's order", !titleInScript("وغرق ٧ من أصل ١١ كانوا فيه","من وغرق أصل 11"));
+ok("script match: a repetition the script does not have is refused", !titleInScript("حد سامع الصوت","حد حد سامع"));
+ok("script match: the script's own repetition is accepted", titleInScript("حد حد سامع الصوت","حد حد سامع"));
 ok("digits: a Latin-digit title matches an Arabic-Indic script", titleInScript("وغرق ٧ من أصل ١١","وغرق 7 من أصل 11"));
 ok("digits: a different number is still refused", !titleInScript("وغرق ٧ من أصل ١١","وغرق 7 من أصل 12"));
 ok("unknown type rejected", validateElement({ ...good.counter, type: "chart" }).length > 0);
