@@ -457,6 +457,33 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: a title anchored on a word spoken only in another block is refused", mk("cross-bad", "وايت", 2).includes("TITLE_ANCHOR_UNVERIFIED"));
 }
 
+
+// proximity: an anchor must sit on the title, not merely exist in its block
+{
+  const d = path.join(dir, "anchor-near");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify({ tokens: [
+    { text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 },
+    { text: "حاكم", status: "exact", kind: "content", start: 20, end: 20.4 },
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const mk = (name, at) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 30, audioStart: 0, titles: [{ id: "t1", text: "وايت حاكم", in: at, out: at + 2 }], elements: [],
+        plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: an anchor that sits on the title's start is accepted", !mk("near-ok", 2).includes("TITLE_ANCHOR_UNVERIFIED"));
+  ok("negative: an anchor word in the block but far from the title is refused", mk("near-far", 10).includes("TITLE_ANCHOR_UNVERIFIED"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

@@ -45,7 +45,10 @@ for (const b of EP.blocks || []) {
       const d = Math.abs(c.start - absIn);
       if (d < best) { best = d; tok = c; }
     }
-    const measured = !!tok;   // a measured occurrence exists; delta shows how near the title's in point it is
+    /* the anchor must be NEAR the title's start, not merely somewhere in the
+     * block: a word measured ten seconds away is not what the title sits on */
+    const TOL = 1.5;
+    const measured = !!tok && best <= TOL;
     const content = cands.length > 0 && cands.every((c) => c.kind !== "function");
     rows.push({ block: b.id, title: tt.text, anchor, measured, content,
       kind: cands.length ? (content ? "content" : "function") : "unknown",

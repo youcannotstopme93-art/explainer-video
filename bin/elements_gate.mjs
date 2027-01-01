@@ -282,6 +282,7 @@ for (const b of EP.blocks || []) {
       if (d < near) { near = d; anchorTok = t; }
     }
     if (!anchorTok) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", which is not a measured word inside this block`, null);
+    else if (near > 1.5) fail("TITLE_ANCHOR_UNVERIFIED", tt.block, "title", `"${tt.text}" anchors on "${w}", but the nearest measured "${w}" in this block is ${near.toFixed(2)}s from the title's start — an anchor must sit on the title, not merely exist`, null);
     else if (anchorTok.kind === "function") fail("TITLE_ANCHOR_FUNCTION", tt.block, "title", `"${tt.text}" anchors on "${w}", a function word: a title's anchor must be a noun, verb or number`, null);
 
     /* owner, 1 Jan 2027 23:21: a title whose last word was never measured runs
