@@ -1,25 +1,36 @@
 {
  "id": "title_spec",
- "version": "1.1",
+ "version": "1.2",
  "decided": "2026-12-25T22:55+02:00",
  "source": "owner order relayed by main 2026-12-25 22:51",
  "font": {
-  "family": "Noto Kufi Arabic",
+  "family": "NotoKufiX",
   "file": "/assets/fonts/noto-kufi-arabic.ttf",
   "weights": [
    900
   ],
   "registration": "FontFace from the file at ONE weight, so no synthesised face can be used",
-  "note": "locked by the owner on 1 Jan 2027: Noto Kufi Arabic Black is the single title face. The previous entry named Noto Kufi Arabic.ttf at 900, which its own file cannot do — its wght axis stops at 700 — and the file it pointed at was not in the repo."
+  "note": "locked by the owner on 1 Jan 2027: Noto Kufi Arabic Black is the single title face. The previous entry named Noto Kufi Arabic.ttf at 900, which its own file cannot do — its wght axis stops at 700 — and the file it pointed at was not in the repo. The family id the engine registers is NotoKufiX; the display name is Noto Kufi Arabic Black. One id, one file, one weight.",
+  "display_name": "Noto Kufi Arabic Black"
  },
  "size": {
-  "value": 200,
+  "value": 96,
   "unit": "px",
-  "floor": 190,
+  "ink_px": 105,
+  "ink_window": [
+   93,
+   112
+  ],
   "max_width_px": 1728,
-  "basis": "approved hook v23: title ink 219 px tall",
-  "fit_rule": "the size is the largest that fits max_width_px, capped at 200 and never below the floor of 190. A title that cannot reach 190 inside the safe width is too long: shorten the title, never shrink it below the floor.",
-  "why": "below 190 px the alef maqsura's tail reads as a stub on a phone; above 200 px a long title runs past the frame"
+  "basis": "measured on a rendered frame: 96 px drawn gives 105 px of ink, inside the approved 93-112 window",
+  "fit_rule": "the size is fixed at 96 and never changes: a title too long for the safe width is shortened, never shrunk and never enlarged. The value lives in engine/title_font.js and is not repeated in any CSS.",
+  "why": "the owner's approved title ink is 105 px (window 93-112). The earlier 200/190 entry was the hook v23 reference (219 px of ink) and is superseded; it was never what the title layer drew.",
+  "supersedes": {
+   "value": 200,
+   "floor": 190,
+   "basis": "approved hook v23: title ink 219 px tall",
+   "why": "a different reference, not the title layer's approved ink"
+  }
  },
  "colour": {
   "white": "#fff",

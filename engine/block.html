@@ -15,7 +15,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  * gold rule keeps its own approved form, defined only in engine/gold_rule.js. */
 .tt{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;
  font-family:var(--title-font,NotoKufiX);font-weight:var(--title-weight,900);font-synthesis:none;
- font-size:114px;line-height:1;white-space:nowrap;
+ line-height:1;white-space:nowrap;
  /* The line's colour comes from the approved design above (white); the gold is
   * the keyword's own colour, set on .tt .k. */
  /* The owner's order of 2027-01-01 replaces D15's gold-only title: the line is
@@ -37,7 +37,7 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  margin-top:34px;-webkit-text-stroke:0;letter-spacing:.5px;text-shadow:none}
 .tt .k{color:#f0d47a}   /* the rule is drawn from GOLD_RULE, not from a border */
 .tt .w{color:#FAF7EF}   /* the rest of the line is white; only the keyword is gold (owner, 2027-01-01) */
-.tt.num{font-size:196px;letter-spacing:-1px}
+.tt.num{letter-spacing:-1px}   /* no font-size here: the drawn size comes from engine/title_font.js */
 .tt .grule{position:absolute;pointer-events:none}
 #logo{position:absolute;left:56px;top:44px;width:130px;height:130px}
 </style></head>
