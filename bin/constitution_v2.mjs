@@ -1574,9 +1574,9 @@ const CHECKS = {
     const toks = Array.isArray(doc.tokens) ? doc.tokens : [];
     if (!toks.length) return { result: "FAIL", detail: `${pin.file} carries no tokens` };
     const limit = Number(((ctx.rule && ctx.rule.threshold) || {}).max_untimed_words ?? 0);
-    const untimedAll = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified");
+    const untimedAll = toks.filter((t) => !Number.isFinite(t.start) || !Number.isFinite(t.end) || t.status === "unverified" || t.status === "FUNCTION_UNRESOLVED");
     const untimed = untimedAll.filter((t) => (t.kind || "content") !== "function");   // the law binds content words
-    const fnWords = untimedAll.filter((t) => t.kind === "function").map((t) => t.text);
+    const fnWords = untimedAll.filter((t) => t.status === "FUNCTION_UNRESOLVED" || t.kind === "function").map((t) => t.text);
     const estimated = toks.filter((t) => t.estimated === true);
     if (estimated.length > limit)
       return { result: "FAIL", detail: `${pin.file}: ${estimated.length} word(s) carry an estimated time — a time that was not measured on the voice cannot place anything` };

@@ -276,6 +276,26 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: a title anchored on an unverified function word is refused", mk("dirty").includes("TITLE_ANCHOR_UNVERIFIED"));
 }
 
+
+// negative: a title anchored on a function word is refused even when it is measured
+{
+  const d = path.join(dir, "anchor-function");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "words_vo.json"), JSON.stringify({ kind: "test", tokens: [
+    { text: "في", status: "exact", kind: "function", start: 2, end: 2.4 },
+    { text: "وايت", status: "exact", kind: "content", start: 3, end: 3.4 },
+  ] }));
+  fs.writeFileSync(path.join(d, "episode.json"), JSON.stringify({
+    id: "anchor-function", fps: 30, wordsAlignment: { file: "words_vo.json", sha256: createHash("sha256").update(fs.readFileSync(path.join(d, "words_vo.json"))).digest("hex") },
+    blocks: [{ id: "b01", seconds: 24, audioStart: 0, audioEnd: 24, elements: [],
+      titles: [{ id: "t1", text: "في حاكم", in: 2, out: 5 }],
+      plateReview: { verdict: "clean", note: "fixture plate", reviewed: "2027-01-01", by: "test fixture" } }],
+  }));
+  const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), d, "--json"], { encoding: "utf8" });
+  let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+  ok("negative: a title anchored on a measured function word is refused", rules.includes("TITLE_ANCHOR_FUNCTION"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

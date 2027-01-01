@@ -76,5 +76,12 @@ rec("an unmeasured content word FAILs", r9.result === "FAIL" && /no measured tim
 const r10 = await runLaw(mk([...complete, { text: "في", status: "unverified" }]));
 rec("a word with no kind is treated as content and FAILs", r10.result === "FAIL", `${r10.result} · ${r10.detail}`);
 
+
+const r11 = await runLaw(mk([...complete, { text: "من", status: "FUNCTION_UNRESOLVED", kind: "function" }]));
+rec("a FUNCTION_UNRESOLVED word is allowed and named", r11.result === "PASS" && r11.detail.includes("من") && /function word/.test(r11.detail), `${r11.result} · ${r11.detail}`);
+
+const r12 = await runLaw(mk([...complete, { text: "من", status: "FUNCTION_UNRESOLVED" }]));
+rec("FUNCTION_UNRESOLVED without kind=function still FAILs", r12.result === "FAIL", `${r12.result} · ${r12.detail}`);
+
 console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);
