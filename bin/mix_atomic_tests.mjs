@@ -67,16 +67,20 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
   // 4: the historical state — a mix on disk and no report that matches it
   const r4 = spawnSync("node", ["bin/basira.mjs", d, "--only=encode"], { cwd: ROOT, encoding: "utf8" });
   const msg4 = `${r4.stdout}\n${r4.stderr}`;
-  rec("gate refuses a mix with no matching report", r4.status !== 0 && /audio_report\.json|not the mix in audio_report/.test(msg4),
-    `exit ${r4.status} · ${msg4.trim().split("\n").pop().slice(0, 110)}`);
+  /* the refusal has to be the gate's own sentence. A crash also exits non-zero,
+     and a test that accepts a stack trace proves nothing about the gate. */
+  const own4 = /Error: encode: (out\/mix\.m4a has no audio_report\.json|out\/mix\.m4a is not the mix in audio_report\.json|the mix on disk carries no recorded chain)/.test(msg4);
+  rec("gate refuses a mix with no matching report", r4.status !== 0 && own4,
+    `exit ${r4.status} · own message ${own4 ? "yes" : "NO"} · ${(msg4.match(/Error: encode: [^\n]*/) || ["(none)"])[0].slice(0, 100)}`);
 
   // 5: a report that matches the file but records a chain without the limiter
   fs.writeFileSync(path.join(d, "out/audio_report.json"),
     JSON.stringify({ mix: { file: "out/mix.m4a", sha256: mixSha, chain: "loudnorm=I=-16:TP=-1.5:LRA=11:linear=true" } }, null, 1));
   const r5 = spawnSync("node", ["bin/basira.mjs", d, "--only=encode"], { cwd: ROOT, encoding: "utf8" });
   const msg5 = `${r5.stdout}\n${r5.stderr}`;
-  rec("gate refuses a mix made without the limiter", r5.status !== 0 && /without the limiter/.test(msg5),
-    `exit ${r5.status} · ${msg5.trim().split("\n").pop().slice(0, 110)}`);
+  const own5 = /Error: encode: the measured mix was made without the limiter/.test(msg5);
+  rec("gate refuses a mix made without the limiter", r5.status !== 0 && own5,
+    `exit ${r5.status} · own message ${own5 ? "yes" : "NO"} · ${(msg5.match(/Error: encode: [^\n]*/) || ["(none)"])[0].slice(0, 100)}`);
   fs.rmSync(d, { recursive: true, force: true });
 }
 
