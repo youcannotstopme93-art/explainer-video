@@ -2348,14 +2348,14 @@
      "generated": "fills a gap over 10.7s"
     },
     {
-     "text": "وكانت وايت إنه",
+     "text": "خطة وايت",
      "gold": "وايت",
      "in": 13.73,
      "out": 14.89,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour",
      "purpose": "clarify",
-     "rewritten_from": "خطة",
+     "rewritten_from": "وكانت وايت إنه",
      "anchor": {
       "word": "وكانت",
       "at": 13.73
@@ -2551,14 +2551,14 @@
      "trimmed_to_next": 0.27
     },
     {
-     "text": "وبعد حصل هو اللي",
-     "gold": "حصل",
+     "text": "حصل مانتيو",
+     "gold": "مانتيو",
      "in": 12.39,
      "out": 14.21,
      "source": "episode.ts",
      "anchor_unverified": "its words are not spoken inside its block or either neighbour",
      "purpose": "clarify",
-     "rewritten_from": "مانتيو",
+     "rewritten_from": "وبعد حصل هو اللي",
      "anchor": {
       "word": "وبعد",
       "at": 12.39
@@ -2709,13 +2709,13 @@
      "trimmed_to_next": 0.09
     },
     {
-     "text": "واحدة ارجع إنجلترا",
-     "gold": "إنجلترا",
+     "text": "واحدة ارجع",
+     "gold": "ارجع",
      "in": 6.62,
      "out": 9.62,
      "source": "episode.ts",
      "purpose": "confirm",
-     "rewritten_from": "ارجع",
+     "rewritten_from": "واحدة ارجع إنجلترا",
      "anchor": {
       "word": "واحدة",
       "at": 6.62
@@ -2914,13 +2914,13 @@
      "generated": "fills a gap over 5.2s"
     },
     {
-     "text": "مستنيه في إنجلترا",
-     "gold": "إنجلترا",
+     "text": "مستنيه إنجلترا حاجة تانية",
+     "gold": "تانية",
      "in": 17.35,
      "out": 18.27,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "مستنيه",
+     "rewritten_from": "مستنيه في إنجلترا",
      "anchor": {
       "word": "مستنيه",
       "at": 17.35
@@ -2942,13 +2942,13 @@
      }
     },
     {
-     "text": "والباب اتقفل إنجلترا",
-     "gold": "إنجلترا",
+     "text": "والباب اتقفل",
+     "gold": "اتقفل",
      "in": 20.25,
      "out": 23.25,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "إنجلترا كانت",
+     "rewritten_from": "والباب اتقفل إنجلترا",
      "anchor": {
       "word": "والباب",
       "at": 20.25
@@ -3643,13 +3643,14 @@
      "generated": "fills a gap over 7.6s"
     },
     {
-     "text": "خشب متشال وسور عالي مبني من جذوع كبيرة وعلى العمود اللي",
-     "gold": "متشال",
+     "text": "خشب متشال وسور عالي مبني من جذوع كبيرة وعلى العمود",
+     "gold": "العمود",
      "in": 12.83,
      "out": 17.09,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 7.6s"
+     "generated": "fills a gap over 7.6s",
+     "rewritten_from": "خشب متشال وسور عالي مبني من جذوع كبيرة وعلى العمود اللي"
     },
     {
      "text": "يمين الدخول",
@@ -4017,13 +4018,13 @@
      "generated": "fills a gap over 13.1s"
     },
     {
-     "text": "البحر كان له",
-     "gold": "البحر",
+     "text": "البحر كان له رأي",
+     "gold": "رأي",
      "in": 12.08,
      "out": 13.36,
      "source": "episode.ts",
      "purpose": "transition",
-     "rewritten_from": "البحر",
+     "rewritten_from": "البحر كان له",
      "anchor": {
       "word": "لكن",
       "at": 12.08
@@ -4070,13 +4071,13 @@
      }
     },
     {
-     "text": "مراسي رجعوا إنجلترا",
-     "gold": "إنجلترا",
+     "text": "مراسي رجعوا",
+     "gold": "رجعوا",
      "in": 27.53,
      "out": 29.18,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "إنجلترا",
+     "rewritten_from": "مراسي رجعوا إنجلترا",
      "anchor": {
       "word": "مراسي",
       "at": 27.53
@@ -4196,13 +4197,14 @@
      }
     },
     {
-     "text": "والباقي رجع إنجلترا",
-     "gold": "والباقي",
+     "text": "والباقي رجع",
+     "gold": "رجع",
      "in": 20.46,
      "out": 21.94,
      "source": "episode.ts",
      "purpose": "clarify",
-     "generated": "fills a gap over 8.2s"
+     "generated": "fills a gap over 8.2s",
+     "rewritten_from": "والباقي رجع إنجلترا"
     },
     {
      "text": "ووايت ما رجعش أمريكا",
@@ -4428,13 +4430,13 @@
      }
     },
     {
-     "text": "ونحاس مسبوك في",
+     "text": "ونحاس مسبوك",
      "gold": "مسبوك",
      "in": 27.98,
      "out": 29.05,
      "source": "episode.ts",
      "purpose": "clarify",
-     "rewritten_from": "نورمبرج",
+     "rewritten_from": "ونحاس مسبوك في",
      "anchor": {
       "word": "ونحاس",
       "at": 27.98
