@@ -190,16 +190,22 @@ for (const b of EP.blocks || []) {
   const normWord = (s) => normaliseArabic(String(s)).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   {
     const shown = [];
-    for (const tt of b.titles || []) {
-      shown.push({ at: [tt.in, tt.out], word: normWord(tt.text), where: `title "${tt.text}"` });
-      if (tt.gold) shown.push({ at: [tt.in, tt.out], word: normWord(tt.gold), where: `title "${tt.text}" / "${tt.gold}"` });
+    /* owner: which title or element a string belongs to. A title whose gold word
+     * is its own text is one string written once, not the same word twice on
+     * screen — without this, every year title («1590» with gold «1590») failed
+     * DUP_WORD against itself. */
+    for (const [k, tt] of (b.titles || []).entries()) {
+      const owner = `t${k}`;
+      shown.push({ owner, at: [tt.in, tt.out], word: normWord(tt.text), where: `title "${tt.text}"` });
+      if (tt.gold) shown.push({ owner, at: [tt.in, tt.out], word: normWord(tt.gold), where: `title "${tt.text}" / "${tt.gold}"` });
     }
     for (const el of els) for (const st of stringsOf(el)) {
       if (!String(st).trim()) continue;
-      shown.push({ at: [el.in, el.out], word: normWord(st), where: `${el.id || el.type} "${st}"` });
+      shown.push({ owner: `e${el.id || el.type}`, at: [el.in, el.out], word: normWord(st), where: `${el.id || el.type} "${st}"` });
     }
     for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
       const a = shown[i], c = shown[j];
+      if (a.owner && a.owner === c.owner) continue;   // one title's own two lines
       if (!a.word || a.word !== c.word) continue;
       const overlap = Math.min(a.at[1], c.at[1]) - Math.max(a.at[0], c.at[0]);
       if (overlap <= 0.001) continue;
