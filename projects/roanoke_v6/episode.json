@@ -2386,8 +2386,8 @@
    "seconds": 30,
    "audioStart": 300,
    "audioEnd": 330,
-   "plate": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
-   "plateSha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+   "plate": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+   "plateSha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
    "srcFps": 25,
    "titles": [
     {
@@ -2530,11 +2530,11 @@
    "plateMaterial": "b11_plate",
    "shots": [
     {
-     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
-     "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+     "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
      "seconds": 8.533,
-     "in": 0,
-     "why": "this block's own approved plate"
+     "in": 0.0,
+     "why": "period replacement for ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4 (modern element found on the frames)"
     },
     {
      "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__traditional-fishing-boat-on-foggy-sea__pexels-36220244.mp4",
@@ -2728,11 +2728,11 @@
      "why": "the flame they were walking toward — this block's own approved plate"
     },
     {
-     "path": "media/downloads/stock/b08_03_mud.mp4",
-     "sha256": "9432064e32725113ed909849f9defbe03e2d46513676c1d64fd689a4b8d1a84b",
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
      "seconds": 8.4905,
-     "in": 0,
-     "why": "burnt ground and mud underfoot — the line says the fire they saw was old burnt grass and trees, not people waiting; the smoke shot showed no subject and was rejected"
+     "in": 48.327,
+     "why": "period replacement for b08_03_mud.mp4 (modern element found on the frames)"
     }
    ],
    "plateMaterial": "b13_plate"
@@ -4296,8 +4296,8 @@
    "seconds": 30,
    "audioStart": 750,
    "audioEnd": 780,
-   "plate": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
-   "plateSha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+   "plate": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+   "plateSha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
    "srcFps": 25,
    "titles": [
     {
@@ -4359,11 +4359,11 @@
    "plateMaterial": "b26_plate",
    "shots": [
     {
-     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
-     "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+     "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+     "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
      "seconds": 7.608,
-     "in": 0,
-     "why": "this block's own approved plate"
+     "in": 0.0,
+     "why": "period replacement for village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4 (modern element on the frames)"
     },
     {
      "path": "media/downloads/stock_expansion/07_village_houses/village_houses__a-barn-with-wooden-fence__pexels-15295580.mp4",
@@ -4660,8 +4660,8 @@
    "seconds": 30,
    "audioStart": 840,
    "audioEnd": 870,
-   "plate": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
-   "plateSha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+   "plate": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+   "plateSha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
    "srcFps": 25,
    "titles": [
     {
@@ -4800,11 +4800,11 @@
    "plateMaterial": "b29_plate",
    "shots": [
     {
-     "path": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
-     "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+     "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+     "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
      "seconds": 22.489,
-     "in": 0,
-     "why": "this block's own approved plate"
+     "in": 0.0,
+     "why": "period replacement for village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4 (modern element on the frames)"
     },
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",

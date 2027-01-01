@@ -1,0 +1,75 @@
+{
+ "generated": "2027-01-01",
+ "reason": "four shots carried modern objects (frames reviewed); each replaced by a period shot serving the same sentence, same duration",
+ "rule": "no modern objects, no watermarks, no modern signage or vehicles in a historical scene",
+ "replacements": [
+  {
+   "block": "b13",
+   "sentence": "والكابتن فضلوا يحاولوا يقنعوهم لحد ما رجعوا ركبوا تاني وبالليل شافوا ن",
+   "removed": {
+    "path": "media/downloads/stock/b08_03_mud.mp4",
+    "sha256": "9432064e32725113ed909849f9defbe03e2d46513676c1d64fd689a4b8d1a84b",
+    "modern_element": "a modern 4x4 pickup and spectators in modern sportswear"
+   },
+   "added": [
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
+     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
+     "in": 48.327,
+     "seconds": 8.4905
+    }
+   ]
+  },
+  {
+   "block": "b29",
+   "sentence": "اللي راحت هناك مفيش سجل بيقول هي لقيت إيه مفيش نظرية اتثبتت الإعصار مف",
+   "removed": {
+    "path": "media/downloads/stock_expansion/07_village_houses/village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4",
+    "sha256": "6a8871effd809e6215fcb75977a80d0368579f6ccd021297588e22087c051ee4",
+    "modern_element": "modern sash windows, modern door, black information boards"
+   },
+   "added": [
+    {
+     "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
+     "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
+     "in": 0.0,
+     "seconds": 22.489
+    }
+   ]
+  },
+  {
+   "block": "b26",
+   "sentence": "في الموقع ده كانت أقل من ١٢ شخص ناس عادية مش عساكر بس ده ما يثبتش إن ا",
+   "removed": {
+    "path": "media/downloads/stock_expansion/07_village_houses/village_houses__drone-footage-of-old-wooden-farmhouses__pexels-10502109.mp4",
+    "sha256": "3bec78fbcfd2a698bdfdba82aa5711d0e2124cc463fd3efff637b708ca629d69",
+    "modern_element": "a modern gravel path, fences and mown lawn"
+   },
+   "added": [
+    {
+     "path": "media/downloads/stock_expansion/01_sea_waves_coast_fog/sea_waves_coast_fog__water-on-shore-under-fog-and-overcast__pexels-10372272.mp4",
+     "sha256": "0af1f1737a3f6ca545cd87f99a0b51826035018e1a7ca8067e78cd789394eeed",
+     "in": 0.0,
+     "seconds": 7.608
+    }
+   ]
+  },
+  {
+   "block": "b11",
+   "sentence": "جر ب سنة ١٥٨٨ بسفينتين صغيرين في الطريق قراصنة هجموا عليهم وقتلوا ناس ",
+   "removed": {
+    "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-spanish-galleon-at-genoa-old-port__pexels-12068976.mp4",
+    "sha256": "836e424a0f0da8714a408817e229e6d5731d2127aa4dbcd935ef84f2e3f997b7",
+    "modern_element": "a modern marina with yachts, concrete quay and tourists"
+   },
+   "added": [
+    {
+     "path": "media/downloads/stock_expansion/02_ships_boats/ships_boats__a-ship-sailing-on-the-sea__pexels-17471485.mp4",
+     "sha256": "02a0929af48c3a46f473488e4ad2f10212b76421918faefbd80ee2404f2f7a83",
+     "in": 0.0,
+     "seconds": 8.533
+    }
+   ]
+  }
+ ]
+}
