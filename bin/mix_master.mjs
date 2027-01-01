@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { eburIntegrated, eburTruePeak, loudnormJson } from "./loud_parse.mjs";
 
 const sha256 = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const epDir = path.resolve(process.argv[2] || ".");
@@ -71,20 +72,9 @@ if (measureOnly) {
 const measuredFile = measureOnly ? outFile : outTmp;
 
 const ebu = measure(["-i", measuredFile, "-af", "ebur128=peak=true", "-f", "null", "-"]);
-/* some builds print the summary without the "Summary:" banner; slicing from a
-   missing marker returned the last character and blanked the measurement */
-const tail = ebu.includes("Summary:") ? ebu.slice(ebu.lastIndexOf("Summary:")) : ebu;
-/* take the LAST match: the first "I:" in the stream is the -70 LUFS line before
-   any audio has been measured, and reading it reported a silent master */
-const allI = [...tail.matchAll(/I:\s*(-?[\d.]+)\s*LUFS/g)];
-const allP = [...tail.matchAll(/Peak:\s*(-?[\d.]+)\s*dBFS/g)];
-const I = allI.length ? allI[allI.length - 1] : null;
-const allT = [...tail.matchAll(/TPK:\s*(-?[\d.]+)\s+(-?[\d.]+)\s*dBFS/g)];
-const TP = allP.length ? allP[allP.length - 1]
-  : (allT.length ? [null, String(Math.max(Number(allT[allT.length - 1][1]), Number(allT[allT.length - 1][2])))] : null);
+const I = eburIntegrated(ebu), TP = eburTruePeak(ebu);
 const loud = measure(["-i", measuredFile, "-af", `loudnorm=${lnArgs}:print_format=json`, "-f", "null", "-"]);
-let ln = {};
-try { ln = JSON.parse(loud.slice(loud.lastIndexOf("{"), loud.lastIndexOf("}") + 1)); } catch {}
+const ln = loudnormJson(loud) || {};
 
 if (!measureOnly) fs.renameSync(outTmp, outFile);
 
@@ -94,12 +84,12 @@ try { report = JSON.parse(fs.readFileSync(reportFile, "utf8")); } catch { report
 /* a measurement that failed to parse must never blank a value that was already
    measured: the report would then claim the mix has no loudness at all */
 report.mix = { ...(report.mix || {}), file: "out/mix.m4a", sha256: mixSha, chain: limited,
-  integrated_lufs: I ? Number(I[1]) : ((report.mix || {}).integrated_lufs ?? null),
-  true_peak_db: TP ? Number(TP[1]) : ((report.mix || {}).true_peak_db ?? null),
+  integrated_lufs: I != null ? I : ((report.mix || {}).integrated_lufs ?? null),
+  true_peak_db: TP != null ? TP : ((report.mix || {}).true_peak_db ?? null),
   loudnorm_measured: ln.input_i != null ? { i: ln.input_i, tp: ln.input_tp } : (report.mix && report.mix.loudnorm_measured) || null };
 report.master_resumed = { premaster: stage.premaster, premaster_sha256: stage.sha256, at: new Date().toISOString() };
 fs.writeFileSync(reportFile.replace(/\.json$/, ".tmp.json"), JSON.stringify(report, null, 2));
 fs.renameSync(reportFile.replace(/\.json$/, ".tmp.json"), reportFile);
 
-console.log(`master: ${mixSha.slice(0, 12)} · ebur128 I ${I ? I[1] : "?"} LUFS · TP ${TP ? TP[1] : "?"} dBFS · loudnorm ${ln.input_i} / ${ln.input_tp}`);
+console.log(`master: ${mixSha.slice(0, 12)} · ebur128 I ${I ?? "?"} LUFS · TP ${TP ?? "?"} dBFS · loudnorm ${ln.input_i} / ${ln.input_tp}`);
 console.log(`report: ${path.relative(epDir, reportFile)}`);
