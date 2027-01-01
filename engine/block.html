@@ -27,8 +27,8 @@ html,body{margin:0;background:#050b12;overflow:hidden}
  filter:none}
 /* the reference (measured on DB Cooper's frames): ONE line, warm white #FAF7EF,
  * and only the keyword in gold. No gradient across the line, no second line, no
- * box. The gold rule's own numbers are not here and are not repeated anywhere:
- * they are written once, in engine/gold_rule.js. */
+ * box. The gold rule's geometry is written once, in engine/gold_rule.js, and
+ * never repeated here. */
 /* .tt .g is the small gold LINE of text under a title (a 36 px type size), not
  * the gold rule. The rule's numbers live in engine/gold_rule.js and nowhere
  * else; nothing here sets the rule's distance, thickness or width. */
@@ -162,8 +162,8 @@ const tEls=(B.titles||[]).map(t=>{
       const PADX=20+Math.ceil(GOLD_RULE.width_px/2), PADY=10;
       /* the canvas must hold the rule as well as the words: the rule under a
        * short gold word is wider than the line, and a canvas sized to the words
-       * clipped the rule's dark end (measured on b03: 18 px off, and the rule read
-       * short on the frame). */
+       * clipped the rule's dark end (measured on b03: the rule read short on the
+       * frame). */
       const textW=wPre+wGold+wPost;
       const CW=Math.ceil(Math.max(textW,GOLD_RULE.width_px))+PADX*2;
       const CH=asc+desc+PADY*2+GOLD_RULE.gap_from_ink_px+GOLD_RULE.thickness_px+6;

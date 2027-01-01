@@ -2,8 +2,9 @@
  *
  * The owner locked the rule on 2027-01-01 to the small approved form, sitting
  * under the gold part's own ink and centred on it. The values are written once,
- * in engine/gold_rule.js, and nowhere else — not in this file either. This test walks the whole repository —
- * every text file, not one folder — and fails on any other place that defines
+ * in engine/gold_rule.js, and nowhere else — not in this file either. This test
+ * walks the whole repository — every text file, not one folder — and fails on any
+ * place that defines
  * the rule's geometry. It is driven with a planted definition first, so the
  * scan is proven to refuse before it is trusted to pass.
  */
