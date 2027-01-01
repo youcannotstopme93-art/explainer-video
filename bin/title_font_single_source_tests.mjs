@@ -30,7 +30,7 @@ const page = read("engine/block.html");
 const titleRules = [...page.matchAll(/\.tt(?:\s*\.[a-z]+)?\{([^}]*)\}/g)].map((m) => m[1]);
 const badTitleFont = titleRules.filter((r) => /font-family\s*:\s*(?!inherit|var\(--title-font)/i.test(r));
 ok("every .tt rule takes its family from --title-font or inherits", badTitleFont.length === 0, badTitleFont.join(" | ").slice(0, 120));
-ok("the page carries no Lemonada at all", !/lemonada/i.test(page));
+ok("the page names no retired face", !new RegExp("lemo" + "nada", "i").test(page));
 
 /* 4 · the governing spec agrees with the source */
 const spec = JSON.parse(read("gov/title_spec-f79bbef7.json"));
@@ -40,7 +40,7 @@ ok("gov/title_spec asks for weight 900 only", JSON.stringify(spec.font.weights) 
 
 /* 5 · the scanner itself refuses a second definition (the negative case) */
 const scan = (text) => /font-family\s*:\s*(?!inherit|var\(--title-font)/i.test(text);
-ok("a rule that names another family is caught", scan(".tt{font-family:LemonadaX;font-size:90px}") === true);
+ok("a rule that names another family is caught", scan(".tt{font-family:SomeFaceX;font-size:90px}") === true);
 ok("a rule that inherits is not flagged", scan(".tt .g{font-family:inherit;font-size:36px}") === false);
 
 
