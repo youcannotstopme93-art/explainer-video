@@ -76,7 +76,7 @@ fs.mkdirSync(path.join(WORK, "public"), { recursive: true });
 fs.copyFileSync(path.join(FIXTURE, "public", "plate.mp4"), path.join(WORK, "public", "plate.mp4"));
 const epFixture = JSON.parse(fs.readFileSync(path.join(FIXTURE, "episode.json"), "utf8"));
 const block = epFixture.blocks[0];
-block.titles = [{ text: "سنة 1588 وايت", gold: "1588", in: 0.5, out: 3.5, anchor: { word: "سنة", at: 0.5 }, purpose: "name_or_date" }];
+block.titles = [{ text: "سنة 1588 وايت", gold: "1588", in: 0.5, out: 3.5, anchor: { word: "وايت", at: 0.5 }, purpose: "name_or_date" }];
 fs.writeFileSync(path.join(WORK, "episode.json"), JSON.stringify(epFixture, null, 1));
 
 const { server, port } = await startServer({ systemRoot: ROOT, projectDir: WORK });
@@ -121,6 +121,30 @@ for (let y = bandTop; y < bandTop + 4; y++) for (let x = 0; x < BAND.w; x++) {
 }
 const bad = measure(moved, BAND.w, BAND.h);
 ok("a rule moved 4 px down is refused", bad.gap !== GOLD_RULE.gap_from_ink_px, bad);
+
+/* second scenario: the gold word moved inside the title. The rule must move with
+ * it and stay centred on it — a rule that stays put is anchored to the line, not
+ * to the word. */
+const ep2 = JSON.parse(fs.readFileSync(path.join(WORK, "episode.json"), "utf8"));
+ep2.blocks[0].titles = [{ text: "سنة 1588 وايت", gold: "وايت", in: 0.5, out: 3.5, anchor: { word: "وايت", at: 0.5 }, purpose: "name_or_date" }];
+fs.writeFileSync(path.join(WORK, "episode.json"), JSON.stringify(ep2, null, 1));
+const s2 = await startServer({ systemRoot: ROOT, projectDir: WORK });
+const br2 = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
+const p2 = await br2.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+let m2;
+try {
+  await p2.goto(`http://127.0.0.1:${s2.port}/engine/block.html?block=${ep2.blocks[0].id}`, { waitUntil: "networkidle" });
+  await p2.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
+  await p2.evaluate(() => { window.seekTo(2); document.getElementById("c").style.visibility = "hidden"; document.getElementById("stage").style.visibility = "hidden"; document.body.style.background = "#000"; });
+  await p2.waitForTimeout(180);
+  const shot2 = path.join(ROOT, "out", "gold_rule_frame_moved.png");
+  await p2.screenshot({ path: shot2, clip: { x: BAND.x, y: BAND.y, width: BAND.w, height: BAND.h } });
+  m2 = measure(rgb(shot2), BAND.w, BAND.h);
+} finally { await br2.close(); s2.server.close(); }
+console.log(`  moved frame: ${JSON.stringify(m2)}`);
+ok("with the gold word moved, the rule is still 290 px and centred on it",
+  m2 && Math.abs(m2.length - GOLD_RULE.width_px) <= 2 && Math.abs(m2.ruleCentre - m2.inkCentre) <= 3 && m2.gap === GOLD_RULE.gap_from_ink_px, m2);
+ok("and the rule moved with the word", m2 && Math.abs(m2.ruleCentre - m.ruleCentre) > 20, { first: m && m.ruleCentre, second: m2 && m2.ruleCentre });
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

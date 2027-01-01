@@ -64,7 +64,10 @@ ok("the title line is white", !!ttRule && /color:#FAF7EF/i.test(ttRule), ttRule.
 ok("the title line carries no gold gradient across the whole line", !/background-clip:\s*text/.test(ttRule), ttRule.slice(0, 160));
 ok("the keyword is the gold", /\.tt \.k\{[^}]*color:#f0d47a/.test(BLOCK), (BLOCK.match(/\.tt \.k\{[^}]*\}/) || [""])[0]);
 ok("title type is larger than the old 68 px", ttPx >= 80, `font-size ${ttPx}px`);
-ok("the gold rule is drawn from the single source, not from CSS", !/\.tt \.r\{/.test(BLOCK) && /GOLD_RULE/.test(BLOCK) && /className='grule'/.test(BLOCK));
+/* the rule is drawn inside the title's own canvas from GOLD_RULE; there is no
+ * CSS rule and no second element carrying its numbers */
+ok("the gold rule is drawn from the single source, not from CSS",
+  !/\.tt \.r\{/.test(BLOCK) && /GOLD_RULE\.width_px/.test(BLOCK) && /GOLD_RULE\.gap_from_ink_px/.test(BLOCK));
 const DEC = JSON.parse(fs.readFileSync(path.join(HERE, "..", "docs", "DECISIONS_LOCKED.json"), "utf8"));
 ok("D15 is recorded", (DEC.decisions || []).some((d) => d.id === "D15_TITLE_GOLD_ONLY"));
 ok("D01 is superseded, not deleted", (DEC.decisions || []).some((d) => d.id === "D01_TITLE_SHAPE")

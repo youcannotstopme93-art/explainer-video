@@ -35,20 +35,26 @@ if (!fs.existsSync(SPEC)) {
 const spec = JSON.parse(fs.readFileSync(SPEC, "utf8"));
 const rule = spec.colour && spec.colour.gold_rule ? spec.colour.gold_rule : {};
 
+/* The approved values, from their own sources — never from block.html, or this
+ * test would pass whatever the stylesheet says and protect nothing.
+ *   · the gold rule: engine/gold_rule.js is the single definition (owner,
+ *     2027-01-01). It is not in the CSS any more, so there is nothing here to
+ *     match against a stylesheet.
+ *   · the title's colours: the line is white and the keyword gold (the owner's
+ *     order of 2027-01-01, which retired D15's gold-only title). */
+const GOLD_RULE = (await import(path.join(ROOT, "engine", "gold_rule.js"))).GOLD_RULE;
 const APPROVED = {
-  "rule width": [/\.tt \.r\{[^}]*width:\s*([\d.]+)px/, String(rule.width_px)],
-  "rule thickness": [/\.tt \.r\{[^}]*height:\s*([\d.]+)px/, String(rule.height_px)],
-  "gold gradient start": [/\.tt \.r\{[^}]*linear-gradient\(90deg,(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[0])],
-  "gold gradient end": [/\.tt \.r\{[^}]*linear-gradient\(90deg,#[0-9a-f]{6},(#[0-9a-f]{6})/, String(rule.gradient && rule.gradient[1])],
-  // D15: the text is the gold gradient, never a flat white fill.
-  "gold text gradient start": [/\.tt\{[^}]*linear-gradient\(90deg,(#[0-9a-f]{6})/, String(spec.colour && spec.colour.gold && spec.colour.gold[0])],
-  "gold text gradient end": [/\.tt\{[^}]*linear-gradient\(90deg,#[0-9a-f]{6},(#[0-9a-f]{6})/, String(spec.colour && spec.colour.gold && spec.colour.gold[1])],
-  // The spec does not fix these. They are recorded here as unsupported by
-  // title_spec v1.1: they are the values the live file carries, and nothing in
-  // the approved spec says they must be these numbers. They are NOT locked.
+  "title line colour": [/color:\s*(#[0-9a-fA-F]{6})/, "#FAF7EF"],
+  "keyword colour": [/\.tt \.k\{[^}]*color:\s*(#[0-9a-fA-F]{6})/, "#f0d47a"],
 };
+const RULE_APPROVED = { width: 290, thickness: 2.5, gap: 6 };
+
 
 const problems = [];
+for (const [k, want] of Object.entries(RULE_APPROVED)) {
+  const got = k === "width" ? GOLD_RULE.width_px : k === "thickness" ? GOLD_RULE.thickness_px : GOLD_RULE.gap_from_ink_px;
+  if (got !== want) problems.push(`gold rule ${k}: ${got} — approved ${want}`);
+}
 for (const [what, [re, want]] of Object.entries(APPROVED)) {
   const m = css.match(re);
   if (!m) { problems.push(`${what}: not found in block.html`); continue; }
@@ -57,17 +63,16 @@ for (const [what, [re, want]] of Object.entries(APPROVED)) {
 
 // D15: the rule comes first, then the gold line. There is no white line to order
 // against any more — and white ink anywhere in the title rule is a failure.
-const markupLine = (css.split("\n").find((l) => l.includes("d.innerHTML")) || "").trim();
-if (!markupLine) problems.push("title markup not found");
-else {
-  const s = markupLine;
-  const ir = s.indexOf('class="r"'), iw = s.indexOf('class="w"');
-  if (!(ir >= 0 && iw >= 0)) problems.push("title markup is missing the rule or the text line");
-  else if (!(ir < iw)) problems.push("title order is not rule → gold line");
-}
+/* The title is drawn once, as the element's only content, in one canvas: the
+ * white line, the gold word and the rule. The old checks here tested D15's
+ * gold-gradient text and a `.r` markup order, both retired by the owner's order
+ * of 2027-01-01 — a white line is now REQUIRED and gold across the whole line is
+ * the defect. */
+if (!/document\.fonts\.load\(/.test(css)) problems.push("the title canvas is drawn without waiting for the face to load");
+if (!/GOLD_RULE/.test(css)) problems.push("the title does not draw its rule from engine/gold_rule.js");
 const ttRule = (css.match(/\.tt\{[^}]*\}/) || [""])[0];
-if (/#fff\b|#ffffff|\bcolor:\s*white\b/.test(ttRule)) problems.push("white ink is back in the title rule — D15 cancelled it permanently");
-if (!/background-clip:text/.test(ttRule)) problems.push("the title text is not drawn as the gold gradient");
+if (!/color:\s*#FAF7EF/i.test(ttRule)) problems.push("the title line is not the approved white");
+if (/background-clip:\s*text/.test(ttRule)) problems.push("the whole line is painted with the gold gradient — the gold belongs to the keyword alone");
 
 // The rejected per-line split must not come back: one opacity for the block.
 if (/goldIn|goldOut/.test(css)) problems.push("per-line opacity split is back (goldIn/goldOut) — that shape was rejected");
