@@ -52,6 +52,10 @@ const run = (episode, threshold, epDir = null) => CHECKS.check_title_gap({ ep: e
   rec("a 5.5 s gap FAILs", r.result === "FAIL", `${r.result} · ${r.detail}`);
 }
 {
+  const r = await run(ep(24.9, 0), th);                  // 30 - 24.9 = 5.1 s gap
+  rec("a 5.1 s gap FAILs", r.result === "FAIL", `${r.result} · ${r.detail}`);
+}
+{
   const r = await run(ep(25, 0), th);                    // 30 - 25 = 5.0 s gap, exactly on the limit
   rec("a gap of exactly 5 s passes", r.result === "PASS", `${r.result} · ${r.detail}`);
 }
