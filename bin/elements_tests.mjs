@@ -63,7 +63,11 @@ const ttPx = Number((ttRule.match(/font-size:(\d+)px/) || [])[1] || 0);
 ok("the title line is white", !!ttRule && /color:#FAF7EF/i.test(ttRule), ttRule.slice(0, 160));
 ok("the title line carries no gold gradient across the whole line", !/background-clip:\s*text/.test(ttRule), ttRule.slice(0, 160));
 ok("the keyword is the gold", /\.tt \.k\{[^}]*color:#f0d47a/.test(BLOCK), (BLOCK.match(/\.tt \.k\{[^}]*\}/) || [""])[0]);
-ok("title type is larger than the old 68 px", ttPx >= 80, `font-size ${ttPx}px`);
+/* the drawn size lives in engine/title_font.js; the stylesheet carries none, so the
+ * assertion reads the single source instead of a second copy in CSS */
+const { TITLE_FONT } = await import("../engine/title_font.js");
+ok("title type is larger than the old 68 px", TITLE_FONT.size >= 80 && !/font-size/.test(ttRule),
+  `engine ${TITLE_FONT.size}px · stylesheet ${/font-size/.test(ttRule) ? "carries a copy" : "carries none"}`);
 /* the rule is drawn inside the title's own canvas from GOLD_RULE; there is no
  * CSS rule and no second element carrying its numbers */
 ok("the gold rule is drawn from the single source, not from CSS",
