@@ -61,6 +61,39 @@ export function firstSpoken(phrase, words, from, to) {
   return null;
 }
 
+
+/* Every time this phrase is spoken inside [lo,hi], earliest first. */
+function allSpoken(phrase, words, lo, hi) {
+  const tk = tokens(phrase);
+  if (!tk.length || !Array.isArray(words) || !words.length) return [];
+  const list = words.map((w) => ({ forms: entryForms(w), s: Number(w.start) })).filter((e) => e.forms.size);
+  const out = [];
+  for (let start = 0; start < list.length; start++) {
+    if (!Number.isFinite(list[start].s) || list[start].s < lo || list[start].s > hi) continue;
+    let j = start, first = null, ok = true;
+    for (const tok of tk) {
+      let found = -1;
+      for (let k = j; k < list.length && k <= j + 3; k++) {
+        if (list[k].forms.has(tok) && Number.isFinite(list[k].s)) { found = k; break; }
+      }
+      if (found < 0) { ok = false; break; }
+      if (first == null) first = list[found].s;
+      j = found + 1;
+    }
+    if (ok && first != null) out.push(first);
+  }
+  return out;
+}
+
+/* The occurrence closest to the title's own anchor. Used when the phrase is
+ * not inside the tight window: the title's in-point is the sentence's start,
+ * so the nearest reading of each part is the one that belongs to this title. */
+export function nearestSpoken(phrase, words, lo, hi, anchor) {
+  const all = allSpoken(phrase, words, lo, hi);
+  if (!all.length) return null;
+  return all.reduce((best, t) => (Math.abs(t - anchor) < Math.abs(best - anchor) ? t : best), all[0]);
+}
+
 /* Ordered parts of one title, decided by which part is spoken first. */
 export function titleParts(t, words, opts = {}) {
   const blockStart = Number(opts.blockStart ?? 0);
@@ -72,8 +105,16 @@ export function titleParts(t, words, opts = {}) {
 
   const from = blockStart + Number(t.in ?? 0) - slack;
   const to = blockStart + Number(t.out ?? t.in ?? 0) + tail;
-  const a = key ? firstSpoken(key, words, from, to) : null;
-  const b = rest ? firstSpoken(rest, words, from, to) : null;
+  let a = key ? firstSpoken(key, words, from, to) : null;
+  let b = rest ? firstSpoken(rest, words, from, to) : null;
+  if (a == null || b == null) {
+    /* the tight window failed: fall back to the whole block, nearest to the
+     * title's own anchor (its in-point is where the sentence starts). */
+    const lo = blockStart - 1, hi = blockStart + Number(opts.blockSeconds ?? 60) + 1;
+    const anchor = blockStart + Number(t.in ?? 0);
+    if (a == null) a = key ? nearestSpoken(key, words, lo, hi, anchor) : null;
+    if (b == null) b = nearestSpoken(rest, words, lo, hi, anchor);
+  }
 
   if (a == null || b == null) {
     return {
