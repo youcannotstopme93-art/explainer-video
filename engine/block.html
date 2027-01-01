@@ -170,9 +170,12 @@ function drawMapEl(el,t){
   ctx.save();
   ctx.globalAlpha=a;
   drawMap(ctx, t-el.in, { duration: el.out-el.in, geo: MAPGEO, coast: MAPCOAST,
-    camera: el.map && el.map.camera ? el.map.camera : { from:{lon:-30,lat:33,scale:11}, to:{auto:true} },
-    route: (el.map && el.map.route) || [],
-    labels: (el.map && el.map.labels) || [],
+    camera: (el.map && el.map.camera) || (el.data && el.data.camera) || { from:{lon:-30,lat:33,scale:11}, to:{auto:true} },
+    /* the spec lives under el.map for most maps and under el.data for b24:
+     * read both, or a map renders with no route, no labels and no frame */
+    route: (el.map && el.map.route) || (el.data && el.data.route) || [],
+    labels: (el.map && el.map.labels) || (el.data && el.data.markers) || (el.data && el.data.labels) || [],
+    imagery: (el.map && el.map.imagery) || (el.data && el.data.imagery) || null,
     panel: (el.map && el.map.panel) || MAP_PANEL,
     style: (el.map && el.map.style) || (el.data && el.data.style) || el.style || "satellite" });
   ctx.restore();

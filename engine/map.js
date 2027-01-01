@@ -144,7 +144,18 @@ export function drawMap(ctx, t, o) {
   const fit = P ? P.h / 1080 : 1;
   const effW = P ? P.w : 1920, effH = P ? P.h : 1080;
 
-  const from = o.camera.from;
+  /* A map with no `from` used to throw and take the whole block down (b24:
+   * camera {fill: 0.36}). The frame it needs is already in the data: the imagery
+   * bounds give the centre, and the panel width over the window's span gives the
+   * scale, so a camera that names no start still resolves. */
+  let from = o.camera && o.camera.from;
+  if (!from) {
+    const b = (o.imagery && o.imagery.bounds) || null;
+    if (!b) throw new Error("map element names no camera and carries no imagery bounds");
+    const spanLon = Math.max(1e-6, Number(b.east) - Number(b.west));
+    from = { lon: (Number(b.west) + Number(b.east)) / 2, lat: (Number(b.south) + Number(b.north)) / 2,
+      scale: ((P ? P.w : 1200) / spanLon) * (Number((o.camera || {}).fill) || 1) };
+  }
   let to = o.camera.to || {};
   // a camera that names no destination still has to resolve: falling back to
   // the start point with a slow push keeps a map on screen instead of NaN.
