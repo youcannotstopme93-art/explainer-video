@@ -13,7 +13,25 @@
 export const MAX_TITLE_GAP_SECONDS = 5;
 export const MAX_TITLE_OVERLAP_SECONDS = 0;
 
-export function titleTimeline(ep = {}) {
+/* A gap is measured on the spoken words: a stretch with no narration has no word
+ * for a title to land on, so it is silence, not a gap (owner, 1 Jan 2027). Pass
+ * the alignment's tokens to measure that; without them every second counts. */
+export function titleTimeline(ep = {}, tokens = null) {
+  /* how many seconds of speech sit inside a window: the words themselves plus the
+   * short pauses between them, never a silence longer than 0.35 s */
+  const narratedSeconds = (a, b) => {
+    if (!tokens) return b - a;
+    const inWin = tokens.filter((t) => Number.isFinite(t.start) && t.start >= a - 0.05 && t.start <= b + 0.05);
+    if (!inWin.length) return 0;
+    let s = 0, prevEnd = null;
+    for (const t of inWin) {
+      const e = Number.isFinite(t.end) ? t.end : t.start;
+      s += Math.max(0, e - t.start);
+      if (prevEnd != null) s += Math.min(0.35, Math.max(0, t.start - prevEnd));
+      prevEnd = e;
+    }
+    return +s.toFixed(3);
+  };
   const rows = [];
   for (const b of ep.blocks || []) {
     const a0 = Number(b.audioStart) || 0;
@@ -32,9 +50,12 @@ export function titleTimeline(ep = {}) {
     const p = rows[i], c = rows[i + 1];
     const d = +(c.in - p.out).toFixed(3);
     if (d < 0) overlaps.push({ prev: p, next: c, overlap: -d });
-    else gaps.push({ prev: p, next: c, gap: d });
+    else {
+      const narrated = narratedSeconds(p.out, c.in);
+      if (narrated > 0) gaps.push({ prev: p, next: c, gap: d, narrated });
+    }
   }
-  const max_gap = gaps.length ? Math.max(...gaps.map((g) => g.gap)) : 0;
+  const max_gap = gaps.length ? Math.max(...gaps.map((g) => g.narrated ?? g.gap)) : 0;
   const max_overlap = overlaps.length ? Math.max(...overlaps.map((o) => o.overlap)) : 0;
   return { titles: rows, gaps, overlaps, max_gap, max_overlap };
 }

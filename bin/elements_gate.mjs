@@ -242,11 +242,12 @@ for (const b of EP.blocks || []) {
  * once. Measured by engine/title_timeline.js — the same timeline the constitution
  * rule TITLE_GAP reads, so the gate and the law cannot disagree. */
 {
-  const tl = titleTimeline(EP);
+  const tl = titleTimeline(EP, tokens);
   const limit = Number(opt("max-title-gap", String(MAX_TITLE_GAP_SECONDS)));
   for (const g of tl.gaps) {
-    if (g.gap > limit) fail("TITLE_GAP", g.next.block, "title",
-      `«${g.prev.text}» ends ${g.prev.out.toFixed(2)}, «${g.next.text}» starts ${g.next.in.toFixed(2)} — ${g.gap.toFixed(2)}s with no title, limit ${limit}s`, +g.gap.toFixed(2));
+    const spoken = g.narrated ?? g.gap;
+    if (spoken > limit) fail("TITLE_GAP", g.next.block, "title",
+      `«${g.prev.text}» ends ${g.prev.out.toFixed(2)}, «${g.next.text}» starts ${g.next.in.toFixed(2)} — ${spoken.toFixed(2)}s of speech with no title (${g.gap.toFixed(2)}s of clock), limit ${limit}s`, +spoken.toFixed(2));
   }
   /* same-block pairs are already reported above; here only the ones that span a cut */
   for (const o of tl.overlaps) {

@@ -41,7 +41,7 @@ const ep = (t1out, t2in, extra = {}) => ({
     ...(extra.blocks || []),
   ],
 });
-const run = (episode, threshold) => CHECKS.check_title_gap({ ep: episode, rule: { threshold }, systemDir: ROOT });
+const run = (episode, threshold, epDir = null) => CHECKS.check_title_gap({ ep: episode, rule: { threshold }, systemDir: ROOT, epDir });
 
 {
   const r = await run(ep(20, 5), th);                    // 35 - 20 = 15 s gap
@@ -79,11 +79,11 @@ const run = (episode, threshold) => CHECKS.check_title_gap({ ep: episode, rule: 
 {
   const real = JSON.parse(fs.readFileSync(path.join(ROOT, "projects", "roanoke_v6", "episode.json"), "utf8"));
   const tl = titleTimeline(real);
-  const over = tl.gaps.filter((g) => g.gap > MAX_TITLE_GAP_SECONDS);
-  const r = await run(real, th);
+  const over = tl.gaps.filter((g) => (g.narrated ?? g.gap) > MAX_TITLE_GAP_SECONDS);
+  const r = await run(real, th, path.join(ROOT, "projects", "roanoke_v6"));
   rec("Roanoke itself passes the law",
     r.result === "PASS",
-    `${tl.titles.length} titles · longest gap ${tl.max_gap.toFixed(2)}s · ${over.length} gap(s) over ${MAX_TITLE_GAP_SECONDS}s · ${tl.overlaps.length} overlap(s)`);
+    `${tl.titles.length} titles · longest gap ${tl.max_gap.toFixed(2)}s of speech · ${over.length} gap(s) over ${MAX_TITLE_GAP_SECONDS}s · ${tl.overlaps.length} overlap(s)`);
 }
 
 console.log(`\n${results.filter((r) => r.pass).length}/${results.length} passed`);
