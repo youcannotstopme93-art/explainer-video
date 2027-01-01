@@ -70,6 +70,7 @@ export const PINNED_TYPES = {
   "SUBSCRIBE_BUTTON": "mandatory",
   "BLOCK_BOUNDARIES": "mandatory",
   "VIDEO_SHARE_60_40": "quality",
+  "GOLD_RULE": "mandatory",
   "MOTION_PER_MINUTE": "quality",
   "MUSIC_MINUS_19DB": "quality",
   "TITLE_SIZE_NUMERIC": "quality",
