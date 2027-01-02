@@ -1,74 +1,64 @@
-# Basira explainer video system
+# Basira — the production system
 
-The gate is the contract: a film is approved only when every rule in
-`config/constitution.json` returns its required result on that film, measured on
-the film's own bytes. Nothing is estimated from a duration or read from a manifest.
+One command runs the cycle; every stage refuses rather than warns.
 
-## What is here
-
-| path | what it is |
-|---|---|
-| `engine/` | the drawing layer: `block.html`, templates, motion, the glyph page |
-| `bin/basira_v2.mjs` | the runner: frames, render, mix, encode, assemble, gate |
-| `bin/audio_bus.mjs` | the sound tool: narrator and SFX bus measured on the film, bus adjusted, re-measured, before/after report |
-| `bin/constitution_v2.mjs` | the 65 rules and their checks, plus the journalled gate |
-| `bin/titlecheck.mjs` | titles measured on the film against the engine's own layer |
-| `bin/edit_copy.mjs` | the approved master and the edit layer around it |
-| `bin/film_evidence.mjs` | the film's own numbers (frames, duration, size), in pieces |
-| `bin/verify_assets.py` | asset identity by hash, with a selftest that must reject |
-| `config/constitution.json` | the constitution the gate reads |
-| `gov/title_spec-f79bbef7.json` | the title specification (the registry names it `gov.title_spec`) |
-| `registry/ASSET_REGISTRY.json` | every approved asset by id and full sha256 |
-| `registry/MANIFEST_INPUTS.json` | the governing inputs and their hashes |
-| `assets/` | fonts, reference frames, the logo, the subscribe button |
-| `docs/OPERATING_PROTOCOL.md` | the operating protocol: roles, what counts as a source, what a claim needs. `AGENTS.md`, `CLAUDE.md` and `.cursor/rules/operating-protocol.mdc` are generated from it |
-| `bin/protocol_boot.mjs` | session start: loads the protocol and fails if a loaded copy is stale |
-| `bin/protocol_audit.mjs` | lints a report: a claim with no command, exit code or source fails |
-
-## Requirements
-
-- Node 22 or newer. Running the gate needs no npm packages.
-- ffmpeg and ffprobe on PATH, built with libx264.
-- Playwright Chromium for rendering and the title layer: `playwright-core` resolved from
-  `PLAYWRIGHT_PATH` or `config.json` `playwrightPath`, and a browser binary from
-  `CHROME_PATH` or `config.json` `chromePath` when it is set, otherwise Playwright's own
-  Chromium — the same two settings `engine/browser.mjs` reads.
-- Python 3.8 or newer, standard library only, for `bin/verify_assets.py`.
-
-`scripts/install.sh` checks every one of these and names the one that is missing. It
-checks and does not install: nothing is downloaded or changed, and a missing requirement
-exits 1 instead of being reported as ready. `bin/install_check_tests.mjs` removes each
-requirement in turn and fails if the removal goes unnoticed.
-
-## Run
-
-```sh
-scripts/install.sh                              # check the environment, then load the protocol
-python3 bin/verify_assets.py --selftest         # the asset tool must reject tampering
-node bin/basira_v2.mjs <episodeDir>             # render, mix, encode, assemble, gate
-node bin/basira_v2.mjs <episodeDir> --gate-only # gate an already rendered film
+```
+npm install          # playwright-core, nothing else
+npm run check        # every test file, the guards, real_test.sh, and the python selftests
+npm run produce      # verify → selftest → episode → frames → render → measure → elements → mix → encode → assemble → gate → delivery
 ```
 
-A gate run writes one line per rule to `out/gate_pass1.jsonl` the moment that
-verdict exists, and `out/gate_pass1.state.json` names the last rule examined. A run
-cut short resumes at that rule instead of starting over. The film's own numbers
-live in `out/film_evidence/<film-sha>.json`: measured once, keyed by the film's
-sha256, so they can never describe a different film.
+`node bin/produce.mjs <episodeDir>` is the entrypoint. `--from=<stage>` resumes at a
+stage and still runs the version check; an unknown flag is refused.
 
-## The master and the edit layer
+## What has to be on the machine
 
-The approved master is closed. `bin/edit_copy.mjs` copies it to a new path, records
-`parent_sha256` and the copy's own hash, marks the copy `"kind":"edit"` and
-`"approved":false`, and refuses to write the master's own path.
+| need | why | how |
+| --- | --- | --- |
+| Node ≥ 18 | everything | — |
+| `ffmpeg` + `ffprobe` on PATH | every frame, every measurement | `apt-get install ffmpeg` |
+| a Chromium for the renderer | the frames are drawn in a real browser | `npx playwright-core install chromium`, or a system Chrome |
+| `python3` | the asset selftest and the plate-lettering test | — |
 
-```sh
-node bin/edit_copy.mjs guard  --master out/episode.mp4
-node bin/edit_copy.mjs copy   --master out/episode.mp4 --out out/episode_edit_v1.mp4
-node bin/edit_copy.mjs verify --record out/episode_edit_v1.mp4.edit.json
+`config.json` names where the browser lives:
+
+```json
+{ "playwrightPath": "/absolute/path/to/node_modules", "chromePath": "/usr/bin/google-chrome" }
 ```
 
-## Versions
+`playwrightPath` is the folder that **contains** `playwright-core`, not the package
+itself. If it is wrong, the render stage fails with a browser error and nothing else
+runs — that is the intended behaviour, not a crash to work around.
 
-Every change to the engine, the constitution or a tool ships as a new file with its
-own hash; the previous version is kept. `docs/RELEASE.json` lists what this release
-contains and the full sha256 of each file.
+## An episode is a folder
+
+```
+projects/<id>/
+  episode.json            the blocks, titles, materials, the pinned alignment
+  episode_settings.json   the episode's own numbers (id, frame size, end card, bitrate, file name)
+  sfx-cues.json           the episode's own cue sheet
+  raw/                    the episode's raw inputs
+  out/                    everything the build produces (never hand-edited)
+```
+
+`node bin/make_episode.mjs <desc.json> <titles.json> <outDir> --settings=<settings.json>`
+builds `episode.json` from a descriptor. It refuses a descriptor with no words
+alignment, an alignment whose hash is not the one the descriptor names, or a
+settings file missing any of the numbers above — because a default in any of those
+is another episode's value.
+
+## Evidence
+
+- Every measurement on disk is sealed to the film and to the code that measured it;
+  an unsealed or edited cache is refused and the gate measures again.
+- The gate never takes a verdict from a journal. A journal is a historical record;
+  only an explicit development resume reads one.
+- The delivery lock is written only for a film a gate report passed, by hash.
+- Before any file under `out/` is deleted or overwritten, copy the evidence:
+  `node bin/forensic_snapshot.mjs <outDir>` writes a sha256 manifest and verifies it.
+
+## Clean-room
+
+`projects/_cleanroom` is a project made from raw ffmpeg inputs with no Roanoke
+material. `npm run cleanroom` runs it through the same cycle; its README records the
+exact inputs, hashes and results.

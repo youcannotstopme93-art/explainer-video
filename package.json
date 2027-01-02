@@ -11,6 +11,12 @@
   },
   "scripts": {
     "check": "node bin/check.mjs",
-    "build": "node bin/basira.mjs projects/roanoke_v6"
+    "test": "node bin/check.mjs",
+    "produce": "node bin/produce.mjs projects/roanoke_v6",
+    "build": "node bin/basira.mjs projects/roanoke_v6",
+    "cleanroom": "node bin/produce.mjs projects/_cleanroom"
+  },
+  "dependencies": {
+    "playwright-core": "^1.48.0"
   }
 }
