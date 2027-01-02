@@ -43,7 +43,7 @@ fs.writeFileSync(path.join(OUT, "CLOSURE_REGISTRY.json"), JSON.stringify({
 }, null, 1));
 
 const phases = ["0", "1", "2"];
-const coverage = { head: HEAD, phases: {} };
+const coverage = { head: HEAD, note: "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.", phases: {} };
 for (const ph of phases) {
   const mine = items.filter((i) => String(i.phase || "") === ph);
   const by = (st) => mine.filter((i) => i.status === st).map((i) => i.id);

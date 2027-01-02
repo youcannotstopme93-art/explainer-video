@@ -68,5 +68,6 @@
     "RULE_BASIS_NO_FALSE_WIRED"
    ]
   }
- }
+ },
+ "note": "A previous generation: generated at the head named above; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json."
 }

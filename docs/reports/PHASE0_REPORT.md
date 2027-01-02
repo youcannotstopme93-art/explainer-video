@@ -222,3 +222,5 @@ Generated from `docs/closure/DEFECT_REGISTRY.json` — one row per defect, with 
 The '7 additional' the owner names are group X in the registry and carry no items: the table says NO SOURCE for them rather than inventing seven rows. The nine candidates the reviewer listed stay candidates.
 
 Registers the owner named that are not machine-readable in this repository (16 defects, 7 additional, 9 found by the clean-room): their members cannot be enumerated from the tree, so they cannot be given a row each. Every one of them is OPEN here until a ledger record names it — the count is stated rather than the table pretending to be complete.
+
+> Generation: a previous generation — generated at the HEAD named above; the commit that carries these exact bytes is recorded in `docs/closure/GENERATION_BINDING.json`.
