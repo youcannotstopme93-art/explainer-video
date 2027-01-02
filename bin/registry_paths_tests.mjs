@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json");
+const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY_REVIEWER_b12ae8d.json");
 
 export function pathsIn(node, out = new Set()) {
   if (typeof node === "string") {

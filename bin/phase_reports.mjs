@@ -25,7 +25,7 @@ const LEDGER = path.join(ROOT, "docs", "CLOSURES.json");
 const OUT = path.join(ROOT, "docs", "reports");
 
 const head = (() => {
-  const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" });
+  const r = { stdout: process.env.BASIRA_HEAD || spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout };
   return r.status === 0 ? r.stdout.trim() : "(not a git tree)";
 })();
 const shaAtHead = (file) => {
@@ -139,9 +139,9 @@ for (const ph of ["0", "1", "2"]) {
   }
   L.push(`## Gap table`);
   L.push("");
-  L.push(`Generated from \`docs/closure/DEFECT_REGISTRY.json\` — one row per defect, with its id, title, source, status and evidence. No totals in place of rows.`);
+  L.push(`Generated from \`docs/closure/DEFECT_REGISTRY_REVIEWER_b12ae8d.json\` — one row per defect, with its id, title, source, status and evidence. No totals in place of rows.`);
   L.push("");
-  const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json");
+  const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY_REVIEWER_b12ae8d.json");
   if (fs.existsSync(REG)) {
     const reg = JSON.parse(fs.readFileSync(REG, "utf8"));
     L.push(`| id | title | source | reviewer status | closure status (owner environment) | evidence |`);

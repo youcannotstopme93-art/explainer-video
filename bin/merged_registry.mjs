@@ -3,7 +3,7 @@
  *
  *   node bin/merged_registry.mjs
  *
- * The reviewer's registry (docs/closure/DEFECT_REGISTRY.json: C, CR, RF, D, X)
+ * The reviewer's registry (docs/closure/DEFECT_REGISTRY_REVIEWER_b12ae8d.json: C, CR, RF, D, X)
  * and the phase ledger (docs/CLOSURES.json: P0/P1/P2 items) describe the same
  * work from two sides. Kept apart they contradict each other; merged, every row
  * carries both statuses and says which side is missing.
@@ -19,7 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json");
+const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY_REVIEWER_b12ae8d.json");
 const LEDGER = path.join(ROOT, "docs", "CLOSURES.json");
 const OUT = path.join(ROOT, "docs", "closure", "MERGED_REGISTRY.json");
 const EVID = path.join(ROOT, "docs", "evidence");

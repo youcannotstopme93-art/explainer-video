@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "docs", "closure");
 const git = (a) => spawnSync("git", a, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
-const head = () => (git(["rev-parse", "HEAD"]).stdout || "").trim();
+const head = () => (process.env.BASIRA_HEAD || (git(["rev-parse", "HEAD"]).stdout || "")).trim();
 const dateOf = (c) => (git(["show", "-s", "--format=%cI", c]).stdout || "").trim();
 const sha256 = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 

@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 const ROOT = process.cwd();
 const g = (a) => { try { return execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim(); } catch { return ""; } };
 const HEADS = ["86277e5", "e78b5a4", "46eb462", "d905a39", "b12ae8d", "3da0dbc", "4d0ba45"];
-const HEAD = g(["rev-parse", "HEAD"]);
+const HEAD = process.env.BASIRA_HEAD || g(["rev-parse", "HEAD"]);
 const rows = HEADS.map((h) => {
   const full = g(["rev-parse", "--verify", `${h}^{commit}`]);
   if (!full) return { short: h, exists: false };

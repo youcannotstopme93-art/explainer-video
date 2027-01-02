@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LEDGER = path.join(ROOT, "docs", "CLOSURES.json");
 const EVIDENCE = path.join(ROOT, "docs", "evidence");
-const REGISTRY = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json");
+const REGISTRY = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY_REVIEWER_b12ae8d.json");
 const BAD_EVIDENCE = /UNVERIFIED|PARTIAL|MISSING/;
 
 export function statusProblems(doc, { hasLog = () => false, registry = null } = {}) {
