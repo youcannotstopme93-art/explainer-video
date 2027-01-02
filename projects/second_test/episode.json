@@ -23,16 +23,60 @@
     {
      "text": "جزيرة",
      "gold": "",
-     "in": 0.0,
+     "in": 0,
      "out": 0.7,
-     "source": "second_test"
+     "source": "second_test",
+     "lines": [
+      {
+       "x": 1716,
+       "y": 1368,
+       "w": 58,
+       "h": 22
+      },
+      {
+       "x": 1804,
+       "y": 1372,
+       "w": 406,
+       "h": 194
+      },
+      {
+       "x": 1696,
+       "y": 1424,
+       "w": 94,
+       "h": 90
+      }
+     ],
+     "rect": {
+      "x": 1696,
+      "y": 1368,
+      "w": 514,
+      "h": 198
+     },
+     "measured_on": "film",
+     "measured_at": 0.35
     },
     {
      "text": "الحكاية",
      "gold": "",
      "in": 0.8,
-     "out": 2.0,
-     "source": "second_test"
+     "out": 2,
+     "source": "second_test",
+     "lines": [
+      {
+       "x": 1616,
+       "y": 1356,
+       "w": 666,
+       "h": 202
+      }
+     ],
+     "rect": {
+      "x": 1616,
+      "y": 1356,
+      "w": 666,
+      "h": 202
+     },
+     "measured_on": "film",
+     "measured_at": 1.4
     }
    ],
    "shots": [
@@ -63,6 +107,12 @@
      "data": {
       "value": "1590",
       "label": "سنة"
+     },
+     "rect": {
+      "x": 603,
+      "y": 272,
+      "w": 714,
+      "h": 398
      }
     }
    ],

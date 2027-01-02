@@ -24,8 +24,6 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { elementBox } from "../engine/elements.js";
-import { startServer } from "../engine/server.mjs";
-import { launch } from "../engine/browser.mjs";
 import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -35,6 +33,9 @@ const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const has = (k) => args.includes(`--${k}`);
 const only = (() => { const a = args.find((x) => x.startsWith("--blocks=")); return a ? a.split("=")[1].split(",").filter(Boolean) : null; })();
 const FORCE = has("force");
+/* bin/frame_ink_boxes.mjs analyses at half resolution and reports boxes in that
+ * scale, so a box doubled is a frame pixel */
+const SCALE_INK = 2;
 const EP = path.join(epDir, "episode.json");
 if (!fs.existsSync(EP)) { console.error(`[measure] no episode.json in ${epDir}`); process.exit(2); }
 const ep = JSON.parse(fs.readFileSync(EP, "utf8"));
@@ -82,56 +83,52 @@ if (!has("no-shots")) {
   }
 }
 
-/* ---- 3 · title rects and line boxes, measured in the renderer ------------ */
+/* ---- 3 · title rects and line boxes, measured on the film ---------------- */
+/* The owner's rule is that the measurement is the frame, not the data. This
+ * stage used to read the renderer's DOM (#titles .tt, then a Range over .w and
+ * .g). engine/block.html now draws every title line on its own canvas, so those
+ * text nodes do not exist and the stage reported "drew nothing" for a film that
+ * plainly draws its titles (independent review, 2 Jan 2027). It now measures the
+ * film: bin/frame_ink_boxes.mjs reads the ink off a frame at the title's own
+ * moment with the renderer's ink colours, joins the pixels into one box per
+ * line, and this stage records those boxes. A project with no film has no title
+ * measurement, and says so instead of guessing from the DOM. */
 if (!has("no-titles")) {
-  const { server, port } = await startServer({ systemRoot: SYSTEM, projectDir: epDir });
-  const br = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
-  const ctx = await br.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  for (const b of ep.blocks) {
-    if (only && !only.includes(b.id)) continue;
-    if (!(b.titles || []).length) continue;
-    if (!FORCE && (b.titles || []).every((t) => t.lines && t.lines.length)) { continue; }
-    const page = await ctx.newPage();
-    await page.goto(`http://127.0.0.1:${port}/engine/block.html?block=${b.id}`, { waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
-    await page.waitForTimeout(400);
-    const measured = await page.evaluate(() => {
-      const out = [];
-      document.querySelectorAll("#titles .tt").forEach((d) => {
-        const prev = d.style.opacity;
-        d.style.opacity = "1";
-        const lines = [];
-        for (const sel of [".w", ".g"]) {
-          const node = d.querySelector(sel);
-          if (!node || !node.firstChild) continue;
-          const r = document.createRange();
-          r.selectNodeContents(node);
-          for (const box of r.getClientRects()) {
-            if (box.width > 0 && box.height > 0) lines.push({ x: box.x, y: box.y, w: box.width, h: box.height });
-          }
-        }
-        d.style.opacity = prev;
-        if (!lines.length) { out.push(null); return; }
-        const x0 = Math.min(...lines.map((l) => l.x)), y0 = Math.min(...lines.map((l) => l.y));
-        const x1 = Math.max(...lines.map((l) => l.x + l.w)), y1 = Math.max(...lines.map((l) => l.y + l.h));
-        out.push({
-          rect: { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0) },
-          lines: lines.map((l) => ({ x: Math.round(l.x), y: Math.round(l.y), w: Math.round(l.w), h: Math.round(l.h) })),
-        });
+  const filmName = ep.fileName || "episode.mp4";
+  const film = path.join(epDir, "out", filmName);
+  if (!fs.existsSync(film)) {
+    console.error(`[measure] no film at ${path.relative(epDir, film)} — the titles are not measured from the DOM, so they stay unmeasured`);
+  } else {
+    const TOOL = path.join(HERE, "frame_ink_boxes.mjs");
+    for (const b of ep.blocks) {
+      if (only && !only.includes(b.id)) continue;
+      if (!(b.titles || []).length) continue;
+      if (!FORCE && (b.titles || []).every((t) => t.lines && t.lines.length && t.measured_on === "film")) continue;
+      const from = Number(b.audioStart || 0), to = from + Number(b.seconds || 0);
+      const r = spawnSync("node", [TOOL, epDir, "--titles", "--json", `--from=${from}`, `--to=${to}`], { encoding: "utf8", maxBuffer: 1 << 28 });
+      let rows = [];
+      try { rows = JSON.parse(r.stdout).rows || []; } catch { rows = []; }
+      const mine = rows.filter((x) => x.block === b.id);
+      let measured = 0;
+      (b.titles || []).forEach((t, i) => {
+        const row = mine[i];
+        const bs = (row && row.boxes) || [];
+        if (!bs.length) { console.error(`[measure] ${b.id} title ${i} drew nothing on the film at ${row ? row.at : "?"}s`); return; }
+        /* the tool analyses at half resolution; the boxes are reported in that
+         * scale, so they are doubled back into frame pixels */
+        const boxes = bs.map((x) => ({ x: x.x0 * SCALE_INK, y: x.y0 * SCALE_INK, w: (x.x1 - x.x0 + 1) * SCALE_INK, h: (x.y1 - x.y0 + 1) * SCALE_INK }));
+        const x0 = Math.min(...boxes.map((x) => x.x)), y0 = Math.min(...boxes.map((x) => x.y));
+        const x1 = Math.max(...boxes.map((x) => x.x + x.w)), y1 = Math.max(...boxes.map((x) => x.y + x.h));
+        t.lines = boxes;
+        t.rect = { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0) };
+        t.measured_on = "film";
+        t.measured_at = row.at;
+        measured++;
       });
-      return out;
-    });
-    (b.titles || []).forEach((t, i) => {
-      const m = measured[i];
-      if (!m) { console.error(`[measure] ${b.id} title ${i} drew nothing`); return; }
-      t.rect = m.rect; t.lines = m.lines;
-    });
-    save();
-    console.log(`[measure] ${b.id}: ${(b.titles || []).length} titles measured`);
-    await page.close();
+      save();
+      console.log(`[measure] ${b.id}: ${measured}/${(b.titles || []).length} titles measured on the film`);
+    }
   }
-  await br.close();
-  server.close();
 }
 
 fs.writeFileSync(EP, JSON.stringify(ep, null, 1));

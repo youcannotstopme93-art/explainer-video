@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T06:45:43.418Z",
+  "written_at": "2027-01-02T06:58:06.717Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -123,8 +123,8 @@
       "bytes": 1944
     },
     "bin/closure_record_tests.mjs": {
-      "sha256": "7d84d06b834601061af9c94915e975b86dcec8070dd5787ad26a940e78c595c5",
-      "bytes": 6519
+      "sha256": "4e27782bce71174a00f006f7fd420f9f880bc798ab54b10d47aa16c4bc03ce6e",
+      "bytes": 7152
     },
     "bin/constitution_integrity_tests.mjs": {
       "sha256": "551836d2678ca8ea4d4bf773fb3f65896611afc6665b9d2b94c0670ee64fac3c",
@@ -253,6 +253,10 @@
     "bin/episode_input_immutable_tests.mjs": {
       "sha256": "0e3fe878e4f2f5568d2e44cf5a74518070c3a0eb591f909642806c9872c0b0b5",
       "bytes": 1852
+    },
+    "bin/evidence_bundle.mjs": {
+      "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855",
+      "bytes": 4947
     },
     "bin/evidence_seal_tests.mjs": {
       "sha256": "25adbcecea4cd48225ce3264dedc84ee0c3f698698c5460caf555b522b3a418c",
@@ -475,8 +479,12 @@
       "bytes": 2535
     },
     "bin/measure_build.mjs": {
-      "sha256": "e5873985d44f5b5c77e97c3ab33277af3a751131cdefcf130eb0e697f0a46b5a",
-      "bytes": 6842
+      "sha256": "c33da1c6483ec3e518441f2b292a2ab0e678dc30d74e4c063acfd1932b3cbbe9",
+      "bytes": 7335
+    },
+    "bin/measure_titles_on_film_tests.mjs": {
+      "sha256": "3fa812635bed79ef73a6834230b75deb56b99261bee443e93b3432a92b26e0f5",
+      "bytes": 3954
     },
     "bin/mix.mjs": {
       "sha256": "ccc065cf6ad808c705262b480d43694996158135fc1242daf8292de5297e8269",
@@ -546,6 +554,10 @@
       "sha256": "f4a4ab2c1b002f11e6d68e69935ff02cf1ec001a6a8e0bc30f95d93b15d69fb2",
       "bytes": 2872
     },
+    "bin/phase_reports.mjs": {
+      "sha256": "51e6936fafc50209ffc1c2cbd8436c382c55a4f4e876899f0153f6c24f1a7fb5",
+      "bytes": 6853
+    },
     "bin/pixel_rules_tests.mjs": {
       "sha256": "ea52fcba95676eda7313abb4da0f7eb653e6bdd74b148b01d31ac56b0e8b7d5c",
       "bytes": 2902
@@ -583,8 +595,8 @@
       "bytes": 3848
     },
     "bin/produce.mjs": {
-      "sha256": "7a9b9258e38ffb0ebded2f787b86edda09710b37d602b5b7273a70716cbc337b",
-      "bytes": 10952
+      "sha256": "771bfa58770be3fa54c5f25e401302f2e0b2302cb54d1d29cde4a0468843581d",
+      "bytes": 11322
     },
     "bin/produce_tests.mjs": {
       "sha256": "e4d85831e0d34378864b323e7a3d84d12f9976ebe76543734820e20606bfad77",
@@ -647,8 +659,8 @@
       "bytes": 2821
     },
     "bin/rules_basis_tests.mjs": {
-      "sha256": "b03bba697fbcf40c204997dfa339eb8bb5227bf3145748841277dccbfac7c277",
-      "bytes": 5199
+      "sha256": "35d278e45c8ec6822b55f54f06a6a16e8d2af7fd5c2964446e2cd8123e836ceb",
+      "bytes": 6998
     },
     "bin/runsh_order_test.mjs": {
       "sha256": "7edb9aba51ebd5676ac020961e04434a0e6477e705a46f4edc94ea7d97e60b58",

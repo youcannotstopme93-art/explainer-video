@@ -1,0 +1,24 @@
+{
+ "note": "The run-evidence manifest for bin/evidence_bundle.mjs. Each item names the parent commit, the command that proves the defect, and the command that proves the fix. The bundle runs both and writes the whole output.",
+ "items": [
+  {
+   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+   "title": "the second project's film and gate items are in the tree",
+   "before_commit": "e91b712^",
+   "fix_commit": "e91b712",
+   "file": "projects/second_test/out/film.mp4",
+   "before_cmd": "git ls-tree -r --name-only e91b712^ projects/second_test/out | grep -q 'film.mp4'",
+   "after_cmd": "git ls-tree -r --name-only e91b712 projects/second_test/out | grep -q 'film.mp4'"
+  },
+  {
+   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+   "title": "produce writes its own stage log",
+   "before_commit": "8537aab^",
+   "fix_commit": "8537aab",
+   "file": "bin/produce.mjs",
+   "before_swap": ["bin/produce.mjs"],
+   "before_cmd": "node bin/produce_tests.mjs",
+   "after_cmd": "node bin/produce_tests.mjs"
+  }
+ ]
+}

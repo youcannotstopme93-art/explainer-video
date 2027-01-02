@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const LEDGER = path.join(ROOT, "docs", "CLOSURES.json");
-const STATUSES = ["CLOSED", "CLOSED_CODE_ONLY", "OPEN"];
+const STATUSES = ["CLOSED", "CLOSED_CODE_ONLY", "OPEN", "REOPENED"];
 const CLOSED_FIELDS = ["root_cause", "fix_commit", "positive_test", "negative_test", "adversarial_test", "impact_review"];
 
 export function closureProblems(doc) {
@@ -37,6 +37,12 @@ export function closureProblems(doc) {
     if (seen.has(id)) out.push({ id, why: "duplicate id" });
     seen.add(id);
     if (!STATUSES.includes(it.status)) { out.push({ id, why: `unknown status "${it.status}"` }); continue; }
+    if (it.status === "REOPENED") {
+      /* a closure that was withdrawn must say what it got wrong: a premise that
+       * was false is a finding, and a reopened item is never a closed one */
+      if (!it.reopen_reason || !String(it.reopen_reason).trim()) out.push({ id, why: "REOPENED with no reason" });
+      continue;
+    }
     if (it.status === "OPEN") {
       if (!it.next_step || !String(it.next_step).trim()) out.push({ id, why: "an OPEN item must say its next step" });
       continue;
@@ -111,6 +117,8 @@ if (isMain) {
   const fake = JSON.parse(JSON.stringify(good));
   fake.items[0].status = "PROBABLY FINE";
   ok("an unknown status is refused", closureProblems(fake).length === 1);
+  ok("a reopened item with a reason passes", closureProblems({ items: [{ id: "R", status: "REOPENED", reopen_reason: "the premise was false" }] }).length === 0);
+  ok("a reopened item with no reason is refused", closureProblems({ items: [{ id: "R", status: "REOPENED" }] }).length === 1);
 
   /* a code-only closure that does not say why it is not proven is not a closure */
   const vague = { items: [{ id: "Y", status: "CLOSED_CODE_ONLY", root_cause: "r" }] };

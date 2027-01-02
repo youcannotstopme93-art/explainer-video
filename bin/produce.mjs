@@ -62,7 +62,10 @@ export const STAGES = [
   { id: "gate", rule: "CONSTITUTION", run: (ep) => ["bin/basira.mjs", ep, "--only=gate"], cwd: ROOT },
   /* delivery is refused when the closure ledger is not honest: an item closed
    * without its seven elements is not a delivered item (owner, 2 Jan 2027) */
-  { id: "delivery", rule: "DELIVERY", run: (ep) => ["bin/closure_record_tests.mjs"], cwd: ROOT },
+  /* delivery is both: the closure ledger must be honest AND the film must be
+   * re-gated. Running the ledger check instead of the gate was a swap, not an
+   * addition (independent review, 2 Jan 2027). */
+  { id: "delivery", rule: "DELIVERY", runs: (ep) => [["bin/closure_record_tests.mjs"], ["bin/basira.mjs", ep, "--only=gate"]], cwd: ROOT },
 ];
 
 /* The stage log is written by the cycle itself, not by hand (independent review,
@@ -165,12 +168,16 @@ if (isMain) {
   }
 
   for (const s of stages) {
-    const [cmd, ...rest] = s.run(epDir);
+    const cmds = s.runs ? s.runs(epDir) : [s.run(epDir)];
     const t0 = Date.now();
     console.log(`\n=== ${s.id} (${s.rule})`);
-    const r = spawnSync("node", [cmd, ...rest], { cwd: s.cwd, encoding: "utf8", maxBuffer: 1 << 28 });
-    const out = `${r.stdout || ""}${r.stderr || ""}`;
-    const line = out.trim().split("\n").filter(Boolean).slice(-1)[0] || "";
+    let r = null, line = "";
+    for (const [cmd, ...rest] of cmds) {
+      r = spawnSync("node", [cmd, ...rest], { cwd: s.cwd, encoding: "utf8", maxBuffer: 1 << 28 });
+      const out = `${r.stdout || ""}${r.stderr || ""}`;
+      line = out.trim().split("\n").filter(Boolean).slice(-1)[0] || "";
+      if (r.status !== 0) break;
+    }
     log.push({ stage: s.id, rule: s.rule, exit: r.status, seconds: +((Date.now() - t0) / 1000).toFixed(1), last: line.slice(0, 200) });
     if (r.status !== 0) {
       console.error(`STOPPED at ${s.id} — ${s.rule}\n${line}`);

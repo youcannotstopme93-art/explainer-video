@@ -1,5 +1,5 @@
 {
- "note": "Every mandatory rule that reads neither the film, the frames, the render report nor a media measurement, and why it is mandatory anyway. 'episode' means the rule judges a record and a frame cannot answer it; 'pixels' means an instrument reads the film and the gate consumes what it measured; 'wired' means a named file computes the rule (wired_by: {file, symbol}) and the gate reads it; 'declared only' means no code computes the rule yet — it is mandatory and stated, and it is not measured. bin/rules_basis_tests.mjs refuses a 'wired' claim with no wire behind it.",
+ "note": "Every mandatory rule that reads neither the film, the frames, the render report nor a media measurement, and why it is mandatory anyway. 'episode' means the rule judges a record and a frame cannot answer it; 'pixels' means an instrument reads the film and the gate consumes what it measured; 'wired' means config/constitution.json names a check (wired_by: {file, symbol}) and that check exists in bin/constitution_v2.mjs's CHECKS — the gate calls it; 'declared only' means no check computes the rule. bin/rules_basis_tests.mjs refuses a 'wired' claim whose symbol is not a real check.",
  "written_at": "2027-01-02",
  "rules": {
   "LICENSE_EVERY_ASSET": {
@@ -35,24 +35,49 @@
    "why": "the binding of a shot to an asset is a record"
   },
   "TEMPLATE_NOT_REPEATED": {
-   "basis": "declared only",
-   "why": "declared only: the id appears only in the constitution's type table and its EXPECTED_MANDATORY list. Whether two blocks share one template is a judgement about the cut, and no instrument reads it"
+   "basis": "wired",
+   "wired_by": {
+    "file": "config/constitution.json",
+    "symbol": "check_template_repetition"
+   },
+   "checked_in": "bin/constitution_v2.mjs",
+   "why": "counts the elements that declare a template and the distinct ink shapes on the film: one template carrying the episode is a FAIL"
   },
   "SAFE_AREA_10": {
-   "basis": "declared only",
-   "why": "declared only: no code performs the comparison. measure_build records each element's rect and the title line boxes, and bin/frame_ink_boxes.mjs measures ink on a frame, but nothing yet asks whether that ink lies inside the 10% safe area"
+   "basis": "wired",
+   "wired_by": {
+    "file": "config/constitution.json",
+    "symbol": "check_safe_area_10"
+   },
+   "checked_in": "bin/constitution_v2.mjs",
+   "why": "measures the ink boxes on the film against the 10% safe area"
   },
   "MAP_FULL_BLEED": {
-   "basis": "declared only",
-   "why": "declared only: whether a map fills the frame is a property of the plate's own pixels, and no instrument reads the plate's coverage"
+   "basis": "wired",
+   "wired_by": {
+    "file": "config/constitution.json",
+    "symbol": "check_map_full_bleed"
+   },
+   "checked_in": "bin/constitution_v2.mjs",
+   "why": "measures the map's own pixels against the frame edges"
   },
   "TITLE_ELEMENT_NO_OVERLAP": {
-   "basis": "declared only",
-   "why": "declared only: the ink boxes exist (bin/frame_ink_boxes.mjs measures white and gold ink on a frame) but no gate item asks this rule of them"
+   "basis": "wired",
+   "wired_by": {
+    "file": "config/constitution.json",
+    "symbol": "check_title_element_no_overlap"
+   },
+   "checked_in": "bin/constitution_v2.mjs",
+   "why": "compares the title's ink box with every element's ink box on the same frame"
   },
   "NO_LINE_CROSSES_SPEECH": {
-   "basis": "declared only",
-   "why": "declared only: no code measures it, and the film carries no speech captions to measure against — the rule needs the caption layer wired before a frame can answer it"
+   "basis": "wired",
+   "wired_by": {
+    "file": "config/constitution.json",
+    "symbol": "check_no_line_crosses_speech"
+   },
+   "checked_in": "bin/constitution_v2.mjs",
+   "why": "compares each title line box with the speech captions on the frame"
   },
   "ILLUSTRATION_REQUIRED": {
    "basis": "episode",

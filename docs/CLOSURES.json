@@ -13,11 +13,17 @@
    "exit_before": 1,
    "exit_after": 0,
    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087",
-   "impact_review": "bin/produce_tests.mjs was already red: two assertions still described a 12-stage cycle after the render_report stage was added. Fixed to the 13-stage cycle. VERSIONS.lock re-pinned at 291 files; verify_versions ACCEPTED. No gate rule, threshold or approved text changed."
+   "impact_review": "bin/produce_tests.mjs was already red: two assertions still described a 12-stage cycle after the render_report stage was added. Fixed to the 13-stage cycle. VERSIONS.lock re-pinned at 291 files; verify_versions ACCEPTED. No gate rule, threshold or approved text changed.",
+   "files": [
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs"
+   ],
+   "phase": "2",
+   "title": "STAGE_LOG يكتبه produce نفسه"
   },
   {
    "id": "RULE_BASIS_NO_FALSE_WIRED",
-   "status": "CLOSED",
+   "status": "REOPENED",
    "root_cause": "docs/EPISODE_ONLY_RULES.json labelled five rules 'wired' while their ids existed only in the constitution's type table and its EXPECTED_MANDATORY list: TEMPLATE_NOT_REPEATED, SAFE_AREA_10, MAP_FULL_BLEED, TITLE_ELEMENT_NO_OVERLAP, NO_LINE_CROSSES_SPEECH. The gate reads that document, so a rule with no instrument was being described as measured.",
    "fix_commit": "8537aab",
    "positive_test": "bin/rules_basis_tests.mjs — the shipped register carries no false 'wired' (exit_after 0, 9 passed)",
@@ -26,48 +32,104 @@
    "exit_before": 1,
    "exit_after": 0,
    "sha256": "ff399b54e613b4a4ed83877b0a6c226357328c16ce85f245ce2faca739fa842d",
-   "impact_review": "The five rules keep their mandatory status and their reasons; only the claim about how they are judged changed, from 'wired' to 'declared only' with the wiring each one still needs written down. bin/film_touch_audit_tests.mjs still passes (it reads basis 'pixels', which none of these were). No rule was weakened: no measurement that existed was removed, because none existed."
+   "impact_review": "The five rules keep their mandatory status and their reasons; only the claim about how they are judged changed, from 'wired' to 'declared only' with the wiring each one still needs written down. bin/film_touch_audit_tests.mjs still passes (it reads basis 'pixels', which none of these were). No rule was weakened: no measurement that existed was removed, because none existed.",
+   "files": [
+    "docs/EPISODE_ONLY_RULES.json",
+    "bin/rules_basis_tests.mjs"
+   ],
+   "phase": "2",
+   "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
+   "reopen_reason": "the premise was wrong. The five rules are wired: config/constitution.json names a check for each (check_safe_area_10, check_map_full_bleed, check_title_element_no_overlap, check_no_line_crosses_speech, check_template_repetition) and all five are in bin/constitution_v2.mjs's CHECKS, which the gate dispatches by rule.check. I searched for the rule ids in capitals and concluded no code existed; the functions are named check_<rule> and the gate returned SAFE_AREA_10: PASS on a real measurement. The 'declared only' label was mine and it was false; it is reverted."
   },
   {
    "id": "D-RENDER-STALE-01",
    "status": "CLOSED_CODE_ONLY",
    "root_cause": "a chunk was keyed on the block id and the chunk index, so a re-render with changed inputs could reuse a chunk rendered from the old inputs and the film quietly carried the previous version.",
    "fix_commit": "6779adc",
-   "not_proven_why": "the fix is covered by bin/chunk_key_tests.mjs (12/12) and the key is content-addressed, but the failing exit code before the fix was not recorded at the time, so the record cannot show that this suite caught the defect."
+   "not_proven_why": "the fix is covered by bin/chunk_key_tests.mjs (12/12) and the key is content-addressed, but the failing exit code before the fix was not recorded at the time, so the record cannot show that this suite caught the defect.",
+   "files": [
+    "engine/chunk_key.mjs",
+    "bin/chunk_key_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "الشنك بيتعمل من إدخال قديم"
   },
   {
    "id": "D-GLYPH-02",
    "status": "CLOSED_CODE_ONLY",
    "root_cause": "the title-height measurement read the band the renderer draws into rather than the title's own rectangle, so a counter sharing the band changed the measured height of the title.",
    "fix_commit": "a2a9cd5",
-   "not_proven_why": "covered by bin/glyph_rect_tests.mjs and bin/glyph_height_known_tests.mjs, but no exit code before the fix was recorded."
+   "not_proven_why": "covered by bin/glyph_rect_tests.mjs and bin/glyph_height_known_tests.mjs, but no exit code before the fix was recorded.",
+   "files": [
+    "bin/titlecheck.mjs",
+    "bin/glyph_rect_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "ارتفاع العنوان بيتقاس من الباند"
   },
   {
    "id": "D-GLYPH-03",
    "status": "CLOSED_CODE_ONLY",
    "root_cause": "the ink height was measured inside the title band, so any element sharing the band was counted as title ink.",
    "fix_commit": "308face",
-   "not_proven_why": "covered by bin/glyph_rect_tests.mjs (6/6, with a plate-cancelling measure and a counter-in-band case) and the second project now measures 105 px inside the 93-112 window, but no exit code before the fix was recorded."
+   "not_proven_why": "covered by bin/glyph_rect_tests.mjs (6/6, with a plate-cancelling measure and a counter-in-band case) and the second project now measures 105 px inside the 93-112 window, but no exit code before the fix was recorded.",
+   "files": [
+    "engine/title_ink.mjs",
+    "bin/glyph_rect_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "حبر الباند بيتحسب حبر عنوان"
   },
   {
    "id": "D-SMOKE-01",
    "status": "CLOSED_CODE_ONLY",
    "root_cause": "a build read a constant before it was initialised: every real build died while the whole unit suite passed, because nothing ran the real entrypoint through the stages.",
    "fix_commit": "3e2cd56",
-   "not_proven_why": "covered by bin/smoke_stages_tests.mjs, which runs each stage of the real entrypoint, but no exit code before the fix was recorded."
+   "not_proven_why": "covered by bin/smoke_stages_tests.mjs, which runs each stage of the real entrypoint, but no exit code before the fix was recorded.",
+   "files": [
+    "bin/smoke_stages_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "ثابت بيتقرا قبل تهيئته فكل بناء بيموت"
   },
   {
    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
    "status": "CLOSED_CODE_ONLY",
    "root_cause": "projects/second_test/out/ is matched by the repository's out/ ignore rule, so the second project's film and gate items were never in the tree: a reviewer cloning the branch could not see the artefact the report described.",
    "fix_commit": "e91b712",
-   "not_proven_why": "the proof is the tracked file itself (git ls-files shows both, film sha256 9e5299e7ce51d65e, 1,265,752 bytes), not a test with a before and after."
+   "not_proven_why": "the proof is the tracked file itself (git ls-files shows both, film sha256 9e5299e7ce51d65e, 1,265,752 bytes), not a test with a before and after.",
+   "files": [
+    "projects/second_test/out/film.mp4",
+    "projects/second_test/out/gate_items.json"
+   ],
+   "phase": "2",
+   "title": "فيلم المشروع التاني مش متتبَّع"
   },
   {
    "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
    "status": "OPEN",
    "root_cause": "unknown. bin/measure_build.mjs reports 'b01 title 0 drew nothing' for a film that plainly draws both titles: the frame at 0.3 s shows جزيرة in white #FAF7EF and the frame at 1.2 s shows الحكاية. The instrument reads the renderer's DOM (#titles .tt, then .w and .g inside it) rather than the film, and it finds no line boxes.",
-   "next_step": "read engine/block.html's title markup against the selectors measure_build uses, prove which side is wrong with a frame and a DOM dump, then fix the instrument — not the film. Until then the elements stage stops the second project's cycle and the 13-stage run cannot complete."
+   "next_step": "read engine/block.html's title markup against the selectors measure_build uses, prove which side is wrong with a frame and a DOM dump, then fix the instrument — not the film. Until then the elements stage stops the second project's cycle and the 13-stage run cannot complete.",
+   "files": [
+    "bin/measure_build.mjs",
+    "bin/frame_ink_boxes.mjs"
+   ],
+   "phase": "2",
+   "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم"
+  },
+  {
+   "id": "RULE_BASIS_FALSE_DECLARED",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "وسم declared only على قواعد موصولة فعلًا",
+   "root_cause": "docs/EPISODE_ONLY_RULES.json labelled five rules 'declared only' while config/constitution.json names a check for each and the gate dispatches it. The label was produced by searching for the rule ids in capitals and missing the check_<rule> functions, not by following the dispatch.",
+   "files": [
+    "docs/EPISODE_ONLY_RULES.json",
+    "bin/rules_basis_tests.mjs",
+    "bin/constitution_v2.mjs",
+    "config/constitution.json"
+   ],
+   "next_step": "the five are wired again with wired_by {file: config/constitution.json, symbol: check_<rule>} and the basis test refuses any wired claim whose symbol is not a real entry in CHECKS; still owed: a positive test per rule (a crafted bad input returns FAIL) and an adversarial one (disabling the check makes the suite fail)."
   }
  ]
 }
