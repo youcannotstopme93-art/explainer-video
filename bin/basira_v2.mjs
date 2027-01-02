@@ -947,17 +947,18 @@ async function gate(film) {
   const settingsFile = path.join(OUT, "build_settings.json");
   let settingsSha = null;
   if (fs.existsSync(settingsFile)) { try { const b = JSON.parse(fs.readFileSync(settingsFile, "utf8")); settingsSha = b.film_inputs ? b.film_inputs.fingerprint : (b.video ? b.video.fingerprint : null); } catch {} }
-  /* every journal line carries this key, and a line without it is not read */
-  const journalKey = inputsDigest({ film: filmSha, ...journalParts });
-  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha, journalKey, journalReuse: FAST,
-    // an owner approval is only ever about one film, by hash
-    ownerApproval: (() => { const f = path.join(OUT, "owner_approval.json"); try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch { return null; } })() };
   /* A verdict belongs to the film, the episode, the constitution, the settings,
    * AND the code and sidecars that produced it. Keyed without the code, a journal
    * replayed answers from a gate that had since changed; keyed without the mode,
    * a fast run's half-block title measurement was replayed by a delivery run. */
   const journalParts = { ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha,
     code: codeDigest(SYSTEM), mode: FAST ? "fast" : "full" };
+  /* every journal line carries this key, and a line without it is not read */
+  const journalKey = inputsDigest({ film: filmSha, ...journalParts });
+  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha, journalKey, journalReuse: FAST,
+    // an owner approval is only ever about one film, by hash
+    ownerApproval: (() => { const f = path.join(OUT, "owner_approval.json"); try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch { return null; } })() };
+
   /* Delivery never resumes from an earlier run: a stored answer is not evidence
    * that this code, on these inputs, produced it. The path still exists so a run
    * cut by the window can resume inside itself, and it is unique per run. */
@@ -978,11 +979,7 @@ async function gate(film) {
    * Written by the gate itself, one JSON line per run, bound to the film's own sha. */
   const appendGateAudit = (decision) => {
     try {
-      const entry = buildGateAuditEntry({
-        runId: RUN_ID, film, filmSha256: sha256(film), constitutionSha256: sha256(consFile),
-        items: (report && report.items) || [], decision, fast: FAST,
-        command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
-      });
+      const entry = { ...auditEntry, decision };
       /* sealed like any other measurement: a line pasted in after a real one cannot
        * verify, and the rule reads only lines that do (independent review, 2 Jan 2027) */
       entry.__seal = seal(entry, entry.film_sha256, SYSTEM);
@@ -1018,7 +1015,15 @@ async function gate(film) {
   // reproduced and the rule could never pass. It compares the decision of every
   // other rule, and that is what the history stores.
   const decisionWithoutProof = summarize(report.items.filter((i) => i.id !== "NO_SUCCESS_WITHOUT_PROOF")).decision;
-  const items2 = (await runGate(doc, { ...runCtx, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
+  /* the entry this run writes, built in memory before the rule that reads it runs:
+   * the rule judges this object, and the file is the human-readable record of it.
+   * A line pasted into the file cannot change what this process holds. */
+  const auditEntry = buildGateAuditEntry({
+    runId: RUN_ID, film, filmSha256: sha256(film), constitutionSha256: sha256(consFile),
+    items: (report && report.items) || [], decision: report.decision, fast: FAST,
+    command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
+  });
+  const items2 = (await runGate(doc, { ...runCtx, auditEntry, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
     // pass 2 writes the verdict that is recorded: it must not replay answers
     // computed against inputs that have since changed either
     gateJournal: path.join(OUT, `${journalBase}_pass2.jsonl`),

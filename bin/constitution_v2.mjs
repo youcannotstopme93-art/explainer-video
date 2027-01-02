@@ -1340,30 +1340,33 @@ const CHECKS = {
 
   /* Owner decision 2026-12-31: an auditable record of which gate let what through. */
   async check_gate_audit_log(ctx) {
-    const file = path.join(ctx.outDir || ".", "gate_audit.jsonl");
-    if (!fs.existsSync(file)) return { result: "FAIL", detail: "no out/gate_audit.jsonl — nothing records which gate let this film through, with what command, what exit code and who allowed it" };
-    const all = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-    if (!all.length) return { result: "FAIL", detail: "out/gate_audit.jsonl holds no readable entry" };
-    /* Only lines the gate sealed are read. A line pasted in after a real one carries
-     * no seal for this film and this code, so it cannot turn a FAIL into a PASS
-     * (independent review, 2 Jan 2027). */
-    const { verifySeal } = await import(path.join(ctx.systemDir || SYSTEM_DIR, "engine", "evidence_seal.mjs"));
-    const rows = all.filter((r) => r && r.film_sha256 && verifySeal(r, r.film_sha256, ctx.systemDir || SYSTEM_DIR));
-    if (!rows.length) return { result: "FAIL", detail: `${all.length} audit line(s), none sealed by this system for its film — an unsealed line is not a record` };
+    /* The rule judges the entry this run built in memory, not a line read from a
+     * file. A symmetric seal is not proof: anyone can call seal() too and paste a
+     * line that verifies (independent review, 2 Jan 2027). The file stays as the
+     * human-readable record, and a disagreement between it and this object is a
+     * tampering signal. */
+    const mine = ctx.auditEntry || null;
+    if (!mine) return { result: "UNVERIFIED", detail: "no audit entry from this run in memory — a file on disk is a human record, not evidence that this run wrote it" };
+    const missing = ["film", "film_sha256", "command", "exit_code", "result", "allowed_by"].filter((k) => mine[k] === undefined || mine[k] === null || mine[k] === "");
+    if (missing.length) return { result: "FAIL", detail: `this run's audit entry is missing ${missing.join(", ")} — an entry that cannot be checked is not a record` };
     const filmSha = ctx.film && fs.existsSync(ctx.film) ? sha256(ctx.film) : null;
-    const mine = rows.filter((r) => r.film_sha256 && filmSha && r.film_sha256 === filmSha);
-    const last = mine[mine.length - 1] || rows[rows.length - 1];
-    const missing = ["film", "film_sha256", "command", "exit_code", "result", "allowed_by"].filter((k) => last[k] === undefined || last[k] === null || last[k] === "");
-    if (missing.length) return { result: "FAIL", detail: `the newest audit entry is missing ${missing.join(", ")} — an entry that cannot be checked is not a record` };
-    if (filmSha && last.film_sha256 !== filmSha)
-      return { result: "FAIL", detail: `the newest audit entry is for ${last.film_sha256.slice(0, 12)}, not the film being judged (${filmSha.slice(0, 12)})` };
-    /* the entry must be this run's: a hand-written line with the right fields is not
-     * a record that a gate let this film through (independent audit, 2 Jan 2027) */
-    if (ctx.runId && last.run_id !== ctx.runId)
-      return { result: "FAIL", detail: `the newest audit entry belongs to run ${String(last.run_id).slice(0, 12) || "(none)"}, not this run (${String(ctx.runId).slice(0, 12)}) — a record of another run is not a record of this one` };
-    if (last.exit_code !== undefined && Number(last.exit_code) !== 0)
-      return { result: "FAIL", detail: `the newest audit entry records exit ${last.exit_code} — a gate that did not exit clean did not let this film through` };
-    return { result: "PASS", detail: `${rows.length} audit entries · newest: ${path.basename(last.film)} ${last.film_sha256.slice(0, 12)} · ${last.command} · exit ${last.exit_code} · ${last.result} · allowed by ${last.allowed_by}` };
+    if (filmSha && mine.film_sha256 !== filmSha)
+      return { result: "FAIL", detail: `this run's audit entry is for ${String(mine.film_sha256).slice(0, 12)}, not the film being judged (${filmSha.slice(0, 12)})` };
+    if (Number(mine.exit_code) !== 0)
+      return { result: "FAIL", detail: `this run's audit entry records exit ${mine.exit_code} — a gate that did not exit clean did not let this film through` };
+    if (ctx.runId && mine.run_id !== ctx.runId)
+      return { result: "FAIL", detail: `this run's audit entry carries run ${String(mine.run_id).slice(0, 12)}, not this run (${String(ctx.runId).slice(0, 12)})` };
+    /* the file is checked against the object: a line pasted in after it, or a line
+     * claiming a different verdict for this run, is tampering */
+    const file = path.join(ctx.outDir || ".", "gate_audit.jsonl");
+    if (fs.existsSync(file)) {
+      const lines = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+      const sameRun = lines.filter((r) => r.run_id === mine.run_id);
+      const disagree = sameRun.filter((r) => r.result !== mine.result || Number(r.exit_code) !== Number(mine.exit_code));
+      if (disagree.length)
+        return { result: "FAIL", detail: `out/gate_audit.jsonl holds ${disagree.length} line(s) for this run that disagree with what this run wrote (${disagree[0].result} / exit ${disagree[0].exit_code}) — the record was edited` };
+    }
+    return { result: "PASS", detail: `this run's entry: ${path.basename(String(mine.film))} ${String(mine.film_sha256).slice(0, 12)} · ${mine.command} · exit ${mine.exit_code} · ${mine.result} · allowed by ${mine.allowed_by}` };
   },
 
   /* Owner decision 2026-12-31: rhythm is part of acceptance, not a later improvement. */
