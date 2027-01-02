@@ -1,0 +1,8 @@
+# Browser in a clean environment
+cwd=/tmp/browser-clean (empty except launch.mjs)
+env: node v22.24.0, playwright-core from /workspace/explainer-video/node_modules, executable /usr/bin/google-chrome
+$ /usr/bin/google-chrome --version
+Google Chrome 159.0.8154.58 
+$ node launch.mjs
+{"launched":true,"browser_version":"159.0.8154.58","executable":"/usr/bin/google-chrome","cwd":"/tmp/browser-clean"}
+exit=0

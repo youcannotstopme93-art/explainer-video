@@ -1,0 +1,22 @@
+# P0_CLEANROOM — a small dedicated fixture, healthy and tampered
+
+fixture: /tmp/cr-small (a copy of projects/second_test, 19 MB — the full projects/_cleanroom copy was 3.4 GB and hit the disk cap, so it is not used)
+
+## HEALTHY
+cwd=/workspace/merged_basira/basira
+cmd: node bin/basira.mjs /tmp/cr-small --only=frames
+words.json sha256 = 850a361c177f9b95…
+[basira] gate: -
+[basira] film: out/film.mp4 f5778bd43c96 832880 bytes
+[basira] code: basira d0ccb6564a440dc2 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38
+exit=0  (the gate measured the film: 832880 bytes, sha f5778bd43c96)
+
+## TAMPERED
+the same fixture with the first token of words.json changed
+words.json sha256 = 7e7c7ad932dcf5d9…
+cmd: node bin/basira.mjs /tmp/cr-small --only=frames
+file:///workspace/merged_basira/basira/bin/basira_v2.mjs:110
+  if (pin.sha256 && sha !== pin.sha256) throw new Error(`WORDS_ALIGNMENT_COMPLETE: ${pin.file} is not the file this episode was pinned to (pinned ${String(pin.sha256).slice(0,12)}, on disk ${sha.slice(0,12)}) — a different alignment means different times`);
+                                              ^
+
+exit=1
