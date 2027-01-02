@@ -32,10 +32,25 @@ const LIMITS = {
   clip_samples_max: 0,
 };
 
-const film = path.resolve(epDir, opt("film", "out/episode.mp4"));
-const voice = path.resolve(epDir, opt("voice", "out/audio/stems/voice.wav"));
-const bus = path.resolve(epDir, opt("bus", "out/audio/sfx_bus.wav"));
-const cuesFile = path.resolve(epDir, opt("cues", "sfx-cues.json"));
+/* A path given on the command line is either absolute, relative to where the
+ * command was run, or relative to the episode. Resolving everything against the
+ * episode turned a path the caller could see into one that did not exist, and the
+ * tool died with a stack trace inside Promise.all instead of saying what was wrong
+ * (independent review, 2 Jan 2027). */
+const resolvePath = (p, dflt) => {
+  if (!p) return path.resolve(epDir, dflt);
+  if (path.isAbsolute(p)) return p;
+  const fromCwd = path.resolve(p);
+  if (fs.existsSync(fromCwd)) return fromCwd;
+  return path.resolve(epDir, p);
+};
+const film = resolvePath(opt("film"), "out/episode.mp4");
+const voice = resolvePath(opt("voice"), "out/audio/stems/voice.wav");
+const bus = resolvePath(opt("bus"), "out/audio/sfx_bus.wav");
+const cuesFile = resolvePath(opt("cues"), "sfx-cues.json");
+for (const [what, f] of [["film", film], ["voice", voice], ["bus", bus], ["cues", cuesFile]]) {
+  if (!fs.existsSync(f)) { console.error(`mix_gate: no ${what} at ${f}`); process.exit(2); }
+}
 
 function ff(argsIn) {
   return new Promise((res, rej) => {
