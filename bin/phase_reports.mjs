@@ -102,7 +102,7 @@ for (const ph of ["0", "1", "2"]) {
     L.push(`**Status: ${statusOf(it)}**`);
     L.push("");
     L.push(`- Root cause: ${esc(it.root_cause || "—")}`);
-    L.push(`- Fix commit: \`${esc(it.fix_commit || "—")}\``);
+    L.push(`- Fix commit: \`${esc(it.fix_commit || "—")}\`${it.fix_commit_match ? ` — ${esc(it.fix_commit_match)}` : ""}`);
     if (it.sha_at_commit) L.push(`- sha256 at that commit: \`${it.sha_at_commit.sha256}\` (\`${it.sha_at_commit.file}\` at \`${it.sha_at_commit.commit}\`) — checked there, not at HEAD`);
     L.push(`- Changed files and their SHA-256 at HEAD:`);
     if ((it.files || []).length) {

@@ -214,7 +214,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 6b9844d^ into /tmp/before-MASTER_AUDIO_FROM_STREAM, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 6b9844d^ into /tmp/before-MASTER_AUDIO_FROM_STREAM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "REMEASURE_FROM_FILM",
@@ -240,7 +241,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 71fc704^ into /tmp/before-REMEASURE_FROM_FILM, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 71fc704^ into /tmp/before-REMEASURE_FROM_FILM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "CLEANROOM",
@@ -265,7 +267,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 3e2cd56^ into /tmp/before-CLEANROOM, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 3e2cd56^ into /tmp/before-CLEANROOM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "EPISODE_JSON_BYTES",
@@ -292,7 +295,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive c42b475^ into /tmp/before-EPISODE_JSON_BYTES, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive c42b475^ into /tmp/before-EPISODE_JSON_BYTES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "TITLE_HEIGHT_FIXTURE",
@@ -321,7 +325,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-TITLE_HEIGHT_FIXTURE, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-TITLE_HEIGHT_FIXTURE, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "JOURNAL_NOT_REUSED",
@@ -350,7 +355,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 308face^ into /tmp/before-JOURNAL_NOT_REUSED, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 308face^ into /tmp/before-JOURNAL_NOT_REUSED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "AUDIT_LINE_SEALED",
@@ -378,7 +384,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-AUDIT_LINE_SEALED, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-AUDIT_LINE_SEALED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "FIRST_RUN_PROOF",
@@ -404,7 +411,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 638d968^ into /tmp/before-FIRST_RUN_PROOF, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 638d968^ into /tmp/before-FIRST_RUN_PROOF, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "BLACK_GAPS",
@@ -431,7 +439,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive e14f053^ into /tmp/before-BLACK_GAPS, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive e14f053^ into /tmp/before-BLACK_GAPS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "CODE_DIGEST",
@@ -459,7 +468,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-CODE_DIGEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-CODE_DIGEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "GATE_TESTED",
@@ -487,7 +497,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-GATE_TESTED, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-GATE_TESTED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "GATE_WIRING",
@@ -516,7 +527,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 4232364^ into /tmp/before-GATE_WIRING, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 4232364^ into /tmp/before-GATE_WIRING, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "SYSTEM_READ",
@@ -545,7 +557,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 2ff173a^ into /tmp/before-SYSTEM_READ, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 2ff173a^ into /tmp/before-SYSTEM_READ, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "THRESHOLDS",
@@ -571,7 +584,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 2bc4210^ into /tmp/before-THRESHOLDS, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 2bc4210^ into /tmp/before-THRESHOLDS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "FIVE_RULES_PIXELS",
@@ -596,7 +610,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 9ed2654^ into /tmp/before-FIVE_RULES_PIXELS, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 9ed2654^ into /tmp/before-FIVE_RULES_PIXELS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "MIX_ATOMIC",
@@ -622,7 +637,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 638d968^ into /tmp/before-MIX_ATOMIC, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 638d968^ into /tmp/before-MIX_ATOMIC, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "GATE_SELFTEST",
@@ -651,7 +667,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive a13410f^ into /tmp/before-GATE_SELFTEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive a13410f^ into /tmp/before-GATE_SELFTEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   },
   {
    "id": "EPISODE_ONLY_RULES",
@@ -680,7 +697,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-EPISODE_ONLY_RULES, then the same suite on the fix commit; nothing here is claimed until those two logs exist"
+   "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-EPISODE_ONLY_RULES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
   }
  ],
  "constraints": [
