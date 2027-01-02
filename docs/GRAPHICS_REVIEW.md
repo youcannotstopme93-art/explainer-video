@@ -5,74 +5,96 @@ unintended offset, unintended black, a picture that does not fill the area it is
 drawn smaller than the frame, or a crop/zoom that spoils the picture — and do not apply a blanket
 `cover`. This file is the register. Nothing in it has been applied to the episode.
 
-## How the frames were taken
+Corrected 2 Jan 2027 03:20, after the b27 investigation. Two claims in the first version of this file
+were wrong and are retracted here; the paragraphs below replace them.
 
-One frame per block, rendered through the engine's own page (`bin/preview_stills.mjs`), at the middle
-of the block's longest typed element. For each frame, every column and every row was measured for the
-share of pixels at the film's background black, and the leading dark band on each side was recorded as
-a percentage of the frame. A band of 4% or more is flagged. 30 frames were produced; b01 did not render
-in this pass.
+## Retraction 1 — b27 was not unexplained
 
-## What the measurement found
+b27 is explained, and fixed in `1f66ee07bc9c6a72f578ff2ac25143fa1a04dc0a`. It was never the element,
+the crop or the capture. `#titles` is an absolutely positioned band (`left:0;right:0`) holding a
+`white-space:nowrap` title line, and b27's first line measured 2491 px. In an RTL document that
+overflow widened the document to 2491 px, the viewport sat at the document's right edge, and `#stage`
+was shifted by (document width − 1920) = 571 px. The page was drawing the picture off-frame; the
+canvas underneath was always correct, which is why the stills taken from the canvas showed a healthy
+frame and the stills taken from the page did not.
 
-| block | left | right | top | bottom | what the frame is |
-|---|---|---|---|---|---|
-| b07 | 88.8% | 4.7% | 6.4% | 28.3% | a counter on black; the picture is the plate, not an element |
-| b20 | 91.1% | 0 | 0 | 0.3% | same shape |
-| b31 | 68.4% | 0 | 0 | 0 | same shape |
-| b15 | 38.1% | 0 | 0 | 0.3% | same shape |
-| b14 | 35.0% | 3.9% | 6.4% | 20.9% | illustration with an explicit 1200×520 rect |
-| b27 | 29.7% | 0 | 0 | 0.1% | the archival plate — see below |
-| b22 | 26.0% | 18.3% | 6.4% | 24.4% | illustration with an explicit 1200×520 rect |
-| b09 | 19.4% | 23.1% | 6.4% | 20.9% | illustration with an explicit 1200×520 rect |
-| b13 | 3.3% | 23.9% | 6.1% | 25.7% | illustration with an explicit 1200×520 rect |
-| b17 | 9.3% | 9.1% | 6.1% | 26.7% | illustration with an explicit 1200×520 rect |
-| b18 | 3.3% | 41.0% | 6.1% | 21.4% | illustration with an explicit 1200×520 rect |
-| b23 | 3.3% | 31.9% | 6.1% | 26.0% | illustration with an explicit 1200×520 rect |
-| b25 | 3.3% | 25.8% | 6.1% | 25.6% | illustration with an explicit 1200×520 rect |
-| b29 | 3.3% | 48.2% | 6.1% | 20.9% | illustration with an explicit 1200×520 rect |
-| b30 | 3.3% | 33.0% | 6.1% | 25.9% | illustration with an explicit 1200×520 rect |
-| b24 | 0 | 10.0% | 0 | 0 | the map, full-bleed, with the plate's own dark edge |
+`#titles` now clips (`overflow:hidden`). Measured: `document.documentElement.scrollWidth` 2491 → 1920.
+Before/after at b27@782.6: before, the engraving sits in the right part of the frame with black to its
+left and the title cut mid-word; after, the engraving fills the frame, both figures are visible, and
+the title reads from the right edge to «...لابسين هد».
 
-Fifteen of the thirty frames carry a band of 4% or more on at least one side. They are two different
-things, and the difference matters:
+The same shift was on every block whose widest title line is wider than the frame — 12 lines in 10
+blocks (b01, b07, b09, b14, b15, b17, b20, b22, b27, b31). b20@597.9 before the fix is almost entirely
+black; after it, the engraving fills the frame. The ruled-out experiments (explicit rect, another
+plate file, a solid red PNG, the box/transform/draw-size read from the page) are all correct readings
+of a stage that had been moved, which is why none of them changed anything.
 
-1. **A picture element drawn into a 1200×520 rect** — b09, b13, b14, b17, b18, b22, b23, b25, b29, b30.
-   The rect is in the element's own data, so the black around it is the rect, not a fault of the
-   renderer: the element was written to be a window in the middle of the frame. Whether a period plate
-   should be a window or the frame is a composition decision, and it is not mine.
-2. **An element that is not drawn where its own data says** — b27. Its box is the full frame, and the
-   picture still lands in the right 70% and top 79%.
+## Retraction 2 — the band table measured this machine, not the film
 
-## b27 — measured, and not yet explained
+The band table in the first version is withdrawn as evidence about the episode. Only b06 has extracted
+plate frames on disk (`out/frames/b06` = 750 files); every other block's `out/frames/<id>` is empty or
+absent. With no plate frame the page draws the film's background black, so a wide "black band" in that
+table is the missing video, not the element's geometry, its rect, or its crop.
 
-The element `b27.il` has no `rect`, so the drawer uses the full frame. Read from the running page:
+What that means for this review:
 
-    transform  a 1.0074  d 1.0074  e -7.67  f -5.85
-    box        0,0 1920x1080
-    image      1920x1729      dw 1991  dh 1793  dx -35.4  dy -356.4
-    canvas     1920x1080
-
-With those numbers the picture should cover the frame. On the rendered frame it does not: the picture
-starts at x = 571 and ends at the right edge, and its visible bottom is 849 (below that the scrim
-takes it to black). The left 29.7% is the film's background black, and it is under the logo, so the
-band is not painted over the picture — the picture is simply not drawn there.
-
-What was ruled out, one experiment at a time:
-
-| experiment | result |
+| what | status |
 |---|---|
-| give the element an explicit full-frame `rect` (0,0,1920,1080) | no change: the picture still starts at 571 |
-| point the element at a different plate file | same band, so it is not that one image |
-| point the element at a solid 100×100 red PNG | red appears only from x ≈ 580, so it is not the image's content |
-| read the box, transform, draw size and canvas size from the page | all full-frame, as above |
+| the 37 typed elements, their own images and their placement | REVIEWABLE — they draw from their own files, not from the plate frames |
+| the video plate under them, and whether it fills the frame | UNVERIFIED — needs the frames extracted; the build that extracts them stops on the three unmeasured words (بعدها · يجيلهم · إنجلترا) |
+| "the picture fills the area it is drawn in" for the 31 plates | UNVERIFIED for the same reason. Not PASS, not FAIL |
 
-So the cause is inside the drawing or compositing path and not in the element's data. I have not found
-it, and I will not guess a fix that changes what is on screen. It is the one defect in this review that
-is neither explained nor applied.
+## b13 and b29 — the preview the owner asked for, and why it changed nothing
+
+Asked (03:06): a preview, not an application, of two of the 1200×520 illustrations at full frame.
+
+The element-level `rect` does not draw. `drawIllustration` places a drawing from `data.pos`,
+`data.width` and `data.height` (defaults 900×560 centred at 960,520); the `d.file` branch of the same
+drawer reads `data.rect`. Nothing in `engine/elements.js` reads `element.rect` for an illustration.
+
+Measured on b13@370.2 (md5 of the rendered frame):
+
+| change | frame |
+|---|---|
+| none (as the episode stands) | `87c92855a64f10b4046955816c4d91e6` |
+| `element.rect` set to 0,0,1920,1080 | `87c92855a64f10b4046955816c4d91e6` — identical, the field is inert |
+| `data.width/height/pos` set to 1920×1080 at 960,540 | `964b0481ee28863ca55729ac9c515147` — the word scales up, the frame is still black |
+| the element removed | `56eda002d51a194b3e1ec0c26a60c244` — black and the title only |
+
+b29's element-level rect preview is likewise byte-identical to its current frame (`46773c90…`).
+
+So the question "window or full frame" cannot be answered by that field, and a full-frame box would not
+fill the frame either: b13's illustration is a single 64 px gold word in a 400×300 viewBox, so it is a
+word card whatever box it is given. Whether that is the intended design for these two blocks, or
+whether they need real drawings, is the owner's decision and nothing has been applied.
+
+## Second defect found by the b27 work — 9 title lines are wider than the frame
+
+With the stage no longer moving, a line wider than 1920 px is now clipped by the frame edge instead of
+dragging the stage with it. The drawer shrinks a line to fit 1030 px and stops at 72 px; nine lines hit
+that floor and still run past the frame, so their tail is off-frame. Measured by hiding the element
+layer and reading the title ink's left edge on the frame (ink at x = 0 means clipped):
+
+| title | line | tail that is off-frame |
+|---|---|---|
+| b01#7 | وعلى عمود على يمين الباب ارتفاع حوالي متر ونص | at least «حوالي متر ونص» |
+| b07#3 | واحدة كبيرة وواحدة أصغر وواحدة صغيرة سريعة ومعاهم قوارب صغيرة بتنزل بيها الشط | at least «سريعة ومعاهم قوارب صغيرة بتنزل بيها الشط» |
+| b09#3 | وايت ما كانش عايز بنته هناك وحفيدته لسه مولودة | the last word or two |
+| b14#3 | خشب متشال وسور عالي مبني من جذوع كبيرة وعلى العمود | at least «وعلى العمود» |
+| b15#6 | عملوا كده وإنهم استغلوا غياب المستعمرين وفتشوا المكان | at least «وفتشوا المكان» |
+| b20#9 | وممكن تكون القشور دي من ناس تانيين خالص والكلام ده لسه ما اتنشرش في مجلة علمية | at least «والكلام ده لسه ما اتنشرش في مجلة علمية» |
+| b22#5 | وطوب محروق وأدوات كانت بتستخدم في صهر المعادن | at least «صهر المعادن» |
+| b27#0 | جون سميث سمع عن قرى فيها ناس لابسين هدوم إنجليزي | «إنجليزي» — read off the frame |
+| b31#2 | ومن الاتجاهات اللي بتناقشها المستعمرين ممكن يكونوا اتفرقوا أكتر من مكان | at least «يكونوا اتفرقوا أكتر من مكان» |
+
+Two more lines sit on the edge and are not clipped: b14#0 (55 px of margin) and b15#0 (9 px). The
+engine already records these lines in `window.TITLE_ORDER.tooLong`; nothing consumes that list, so the
+defect is drawn and no gate refuses it. Shortening the wording is the owner's call; shrinking below
+72 px or wrapping to a second line are design changes and neither is applied.
 
 ## What was not done
 
-No element's rect, crop, zoom or data was changed. No title, text or timing was touched. No final render
-was made. The b30 gap, the three unmeasured words and the stopped build are still open, so the episode is
-not ready by the owner's own condition (2 Jan 2027 03:00).
+No element's rect, crop, zoom, data or wording was changed and nothing in this review was applied to
+the episode. No title, text or timing was touched. No final render was made. The b30 gap, the three
+unmeasured words and the stopped build are still open, so the episode is not ready by the owner's own
+condition (2 Jan 2027 03:00).
