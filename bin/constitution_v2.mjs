@@ -690,8 +690,14 @@ const CHECKS = {
       const g = (re, d) => { const m = css.match(re); return m ? Number(m[1]) : d; };
       box = { x: g(/#logo\{[^}]*left:\s*(\d+)px/, 56), y: g(/#logo\{[^}]*top:\s*(\d+)px/, 44), w: g(/#logo\{[^}]*width:\s*(\d+)px/, 130) };
     }
+    /* The end card covers the frame by design, so the logo is looked for in the
+     * film's content, not under the card. Sampling at 90% of the whole film put the
+     * probe inside the card and failed a film whose logo is on every content frame
+     * (independent review, 2 Jan 2027). */
     const dur = ctx.duration || 0;
-    const times = [dur * 0.1, dur * 0.5, dur * 0.9].map((t) => +t.toFixed(2));
+    const card = Number(ctx.ep && ctx.ep.endCardSeconds) || 0;
+    const content = Math.max(0.5, dur - card);
+    const times = [content * 0.1, content * 0.5, content * 0.9].map((t) => +Math.min(t, content - 0.2).toFixed(2));
     const scores = [];
     for (const t of times) {
       const f = path.join(ctx.outDir, `logo_${Math.round(t * 100)}.png`);
