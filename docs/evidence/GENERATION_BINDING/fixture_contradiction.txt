@@ -1,0 +1,2 @@
+fixture for the generation-binding negative test
+this file deliberately says: NOT committed yet

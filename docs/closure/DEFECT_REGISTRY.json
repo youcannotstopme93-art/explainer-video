@@ -114,9 +114,10 @@
  "run_log_file": "docs/closure/evidence/reviewer/runlog.json",
  "generated_at_head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
  "committed_at": {
-  "commit": "d2be474",
-  "carries": "registry v5 generated at 86277e5",
-  "note": "the file in the tree is the 86277e5 generation; the version you are reading was regenerated at b12ae8d and is NOT committed yet"
+  "historical_generation": true,
+  "generated_at_head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
+  "carried_by": "docs/closure/GENERATION_BINDING.json",
+  "note": "Reviewer v6 registry; row data unchanged. This generation is historical: the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json, which is recomputed from git."
  },
  "reviewed_heads": [
   {

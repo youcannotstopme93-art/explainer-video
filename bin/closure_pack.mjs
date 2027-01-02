@@ -39,7 +39,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 fs.writeFileSync(path.join(OUT, "CLOSURE_REGISTRY.json"), JSON.stringify({
   note: "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
-  head: HEAD, generated_at: new Date().toISOString(), constraints: ledger.constraints || [], items,
+  head: HEAD, generated_at_head: HEAD, code_commit_tested: HEAD, generated_at: new Date().toISOString(), constraints: ledger.constraints || [], items,
 }, null, 1));
 
 const phases = ["0", "1", "2"];

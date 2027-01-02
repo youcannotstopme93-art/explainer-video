@@ -1,0 +1,17 @@
+# BEFORE the fix — HEAD 4d0ba45c858402c4a28c87fb906b1b2a93777253
+$ node bin/generation_binding.mjs build
+binding built at 4d0ba45c858402c4a28c87fb906b1b2a93777253: 11 artifacts, 3 problems
+  PROBLEM docs/closure/DEFECT_REGISTRY.json: contradiction_not_committed
+  PROBLEM docs/closure/GENERATION_REPORT.md: contradiction_not_committed
+  PROBLEM docs/reports/GENERATIONS.md: artifact_missing
+exit=1
+$ node bin/generation_binding.mjs check
+checked /workspace/merged_basira/basira/docs/closure/GENERATION_BINDING.json against HEAD 4d0ba45; binding bytes in HEAD: yes
+REFUSED 6 reason(s):
+  stale_generation_undeclared: docs/closure/CLOSURE_REGISTRY.json declares d905a39 but binding is 4d0ba45
+  contradiction_not_committed: docs/closure/DEFECT_REGISTRY.json
+  stale_generation_undeclared: docs/closure/DEFECT_REGISTRY.json declares b12ae8d but binding is 4d0ba45
+  stale_generation_undeclared: docs/closure/PHASE_COVERAGE.json declares d905a39 but binding is 4d0ba45
+  contradiction_not_committed: docs/closure/GENERATION_REPORT.md
+  stale_generation_undeclared: docs/closure/evidence/reviewer/runlog.json declares b12ae8d but binding is 4d0ba45
+exit=1

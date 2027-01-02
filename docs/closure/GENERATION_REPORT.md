@@ -30,7 +30,7 @@
 ```json
 "generated_at_head": "b12ae8d62eb9...",
 "committed_at": {"commit": "d2be474", "carries": "registry v5 generated at 86277e5",
-                 "note": "the file in the tree is the 86277e5 generation; this one is NOT committed yet"},
+                 "note": "historical generation: the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json"},
 "reviewed_heads": [
   {"head": "3da0dbc...", "date": "2027-01-02T09:58+02:00", "superseded": true},
   {"head": "86277e5...", "date": "2027-01-02T10:02+02:00", "superseded": true},
