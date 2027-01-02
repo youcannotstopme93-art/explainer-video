@@ -195,6 +195,11 @@ for (const ph of ["0", "1", "2"]) {
   L.push("");
   L.push(`Registers the owner named that are not machine-readable in this repository (16 defects, 7 additional, 9 found by the clean-room): their members cannot be enumerated from the tree, so they cannot be given a row each. Every one of them is OPEN here until a ledger record names it — the count is stated rather than the table pretending to be complete.`);
   L.push("");
+  const ACTIVE_PHASE = process.env.BASIRA_PHASE || "1";
+  if (String(ph) !== ACTIVE_PHASE) {
+    console.log(`phase-${ph}: report not written — phase 0 is frozen at the delivery commit and phase 2 has not started; only the active phase (${ACTIVE_PHASE}) is generated`);
+    continue;
+  }
   fs.mkdirSync(OUT, { recursive: true });
   const f = path.join(OUT, `${phaseName[ph].replace(" ", "").toUpperCase()}_REPORT.md`);
   fs.writeFileSync(f, L.join("\n"));

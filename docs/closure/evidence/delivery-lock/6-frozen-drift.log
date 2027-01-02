@@ -1,0 +1,6 @@
+# RUN 6 — a FROZEN file (docs/reports/PHASE0_REPORT.md) moved in the working tree
+cmd: node bin/check_delivery_lock.mjs
+moved since the delivery commit (LIVE, not a failure): docs/closure/CLOSURE_REGISTRY.json, docs/closure/MERGED_REGISTRY.json, docs/closure/PHASE_COVERAGE.json, docs/reports/STATUS.md, docs/reports/GENERATIONS.md, docs/evidence/index.md, docs/closure/evidence/phase-1/run-manifest.json
+REFUSED 1 problem(s) against delivery commit 64674c0:
+  docs/reports/PHASE0_REPORT.md: FROZEN file moved — working tree 5bdd051557dcd58e753f2817ef74f0f384aa3f270069dd4dbb67fa7a5a4a4a7f (41965 B) · delivery commit 93091beed8311a10ebc26281331cd73d0b08525f5fb1503f73b81681e4e37bc9 (41964 B)
+exit=1

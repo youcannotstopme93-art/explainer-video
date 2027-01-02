@@ -33,7 +33,20 @@ let doc;
 try { doc = JSON.parse(readFileSync(LOCK, "utf8")); }
 catch (e) { console.log(`REFUSED lock_unreadable: ${e.message}`); process.exit(1); }
 
+/* The certified state splits in two. FROZEN files belong to a closed phase: any
+ * drift from the delivery commit is a failure. LIVE files move with the phase
+ * that is running; their drift is printed, not failed, because the certificate
+ * itself is still verified from git at the delivery commit. */
+const FROZEN = new Set([
+  "docs/reports/PHASE0_REPORT.md",
+  "docs/closure/evidence/phase-0/run-manifest.json",
+  "docs/closure/evidence/phase-0/hashes.sha256",
+  "docs/closure/evidence/phase-2/run-manifest.json",
+  "docs/closure/evidence/phase-2/hashes.sha256",
+]);
+
 const problems = [];
+const moved = [];
 const commit = doc.delivery_commit;
 if (!commit || !/^[0-9a-f]{40}$/.test(commit)) problems.push(`delivery_commit is not a commit sha: ${JSON.stringify(commit)}`);
 else if (!git("cat-file", "-e", `${commit}^{commit}`)) problems.push(`delivery_commit is not in this repository: ${commit}`);
@@ -58,12 +71,15 @@ for (const a of arts) {
   if (existsSync(disk)) {
     const d = readFileSync(disk);
     const dSha = sha(d);
-    if (dSha !== a.sha256) { problems.push(`${p}: sha256 recomputed from the working tree ${dSha} · recorded in the lock ${a.sha256}`); continue; }
-    if (d.length !== a.bytes) { problems.push(`${p}: bytes in the working tree ${d.length} · recorded in the lock ${a.bytes}`); continue; }
+    if (dSha !== a.sha256 || d.length !== a.bytes) {
+      if (FROZEN.has(p)) { problems.push(`${p}: FROZEN file moved — working tree ${dSha} (${d.length} B) · delivery commit ${a.sha256} (${a.bytes} B)`); continue; }
+      moved.push(p);
+    }
   }
   matched++;
 }
 
+if (moved.length) console.log(`moved since the delivery commit (LIVE, not a failure): ${moved.join(", ")}`);
 if (problems.length) {
   console.log(`REFUSED ${problems.length} problem(s) against delivery commit ${short(commit)}:`);
   for (const p of problems) console.log("  " + p);

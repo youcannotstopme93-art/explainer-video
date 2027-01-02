@@ -43,6 +43,10 @@ fs.writeFileSync(path.join(OUT, "CLOSURE_REGISTRY.json"), JSON.stringify({
 }, null, 1));
 
 const phases = ["0", "1", "2"];
+/* Only the phase that is running is written. Phase 0 is closed and frozen at the
+ * delivery commit, and phase 2 has not started: regenerating their evidence
+ * rewrote files a closed phase was certified on (owner, 2 Jan 2027). */
+const ACTIVE_PHASE = process.env.BASIRA_PHASE || "1";
 const coverage = { head: HEAD, note: "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.", phases: {} };
 for (const ph of phases) {
   const mine = items.filter((i) => String(i.phase || "") === ph);
@@ -78,6 +82,7 @@ const evRoot = path.join(ROOT, "docs", "evidence");
 const manifestItems = (fs.existsSync(path.join(ROOT, "docs", "EVIDENCE.json")))
   ? JSON.parse(fs.readFileSync(path.join(ROOT, "docs", "EVIDENCE.json"), "utf8")).items : [];
 for (const ph of phases) {
+  if (ph !== ACTIVE_PHASE) { console.log(`phase-${ph}: not written — only the active phase (${ACTIVE_PHASE}) is generated`); continue; }
   const dir = path.join(OUT, "evidence", `phase-${ph}`);
   fs.mkdirSync(path.join(dir, "before"), { recursive: true });
   fs.mkdirSync(path.join(dir, "after"), { recursive: true });

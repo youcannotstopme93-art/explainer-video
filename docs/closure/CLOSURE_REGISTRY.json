@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
- "generated_at_head": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
- "code_commit_tested": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
- "generated_at": "2027-01-02T11:56:26.869Z",
+ "head": "4f532580ec0e9e8354f49f2c1fb76ec8027b8b11",
+ "generated_at_head": "4f532580ec0e9e8354f49f2c1fb76ec8027b8b11",
+ "code_commit_tested": "4f532580ec0e9e8354f49f2c1fb76ec8027b8b11",
+ "generated_at": "2027-01-02T11:58:54.217Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
