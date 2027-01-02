@@ -130,48 +130,78 @@ const tEls=(B.titles||[]).map(t=>{
   d.innerHTML=ORD.html;
   if(ORD.ordered) window.TITLE_ORDER.ordered++;
   else window.TITLE_ORDER.unverified.push({block:BID,text:t.text,gold:t.gold,why:ORD.why});
-  /* one line, and the line has to stay inside the reference's width. A long
-   * sentence is shrunk to fit, never wrapped to a second line; a title that
-   * cannot fit even at the smallest readable size is recorded as too long —
-   * it is a content decision, not something the renderer may hide. */
+  /* The line has to stay inside the frame. A long sentence is shrunk to fit the
+   * reference width down to a readable floor; if it is still wider than the
+   * frame at that floor it is set on two lines. Never a clipped line, and never
+   * a line that runs off the frame: #titles is clipped, so a line that is too
+   * wide does not widen the RTL document and does not move the stage — but it
+   * would still lose its tail, so the line itself has to fit. */
   titlesEl.appendChild(d);   /* measured in the document: a detached node has no layout */
-  (()=>{ const measure=(size)=>{ d.style.fontSize=size+'px'; const r=document.createRange(); r.selectNodeContents(d); return r.getBoundingClientRect().width; };
-    const BASE=TITLE_FONT.size||114;
-    const w0=measure(BASE);
-    let size=BASE;
-    if(w0>1030) size=Math.max(72,Math.floor(BASE*1030/w0));
-    const w=measure(size);
-    if(w>1130) window.TITLE_ORDER.tooLong.push({block:BID,text:t.text,gold:t.gold,width:Math.round(w),size});
-    /* The title is drawn ONCE, as the element's only content, in one canvas:
-     * the white words, the gold word, and the rule under it. Measured on real
-     * frames: drawing only the gold part in a copy duplicated the line, because
-     * on a real title the gold element carries the whole line; and a rule placed
-     * from any box (line box, span box, font metric) missed the ink by 3-30 px.
-     * Inside one canvas the rule is 6 lit rows below the gold part's own ink by
-     * construction, and there is exactly one copy of the words. */
+  (()=>{
+    const BASE=TITLE_FONT.size||96;
+    const REF=1030;      /* the approved reference width */
+    /* the width is measured with the SAME metric the line is drawn with. The DOM
+     * range and the canvas disagreed by up to 10 % on the long Arabic lines, and
+     * fitting on the DOM left four lines whose canvas still ran off the frame
+     * (b14#3, b15#0, b15#6, b27#0 read -91..-215 px). */
+    const PADX=20+Math.ceil(GOLD_RULE.width_px/2);
+    const MAXW=1920-2*PADX-40;   /* the widest line whose canvas fits the frame */
+    const MIN=56;        /* the smallest size a title is set at */
+    const probe0=document.createElement('canvas').getContext('2d');
+    const measure=(txt,size)=>{ probe0.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`; return probe0.measureText(txt).width; };
+    const fit=(txt)=>{ const w0=measure(txt,BASE); let size=BASE; if(w0>REF) size=Math.max(MIN,Math.floor(BASE*REF/w0)); return {size,w:measure(txt,size)}; };
     const lineText=(t.text||""), goldWord=(t.gold||"");
-    if(goldWord && lineText.includes(goldWord) && GOLD_RULE.side==='below'){
+    /* one line if it can hold the sentence inside the frame at a readable size */
+    let lines=[lineText];
+    const one=fit(lineText);
+    if(one.w>MAXW){
+      /* two lines, split where the wider half is smallest — the words are the
+       * script's own and none of them is changed or dropped */
+      const words=lineText.split(/\s+/).filter(Boolean);
+      let best=null;
+      for(let k=1;k<words.length;k++){
+        const a=words.slice(0,k).join(' '), b=words.slice(k).join(' ');
+        const m=Math.max(measure(a,one.size),measure(b,one.size));
+        if(!best||m<best.m) best={k,m,a,b};
+      }
+      if(best) lines=[best.a,best.b];
+    }
+    const sized=lines.map(txt=>({txt,...fit(txt)}));
+    const size=Math.min(...sized.map(s=>s.size));
+    const widest=Math.max(...sized.map(s=>measure(s.txt,size)));
+    /* recorded, and the gate refuses it: a title that is still wider than the
+     * frame after two lines and the floor is a content decision, not something
+     * the renderer may hide */
+    if(widest>MAXW) window.TITLE_ORDER.tooLong.push({block:BID,text:lineText,gold:t.gold,width:Math.round(widest),size,lines:lines.length});
+    /* Each line is drawn ONCE, as a canvas: the white words, the gold word, and
+     * the rule under it. Measured on real frames: drawing only the gold part in
+     * a copy duplicated the line, because on a real title the gold element
+     * carries the whole line; and a rule placed from any box (line box, span
+     * box, font metric) missed the ink by 3-30 px. Inside one canvas the rule is
+     * 6 lit rows below the gold part's own ink by construction, and there is
+     * exactly one copy of the words. */
+    const makeLine=(txt)=>{
       const probe=document.createElement('canvas').getContext('2d');
       probe.font=`${TITLE_FONT.weight} ${size}px ${TITLE_FONT.family}`;
-      const i=lineText.indexOf(goldWord);
-      const pre=lineText.slice(0,i).trim(), post=lineText.slice(i+goldWord.length).trim();
+      const gi=(goldWord && GOLD_RULE.side==='below' && txt.includes(goldWord)) ? txt.indexOf(goldWord) : -1;
+      const pre=gi>=0?txt.slice(0,gi).trim():txt, mid=gi>=0?goldWord:'', post=gi>=0?txt.slice(gi+goldWord.length).trim():'';
       const sp=probe.measureText(" ").width;
       const wPre=pre?probe.measureText(pre).width+sp:0;
-      const wGold=probe.measureText(goldWord).width;
+      const wGold=mid?probe.measureText(mid).width:0;
       const wPost=post?probe.measureText(post).width+sp:0;
-      const m=probe.measureText(lineText);
+      const m=probe.measureText(txt);
       const asc=Math.ceil(m.fontBoundingBoxAscent), desc=Math.ceil(m.fontBoundingBoxDescent);
       /* the rule is centred on the gold word and keeps its fixed width whatever
-       * the word is, so the canvas needs half a rule of padding on each side or the
-       * rule's ends fall outside it and are clipped (measured on a frame: a full
-       * rule read short until the padding went in). */
+       * the word is, so the canvas needs half a rule of padding on each side or
+       * the rule's ends fall outside it and are clipped (measured on a frame: a
+       * full rule read short until the padding went in). */
       const PADX=20+Math.ceil(GOLD_RULE.width_px/2), PADY=10;
+      const textW=wPre+wGold+wPost;
       /* the canvas must hold the rule as well as the words: the rule under a
        * short gold word is wider than the line, and a canvas sized to the words
        * clipped the rule's dark end (measured on b03: the rule read short on the
        * frame). */
-      const textW=wPre+wGold+wPost;
-      const CW=Math.ceil(Math.max(textW,GOLD_RULE.width_px))+PADX*2;
+      const CW=Math.ceil(Math.max(textW, gi>=0?GOLD_RULE.width_px:0))+PADX*2;
       const CH=asc+desc+PADY*2+GOLD_RULE.gap_from_ink_px+GOLD_RULE.thickness_px+6;
       const cv=document.createElement('canvas'); cv.width=CW; cv.height=CH;
       const c=cv.getContext('2d');
@@ -187,30 +217,30 @@ const tEls=(B.titles||[]).map(t=>{
       let x=(CW+textW)/2;   /* the line is centred in a canvas that may be wider */
       c.fillStyle='#FAF7EF';
       if(pre){ c.fillText(pre,x,base); x-=probe.measureText(pre).width+sp; }
-      c.fillStyle=GOLD_RULE.gradient[1];
-      c.fillText(goldWord,x,base);
-      x-=wGold;
-      c.fillStyle='#FAF7EF';
+      if(mid){ c.fillStyle=GOLD_RULE.gradient[1]; c.fillText(mid,x,base); x-=wGold; c.fillStyle='#FAF7EF'; }
       if(post){ c.fillText(post,x-sp,base); }
-      /* the gold part's own lit pixels are the ruler */
-      const data=c.getImageData(0,0,CW,CH).data;
-      let top=-1,bottom=-1,left=CW,right=-1;
-      for(let y=0;y<CH;y++){ for(let xx=0;xx<CW;xx++){ const o=(y*CW+xx)*4;
-        if(data[o+3]>40 && data[o]>200 && data[o+1]>170 && data[o+2]<170){
-          if(top<0) top=y; bottom=y; if(xx<left) left=xx; if(xx>right) right=xx; } } }
-      if(bottom>0){
-        const grad=c.createLinearGradient(0,0,CW,0);
-        grad.addColorStop(0,GOLD_RULE.gradient[0]); grad.addColorStop(1,GOLD_RULE.gradient[1]);
-        c.fillStyle=grad;
-        const rw=GOLD_RULE.width_px, rx=Math.round((left+right+1)/2-rw/2);
-        c.shadowColor='transparent'; c.shadowBlur=0; c.shadowOffsetY=0;
-        c.fillRect(rx, Math.round(bottom+1+GOLD_RULE.gap_from_ink_px), rw, GOLD_RULE.thickness_px);
+      if(gi>=0){
+        /* the gold part's own lit pixels are the ruler */
+        const data=c.getImageData(0,0,CW,CH).data;
+        let top=-1,bottom=-1,left=CW,right=-1;
+        for(let y=0;y<CH;y++){ for(let xx=0;xx<CW;xx++){ const o=(y*CW+xx)*4;
+          if(data[o+3]>40 && data[o]>200 && data[o+1]>170 && data[o+2]<170){
+            if(top<0) top=y; bottom=y; if(xx<left) left=xx; if(xx>right) right=xx; } } }
+        if(bottom>0){
+          const grad=c.createLinearGradient(0,0,CW,0);
+          grad.addColorStop(0,GOLD_RULE.gradient[0]); grad.addColorStop(1,GOLD_RULE.gradient[1]);
+          c.fillStyle=grad;
+          const rw=GOLD_RULE.width_px, rx=Math.round((left+right+1)/2-rw/2);
+          c.shadowColor='transparent'; c.shadowBlur=0; c.shadowOffsetY=0;
+          c.fillRect(rx, Math.round(bottom+1+GOLD_RULE.gap_from_ink_px), rw, GOLD_RULE.thickness_px);
+        }
       }
       cv.style.display='block'; cv.style.margin='0 auto';
-      d.innerHTML='';
-      d.style.background='none';
-      d.appendChild(cv);
-    }
+      return cv;
+    };
+    d.innerHTML='';
+    d.style.background='none';
+    for(const s of sized) d.appendChild(makeLine(s.txt));
   })();
   return {el:d,t};
 });
