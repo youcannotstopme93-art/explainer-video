@@ -680,6 +680,19 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("b13: the element enters on a measured word, not on a guessed time", !!il && il.anchor && typeof il.anchor.at === "number" && Math.abs(il.anchor.at - (Number(b13.audioStart) + Number(il.in))) < 0.001, JSON.stringify(il && il.anchor));
 }
 
+/* DUP_WORD: b27's duplicate leaves from the element's side, and the approved title
+ * with its gold stays exactly as it is (owner, 2 Jan 2027 02:43). */
+{
+  const ep = JSON.parse(fs.readFileSync(path.join(HERE, "..", "projects", "roanoke_v6", "episode.json"), "utf8"));
+  const b27 = (ep.blocks || []).find((b) => b.id === "b27");
+  const tl = (b27.elements || []).find((e) => e.id === "b27.timeline1");
+  const labels = ((tl.data.events) || []).map((e) => e.label);
+  ok("b27: the timeline no longer draws «الخريطة»", !labels.includes("الخريطة"), JSON.stringify(labels));
+  const tt = (b27.titles || []).find((t) => t.text === "مش من الخريطة");
+  ok("b27: the approved title and its gold are untouched", !!tt && tt.gold === "الخريطة", JSON.stringify(tt));
+  ok("b27: the timeline still has at least two events to draw", labels.length >= 2, JSON.stringify(labels));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
