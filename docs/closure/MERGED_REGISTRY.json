@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "b039b4940fe696ad25c27c794e31f5c27f807a41",
- "generated_at_head": "b039b4940fe696ad25c27c794e31f5c27f807a41",
+ "head": "5fac5117ab54d5973cc6f7a0bac23dbfae65fbf5",
+ "generated_at_head": "5fac5117ab54d5973cc6f7a0bac23dbfae65fbf5",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -9,12 +9,12 @@
   "closed_by_reviewer": 64,
   "not_closed": 18,
   "current_closed": 64,
-  "closure_says_open": 19,
+  "closure_says_open": 18,
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
-  "closure_says_closed": 14,
-  "both_closed": 10,
+  "closure_says_closed": 15,
+  "both_closed": 11,
   "closed_one_side_only": [
    {
     "id": "C-01",
@@ -242,11 +242,6 @@
     "closure_status": "OPEN"
    },
    {
-    "id": "BLACK_GAPS",
-    "reviewer_status": "VERIFIED",
-    "closure_status": "OPEN"
-   },
-   {
     "id": "CODE_DIGEST",
     "reviewer_status": "VERIFIED",
     "closure_status": "OPEN"
@@ -307,7 +302,7 @@
     "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 17,
+  "with_run_logs": 18,
   "no_source": 1
  },
  "rows": [
@@ -1648,7 +1643,7 @@
    "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
-   "evidence": "bin/measure_titles_on_film_tests.mjs — run on the fix commit",
+   "evidence": "docs/evidence/BLACK_GAPS/after.log",
    "evidence_historical": "الليدجر بيقول OPEN؛ المراجع تحقق: blackGaps لازم vouched ويتقاس من الخام؛ [] مش بيعدّي NO_BLACK_FRAMES.",
    "tests": {
     "positive": null,
@@ -1657,9 +1652,12 @@
    },
    "maps_to": "C-05",
    "kind": "defect",
-   "closure_status": "OPEN",
+   "closure_status": "CLOSED",
    "remaining": "مفيش تست مستقل في اللي شغّلته",
-   "run_log": []
+   "run_log": [
+    "docs/evidence/BLACK_GAPS/before.log",
+    "docs/evidence/BLACK_GAPS/after.log"
+   ]
   },
   {
    "id": "CODE_DIGEST",
