@@ -34,6 +34,7 @@ const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
 const MAX_GAP = parseFloat(opt("max-gap", String(MAX_GAP_SECONDS)));   // the owner's rule: never more than 20 s without a graphic
 const TOL = 1 / 30 + 1e-6;   // one frame: an element enters on the word, not near it
+const ANCHOR_EDGE_SECONDS = 1.5;   // how far before a block's start a title's first word may sit
 
 function pickAlignment(dir, explicit) {
   if (explicit) return path.resolve(explicit);
@@ -312,11 +313,17 @@ for (const b of EP.blocks || []) {
      * the absolute timeline, inside this block. A word measured elsewhere in the
      * film is not this title's anchor (owner, 2 Jan 2027 01:23). */
     const absIn = tt.a0 + Number(tt.in ?? 0);
+    /* The block's start is a cut, not a sound event: a title's own phrase can begin
+     * a fraction of a second before it, and the words are the same words. The
+     * search therefore starts ANCHOR_EDGE_SECONDS before the block — and nothing
+     * else moves: the word still has to sit within 1.5 s of the title's start, so
+     * this widens where an anchor may be found, not how far off it may be
+     * (owner, 2 Jan 2027 02:43). */
     let anchorTok = null, near = 1e9;
     for (const t of toks) {
       if (nw(t.text) !== w) continue;
       if (!Number.isFinite(t.start)) continue;
-      if (t.start < tt.a0 - 0.001 || t.start > tt.bEnd) continue;
+      if (t.start < tt.a0 - ANCHOR_EDGE_SECONDS || t.start > tt.bEnd) continue;
       const d = Math.abs(t.start - absIn);
       if (d < near) { near = d; anchorTok = t; }
     }

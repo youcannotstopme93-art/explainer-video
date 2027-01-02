@@ -637,6 +637,37 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("spokenLinks reads the link off the event it belongs to", spokenLinks(tl).get("بعث يدوّر عليهم") === ev.spoken);
 }
 
+/* TITLE_ANCHOR_UNVERIFIED: the block's start is a cut, not a sound event
+ * (owner, 2 Jan 2027 02:43). The search window opens 1.5 s before the block and
+ * the distance rule stays at 1.5 s — these four cases pin both halves, so the
+ * widening cannot become a leak from another block. */
+{
+  const d = path.join(dir, "anchor-edge");
+  fs.mkdirSync(d, { recursive: true });
+  const mk = (name, wordStart, titleIn) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.writeFileSync(path.join(dd, "al.json"), JSON.stringify({ tokens: [
+      { text: "سبتوا", status: "exact", kind: "content", start: wordStart, end: wordStart + 0.3 },
+      { text: "المكان", status: "exact", kind: "content", start: 61.5, end: 61.9 },
+    ] }));
+    const sha = createHash("sha256").update(fs.readFileSync(path.join(dd, "al.json"))).digest("hex");
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b02", seconds: 30, audioStart: 60, elements: [],
+        titles: [{ text: "سبتوا المكان", in: titleIn, out: titleIn + 1.6 }],
+        plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let fails = []; try { fails = JSON.parse(r.stdout).failures; } catch {}
+    return fails.filter((f) => f.rule === "TITLE_ANCHOR_UNVERIFIED").map((f) => f.detail || "");
+  };
+  ok("positive: a title whose first word is measured 0.4 s before the block's start passes", mk("edge-ok", 59.6, 0.4).length === 0);
+  ok("negative: a first word 1.6 s before the block's start is still refused", mk("edge-1p6", 58.4, 0.4).length === 1);
+  ok("negative: a first word 2.0 s inside the block, with the title 2.0 s off it, is still refused", mk("edge-inside", 62.0, 0.4).length === 1);
+  ok("negative: a first word 5.0 s before the block's start — another block — is still refused", mk("edge-5", 55.0, 0.4).length === 1);
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
