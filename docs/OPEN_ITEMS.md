@@ -55,3 +55,14 @@ reports no error. b31 was never short either: a 20.8 s block needs 520 frames an
 
 All 31 blocks now hold their full frame count. Nothing about the plates needed changing, and no plate
 was replaced.
+
+## The render — measured, in progress
+
+`--only=render` writes one chunk per 100 s of film and needs about 110 s per block on this machine
+(b31, 20.8 s: 112 s; b02, 30 s: over 112 s). Thirty-one blocks is roughly an hour of wall clock, which
+does not fit inside one run with a two-minute command limit, so the render advances block by block
+across runs. Rendered so far: b01, b06, b07, b13, b17, b31.
+
+The cycle is `bin/produce.mjs` (verify → episode → frames → render → mix → encode → assemble → gate →
+delivery). The mix joins the rendered chunks, so it cannot run before the render; that order was wrong
+in the first version and is fixed in d60dee1.
