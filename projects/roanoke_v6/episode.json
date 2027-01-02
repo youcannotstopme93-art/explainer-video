@@ -6989,6 +6989,13 @@
    "sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
    "bytes": 2506830,
    "reason": "owner-supplied replacement received 2027-01-01 and bound to b20"
+  },
+  {
+   "block": "b03",
+   "clip": "video-8f04c265.mp4",
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "bytes": 3662483,
+   "reason": "b03 draws it as a shot (plan material 41), so it is a generated binding like the rest; it was used in the block but missing from this list, which made the inventory undercount the generated material"
   }
  ],
  "subject": "history.ayutthaya",

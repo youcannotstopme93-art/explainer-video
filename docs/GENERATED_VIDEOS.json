@@ -1,12 +1,25 @@
 {
  "at": "2027-01-02",
- "method": "every video-*.mp4 and flow_*.mp4 under projects/roanoke_v6 (out/ excluded), plus every name episode.json declares in generatedBindings, unusedGenerated and as a block plate; each hashed and probed for duration on disk; a declared name with no file is missing",
+ "method": "every video-*.mp4 and flow_*.mp4 under projects/roanoke_v6 (out/ excluded), plus every name episode.json declares as a binding, an unused clip or a block shot; each hashed and probed for duration; a declared name with no file is missing",
  "counts": {
   "on_tree": 12,
-  "declared": 13,
-  "present_used": 11,
-  "present_unused": 1,
-  "missing": 2
+  "declared": 14,
+  "present_used": 12,
+  "present_unused": 0,
+  "missing": 2,
+  "blocks_served": [
+   "b01",
+   "b03",
+   "b04",
+   "b07",
+   "b08",
+   "b13",
+   "b15",
+   "b16",
+   "b17",
+   "b18",
+   "b20"
+  ]
  },
  "rows": [
   {
@@ -20,7 +33,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -35,7 +48,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -50,7 +63,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -77,7 +90,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -92,7 +105,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -107,7 +120,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -116,9 +129,14 @@
    "path": "media/downloads/video-8f04c265.mp4",
    "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
    "seconds": 5.03,
-   "state": "present, unused",
-   "blocks": [],
-   "roles": [],
+   "state": "present, used",
+   "blocks": [
+    "b03"
+   ],
+   "roles": [
+    "binding",
+    "shot"
+   ],
    "drop_folder": true
   },
   {
@@ -144,7 +162,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -159,7 +177,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -174,7 +192,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -189,7 +207,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   },
@@ -204,7 +222,7 @@
    ],
    "roles": [
     "binding",
-    "plate"
+    "shot"
    ],
    "drop_folder": true
   }
