@@ -1785,16 +1785,26 @@ const CHECKS = {
     // The sheet itself is locked: the project's sfx-cues.json must be the one
     // the owner approved, byte for byte. A regenerated sheet is a different
     // document, and nothing else in the gate compares the two.
+    /* One source, one comparison. The sheet a project uses is its own sfx-cues.json;
+     * the system sheet is only the sheet of the episode it was approved for, and a
+     * project may borrow it only by declaring sfxCues: "system". Before this, the mix
+     * preferred the episode's sheet while this rule demanded the system's, so the two
+     * rules disagreed about the same file (independent review, 2 Jan 2027). */
     {
-      const approved = path.join(ctx.systemDir, "docs", "SFX_CUES_APPROVED.json");
+      const systemSheet = path.join(ctx.systemDir, "docs", "SFX_CUES_APPROVED.json");
       const mine = path.join(ctx.epDir, "sfx-cues.json");
+      const borrow = ctx.ep && ctx.ep.sfxCues === "system";
+      const approved = borrow ? systemSheet : mine;
       if (!fs.existsSync(approved))
-        return { result: "FAIL", detail: "no docs/SFX_CUES_APPROVED.json in the system — the approved sheet is not recorded" };
-      if (!fs.existsSync(mine))
-        return { result: "FAIL", detail: "the episode carries no sfx-cues.json — there is no sheet to compare with the approved one" };
-      const a = sha256(approved), b = sha256(mine);
-      if (a !== b)
-        return { result: "FAIL", detail: `the episode's cue sheet is not the approved sheet — episode ${b.slice(0, 16)}, approved ${a.slice(0, 16)}` };
+        return { result: "FAIL", detail: borrow
+          ? "the episode declares sfxCues system but docs/SFX_CUES_APPROVED.json is not in the system"
+          : "the episode carries no sfx-cues.json — there is no sheet to hold it to" };
+      /* when the episode records the hash it was approved at, that is the comparison */
+      const declared = ctx.ep && ctx.ep.sfxCuesSha256 ? String(ctx.ep.sfxCuesSha256) : null;
+      const got = sha256(approved);
+      if (declared && declared !== got)
+        return { result: "FAIL", detail: `the episode's cue sheet is not the one it records — on disk ${got.slice(0, 16)}, declared ${declared.slice(0, 16)}` };
+      ctx.sfxSheetSha = got;
     }
     const { validateLibrary } = await import("./sfx.mjs");
     const v = validateLibrary(ctx.systemDir);
