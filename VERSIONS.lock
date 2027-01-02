@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T12:21:43.439Z",
+  "written_at": "2027-01-02T12:23:16.770Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -381,6 +381,10 @@
     "bin/gate_smoke.mjs": {
       "sha256": "1fae738e703f43ca9e4f46a65794bb58b8199f2cbad9a5f41945598162e54847",
       "bytes": 1982
+    },
+    "bin/gate_tested_record_tests.mjs": {
+      "sha256": "0b0e458866f25fa1ef9c45fa1fc935f85e8957c20b54edab07a871dc3fcb518b",
+      "bytes": 3203
     },
     "bin/gate_wiring_tests.mjs": {
       "sha256": "77a00ebdb92ad7956ba7f1e56ebe7e0987ded8c2eebdeb457c72a71bcb1e63e5",
