@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "7dfefaf7e5543131763ea3a1492659850b200c9f",
- "generated_at_head": "7dfefaf7e5543131763ea3a1492659850b200c9f",
- "code_commit_tested": "7dfefaf7e5543131763ea3a1492659850b200c9f",
- "generated_at": "2027-01-02T09:07:06.522Z",
+ "head": "d78771f982ca9095adbaec539132447d32df7525",
+ "generated_at_head": "d78771f982ca9095adbaec539132447d32df7525",
+ "code_commit_tested": "d78771f982ca9095adbaec539132447d32df7525",
+ "generated_at": "2027-01-02T09:12:31.549Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -779,19 +779,19 @@
     "file": "projects/_cleanroom/episode.json",
     "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe"
    },
-   "positive_test": "the gate is reproducible from the tree: node bin/basira.mjs /tmp/cr-gate --only=gate ran on a copy of projects/_cleanroom without out/audio (34 MB) and measured the film — 330 frames counted, 6 scored title moments of 6, narrator envelope over 15 windows — docs/evidence/P0_CLEANROOM/after.log",
-   "negative_test": "tampering the film (one byte flipped, sha e1ab552bf57b… -> d2f37bc16ff2…) changes the digest the gate reads and the run still exits 1 — docs/evidence/P0_CLEANROOM/before.log",
-   "adversarial_test": "not separable on this project: its own gate verdict is FAIL (narrator r = -0.318), so a tamper cannot be told apart from the failure the project already has. The pair healthy-PASS / tampered-REFUSED needs a project whose clean state passes the gate.",
+   "positive_test": "the gate is reproducible from the tree on the tree's own film: node bin/basira.mjs /tmp/cr-gate --only=gate on a 34 MB copy of projects/_cleanroom (no out/audio) measured film out/cleanroom.mp4 sha 307eaa405bbd, 15918312 bytes — 330 frames, titles on film PASS 6/6, narrator FAIL r = -0.162, gate verdict FAIL, exit 1 — docs/evidence/P0_CLEANROOM/after.log",
+   "negative_test": "one byte flipped at offset -1000 of that same tree film (sha 307eaa405bbd… -> aa9323c3e08f…, same 15918312 bytes): the same command exits 1 with gate verdict FAIL — docs/evidence/P0_CLEANROOM/before.log",
+   "adversarial_test": "not separable on this project: both the clean and the tampered run end in gate FAIL because the project's own narrator rule fails (r = -0.162), so the tamper cannot be told apart from the failure the project already has",
    "exit_before": 1,
    "exit_after": 1,
-   "next_step": "needs a small project whose clean gate verdict is PASS; then the same tamper gives a real refusal. Until then this stays PARTIAL.",
+   "next_step": "needs a small project whose clean gate verdict is PASS; then the same tamper gives a real refusal. Until then the item stays OPEN.",
    "measured_note": "measured 2 Jan 2027: git archive c42b475^ bin engine config docs projects/_cleanroom into /tmp/before-P0_EP and `node bin/basira.mjs projects/_cleanroom --only=gate` → exit 1 with 'WORDS_ALIGNMENT_COMPLETE: the pinned alignment words.json is not there — the build stops before anything is placed'. The negative case is real and measured on the parent's code: the alignment file is not in the archive, and the run stops with the rule's own name instead of drawing anything. The positive case (the gate runs from a clean clone) still needs words.json in the extracted tree. Positive case measured the same way: with config.json and words.json in the extracted tree the gate RUNS on the parent's code and returns a verdict — 'gate: FAIL', film out/cleanroom.mp4 6fdcb916f867, 15,916,763 bytes, exit 1 is the verdict and not a crash. episode.json kept its sha256 9e1b2905… across the run. Adversarial attempt on a tampered words.json did not produce an attributable result: the run hung and was killed.",
    "impact_review": "no rule or threshold was changed to reach this state.",
    "evidence": [
     "docs/evidence/P0_CLEANROOM/before.log",
     "docs/evidence/P0_CLEANROOM/after.log"
    ],
-   "not_proven_why": "the ledger's vocabulary has no PARTIAL; the item is not closed. The files are in the tree and the gate runs and measures (330 frames, 6/6 title moments, narrator envelope on a 34 MB copy), but the project's own verdict is FAIL (narrator r = -0.318), so a tamper cannot be told apart from the failure it already has."
+   "not_proven_why": "the ledger's statuses are CLOSED / CLOSED_CODE_ONLY / OPEN / REOPENED. The files are in the tree and the gate runs and measures on the tree's film, but the healthy and tampered runs share the same verdict, so the pair does not prove a refusal that the tamper caused. It needs a small project whose clean gate verdict is PASS."
   },
   {
    "id": "P0_EPISODE_JSON_BYTES",
