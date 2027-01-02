@@ -1,0 +1,101 @@
+{
+ "phase": "phase-2",
+ "code_commit_tested": [
+  {
+   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+   "before": "e91b712^",
+   "after": "e91b712"
+  },
+  {
+   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+   "before": "8537aab^",
+   "after": "8537aab"
+  }
+ ],
+ "evidence_commit": {
+  "note": "the commit that stores this pack; it is a later commit than the code it describes",
+  "head_when_generated": "17d17a2d35f3608e5fef27f76f620ed3ade61c63",
+  "head_date": "2027-01-02T09:16:43+02:00"
+ },
+ "report_age": {
+  "report": "docs/reports/PHASE2_REPORT.md",
+  "last_report_commit": null,
+  "last_report_date": null,
+  "head_date": "2027-01-02T09:16:43+02:00",
+  "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
+ },
+ "items": [
+  {
+   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+   "title": "the second project's film and gate items are in the tree",
+   "code_commit": {
+    "before": "e91b712^",
+    "before_date": "2027-01-02T08:30:22+02:00",
+    "after": "e91b712",
+    "after_date": "2027-01-02T08:36:49+02:00"
+   },
+   "commands": [
+    {
+     "when": "before",
+     "cmd": "git ls-tree -r --name-only e91b712^ projects/second_test/out | grep -q 'film.mp4'",
+     "exit": 1
+    },
+    {
+     "when": "after",
+     "cmd": "git ls-tree -r --name-only e91b712 projects/second_test/out | grep -q 'film.mp4'",
+     "exit": 0
+    }
+   ],
+   "sha256": {
+    "before:projects/second_test/out/film.mp4": null,
+    "after:projects/second_test/out/film.mp4": "4dbc74f9607f88370103845d75bdd096355af48f3eaf6dd1a26a3a577828f401"
+   },
+   "tests": {
+    "positive": "git ls-tree -r --name-only e91b712 projects/second_test/out | grep -q 'film.mp4'",
+    "negative": "git ls-tree -r --name-only e91b712^ projects/second_test/out | grep -q 'film.mp4'",
+    "adversarial": null
+   },
+   "review": null,
+   "logs": {
+    "before": "evidence/phase-2/before/SECOND_TEST_ARTEFACTS_TRACKED.log",
+    "after": "evidence/phase-2/after/SECOND_TEST_ARTEFACTS_TRACKED.log"
+   }
+  },
+  {
+   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+   "title": "produce writes its own stage log",
+   "code_commit": {
+    "before": "8537aab^",
+    "before_date": "2027-01-02T08:36:49+02:00",
+    "after": "8537aab",
+    "after_date": "2027-01-02T08:45:24+02:00"
+   },
+   "commands": [
+    {
+     "when": "before",
+     "cmd": "node bin/produce_tests.mjs",
+     "exit": 1
+    },
+    {
+     "when": "after",
+     "cmd": "node bin/produce_tests.mjs",
+     "exit": 0
+    }
+   ],
+   "sha256": {
+    "before:bin/produce.mjs": "ca46387adea9c9c86e6167f21e832094d49ad65cd5208fc609ae8c40970c6e0f",
+    "after:bin/produce.mjs": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   },
+   "tests": {
+    "positive": "node bin/produce_tests.mjs",
+    "negative": "node bin/produce_tests.mjs",
+    "adversarial": "the writer was disabled in bin/produce.mjs and the same suite run: 6 assertions fail, exit 1 — the test cannot pass on a cycle that does not write the log"
+   },
+   "review": "bin/produce_tests.mjs was already red: two assertions still described a 12-stage cycle after the render_report stage was added. Fixed to the 13-stage cycle. VERSIONS.lock re-pinned at 291 files; verify_versions ACCEPTED. No gate rule, threshold or approved text changed.",
+   "logs": {
+    "before": "evidence/phase-2/before/STAGE_LOG_WRITTEN_BY_PRODUCE.log",
+    "after": "evidence/phase-2/after/STAGE_LOG_WRITTEN_BY_PRODUCE.log"
+   }
+  }
+ ]
+}

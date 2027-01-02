@@ -35,7 +35,8 @@ const relock = () => spawnSync("node", [path.join(ROOT, "bin", "verify_versions.
 fs.mkdirSync(OUT, { recursive: true });
 /* the logs live in the tree so a reviewer who runs nothing can read every exit
  * code from the repository itself (owner, 2 Jan 2027) */
-const items = JSON.parse(fs.readFileSync(MANIFEST, "utf8")).items || [];
+const onlyItem = arg("only", null);
+const items = (JSON.parse(fs.readFileSync(MANIFEST, "utf8")).items || []).filter((i) => !onlyItem || i.id === onlyItem);
 const index = [];
 const stamp = head();
 

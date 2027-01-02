@@ -1,0 +1,67 @@
+{
+ "head": "17d17a2d35f3608e5fef27f76f620ed3ade61c63",
+ "phases": {
+  "phase-0": {
+   "items": 5,
+   "closed": [],
+   "closed_code_only": [],
+   "open": [
+    "P0_MASTER_AUDIO_FROM_STREAM",
+    "P0_FIRST_RUN_PROOF",
+    "P0_CLEANROOM",
+    "P0_EPISODE_JSON_BYTES",
+    "P0_TITLE_HEIGHT_FIXTURE"
+   ],
+   "reopened": []
+  },
+  "phase-1": {
+   "items": 22,
+   "closed": [
+    "D-GLYPH-03"
+   ],
+   "closed_code_only": [
+    "D-RENDER-STALE-01",
+    "D-GLYPH-02",
+    "D-SMOKE-01"
+   ],
+   "open": [
+    "MASTER_AUDIO_FROM_STREAM",
+    "REMEASURE_FROM_FILM",
+    "CLEANROOM",
+    "EPISODE_JSON_BYTES",
+    "TITLE_HEIGHT_FIXTURE",
+    "JOURNAL_NOT_REUSED",
+    "AUDIT_LINE_SEALED",
+    "FIRST_RUN_PROOF",
+    "BLACK_GAPS",
+    "CODE_DIGEST",
+    "GATE_TESTED",
+    "GATE_WIRING",
+    "SYSTEM_READ",
+    "THRESHOLDS",
+    "FIVE_RULES_PIXELS",
+    "MIX_ATOMIC",
+    "GATE_SELFTEST",
+    "EPISODE_ONLY_RULES"
+   ],
+   "reopened": []
+  },
+  "phase-2": {
+   "items": 6,
+   "closed": [
+    "STAGE_LOG_WRITTEN_BY_PRODUCE"
+   ],
+   "closed_code_only": [
+    "SECOND_TEST_ARTEFACTS_TRACKED"
+   ],
+   "open": [
+    "MEASURE_BUILD_TITLES_DREW_NOTHING",
+    "RULE_BASIS_FALSE_DECLARED",
+    "SHOT_LIST_APPROVED"
+   ],
+   "reopened": [
+    "RULE_BASIS_NO_FALSE_WIRED"
+   ]
+  }
+ }
+}

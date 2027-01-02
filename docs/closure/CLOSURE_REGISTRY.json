@@ -1,0 +1,835 @@
+{
+ "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
+ "head": "17d17a2d35f3608e5fef27f76f620ed3ade61c63",
+ "generated_at": "2027-01-02T07:23:12.493Z",
+ "constraints": [
+  {
+   "id": "MEASURE_BOX_CEILING",
+   "constraint": "The ink measurement is bounded by the box it measures inside. A title measured inside a 100 px box returns 100 even when its ink is 180 px tall: the box is a ceiling, not a floor. Every number this instrument reports is therefore 'the ink inside the declared box', never 'the ink on the frame'.",
+   "consequence": "A rule that needs the true ink height must measure on the film (bin/frame_ink_boxes.mjs reads the frame's own pixels) or widen the box first. Reading a height that equals the box height means the box clipped the ink, not that the title is that tall.",
+   "where": "bin/measure_build.mjs (title rects), bin/titlecheck.mjs (glyph height), engine/title_ink.mjs"
+  }
+ ],
+ "items": [
+  {
+   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+   "status": "CLOSED",
+   "root_cause": "bin/produce.mjs printed its stage list to stdout and wrote nothing, so projects/second_test/STAGE_LOG.json was typed by hand: a claim that thirteen stages ran, on a HEAD nobody could check, with no exit code and no digest of the code that ran.",
+   "fix_commit": "8537aab",
+   "positive_test": "bin/produce_tests.mjs — a real run to a stopped stage writes STAGE_LOG.json with all 13 stages, the failed stage marked fail with its exit code, the rest not_run, the code digest and the HEAD (exit_after 0, 21 passed)",
+   "negative_test": "bin/produce_tests.mjs — an unpinned episode stops at the episode stage and the log says so instead of claiming the run finished",
+   "adversarial_test": "the writer was disabled in bin/produce.mjs and the same suite run: 6 assertions fail, exit 1 — the test cannot pass on a cycle that does not write the log",
+   "exit_before": 1,
+   "exit_after": 0,
+   "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087",
+   "impact_review": "bin/produce_tests.mjs was already red: two assertions still described a 12-stage cycle after the render_report stage was added. Fixed to the 13-stage cycle. VERSIONS.lock re-pinned at 291 files; verify_versions ACCEPTED. No gate rule, threshold or approved text changed.",
+   "files": [
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs"
+   ],
+   "phase": "2",
+   "title": "STAGE_LOG يكتبه produce نفسه",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   }
+  },
+  {
+   "id": "RULE_BASIS_NO_FALSE_WIRED",
+   "status": "REOPENED",
+   "root_cause": "docs/EPISODE_ONLY_RULES.json labelled five rules 'wired' while their ids existed only in the constitution's type table and its EXPECTED_MANDATORY list: TEMPLATE_NOT_REPEATED, SAFE_AREA_10, MAP_FULL_BLEED, TITLE_ELEMENT_NO_OVERLAP, NO_LINE_CROSSES_SPEECH. The gate reads that document, so a rule with no instrument was being described as measured.",
+   "fix_commit": "8537aab",
+   "positive_test": "bin/rules_basis_tests.mjs — the shipped register carries no false 'wired' (exit_after 0, 9 passed)",
+   "negative_test": "bin/rules_basis_tests.mjs — a rule labelled wired with no wired_by is refused",
+   "adversarial_test": "three forgeries refused: wired_by pointing at bin/constitution_v2.mjs, wired_by naming a file that does not exist, wired_by naming a real file without the symbol",
+   "exit_before": 1,
+   "exit_after": 0,
+   "sha256": "ff399b54e613b4a4ed83877b0a6c226357328c16ce85f245ce2faca739fa842d",
+   "impact_review": "The five rules keep their mandatory status and their reasons; only the claim about how they are judged changed, from 'wired' to 'declared only' with the wiring each one still needs written down. bin/film_touch_audit_tests.mjs still passes (it reads basis 'pixels', which none of these were). No rule was weakened: no measurement that existed was removed, because none existed.",
+   "files": [
+    "docs/EPISODE_ONLY_RULES.json",
+    "bin/rules_basis_tests.mjs"
+   ],
+   "phase": "2",
+   "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
+   "reopen_reason": "the premise was wrong. The five rules are wired: config/constitution.json names a check for each (check_safe_area_10, check_map_full_bleed, check_title_element_no_overlap, check_no_line_crosses_speech, check_template_repetition) and all five are in bin/constitution_v2.mjs's CHECKS, which the gate dispatches by rule.check. I searched for the rule ids in capitals and concluded no code existed; the functions are named check_<rule> and the gate returned SAFE_AREA_10: PASS on a real measurement. The 'declared only' label was mine and it was false; it is reverted.",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "docs/EPISODE_ONLY_RULES.json",
+    "sha256": "ff399b54e613b4a4ed83877b0a6c226357328c16ce85f245ce2faca739fa842d"
+   }
+  },
+  {
+   "id": "D-RENDER-STALE-01",
+   "status": "CLOSED_CODE_ONLY",
+   "root_cause": "a chunk was keyed on the block id and the chunk index, so a re-render with changed inputs could reuse a chunk rendered from the old inputs and the film quietly carried the previous version.",
+   "fix_commit": "6779adc",
+   "not_proven_why": "the fix is covered by bin/chunk_key_tests.mjs (12/12) and the key is content-addressed, but the failing exit code before the fix was not recorded at the time, so the record cannot show that this suite caught the defect.",
+   "files": [
+    "engine/chunk_key.mjs",
+    "bin/chunk_key_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "الشنك بيتعمل من إدخال قديم",
+   "sha_at_commit": {
+    "commit": "6779adc",
+    "file": "engine/chunk_key.mjs",
+    "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
+   },
+   "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
+  },
+  {
+   "id": "D-GLYPH-02",
+   "status": "CLOSED_CODE_ONLY",
+   "root_cause": "the title-height measurement read the band the renderer draws into rather than the title's own rectangle, so a counter sharing the band changed the measured height of the title.",
+   "fix_commit": "a2a9cd5",
+   "not_proven_why": "covered by bin/glyph_rect_tests.mjs and bin/glyph_height_known_tests.mjs, but no exit code before the fix was recorded.",
+   "files": [
+    "bin/titlecheck.mjs",
+    "bin/glyph_rect_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "ارتفاع العنوان بيتقاس من الباند",
+   "sha_at_commit": {
+    "commit": "a2a9cd5",
+    "file": "bin/titlecheck.mjs",
+    "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
+   },
+   "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
+  },
+  {
+   "id": "D-GLYPH-03",
+   "status": "CLOSED",
+   "root_cause": "the ink height was measured across the title band, so an element sharing the band (a counter 120 px tall beside a 60 px title) was counted as title ink: the band measured 160 px for a 60 px title.",
+   "fix_commit": "308face",
+   "not_proven_why": "covered by bin/glyph_rect_tests.mjs (6/6, with a plate-cancelling measure and a counter-in-band case) and the second project now measures 105 px inside the 93-112 window, but no exit code before the fix was recorded.",
+   "files": [
+    "engine/title_ink.mjs",
+    "bin/glyph_rect_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "حبر الباند بيتحسب حبر عنوان",
+   "sha_at_commit": {
+    "commit": "308face",
+    "file": "engine/title_ink.mjs",
+    "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
+   },
+   "positive_test": "bin/evidence/repro_D-GLYPH-03.mjs — inside the title's own box the same frame measures 60 px, the title's own height; bin/glyph_rect_tests.mjs PASS (exit_after 0)",
+   "negative_test": "the parent commit's own instrument (66d0459, loaded as it shipped) measures 160 px on the same frame: the defect reproduced on the parent, exit_before 1",
+   "adversarial_test": "bin/glyph_rect_tests.mjs carries the case 'inside the title's box the counter does not count — 100': a 100 px counter inside the measured box must not change the title's height",
+   "exit_before": 1,
+   "exit_after": 0,
+   "impact_review": "the second project's VISIBLE_GLYPH_HEIGHT reads 105 px inside the 93-112 window; VERSIONS.lock re-pinned; the fix changes the measurement only, not any drawn pixel or approved text.",
+   "evidence": "evidence_bundle/D-GLYPH-03/{before,after}.log",
+   "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
+  },
+  {
+   "id": "D-SMOKE-01",
+   "status": "CLOSED_CODE_ONLY",
+   "root_cause": "a build read a constant before it was initialised: every real build died while the whole unit suite passed, because nothing ran the real entrypoint through the stages.",
+   "fix_commit": "3e2cd56",
+   "not_proven_why": "covered by bin/smoke_stages_tests.mjs, which runs each stage of the real entrypoint, but no exit code before the fix was recorded.",
+   "files": [
+    "bin/smoke_stages_tests.mjs"
+   ],
+   "phase": "1",
+   "title": "ثابت بيتقرا قبل تهيئته فكل بناء بيموت",
+   "sha_at_commit": {
+    "commit": "3e2cd56",
+    "file": "bin/smoke_stages_tests.mjs",
+    "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
+   },
+   "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
+  },
+  {
+   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+   "status": "CLOSED_CODE_ONLY",
+   "root_cause": "projects/second_test/out/ is matched by the repository's out/ ignore rule, so the second project's film and gate items were never in the tree: a reviewer cloning the branch could not see the artefact the report described.",
+   "fix_commit": "e91b712",
+   "not_proven_why": "the proof is the tracked file itself (git ls-files shows both, film sha256 9e5299e7ce51d65e, 1,265,752 bytes), not a test with a before and after.",
+   "files": [
+    "projects/second_test/out/film.mp4",
+    "projects/second_test/out/gate_items.json"
+   ],
+   "phase": "2",
+   "title": "فيلم المشروع التاني مش متتبَّع",
+   "sha_at_commit": {
+    "commit": "e91b712",
+    "file": "projects/second_test/out/film.mp4",
+    "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
+   },
+   "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
+  },
+  {
+   "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
+   "status": "OPEN",
+   "root_cause": "unknown. bin/measure_build.mjs reports 'b01 title 0 drew nothing' for a film that plainly draws both titles: the frame at 0.3 s shows جزيرة in white #FAF7EF and the frame at 1.2 s shows الحكاية. The instrument reads the renderer's DOM (#titles .tt, then .w and .g inside it) rather than the film, and it finds no line boxes.",
+   "next_step": "read engine/block.html's title markup against the selectors measure_build uses, prove which side is wrong with a frame and a DOM dump, then fix the instrument — not the film. Until then the elements stage stops the second project's cycle and the 13-stage run cannot complete.",
+   "files": [
+    "bin/measure_build.mjs",
+    "bin/frame_ink_boxes.mjs"
+   ],
+   "phase": "2",
+   "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم"
+  },
+  {
+   "id": "RULE_BASIS_FALSE_DECLARED",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "وسم declared only على قواعد موصولة فعلًا",
+   "root_cause": "docs/EPISODE_ONLY_RULES.json labelled five rules 'declared only' while config/constitution.json names a check for each and the gate dispatches it. The label was produced by searching for the rule ids in capitals and missing the check_<rule> functions, not by following the dispatch.",
+   "files": [
+    "docs/EPISODE_ONLY_RULES.json",
+    "bin/rules_basis_tests.mjs",
+    "bin/constitution_v2.mjs",
+    "config/constitution.json"
+   ],
+   "next_step": "the five are wired again with wired_by {file: config/constitution.json, symbol: check_<rule>} and the basis test refuses any wired claim whose symbol is not a real entry in CHECKS; still owed: a positive test per rule (a crafted bad input returns FAIL) and an adversarial one (disabling the check makes the suite fail)."
+  },
+  {
+   "id": "SHOT_LIST_APPROVED",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
+   "root_cause": "the rule passes by reading a shot list file that a person wrote; nothing binds that file to the material or to a measurement, so the rule can be satisfied by typing.",
+   "files": [
+    "bin/constitution_v2.mjs"
+   ],
+   "next_step": "either bind it to evidence (the shots derived from the plate by engine/derive.mjs, with the plate's digest) or record it as a rule that judges a record and can never read a frame — the owner decides which; until then it is OPEN and does not count as measured."
+  },
+  {
+   "id": "MASTER_AUDIO_FROM_STREAM",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "master audio measured from the stream",
+   "root_cause": "MASTER_AUDIO_320K measures the stream that ships again — the commit that carries the fix",
+   "fix_commit": "6b9844d",
+   "files": [
+    "bin/constitution_v2.mjs",
+    "bin/master_audio_rule_tests.mjs",
+    "bin/titlecheck.mjs",
+    "engine/title_ink.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94",
+   "sha_at_commit": {
+    "commit": "6b9844d",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
+   },
+   "positive_test": "bin/master_audio_rule_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 6b9844d^ into /tmp/before-MASTER_AUDIO_FROM_STREAM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "REMEASURE_FROM_FILM",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the film re-measured from the render",
+   "root_cause": "pass 2 measures the film instead of re-reading pass 1's cache — the commit that carries the fix",
+   "fix_commit": "71fc704",
+   "files": [
+    "bin/basira_v2.mjs",
+    "bin/film_remeasure_tests.mjs",
+    "engine/film_remeasure.mjs"
+   ],
+   "sha_file": "bin/basira_v2.mjs",
+   "sha256": "e8960329f0b42dc090f8f93ce6eabac21f6e830351acff0e387f742a9295fddf",
+   "sha_at_commit": {
+    "commit": "71fc704",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "e8960329f0b42dc090f8f93ce6eabac21f6e830351acff0e387f742a9295fddf"
+   },
+   "positive_test": "bin/film_remeasure_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 71fc704^ into /tmp/before-REMEASURE_FROM_FILM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "CLEANROOM",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the clean-room project",
+   "root_cause": "D-SMOKE-01: the build runs — the commit that carries the fix",
+   "fix_commit": "3e2cd56",
+   "files": [
+    "VERSIONS.lock",
+    "bin/smoke_stages_tests.mjs"
+   ],
+   "sha_file": "VERSIONS.lock",
+   "sha256": "089838bd123c35cc08635f118cbd63de82b3d6469f1a915480ca95cb1540545e",
+   "sha_at_commit": {
+    "commit": "3e2cd56",
+    "file": "VERSIONS.lock",
+    "sha256": "089838bd123c35cc08635f118cbd63de82b3d6469f1a915480ca95cb1540545e"
+   },
+   "positive_test": "bin/smoke_stages_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 3e2cd56^ into /tmp/before-CLEANROOM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "EPISODE_JSON_BYTES",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "episode.json written byte for byte",
+   "root_cause": "the gate no longer writes over episode.json — the commit that carries the fix",
+   "fix_commit": "c42b475",
+   "files": [
+    "bin/basira_v2.mjs",
+    "bin/episode_input_immutable_tests.mjs",
+    "engine/episode_persist.mjs",
+    "projects/_cleanroom/words.json"
+   ],
+   "sha_file": "bin/basira_v2.mjs",
+   "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6",
+   "sha_at_commit": {
+    "commit": "c42b475",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
+   },
+   "positive_test": "bin/episode_input_immutable_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive c42b475^ into /tmp/before-EPISODE_JSON_BYTES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "TITLE_HEIGHT_FIXTURE",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the title height fixture",
+   "root_cause": "produce writes its own stage log; five rules stop claiming to be wired — the commit that carries the fix",
+   "fix_commit": "8537aab",
+   "files": [
+    "VERSIONS.lock",
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs",
+    "bin/rules_basis_tests.mjs",
+    "docs/EPISODE_ONLY_RULES.json",
+    "projects/second_test/STAGE_LOG.json"
+   ],
+   "sha_file": "bin/produce.mjs",
+   "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   },
+   "positive_test": "bin/produce_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-TITLE_HEIGHT_FIXTURE, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "JOURNAL_NOT_REUSED",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "a journal row from another measure is not reused",
+   "root_cause": "D-GLYPH-03: the title's ink is measured inside the title's own box — the commit that carries the fix",
+   "fix_commit": "308face",
+   "files": [
+    "VERSIONS.lock",
+    "bin/glyph_rect_tests.mjs",
+    "bin/titlecheck.mjs",
+    "engine/title_ink.mjs",
+    "projects/second_test/episode.json",
+    "projects/second_test/render_report.json"
+   ],
+   "sha_file": "bin/titlecheck.mjs",
+   "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e",
+   "sha_at_commit": {
+    "commit": "308face",
+    "file": "bin/titlecheck.mjs",
+    "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e"
+   },
+   "positive_test": "bin/glyph_rect_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 308face^ into /tmp/before-JOURNAL_NOT_REUSED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "AUDIT_LINE_SEALED",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the audit line is sealed",
+   "root_cause": "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture — the commit that carries the fix",
+   "fix_commit": "dabcd74",
+   "files": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "bin/gate_wiring_tests.mjs",
+    "bin/selftest_record_tests.mjs",
+    "engine/gate_journal.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+   "sha_at_commit": {
+    "commit": "dabcd74",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+   },
+   "positive_test": "bin/gate_wiring_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-AUDIT_LINE_SEALED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "FIRST_RUN_PROOF",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the first run proves itself",
+   "root_cause": "a first run with no measurement ids is not proven; mix_atomic reaches the encode gate — the commit that carries the fix",
+   "fix_commit": "638d968",
+   "files": [
+    "bin/constitution_v2.mjs",
+    "bin/gate_first_run_tests.mjs",
+    "bin/mix_atomic_tests.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91",
+   "sha_at_commit": {
+    "commit": "638d968",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91"
+   },
+   "positive_test": "bin/gate_first_run_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 638d968^ into /tmp/before-FIRST_RUN_PROOF, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "BLACK_GAPS",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "blackGaps measured",
+   "root_cause": "measure_build measures the title's ink on the film, not in the renderer's DOM — the commit that carries the fix",
+   "fix_commit": "e14f053",
+   "files": [
+    "VERSIONS.lock",
+    "bin/measure_build.mjs",
+    "bin/measure_titles_on_film_tests.mjs",
+    "projects/second_test/episode.json"
+   ],
+   "sha_file": "bin/measure_build.mjs",
+   "sha256": "71f3d8ec7878262bf8bc9aae63fc564edc624aa4cd8d619a7d4bedbba11fc73b",
+   "sha_at_commit": {
+    "commit": "e14f053",
+    "file": "bin/measure_build.mjs",
+    "sha256": "71f3d8ec7878262bf8bc9aae63fc564edc624aa4cd8d619a7d4bedbba11fc73b"
+   },
+   "positive_test": "bin/measure_titles_on_film_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive e14f053^ into /tmp/before-BLACK_GAPS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "CODE_DIGEST",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "codeDigest names the code that ran",
+   "root_cause": "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture — the commit that carries the fix",
+   "fix_commit": "dabcd74",
+   "files": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "bin/gate_wiring_tests.mjs",
+    "bin/selftest_record_tests.mjs",
+    "engine/gate_journal.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+   "sha_at_commit": {
+    "commit": "dabcd74",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+   },
+   "positive_test": "bin/gate_wiring_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-CODE_DIGEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "GATE_TESTED",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the gate is tested on good and bad",
+   "root_cause": "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture — the commit that carries the fix",
+   "fix_commit": "dabcd74",
+   "files": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "bin/gate_wiring_tests.mjs",
+    "bin/selftest_record_tests.mjs",
+    "engine/gate_journal.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+   "sha_at_commit": {
+    "commit": "dabcd74",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+   },
+   "positive_test": "bin/gate_wiring_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-GATE_TESTED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "GATE_WIRING",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "every threshold is wired to a rule",
+   "root_cause": "the five rules are wired, and the false 'declared only' is reverted — the commit that carries the fix",
+   "fix_commit": "4232364",
+   "files": [
+    "VERSIONS.lock",
+    "bin/closure_record_tests.mjs",
+    "bin/evidence_bundle.mjs",
+    "bin/measure_build.mjs",
+    "bin/measure_titles_on_film_tests.mjs",
+    "bin/phase_reports.mjs"
+   ],
+   "sha_file": "bin/evidence_bundle.mjs",
+   "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855",
+   "sha_at_commit": {
+    "commit": "4232364",
+    "file": "bin/evidence_bundle.mjs",
+    "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855"
+   },
+   "positive_test": "bin/closure_record_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 4232364^ into /tmp/before-GATE_WIRING, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "SYSTEM_READ",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "system reads go through one door",
+   "root_cause": "every system read goes through the door, and the measurement digest is narrowed — the commit that carries the fix",
+   "fix_commit": "2ff173a",
+   "files": [
+    "VERSIONS.lock",
+    "bin/asset_registry.mjs",
+    "bin/audio_bus.mjs",
+    "bin/basira_v2.mjs",
+    "bin/constitution.mjs",
+    "bin/constitution_v2.mjs"
+   ],
+   "sha_file": "bin/asset_registry.mjs",
+   "sha256": "d7e6591e796631dfa657ec652c1b6e37127e566ae384750e617fe037b3b899aa",
+   "sha_at_commit": {
+    "commit": "2ff173a",
+    "file": "bin/asset_registry.mjs",
+    "sha256": "d7e6591e796631dfa657ec652c1b6e37127e566ae384750e617fe037b3b899aa"
+   },
+   "positive_test": "bin/selftest_record_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 2ff173a^ into /tmp/before-SYSTEM_READ, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "THRESHOLDS",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the ten thresholds are read",
+   "root_cause": "every threshold in the constitution is read by the rule that owns it — the commit that carries the fix",
+   "fix_commit": "2bc4210",
+   "files": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "docs/UNREAD_THRESHOLDS.json"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "8d6a07db01fdf6069f2e56881a87a17b3543139372eb9dcbdc7858ef1c32b22a",
+   "sha_at_commit": {
+    "commit": "2bc4210",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "8d6a07db01fdf6069f2e56881a87a17b3543139372eb9dcbdc7858ef1c32b22a"
+   },
+   "positive_test": "",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 2bc4210^ into /tmp/before-THRESHOLDS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "FIVE_RULES_PIXELS",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the pixel rules measure the film",
+   "root_cause": "the register says the five pixel rules are wired — the commit that carries the fix",
+   "fix_commit": "9ed2654",
+   "files": [
+    "VERSIONS.lock",
+    "docs/EPISODE_ONLY_RULES.json"
+   ],
+   "sha_file": "VERSIONS.lock",
+   "sha256": "333c84063c78bed8815a9f0e8e389ba1c29026e940436c0cf70b5f304e49a22b",
+   "sha_at_commit": {
+    "commit": "9ed2654",
+    "file": "VERSIONS.lock",
+    "sha256": "333c84063c78bed8815a9f0e8e389ba1c29026e940436c0cf70b5f304e49a22b"
+   },
+   "positive_test": "",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 9ed2654^ into /tmp/before-FIVE_RULES_PIXELS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "MIX_ATOMIC",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the mix is written atomically",
+   "root_cause": "a first run with no measurement ids is not proven; mix_atomic reaches the encode gate — the commit that carries the fix",
+   "fix_commit": "638d968",
+   "files": [
+    "bin/constitution_v2.mjs",
+    "bin/gate_first_run_tests.mjs",
+    "bin/mix_atomic_tests.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91",
+   "sha_at_commit": {
+    "commit": "638d968",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91"
+   },
+   "positive_test": "bin/gate_first_run_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 638d968^ into /tmp/before-MIX_ATOMIC, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "GATE_SELFTEST",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the gate selftest",
+   "root_cause": "the ledger pins every digest to the commit that earned it — the commit that carries the fix",
+   "fix_commit": "a13410f",
+   "files": [
+    "VERSIONS.lock",
+    "bin/closure_record_tests.mjs",
+    "bin/ledger_pin.mjs",
+    "bin/phase_reports.mjs",
+    "docs/CLOSURES.json",
+    "docs/PHASE0_REPORT.md"
+   ],
+   "sha_file": "bin/ledger_pin.mjs",
+   "sha256": "55eb606d070dd1cf1010d3fbeb22dc482ab7458cd1f5c877423f5aee5b3a43e2",
+   "sha_at_commit": {
+    "commit": "a13410f",
+    "file": "bin/ledger_pin.mjs",
+    "sha256": "55eb606d070dd1cf1010d3fbeb22dc482ab7458cd1f5c877423f5aee5b3a43e2"
+   },
+   "positive_test": "bin/closure_record_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive a13410f^ into /tmp/before-GATE_SELFTEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "EPISODE_ONLY_RULES",
+   "status": "OPEN",
+   "phase": "1",
+   "title": "the episode-only rules register",
+   "root_cause": "produce writes its own stage log; five rules stop claiming to be wired — the commit that carries the fix",
+   "fix_commit": "8537aab",
+   "files": [
+    "VERSIONS.lock",
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs",
+    "bin/rules_basis_tests.mjs",
+    "docs/EPISODE_ONLY_RULES.json",
+    "projects/second_test/STAGE_LOG.json"
+   ],
+   "sha_file": "bin/produce.mjs",
+   "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   },
+   "positive_test": "bin/produce_tests.mjs — run on the fix commit",
+   "negative_test": "",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-EPISODE_ONLY_RULES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
+   "root_cause": "the master loudness was judged from a JSON record instead of the delivered stream, so a file that was not 320k could pass on a claim",
+   "fix_commit": "6b9844d",
+   "files": [
+    "bin/constitution_v2.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94",
+   "sha_at_commit": {
+    "commit": "6b9844d",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
+   },
+   "positive_test": "MASTER_AUDIO_320K on a real 320k master passes",
+   "negative_test": "a 128k file claiming 448k fails",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 6b9844d^ into /tmp/before-P0_MASTER_AUDIO_FROM_STREAM, run the suite there (exit_before), then on 6b9844d (exit_after)"
+  },
+  {
+   "id": "P0_FIRST_RUN_PROOF",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "إثبات أول رن من قياس خام مش من كاش",
+   "root_cause": "a first run could pass by reusing a sealed measurement cache instead of measuring the raw material",
+   "fix_commit": "4ad5fb2",
+   "files": [
+    "bin/constitution_v2.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "1a723abdd64deecbc57774c0dc0fbb9514157a584b7f94bd38a491ba57c3bb46",
+   "sha_at_commit": {
+    "commit": "4ad5fb2",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "1a723abdd64deecbc57774c0dc0fbb9514157a584b7f94bd38a491ba57c3bb46"
+   },
+   "positive_test": "a first run passes with two passes that both measure from the raw material",
+   "negative_test": "reusing a sealed cache is refused",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 4ad5fb2^ into /tmp/before-P0_FIRST_RUN_PROOF, run the suite there (exit_before), then on 4ad5fb2 (exit_after)"
+  },
+  {
+   "id": "P0_CLEANROOM",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "cleanroom قابل لإعادة الفحص من الريبو",
+   "root_cause": "the clean-room project was not in the tree, so the gate could not be reproduced from a clean clone",
+   "fix_commit": "9960dd9",
+   "files": [
+    "projects/_cleanroom/episode.json"
+   ],
+   "sha_file": "projects/_cleanroom/episode.json",
+   "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe",
+   "sha_at_commit": {
+    "commit": "9960dd9",
+    "file": "projects/_cleanroom/episode.json",
+    "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe"
+   },
+   "positive_test": "the gate runs from a clean clone",
+   "negative_test": "node bin/basira.mjs projects/_cleanroom --only=gate on the parent commit without the pinned alignment → exit 1, WORDS_ALIGNMENT_COMPLETE named (measured)",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 9960dd9^ into /tmp/before-P0_CLEANROOM, run the suite there (exit_before), then on 9960dd9 (exit_after)",
+   "measured_note": "measured 2 Jan 2027: git archive c42b475^ bin engine config docs projects/_cleanroom into /tmp/before-P0_EP and `node bin/basira.mjs projects/_cleanroom --only=gate` → exit 1 with 'WORDS_ALIGNMENT_COMPLETE: the pinned alignment words.json is not there — the build stops before anything is placed'. The negative case is real and measured on the parent's code: the alignment file is not in the archive, and the run stops with the rule's own name instead of drawing anything. The positive case (the gate runs from a clean clone) still needs words.json in the extracted tree. Positive case measured the same way: with config.json and words.json in the extracted tree the gate RUNS on the parent's code and returns a verdict — 'gate: FAIL', film out/cleanroom.mp4 6fdcb916f867, 15,916,763 bytes, exit 1 is the verdict and not a crash. episode.json kept its sha256 9e1b2905… across the run."
+  },
+  {
+   "id": "P0_EPISODE_JSON_BYTES",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "البوابة مايكتبش فوق episode.json",
+   "root_cause": "the gate wrote into episode.json, so checking the episode changed it",
+   "fix_commit": "c42b475",
+   "files": [
+    "bin/basira_v2.mjs"
+   ],
+   "sha_file": "bin/basira_v2.mjs",
+   "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6",
+   "sha_at_commit": {
+    "commit": "c42b475",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
+   },
+   "positive_test": "the episode keeps its digest after a gate run",
+   "negative_test": "any write by the gate is refused",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive c42b475^ into /tmp/before-P0_EPISODE_JSON_BYTES, run the suite there (exit_before), then on c42b475 (exit_after)"
+  },
+  {
+   "id": "P0_TITLE_HEIGHT_FIXTURE",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "فيكستشر ارتفاع الحرف",
+   "root_cause": "the title height had no fixture of known height, so a measurement could not be told right from wrong",
+   "fix_commit": "396da8c",
+   "files": [
+    "bin/glyph_height_known_tests.mjs"
+   ],
+   "sha_file": "bin/glyph_height_known_tests.mjs",
+   "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1",
+   "sha_at_commit": {
+    "commit": "396da8c",
+    "file": "bin/glyph_height_known_tests.mjs",
+    "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1"
+   },
+   "positive_test": "a 100 px glyph measures 100",
+   "negative_test": "a different height fails",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "decide whether the fixture is a test (it passes and guards the instrument) or a proof of a defect (it is not); if a proof is wanted, reproduce the parent's measurement path on a known-height glyph the way D-GLYPH-03 does",
+   "measured_note": "measured 2 Jan 2027: git archive 396da8c^ bin engine config docs into /tmp/before-P0_TH, the current bin/glyph_height_known_tests.mjs copied in and run there → exit_before 0 (4/4 pass). The fixture passes on the parent as well, so it does not reproduce a defect: it was added with the fix. This item cannot be closed by a before/after pair; it stays OPEN and the available evidence says the fixture works, not that it caught anything."
+  }
+ ]
+}
