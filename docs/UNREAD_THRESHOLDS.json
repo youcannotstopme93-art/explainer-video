@@ -1,0 +1,77 @@
+{
+ "note": "Every threshold key in config/constitution.json that no file in bin/ or engine/ reads, with what happens next. 'wire' means the rule must read it (open work). 'documentation' means it is prose or a label, not a number the code could use. 'elsewhere' means the number is read by another module by a different name and the key is a copy.",
+ "written_at": "2027-01-02",
+ "keys": {
+  "TITLE_IN_FILM.ink_luminance": {
+   "value": 140,
+   "state": "wire",
+   "why": "bin/titlecheck.mjs uses its own GLYPH_INK constant; the rule's number is the one that should decide"
+  },
+  "TITLE_IN_FILM.min_delta": {
+   "value": 45,
+   "state": "wire",
+   "why": "engine/title_ink.mjs exports TITLE_DELTA = 45; the rule's number should be the source"
+  },
+  "SAFE_AREA_10.margin_pct": {
+   "value": 10,
+   "state": "wire",
+   "why": "the check hardcodes its margin instead of reading the rule's"
+  },
+  "MIX_GATE.instant_ms": {
+   "value": 100,
+   "state": "wire",
+   "why": "the gate's instant window is a constant in bin/mix_gate.mjs"
+  },
+  "WORDS_ALIGNMENT_COMPLETE.max_untimed_content_words": {
+   "value": 0,
+   "state": "wire",
+   "why": "the preflight counts untimed words against a constant"
+  },
+  "WORDS_ALIGNMENT_COMPLETE.max_untimed_function_words": {
+   "value": null,
+   "state": "documentation",
+   "why": "null means no allowance; the code treats it as zero"
+  },
+  "QUALITY_TITLE_SCALE_BY_DENSITY.navy_outline_px": {
+   "value": [
+    2.5,
+    3
+   ],
+   "state": "wire",
+   "why": "a quality rule that measures the frame; the range is not read"
+  },
+  "QUALITY_TITLE_SCALE_BY_DENSITY.min_clearance_px_route": {
+   "value": 40,
+   "state": "wire",
+   "why": "same rule, clearance not read"
+  },
+  "QUALITY_TITLE_SCALE_BY_DENSITY.min_clearance_px_window": {
+   "value": 40,
+   "state": "wire",
+   "why": "same rule, clearance not read"
+  },
+  "QUALITY_TITLE_SCALE_BY_DENSITY.density_scale_range": {
+   "value": [
+    0.94,
+    1.04
+   ],
+   "state": "wire",
+   "why": "the formula is a string in the rule; the range is not read"
+  },
+  "SFX_SOURCED.must_clear": {
+   "value": "monetized YouTube",
+   "state": "documentation",
+   "why": "a phrase naming what the licence must clear, not a number"
+  },
+  "TITLE_PURPOSE.purposes": {
+   "value": [
+    "clarify",
+    "name_or_date",
+    "transition",
+    "confirm"
+   ],
+   "state": "wire",
+   "why": "the purpose table is a constant in engine/title_purpose.js"
+  }
+ }
+}
