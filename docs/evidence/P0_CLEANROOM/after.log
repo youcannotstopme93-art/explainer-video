@@ -1,0 +1,8 @@
+# HEALTHY fixture — the gate measures
+cwd=/workspace/merged_basira/basira
+cmd: node bin/basira.mjs /tmp/cr-small --only=frames
+words.json sha256 = 850a361c177f9b95…
+[basira] gate: -
+[basira] film: out/film.mp4 f5778bd43c96 832880 bytes
+[basira] code: basira d0ccb6564a440dc2 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38
+exit=0
