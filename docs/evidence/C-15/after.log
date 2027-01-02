@@ -1,0 +1,16 @@
+# C-15 — the lock at 3da0dbc refused, the lock at C accepts
+
+## recorded generation: 3da0dbc (the reviewer's own row)
+REFUSED: 1 of 301 files do not match VERSIONS.lock — bin/closure_pack.mjs (disk fe81a9ea… vs lock 17e94330…)
+
+## measured at C on 2027-01-02T09:29Z
+$ node bin/verify_versions.mjs
+ACCEPTED: all 313 files match VERSIONS.lock
+exit=0
+
+## adversarial — one line appended to bin/closure_pack.mjs
+$ node bin/verify_versions.mjs
+bin/closure_pack.mjs       DIFFERS   dced59948239504f 73caaa488447d1f4 9347
+REFUSED: 1 of 313 files do not match VERSIONS.lock — this build is not the reviewed build
+exit=1
+the line was removed and the file restored; verify_versions then prints ACCEPTED again (exit 0)
