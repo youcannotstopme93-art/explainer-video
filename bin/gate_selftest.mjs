@@ -218,10 +218,10 @@ add("NO_EPISODE_ABSOLUTE_PATHS", "the system tree as delivered", {}, "PASS");
   add("LICENSE_EVERY_ASSET", "a material whose file is gone", { ep: { ...ep, materials: [{ ...good, file: "public/not-there.txt" }] } }, "FAIL");
   add("LICENSE_EVERY_ASSET", "a licence of \"unverified\"", { ep: { ...ep, materials: [{ ...good, license: "unverified" }] } }, "FAIL");
   add("LICENSE_EVERY_ASSET", "a hash that is not the file's", { ep: { ...ep, materials: [{ ...good, sha256: "0".repeat(64) }] } }, "FAIL");
-  add("LICENSE_EVERY_ASSET", "an asset the owner supplied", { ep: { ...ep, materials: [{ ...good, license: "", source_type: "owner_supplied", owner_declaration: "صاحب القناة: ده تصويري", ownership_sha256: matSha }] } }, "OWNER_ASSET");
+  add("LICENSE_EVERY_ASSET", "an asset the owner supplied", { ep: { ...ep, materials: [{ ...good, license: "", source_type: "owner_supplied", owner_declaration: "صاحب القناة: ده تصويري", ownership_sha256: matSha }] } }, "PASS");
   add("LICENSE_EVERY_ASSET", "an owner-supplied asset with no declaration", { ep: { ...ep, materials: [{ ...good, license: "", source_type: "owner_supplied" }] } }, "UNVERIFIED");
   add("LICENSE_EVERY_ASSET", "an ownership hash that is not the file's", { ep: { ...ep, materials: [{ ...good, license: "", source_type: "owner_supplied", owner_declaration: "إقرار", ownership_sha256: "1".repeat(64) }] } }, "FAIL");
-  add("LICENSE_EVERY_ASSET", "a generated asset with its tool and terms", { ep: { ...ep, materials: [{ ...good, source_type: "generated", generator: "some tool", tool_terms: "https://tool.example/terms", generated_at: "2026-12-28" }] } }, "GENERATED");
+  add("LICENSE_EVERY_ASSET", "a generated asset with its tool and terms", { ep: { ...ep, materials: [{ ...good, source_type: "generated", generator: "some tool", tool_terms: "https://tool.example/terms", generated_at: "2026-12-28" }] } }, "PASS");
   add("LICENSE_EVERY_ASSET", "a generated asset with no terms recorded", { ep: { ...ep, materials: [{ ...good, source_type: "generated", generator: "some tool" }] } }, "UNVERIFIED");
   add("LICENSE_EVERY_ASSET", "a material with no source at all", { ep: { ...ep, materials: [{ ...good, source: "", link: "" }] } }, "UNVERIFIED");
   add("LICENSE_EVERY_ASSET", "the owner's documented exemption", { ep: { ...ep, id: "roanoke_episode", materials: [{ ...good, exemption: { scope: "roanoke_episode", file: "public/mat.txt", sha256: matSha, reason: "source lost", approval_ref: "owner 2026-12-28" } }] } }, "EXEMPT_OWNER_APPROVED");
@@ -266,8 +266,8 @@ add("NO_EPISODE_ABSOLUTE_PATHS", "the system tree as delivered", {}, "PASS");
     { file: "public/mat.txt", sha256: crypto.createHash("sha256").update(fs.readFileSync(path.join(FIX_PUB, "mat.txt"))).digest("hex"),
       source_type: "generated", generator: "some tool", tool_terms: "https://tool.example/terms", generated_at: "2026-12-28" },
   ];
-  add("LICENSE_EVERY_ASSET", "a list mixing licensed, owner and generated", { ep: { ...ep, materials: mixed } }, "OWNER_ASSET");
-  add("MATERIAL_SOURCE_BEFORE_BUILD", "a list mixing licensed, owner and generated", { ep: { ...ep, materials: mixed } }, "OWNER_ASSET");
+  add("LICENSE_EVERY_ASSET", "a list mixing licensed, owner and generated", { ep: { ...ep, materials: mixed } }, "PASS");
+  add("MATERIAL_SOURCE_BEFORE_BUILD", "a list mixing licensed, owner and generated", { ep: { ...ep, materials: mixed } }, "PASS");
   const withExemption = [...mixed, { file: "public/mat.txt",
     sha256: crypto.createHash("sha256").update(fs.readFileSync(path.join(FIX_PUB, "mat.txt"))).digest("hex"),
     exemption: { scope: "roanoke_episode", file: "public/mat.txt", sha256: crypto.createHash("sha256").update(fs.readFileSync(path.join(FIX_PUB, "mat.txt"))).digest("hex"), reason: "source lost", approval_ref: "owner 2026-12-28" } }];

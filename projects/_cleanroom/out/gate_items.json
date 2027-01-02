@@ -1,8 +1,8 @@
 {
- "run_id": "6858640edf1d875ea98a5bbb",
- "at": "2027-01-02T05:02:35.414Z",
+ "run_id": "61a475d5833e9f275031f784",
+ "at": "2027-01-02T05:28:49.735Z",
  "film": "cleanroom.mp4",
- "film_sha256": "6fdcb916f86744ef5912a907482ea17dbd4b9c0c05f65837ee3276ca2437bce0",
+ "film_sha256": "307eaa405bbdff0be36035f9472c1ff562b774c463afd0ffef5812100dbbd245",
  "decision": "FAIL",
  "gate_mode": "delivery",
  "items": [
@@ -28,7 +28,7 @@
    "id": "NARRATOR_IN_MIX",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.345 — the film does not carry this recording"
+   "detail": "film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.162 — the film does not carry this recording"
   },
   {
    "id": "MUSIC_SOURCE_UNTOUCHED",
@@ -58,7 +58,7 @@
    "id": "NO_SUCCESS_WITHOUT_PROOF",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "first run on film 6fdcb916f867: the verdict FAIL was reached by both passes of this run (1 earlier run(s) on disk)"
+   "detail": "verdict FAIL reached again by 2 earlier separate run(s) on film 307eaa405bbd (dfad77de, d66c5751)"
   },
   {
    "id": "YOUTUBE_READONLY",
@@ -94,13 +94,13 @@
    "id": "MASTER_LUFS",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "-17.75 LUFS vs target -16 ±1.0"
+   "detail": "-17.35 LUFS vs target -16 ±1.0"
   },
   {
    "id": "TRUE_PEAK",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "-1.83 dBTP vs ceiling -1.5"
+   "detail": "-1.84 dBTP vs ceiling -1.5"
   },
   {
    "id": "TITLE_SYNC",
@@ -166,7 +166,7 @@
    "id": "MOTION_PER_MINUTE",
    "type": "quality",
    "result": "FAIL",
-   "detail": "2 title(s) name no word from the sentence: c01/مرحبا بالعالم, c01/تاني"
+   "detail": "2 title(s) name no word from the sentence: c01/مرحبا بالعالم, c01/عالم جديد"
   },
   {
    "id": "MUSIC_MINUS_19DB",
@@ -267,8 +267,8 @@
   {
    "id": "VISIBLE_GLYPH_HEIGHT",
    "type": "quality",
-   "result": "FAIL",
-   "detail": "median visible glyph height 125px over 6 titles (window 93–112px at 1080) — the letters are not the size the identity calls for"
+   "result": "MEASURED",
+   "detail": "median visible glyph height 104px over 6 titles (window 93–112px at 1080)"
   },
   {
    "id": "NO_MODERN_ELEMENTS",
@@ -310,7 +310,7 @@
    "id": "MIX_IS_NEW_FILE",
    "type": "quality",
    "result": "MEASURED",
-   "detail": "film audio 90331373c08f vs recording 6ebb5cf54f43 (both decoded to 48k stereo PCM) — the film's audio is a new file"
+   "detail": "film audio 7294efff5370 vs recording 6ebb5cf54f43 (both decoded to 48k stereo PCM) — the film's audio is a new file"
   },
   {
    "id": "QUALITY_TITLE_SCALE_BY_DENSITY",
@@ -334,13 +334,13 @@
    "id": "SFX_BALANCE",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "the audio report is from run 54a15b22, the film was built in run 25bdefda"
+   "detail": "audio report carries no measured SFX bus ceiling"
   },
   {
    "id": "AUDIO_BUS_MEASURED",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "the measurement could not run: the film's audio is not the mix sum (correlation 0.948 < 0.98) — the stems describe a different mix, so measuring them would not measure this film"
+   "detail": "the measurement could not run: the film's audio is not the mix sum (correlation 0.912 < 0.98) — the stems describe a different mix, so measuring them would not measure this film"
   },
   {
    "id": "RENDER_COMPLETE",
@@ -352,61 +352,61 @@
    "id": "BUILD_GATE_SETTINGS_MATCH",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "video 3a6359333e50 match · audio_gate 4d5662a8b546 match · film_inputs 5ed154decba3 match · carried_video_build 3a6359333e50 (2027-01-02T04:31:05.690Z) · gate code changed since the build (6 file(s): file bin/constitution_v2.mjs: build 639cc0874e0e ≠ gate undefined; file bin/settings_v2.mjs: build 80fd0e3c8eb8 ≠ gate undefined) — recorded, not a picture change"
+   "detail": "video 3a6359333e50 match · audio_gate 02d9beae2f39 match · film_inputs 0469e078c291 match · carried_video_build 3a6359333e50 (2027-01-02T05:21:21.398Z) · gate code changed since the build (6 file(s): file bin/constitution_v2.mjs: build 4efd21e5c746 ≠ gate undefined; file bin/settings_v2.mjs: build 80fd0e3c8eb8 ≠ gate undefined) — recorded, not a picture change"
   },
   {
    "id": "FILM_MATCHES_BUILD",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "film 6fdcb916f867 matches the build that wrote it · 15916763 bytes"
+   "detail": "film 307eaa405bbd matches the build that wrote it · 15918312 bytes"
   },
   {
    "id": "HUMAN_MOTION_BEAUTY",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "HUMAN_COMPOSITION",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "HUMAN_MAP_STORY",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "HUMAN_MATERIAL_FIT",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "HUMAN_ARABIC",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "HUMAN_LEVEL_ABOVE_B01",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "HUMAN_FILM_APPROVAL",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "film 11.008s = master 11.000s (0.2 frame, tolerance 1) · end-card tail 3.00s at -18.3 dB"
+   "detail": "film 11.008s = master 11.000s (0.2 frame, tolerance 1) · end-card tail 3.00s at -18.5 dB"
   },
   {
    "id": "SPEC_SCOPE",
@@ -424,13 +424,13 @@
    "id": "DUPLICATE_MATERIAL",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "no repeated moment in 6 sampled frames at 0.5 fps · closest pair 21.75244516009724 dB at 0s / 6s"
+   "detail": "no repeated moment in 6 sampled frames at 0.5 fps · closest pair 21.752385291071246 dB at 0s / 6s"
   },
   {
    "id": "MIX_GATE",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "bus -38.1 LU under the narrator · true peak -1.8 dBFS · 0 clipped sample(s) · speech coverage null% — SFX bus is only -38.1 LU under the voice where it sounds (min 10) — too loud; 31 window(s) above +10 dB over the voice (any duration fails); sustained exceedance of +38.1 dB lasting more than 100 ms (max +3)"
+   "detail": "bus -38.1 LU under the narrator · true peak -1.8 dBFS · 0 clipped sample(s) · speech coverage null% — SFX bus is only -38.1 LU under the voice where it sounds (min 10) — too loud; 24 window(s) above +10 dB over the voice (any duration fails); sustained exceedance of +38.1 dB lasting more than 100 ms (max +3)"
   },
   {
    "id": "TITLE_NOT_IN_SCRIPT",
@@ -496,7 +496,7 @@
    "id": "MASTER_AUDIO_320K",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "267 kbps aac measured, and out/build_settings.json records no requested audio bitrate — the master's quality is unproven"
+   "detail": "265 kbps aac in the file, 320k requested — a 320k master measures about 315 kbps, and this master does not"
   },
   {
    "id": "ILLUSTRATION_REQUIRED",
@@ -562,7 +562,7 @@
    "id": "CREATIVE_REVIEW_INDEPENDENT",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 307eaa405bbd"
   },
   {
    "id": "SHOT_MATERIAL_BOUND",
@@ -586,7 +586,7 @@
    "id": "TITLE_PURPOSE",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "2 of 2 titles have no purpose: c01/مرحبا بالعالم (no purpose declared and none evident), c01/تاني (no purpose declared and none evident)"
+   "detail": "2 of 2 titles have no purpose: c01/مرحبا بالعالم (no purpose declared and none evident), c01/عالم جديد (no purpose declared and none evident)"
   },
   {
    "id": "TITLE_USEFUL",
@@ -609,8 +609,8 @@
   {
    "id": "BASIRA_CREATIVE_AUTONOMY",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "check returned \"MEASURED\", which is not a valid mandatory result (allowed: PASS, FAIL, UNVERIFIED, EXEMPT_OWNER_APPROVED, OWNER_ASSET, GENERATED, EXEMPT_FIXTURE) — the gate fails closed"
+   "result": "PASS",
+   "detail": "0 element(s) declare their own identity, 0 element type(s) in use, no element borrows the titles' white or gold"
   }
  ]
 }
