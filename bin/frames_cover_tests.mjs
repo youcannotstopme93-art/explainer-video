@@ -11,6 +11,7 @@
  * It also requires the stage to refuse a block it cannot cover, so a future
  * decode that stops short fails loudly instead of rendering black.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -29,8 +30,14 @@ const made = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "tes
   "-t", "4", "-pix_fmt", "yuv420p", "-c:v", "libx264", plate]);
 if (made.status !== 0) { bad("fixture", "could not encode the plate"); process.exit(1); }
 
+/* the build runs on one pinned, complete alignment before it decodes a frame.
+ * The fixture carries one, so this test measures the frames stage and not a
+ * missing pin. */
+const alignment = JSON.stringify({ tokens: [{ text: "نار", start: 0.5, end: 1.0, status: "exact", kind: "content" }] });
+fs.writeFileSync(path.join(tmp, "words.json"), alignment);
 const episode = {
   id: "frames_cover", fps: 30, width: 320, height: 180, approvedAudio: "none", endCardSeconds: 0,
+  wordsAlignment: { file: "words.json", sha256: crypto.createHash("sha256").update(alignment).digest("hex") },
   blocks: [{ id: "b01", plate: "plate.mp4", seconds: 8, srcFps: 25, titles: [], elements: [] }],
 };
 fs.writeFileSync(path.join(tmp, "episode.json"), JSON.stringify(episode, null, 1));
