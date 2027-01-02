@@ -6511,34 +6511,6 @@
      "generated": "fills a TITLE_GAP from the spoken words"
     },
     {
-     "text": "وصلت مش",
-     "gold": "مش",
-     "in": 12.06,
-     "out": 15.06,
-     "source": "episode.ts",
-     "anchor_unverified": "its words are not spoken inside its block or either neighbour",
-     "purpose": "clarify",
-     "rewritten_from": "غياب",
-     "anchor": {
-      "word": "وصلت",
-      "at": 12.06
-     }
-    },
-    {
-     "text": "مش وفيه",
-     "gold": "مش",
-     "in": 17.93,
-     "out": 20.93,
-     "source": "episode.ts",
-     "anchor": {
-      "word": "مش",
-      "at": 17.93
-     },
-     "moved_from": "b30",
-     "purpose": "clarify",
-     "rewritten_from": "مجموعة"
-    },
-    {
      "text": "وفيه كتاب اتنشر سنة 2023",
      "gold": "2023",
      "in": 25.68,
