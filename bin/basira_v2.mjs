@@ -457,15 +457,25 @@ async function assembleMix(timing = {}) {
    * absolute time against the episode's block windows at run time — no derived
    * sheet, no second file. The project copy stays only as a fallback for an
    * older project that has no docs sheet. */
+  /* The episode's own sheet wins. The system sheet was approved for one episode's
+   * script — its cues sit at that script's times — so handing it to another project
+   * is episode material leaking into the system (owner rule, 2 Jan 2027). A project
+   * without its own sheet must say sfxCues: "system" in episode.json to borrow it,
+   * and the log says so. */
   const docsCue = path.join(SYSTEM, "docs", "SFX_CUES_APPROVED.json");
-  const approvedCue = fs.existsSync(docsCue) ? docsCue : path.join(epDir, "sfx-cues.json");
+  const ownCue = path.join(epDir, "sfx-cues.json");
+  const borrowSystem = EP && EP.sfxCues === "system";
+  const approvedCue = fs.existsSync(ownCue) ? ownCue : borrowSystem && fs.existsSync(docsCue) ? docsCue : null;
+  if (!approvedCue) {
+    throw new Error(`no sfx cue sheet: ${path.relative(process.cwd(), ownCue)} is not there and episode.json does not say sfxCues: "system". A cue sheet belongs to the episode it was approved for; borrowing the system one silently would put another script's cues on this film.`);
+  }
   const cueSheet = path.join(OUT, "sfx-cues.json");
   const generatedCue = path.join(OUT, "sfx-cues.generated.json");
   const { generateCueSheet, mix } = await import("./mix.mjs");
   const autoCues = args.includes("--auto-cues");
   if (fs.existsSync(approvedCue)) {
     fs.copyFileSync(approvedCue, cueSheet);
-    log(`sfx: approved cue sheet used — ${JSON.parse(fs.readFileSync(cueSheet, "utf8")).length} cue(s)`);
+    log(`sfx: ${approvedCue === ownCue ? "the episode's own cue sheet" : "the system cue sheet, borrowed by declaration"} used — ${JSON.parse(fs.readFileSync(cueSheet, "utf8")).length} cue(s)`);
   } else if (autoCues) {
     const wordsForCues = [path.join(epDir, "words_aligned_real_20261229.json"), path.join(epDir, "words_aligned.json")].find((q) => fs.existsSync(q)) || null;
     const gen = generateCueSheet({ ...EP, blocks: EP.blocks.map((b) => ({ ...b, elements: scheduledElements.get(b.id) || b.elements || [] })) }, SYSTEM, wordsForCues);
