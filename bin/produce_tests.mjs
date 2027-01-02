@@ -68,7 +68,11 @@ ok("a plan that runs backwards is refused", plan("mix", "frames") === null);
   const r = spawnSync("node", [path.join(tree, "bin", "produce.mjs"), path.join(ROOT, "projects/roanoke_v6"), "--to=frames"], { cwd: tree, encoding: "utf8", timeout: 110000 });
   const doc = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
   ok("a changed reviewed file stops the run at verify", r.status === 1 && doc.stopped === "verify", JSON.stringify(doc).slice(0, 200));
-  ok("the stop says REFUSED", /REFUSED/.test(doc.stages[0].last), doc.stages[0].last);
+  /* the refusal is asked of the checker itself: produce keeps the stage's last line, and
+   * the checker's message now carries advice around it */
+  const v = spawnSync("node", [path.join(tree, "bin", "verify_versions.mjs")], { cwd: tree, encoding: "utf8" });
+  ok("the stop says REFUSED", /REFUSED/.test(`${v.stdout}\n${v.stderr}`) && v.status === 1,
+    (String(v.stderr).match(/REFUSED[^\n]*/) || ["(none)"])[0].slice(0, 90));
   fs.rmSync(dir, { recursive: true, force: true });
 }
 

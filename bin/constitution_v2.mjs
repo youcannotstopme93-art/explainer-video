@@ -2686,9 +2686,24 @@ const CHECKS = {
       if (over > 0.5) bad.push(`the map panel [${m.x0},${m.y0}]–[${m.x1},${m.y1}] is ${over.toFixed(0)}px past the safe area`);
     }
     if (!seen.length) return { result: "UNVERIFIED", detail: "neither the title band nor the map panel could be read from the renderer" };
+    /* the declared rectangle is not what is drawn: measure the ink on the film at each
+     * title moment and hold it to the same margin (independent review, 2 Jan 2027) */
+    let film = null;
+    try {
+      const tool = path.join(ctx.systemDir || SYSTEM_DIR, "bin", "frame_ink_boxes.mjs");
+      if (ctx.film && fs.existsSync(ctx.film) && fs.existsSync(tool)) {
+        const r = spawnSync("node", [tool, ctx.epDir, "--titles", "--json"], { encoding: "utf8", timeout: 240000 });
+        const j = JSON.parse(String(r.stdout).slice(String(r.stdout).indexOf("{")));
+        const boxes = (j.rows || []).flatMap((row) => (row.boxes || []).map((b) => ({ ...b, text: row.text })));
+        const outside = boxes.filter((b) => b.x0 < mx - 0.5 || b.x1 > W - mx + 0.5 || b.y0 < my - 0.5 || b.y1 > H - my + 0.5);
+        film = { measured: boxes.length, outside };
+        if (outside.length) bad.push(`${outside.length} measured ink box(es) cross the safe area (${outside.slice(0, 2).map((b) => `"${b.text}" [${b.x0},${b.y0}]–[${b.x1},${b.y1}]`).join(", ")})`);
+      }
+    } catch { film = null; }
+    const where = film ? ` · ${film.measured} ink box(es) measured on the film` : " · the film's ink could not be measured";
     return bad.length
-      ? { result: "FAIL", detail: `${bad.join(" · ")} — safe area is ${mx}px sides, ${my}px top/bottom` }
-      : { result: "PASS", detail: `inside the ${mx}×${my} safe area: ${seen.join(" · ")}` };
+      ? { result: "FAIL", detail: `${bad.join(" · ")} — safe area is ${mx}px sides, ${my}px top/bottom${where}` }
+      : { result: "PASS", detail: `inside the ${mx}×${my} safe area: ${seen.join(" · ")}${where}` };
   },
 
   // Full-bleed means the frame: 1920×1080, centred. A map drawn in a panel is a

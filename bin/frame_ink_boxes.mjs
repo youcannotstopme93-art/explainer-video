@@ -24,7 +24,27 @@ import { spawnSync } from "node:child_process";
  * block.html draws for titles, and the darker #D8B850 the timeline, counter and
  * table strokes use. Masking only #D8B850 made the tool blind to every title —
  * a title overlapping another element measured as "no ink at all". */
-const GOLDS = [[255, 196, 125], [216, 184, 80]];
+/* The ink colours are the renderer's own: a title is #FAF7EF white with a #f0d47a
+ * keyword, and the element strokes are the darker gold. Reading them from block.html
+ * means the tool sees what block.html draws — masking one gold made it blind to every
+ * white title, which is worse than a tool that does not run: it answers confidently
+ * about half the picture (independent review, 2 Jan 2027). */
+export const INK_COLOURS = (() => {
+  const fallback = [[255, 196, 125], [216, 184, 80], [250, 247, 239], [240, 212, 122]];
+  try {
+    const html = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "engine", "block.html"), "utf8");
+    const hexes = [...html.matchAll(/#([0-9a-fA-F]{6})\b/g)].map((m) => m[1]);
+    const keep = [...new Set(hexes)].filter((h) => {
+      const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+      return Math.min(r, g, b) > 150;   // light ink on a dark plate, never a shadow or a plate colour
+    }).map((h) => [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]);
+    return keep.length ? [...new Set([...fallback, ...keep].map((c) => c.join(",")))].map((c) => c.split(",").map(Number)) : fallback;
+  } catch { return fallback; }
+})();
+const GOLDS = INK_COLOURS;
+/* the colours this tool masks, for a test or a person to read */
+if (process.argv.includes("--colours")) { console.log(JSON.stringify(INK_COLOURS)); process.exit(0); }
+
 const SCALE = 2;               // analyse at half resolution: 960x540
 const ROW_JOIN = 8;            // px at analysis scale: same line if this close
 const MIN_H = 2, MIN_W = 3;    // ignore specks

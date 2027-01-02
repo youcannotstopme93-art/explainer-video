@@ -111,7 +111,11 @@ const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"))
   const untimed = untimedAll.filter((t) => t.status !== "FUNCTION_UNRESOLVED" && t.kind !== "function");
   const fnWords = untimedAll.filter((t) => t.status === "FUNCTION_UNRESOLVED" || t.kind === "function");
   /* the allowance is the rule's number: 0 unless the constitution says otherwise */
-  const wacThreshold = ((CONS_DOC.rules || []).find((r) => r.id === "WORDS_ALIGNMENT_COMPLETE") || {}).threshold || {};
+  /* read the rule here rather than after this point in the file: CONS_DOC is defined
+   * below, and reaching for it here stopped every build (caught by running the gate,
+   * 2 Jan 2027) */
+  const wacDoc = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config/constitution.json") || "{}");
+  const wacThreshold = ((wacDoc.rules || []).find((r) => r.id === "WORDS_ALIGNMENT_COMPLETE") || {}).threshold || {};
   const maxUntimed = Number(wacThreshold.max_untimed_content_words ?? 0);
   if (untimed.length > maxUntimed) {
     const words = untimed.slice(0, 5).map((t) => t.text || t.w || "?").join("، ");
