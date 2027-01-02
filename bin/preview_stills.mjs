@@ -59,7 +59,12 @@ for (const { id, t } of pairs) {
   await page.evaluate((s) => window.prepare(s), rel);
   await page.evaluate((s) => window.seekTo(s), rel);
   const file = path.join(OUT, `${id}_${String(t).replace('.', 'p')}.png`);
-  await page.screenshot({ path: file });
+  /* the canvas, not the compositor: a page screenshot can come back as a stale
+   * surface — b27's left third returned black while the canvas itself was drawn
+   * full frame (toDataURL of the same canvas at the same moment was bright across
+   * its whole width). A still that is not the canvas is not evidence. */
+  const url = await page.evaluate(() => document.querySelector("canvas").toDataURL("image/png"));
+  fs.writeFileSync(file, Buffer.from(String(url).split(",")[1], "base64"));
   made.push({ block: id, at: t, rel, file });
   console.log(`still ${file} (${id} @ ${t}s)`);
 }
