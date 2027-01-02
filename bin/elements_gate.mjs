@@ -14,6 +14,8 @@
  *                screen. Titles do not count: a title is not a graphic. The
  *                number lives in engine/gate_limits.js and nowhere else
  *   4 AR_DIGITS  Arabic-Indic digits anywhere that reaches the screen
+ *   5 SPOKEN_EXTENT  an element that names the words a label is drawn from stays
+ *                on screen after the last of those words has been said
  *
  * Every reject prints the element, the rule, the measured number and the limit
  * it broke, so a diagnosis here is reproducible instead of a claim.
@@ -22,7 +24,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS, titleInScript } from "../engine/elements.js";
+import { validateElement, stringsOf, stringInSource, normaliseArabic, TYPES, CONTRACTS, titleInScript, spokenLinks, verifySpokenLink, linkExtent } from "../engine/elements.js";
 import { classifyTitle, loadKeep, normTitle } from "../engine/title_rules.js";
 import { MAX_GAP_SECONDS, uncoveredSpans } from "../engine/gate_limits.js";
 import { titleTimeline, MAX_TITLE_GAP_SECONDS } from "../engine/title_timeline.js";
@@ -92,8 +94,18 @@ for (const b of EP.blocks || []) {
     const spoken = tokens
       .filter((t) => t.start >= b.audioStart - 0.6 && t.start <= b.audioEnd + 0.6)
       .map((t) => t.text).join(" ");
+    const LINKS = spokenLinks(el);
     for (const s of stringsOf(el)) {
       if (!String(s).trim()) continue;
+      /* a label whose element names the words it is drawn from: the link is the
+       * source, and it has to hold against the pinned alignment (see
+       * engine/elements.js verifySpokenLink) — otherwise it is a claim, not a source */
+      const link = LINKS.get(String(s));
+      if (link) {
+        const problems = verifySpokenLink(s, link, tokens);
+        for (const p of problems) fail("NO_VALUE", b.id, el.id || "?", `the label's spoken link does not hold: ${p}`, s);
+        if (!problems.length) continue;
+      }
       const inScript = src ? stringInSource(s, src) : false;
       const inSpoken = stringInSource(s, spoken);
       /* Owner decision (2 Jan 2027 02:03): a documented name, date or figure may
@@ -111,6 +123,17 @@ for (const b of EP.blocks || []) {
       if (!inScript && !inSpoken && !documented) {
         fail("NO_VALUE", b.id, el.id || "?", `on screen "${s}" is in neither the script line nor the block's spoken words: "${src || ""}"`, s);
       }
+    }
+  }
+
+  /* ---- 1b · on screen only while its words are said ---- */
+  for (const el of els) {
+    for (const [label, link] of spokenLinks(el)) {
+      const ext = linkExtent(link, tokens);
+      if (!ext) continue;
+      const outAbs = b.audioStart + el.out;
+      if (outAbs > ext.to + 1e-6)
+        fail("SPOKEN_EXTENT", b.id, el.id || "?", `"${label}" stays on screen until ${outAbs.toFixed(2)} s and its last word ends at ${ext.to.toFixed(2)} s — ${(outAbs - ext.to).toFixed(2)} s past the audio that supports it`, +(outAbs - ext.to).toFixed(2));
     }
   }
 

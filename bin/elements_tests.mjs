@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS, titleInScript, scriptStem, stringInSource } from "../engine/elements.js";
+import { validateElement, stringsOf, TYPES, ASSET_TYPES, elementBox, CONTRACTS, titleInScript, scriptStem, stringInSource, verifySpokenLink, linkExtent, spokenLinks } from "../engine/elements.js";
 import { windowStats, madDiff, sameFrame } from "../engine/motion_rule.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -576,6 +576,65 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("the exemption is one named string, not a header category", nv.length === 1, JSON.stringify(nv));
   const PROJ = JSON.parse(fs.readFileSync(path.join(HERE, "..", "projects", "roanoke_v6", "documented_labels.json"), "utf8"));
   ok("the project documents both table headers, each with a source", ["الفئة", "العدد"].every((h) => PROJ.labels[h] && PROJ.labels[h].kind === "table_header" && !!PROJ.labels[h].source), JSON.stringify(PROJ.labels["الفئة"]));
+}
+
+/* NO_VALUE and SPOKEN_EXTENT: a label linked to the words it is drawn from
+ * (owner, 2 Jan 2027 02:08 — b17). The link is not an exemption: it names tokens
+ * by time, and every one of those names is checked against the pinned alignment. */
+{
+  const d = path.join(dir, "spokenlink");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify({ tokens: [
+    { text: "بعت", status: "similar", kind: "content", start: 2.0, end: 2.24 },
+    { text: "يدوّر", status: "similar", kind: "content", start: 2.24, end: 2.48 },
+    { text: "عليهم", status: "exact", kind: "content", start: 2.48, end: 2.88 },
+  ] }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const LINK = { tokens: [{ at: 2.0, text: "بعت" }, { at: 2.24, text: "يدوّر" }, { at: 2.48, text: "عليهم" }], rendering: { "بعث": "بعت" } };
+  const mk = (name, patch = {}) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    const el = {
+      id: "t.timeline", type: "timeline", in: 2, out: 2.88,
+      source: { line: "t", text: "سنة 1590 بعت 1602 يدوّر عليهم" },
+      data: { events: [{ at: 1590, label: "بعت" }, { at: 1602, label: "بعث يدوّر عليهم", spoken: LINK }] },
+      anchor: { word: "بعت", at: 2 },
+    };
+    const events = patch.events || el.data.events;
+    const out = patch.out != null ? patch.out : el.out;
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 24, audioStart: 0, titles: [],
+        elements: [{ ...el, out, data: { events } }],
+        plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let fails = []; try { fails = JSON.parse(r.stdout).failures; } catch {}
+    return fails.map((f) => f.rule);
+  };
+  const withLabel = (label, link) => [{ at: 1590, label: "بعت" }, { at: 1602, label, spoken: link || LINK }];
+  ok("positive: a label linked to the words the recording says is not refused", !mk("link-ok").includes("NO_VALUE"));
+  ok("positive: an element that leaves with its last word is not past the audio", !mk("link-ok").includes("SPOKEN_EXTENT"));
+  ok("negative: an invented label on the same times is refused", mk("link-invented", { events: withLabel("رجالة جايين") }).includes("NO_VALUE"));
+  ok("negative: a link that renames a word the alignment has is refused",
+    mk("link-renamed", { events: withLabel("بعث يدوّر عليهم", { ...LINK, tokens: [{ at: 2.0, text: "بعث" }, ...LINK.tokens.slice(1)] }) }).includes("NO_VALUE"));
+  ok("negative: a link that names a time the alignment has no word at is refused",
+    mk("link-time", { events: withLabel("بعث يدوّر عليهم", { ...LINK, tokens: [{ at: 2.0, text: "بعت" }, { at: 2.6, text: "يدوّر" }, { at: 2.48, text: "عليهم" }] }) }).includes("NO_VALUE"));
+  ok("negative: a rendering that points at an unrelated word is refused",
+    mk("link-render", { events: withLabel("بعث يدوّر عليهم", { ...LINK, rendering: { "بعث": "رجالة" } }) }).includes("NO_VALUE"));
+  ok("negative: staying on screen after the last word is refused", mk("link-long", { out: 3.6 }).includes("SPOKEN_EXTENT"));
+
+  /* the real b17 link, against the real pinned alignment */
+  const ep = JSON.parse(fs.readFileSync(path.join(HERE, "..", "projects", "roanoke_v6", "episode.json"), "utf8"));
+  const al = JSON.parse(fs.readFileSync(path.join(HERE, "..", "projects", "roanoke_v6", ep.wordsAlignment.file), "utf8"));
+  const b17 = (ep.blocks || []).find((b) => b.id === "b17");
+  const tl = (b17.elements || []).find((e) => e.id === "b17.timeline1");
+  const ev = (tl.data.events || []).find((e) => e.spoken);
+  ok("b17's label is linked to three measured words", !!ev && verifySpokenLink(ev.label, ev.spoken, al.tokens).length === 0, JSON.stringify(ev && verifySpokenLink(ev.label, ev.spoken, al.tokens)));
+  const ext = linkExtent(ev.spoken, al.tokens);
+  ok("b17's linked words run 487.86-488.74 s and the element leaves with them", !!ext && Math.abs(ext.from - 487.86) < 0.02 && Math.abs(ext.to - 488.74) < 0.02 && Math.abs((b17.audioStart + tl.out) - ext.to) < 0.02, JSON.stringify({ ext, outAbs: b17.audioStart + tl.out }));
+  ok("spokenLinks reads the link off the event it belongs to", spokenLinks(tl).get("بعث يدوّر عليهم") === ev.spoken);
 }
 
 console.log(JSON.stringify({ pass, fail, dir }));

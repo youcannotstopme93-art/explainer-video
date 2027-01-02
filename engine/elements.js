@@ -154,6 +154,58 @@ export function stringInSource(text, source) {
   return false;
 }
 
+/* ---- a label drawn from words the recording says in another spelling -----
+ * A label may render the narration in a spelling the script line does not carry:
+ * b17 draws «بعث يدوّر عليهم» where the recording says «بعت يدوّر عليهم» (the MSA form
+ * of the same verb). That is not an exemption and not a fuzzy match: the element
+ * names the alignment tokens the label is drawn from, by time, and the gate checks
+ * the link against the pinned alignment. Each named token has to exist at that time
+ * with that text, the label has to have exactly one word per token, and a word that
+ * differs from its token has to be declared as that token's rendering. A label that
+ * names no real words fails, and so does a link that names the wrong ones. */
+export function spokenLinks(el) {
+  const out = new Map();
+  for (const e of ((el && el.data && el.data.events) || [])) {
+    if (e && e.label && e.spoken) out.set(String(e.label), e.spoken);
+  }
+  return out;
+}
+
+const linkWord = (s) => normaliseArabic(String(s || "")).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const tokenAt = (tokens, at) => (tokens || []).find((t) => typeof t.start === "number" && Math.abs(t.start - Number(at)) <= 0.02) || null;
+
+export function verifySpokenLink(label, link, tokens) {
+  const bad = [];
+  const words = linkWord(label).split(" ").filter(Boolean);
+  const specs = (link && Array.isArray(link.tokens)) ? link.tokens : [];
+  if (!specs.length) return ["the link names no tokens"];
+  if (specs.length !== words.length) bad.push(`the label has ${words.length} words and the link names ${specs.length} tokens`);
+  specs.forEach((spec, i) => {
+    const t = tokenAt(tokens, spec.at);
+    if (!t) { bad.push(`the link names a word at ${spec.at} s and the alignment has none there`); return; }
+    const spoken = linkWord(t.text);
+    if (linkWord(spec.text) !== spoken) bad.push(`the link calls the word at ${spec.at} s "${spec.text}" and the alignment says "${t.text}"`);
+    const w = words[i];
+    if (!w) return;
+    const rendered = (link.rendering || {})[w];
+    if (w !== spoken && linkWord(rendered) !== spoken) bad.push(`"${w}" is not the word at ${spec.at} s ("${t.text}") and no rendering declares it`);
+  });
+  return bad;
+}
+
+/* the stretch of recording a linked label is drawn from: first word in, last word out */
+export function linkExtent(link, tokens) {
+  const starts = [], ends = [];
+  for (const spec of ((link && link.tokens) || [])) {
+    const t = tokenAt(tokens, spec.at);
+    if (!t) continue;
+    starts.push(t.start);
+    if (typeof t.end === "number") ends.push(t.end);
+  }
+  if (!ends.length) return null;
+  return { from: Math.min(...starts), to: Math.max(...ends) };
+}
+
 /* every string this element will put on screen */
 export function stringsOf(el) {
   const c = CONTRACTS[el && el.type];
