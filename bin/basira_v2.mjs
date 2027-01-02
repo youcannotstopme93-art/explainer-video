@@ -18,6 +18,7 @@
  * ship image sequences.
  */
 import fs from "node:fs";
+import { persistEpisode } from "../engine/episode_persist.mjs";
 import { spawnSync } from "node:child_process";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
 import { resolveEndCardStrict, readRegistry, assertAuthoritativeSet, endcardCacheState } from "../engine/endcard.mjs";
@@ -1109,7 +1110,7 @@ const sel = onlyBlocks ? EP.blocks.filter((b) => onlyBlocks.split(",").includes(
 
 if (only === "frames") {
   for (const b of EP.blocks) if (sel.includes(b)) await frames(b);
-  fs.writeFileSync(path.join(epDir, "episode.json"), JSON.stringify(EP, null, 1));
+  persistEpisode(EP, { epDir, outDir: OUT, reason: "frames" });
 }
 /* the render itself refuses a block that its shots cannot fill: no extension,
  * no freeze, no black (owner, 1 Jan 2027) */
@@ -1176,7 +1177,7 @@ if (only === "all" || only === "render") {
     if (!b) continue;
     if (els === undefined) delete b.elements; else b.elements = els;
   }
-  fs.writeFileSync(path.join(epDir, "episode.json"), JSON.stringify(EP, null, 1));
+  persistEpisode(EP, { epDir, outDir: OUT, reason: "frames" });
 }
 let film = path.join(OUT, EP.fileName || "episode.mp4");
 if (only === "blocks") {
