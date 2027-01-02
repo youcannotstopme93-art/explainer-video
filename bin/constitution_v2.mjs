@@ -2668,7 +2668,9 @@ const CHECKS = {
     const geo = readGeometry(ctx);
     if (!geo.ok) return { result: "UNVERIFIED", detail: geo.why };
     const W = 1920, H = 1080;
-    const mx = Math.round(W * 0.10), my = Math.round(H * 0.10);
+    /* the margin is the rule's number, not a constant beside it */
+    const pct = Number((ctx.rule && ctx.rule.threshold && ctx.rule.threshold.margin_pct) ?? 10) / 100;
+    const mx = Math.round(W * pct), my = Math.round(H * pct);
     const bad = [], seen = [];
     if (geo.titleBand) {
       const y1 = H - geo.titleBand.bottom, y0 = y1 - geo.titleBand.height;

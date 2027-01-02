@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 /* Why a title is on screen.
  *
  * The owner's rule (1 Jan 2027): every title has a purpose — it clarifies a
@@ -6,7 +8,15 @@
  * says WHEN, purpose says WHY. A title with no purpose is a defect, and so is a
  * title that repeats what is already written on the screen beside it.
  */
-export const PURPOSES = ["clarify", "name_or_date", "transition", "confirm"];
+/* the list is the constitution's TITLE_PURPOSE threshold when it states one: a rule that
+ * names four purposes and a module that names its own four are two lists that can drift */
+export const PURPOSES = (() => {
+  try {
+    const doc = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "config", "constitution.json"), "utf8"));
+    const t = ((doc.rules || []).find((r) => r.id === "TITLE_PURPOSE") || {}).threshold || {};
+    return Array.isArray(t.purposes) && t.purposes.length ? t.purposes : ["clarify", "name_or_date", "transition", "confirm"];
+  } catch { return ["clarify", "name_or_date", "transition", "confirm"]; }
+})();
 
 const ARABIC_PURPOSE = {
   "توضيح": "clarify", "شرح": "clarify",

@@ -21,11 +21,20 @@ const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
 const asJson = args.includes("--json");
 
+/* the gate's own numbers come from the constitution's MIX_GATE rule when it states them:
+ * a threshold in the rule that the tool ignores is a number with no effect */
+const RULE_LIMITS = (() => {
+  try {
+    const doc = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "..", "config", "constitution.json"), "utf8"));
+    return ((doc.rules || []).find((r) => r.id === "MIX_GATE") || {}).threshold || {};
+  } catch { return {}; }
+})();
+
 const LIMITS = {
   bus_min_under_lu: 10,         // closer than this to the voice: the effects are too loud
   bus_max_under_lu: 15,         // further than this: the effects are buried (Roanoke shipped at 21.8)
   instant_max_db: 10,           // a hit may poke this far above the voice for up to 100 ms
-  instant_window_ms: 100,
+  instant_window_ms: Number(RULE_LIMITS.instant_ms ?? 100),
   sustained_max_db: 3,          // anything longer than that may not go above this
   speech_coverage_max_pct: 5,   // share of speech time with the bus more than 3 dB over the voice
   true_peak_max_dbfs: -1.5,

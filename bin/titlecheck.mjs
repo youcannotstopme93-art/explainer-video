@@ -100,6 +100,11 @@ function compare(expected, filmNow, filmGap) {
 export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, tmpDir, thresholds = {}, onlyBlocks = null }) {
   const MIN_COVERAGE = Number(thresholds.min_coverage ?? 0.55);
   const MAX_STRAY = Number(thresholds.max_stray_ink ?? 0.35);
+  /* the rule's numbers, not the module's: a threshold in the constitution that the code
+   * ignores is a number with no effect (independent review, 2 Jan 2027) */
+  const INK_LEVEL = Number(thresholds.ink_luminance ?? INK);
+  const GLYPH_LEVEL = Number(thresholds.ink_luminance ?? GLYPH_INK);
+  const DELTA_LEVEL = Number(thresholds.min_delta ?? undefined);
   const out = [];
   // Every measured moment is journalled as it lands and skipped on the next run.
   // A title check over a 15-minute film does not fit one run window; without this
@@ -204,8 +209,8 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
             let anyInk = false, anyWhite = false;
             for (let x = 0; x < BAND.w; x += 2) {
               const g = expGray[y * BAND.w + x];
-              if (g > INK) anyInk = true;
-              if (g >= GLYPH_INK) anyWhite = true;
+              if (g > INK_LEVEL) anyInk = true;
+              if (g >= GLYPH_LEVEL) anyWhite = true;
               if (anyInk && anyWhite) break;
             }
             if (anyInk) { if (bTop < 0) bTop = y; bBottom = y; }
@@ -222,7 +227,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
            * be counted as glyph (see engine/title_ink.mjs — an absolute threshold read
            * 140 px for a 100 px glyph over a bright band) */
           const { inkHeightFromDelta } = await import("../engine/title_ink.mjs");
-          const goldMeasure = inkHeightFromDelta(nowGray, gapGray, BAND.w, BAND.h);
+          const goldMeasure = inkHeightFromDelta(nowGray, gapGray, BAND.w, BAND.h, DELTA_LEVEL ? { delta: DELTA_LEVEL } : {});
           const goldHeight = goldMeasure.height;
           const whiteHeight = top >= 0 ? bottom - top + 1 : null;
           /* The white-line measure reads the EXPECTED layer at an absolute
