@@ -729,7 +729,7 @@
   },
   {
    "id": "P0_FIRST_RUN_PROOF",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "0",
    "title": "إثبات أول رن من قياس خام مش من كاش",
    "root_cause": "a first run could pass by reusing a sealed measurement cache instead of measuring the raw material",
@@ -749,7 +749,8 @@
    "adversarial_test": "two holes found and closed 2 Jan 2027: the same measurement recorded as 1 and as \"1\", and as \"a\" and \" a \", both passed the check. ids are now compared as trimmed text; both cases are in the test and both fail on 638d968 (before.log, exit 1) and pass at HEAD (after.log, exit 0).",
    "exit_before": 1,
    "exit_after": 0,
-   "next_step": "the measured pair exists (before 4ad5fb2^: 7 FAIL, exit 1; after 4ad5fb2: all PASS, exit 0 — docs/evidence/P0_FIRST_RUN_PROOF_4ad5fb2/). What is still owed is the impact review on a real film, not a synthetic one: which verdicts 4ad5fb2^ would have accepted and 4ad5fb2 refuses, and what that costs the owner."
+   "next_step": "closed: the pair, the adversarial cases and the impact review are all measured (docs/evidence/P0_FIRST_RUN_PROOF_4ad5fb2/)",
+   "impact_review": "docs/evidence/P0_FIRST_RUN_PROOF_4ad5fb2/impact_review.md — at 4ad5fb2^ every first run on a new film FAILED ('no out/gate_history.json'), so the only way to ship a first episode was to hand-write the gate history; the fix passes a first run that records two separate measurement ids and refuses a run that cannot show two. No threshold moved, no approved text changed."
   },
   {
    "id": "P0_CLEANROOM",
