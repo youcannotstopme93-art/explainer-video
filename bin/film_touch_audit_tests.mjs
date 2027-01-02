@@ -29,7 +29,7 @@ while ((m = re.exec(src))) {
 }
 const TOUCH = [/ctx\.film/, /ctx\.video/, /ctx\.frames/, /ctx\.blackGaps/, /ctx\.loudness/, /ctx\.renderReport/,
   /ffprobe/, /ffmpeg/, /ctx\.audio/, /ctx\.words/, /ctx\.titles/, /ctx\.sentences/, /ctx\.approvedAudioDuration/,
-  /ctx\.narrator/, /ctx\.outDir/, /ctx\.duration/, /ctx\.epDir/, /readFileSync|existsSync|statSync/];
+  /ctx\.narrator/, /ctx\.outDir/, /ctx\.duration/, /ctx\.epDir/, /readFileSync|existsSync|statSync/, /measureInkAt/];
 
 /* rules that judge the episode document and are mandatory for that reason */
 /* the register of rules that read neither the film nor a media file, with the reason

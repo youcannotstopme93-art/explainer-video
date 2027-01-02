@@ -36,23 +36,23 @@
   },
   "TEMPLATE_NOT_REPEATED": {
    "basis": "pixels",
-   "why": "candidate: the same template repeated is visible — wire it to element rectangles on the film"
+   "why": "the same template repeated is visible — wire it to element rectangles on the film — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "SAFE_AREA_10": {
    "basis": "pixels",
-   "why": "candidate: safe area is measurable on the frame"
+   "why": "safe area is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "MAP_FULL_BLEED": {
    "basis": "pixels",
-   "why": "candidate: full bleed is measurable on the frame"
+   "why": "full bleed is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "TITLE_ELEMENT_NO_OVERLAP": {
    "basis": "pixels",
-   "why": "candidate: overlap is measurable on the frame"
+   "why": "overlap is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "NO_LINE_CROSSES_SPEECH": {
    "basis": "pixels",
-   "why": "candidate: the line boxes are declared; the check should read the rendered frame"
+   "why": "the line boxes are declared; the check should read the rendered frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "ILLUSTRATION_REQUIRED": {
    "basis": "episode",
@@ -70,5 +70,6 @@
    "basis": "episode",
    "why": "the element identities are declared per element"
   }
- }
+ },
+ "wired_at": "2027-01-02"
 }

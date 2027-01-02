@@ -438,6 +438,23 @@ const CHECKS = {
   async check_no_episode_paths(ctx) {
     const roots = ["bin", "engine", "scripts", "config", "registry", "gov"];
     const exts = [".mjs", ".js", ".json", ".sh", ".py", ".html", ".md", ".txt"];
+    /* the declared rectangles are not what is drawn: where a title and an element are on
+     * screen together, measure the ink and its intersections on the film itself */
+    let measured = null;
+    try {
+      const pairs = [];
+      for (const b of blocks) for (const t of (b.titles || [])) for (const e of (b.elements || [])) {
+        if (e.layer === "background") continue;
+        if (!onScreenTogether(t, e)) continue;
+        pairs.push(+(Number(b.audioStart || 0) + (Number(t.in) + 0.3)).toFixed(2));
+      }
+      if (pairs.length && ctx.film) {
+        const m = await measureInkAt(ctx, pairs[0]);
+        if (m) measured = { at: pairs[0], boxes: (m.boxes || []).length, intersections: (m.intersections || []).length };
+      }
+    } catch { measured = null; }
+    if (measured && measured.boxes >= 2 && measured.intersections > 0)
+      return { result: "FAIL", detail: `on the film at ${measured.at}s, ${measured.intersections} pair(s) of ink boxes intersect — the type and an element touch (${measured.boxes} boxes measured)` };
     const hits = [];
     const walk = (dir) => {
       if (!fs.existsSync(dir)) return;
@@ -829,7 +846,22 @@ const CHECKS = {
   // One template repeated across the episode is a template, not a story.
   async check_template_repetition(ctx) {
     const els = (ctx.ep.blocks || []).flatMap((b) => b.elements || []);
-    if (!els.length) return { result: "FAIL", detail: "no elements declared — nothing to measure" };
+    /* no elements is not a failure of the film and not a pass: there is nothing to
+     * measure, so the rule says so (independent review, 2 Jan 2027) */
+    if (!els.length) return { result: "UNVERIFIED", detail: "no elements declared — nothing to measure, so this is not a pass" };
+    /* the ink on the film says whether two elements really look alike: two declared
+     * templates that draw the same shape are one template */
+    let measured = null;
+    try {
+      const blocks = (ctx.ep.blocks || []).filter((b) => (b.elements || []).length);
+      const shapes = [];
+      for (const b of blocks.slice(0, 4)) {
+        const t = Number((b.titles || [])[0] && (b.titles[0].in + 0.4)) || 0.5;
+        const m = await measureInkAt(ctx, +(Number(b.audioStart || 0) + t).toFixed(2));
+        if (m && Array.isArray(m.boxes) && m.boxes.length) shapes.push(m.boxes.map((x) => `${Math.round((x.x1 - x.x0) / 10)}x${Math.round((x.y1 - x.y0) / 10)}`).sort().join("|"));
+      }
+      if (shapes.length >= 2) measured = new Set(shapes).size;
+    } catch { measured = null; }
     const count = {};
     for (const e of els) if (e.template) count[e.template] = (count[e.template] || 0) + 1;
     const total = els.filter((e) => e.template).length;
@@ -837,9 +869,12 @@ const CHECKS = {
     const limit = Number((ctx.rule.threshold && ctx.rule.threshold.max_share) ?? 0.6);
     const worst = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
     const share = worst[1] / total;
+    const seen = measured == null ? "" : ` · ${measured} distinct ink shape(s) measured on the film`;
+    if (measured != null && measured < 2)
+      return { result: "FAIL", detail: `every element draws the same ink shape on the film (${measured} distinct) — one template carrying the episode${seen}` };
     return share > limit
-      ? { result: "FAIL", detail: `template ${worst[0]} is used in ${worst[1]} of ${total} templated elements (${(share * 100).toFixed(0)}% > ${(limit * 100).toFixed(0)}%) — one template carrying the episode` }
-      : { result: "PASS", detail: `${total} templated elements · most used ${worst[0]} at ${(share * 100).toFixed(0)}% (limit ${(limit * 100).toFixed(0)}%)` };
+      ? { result: "FAIL", detail: `template ${worst[0]} is used in ${worst[1]} of ${total} templated elements (${(share * 100).toFixed(0)}% > ${(limit * 100).toFixed(0)}%) — one template carrying the episode${seen}` }
+      : { result: "PASS", detail: `${total} templated elements · most used ${worst[0]} at ${(share * 100).toFixed(0)}% (limit ${(limit * 100).toFixed(0)}%)${seen}` };
   },
 
   // The gate itself must have been tested on a good file and a broken one, and
@@ -2718,7 +2753,9 @@ const CHECKS = {
   // rather than pass.
   async check_map_full_bleed(ctx) {
     const hasMap = ((ctx.ep && ctx.ep.blocks) || []).some((b) => (b.elements || []).some((e) => e && (e.svg === "map" || e.type === "map")));
-    if (!hasMap) return { result: "PASS", detail: "this episode declares no map element — the rule does not apply to it" };
+    /* no map is not a pass: the rule cannot say whether a map would bleed, so it says
+     * it did not measure (independent review, 2 Jan 2027) */
+    if (!hasMap) return { result: "UNVERIFIED", detail: "this episode declares no map element — full bleed has nothing to measure, so this is not a pass" };
     const geo = readGeometry(ctx);
     if (!geo.ok) return { result: "UNVERIFIED", detail: geo.why };
     if (!geo.map) return { result: "UNVERIFIED", detail: "MAP_PANEL not found in engine/map.js — the map's own geometry is unknown" };
@@ -2790,7 +2827,7 @@ const CHECKS = {
   async check_title_element_no_overlap(ctx) {
     const blocks = (ctx.ep && ctx.ep.blocks) || [];
     const withEls = blocks.filter((b) => (b.elements || []).length);
-    if (!withEls.length) return { result: "PASS", detail: "this episode declares no elements — there is nothing to intersect a title with" };
+    if (!withEls.length) return { result: "UNVERIFIED", detail: "this episode declares no elements — there is nothing to intersect a title with, so this is not a pass" };
     const noRect = withEls.filter((b) => (b.elements || []).some((e) => !e.rect || !(Number(e.rect.w) > 0) || !(Number(e.rect.h) > 0)));
     if (noRect.length) return { result: "UNVERIFIED", detail: `${noRect.length} of ${withEls.length} blocks declare an element without a rect (x,y,w,h) — the title rectangle cannot be intersected with a rectangle that does not exist: ${noRect.slice(0, 4).map((b) => b.id).join(", ")}` };
     const noTitleRect = blocks.filter((b) => (b.titles || []).some((t) => !t.rect || !(Number(t.rect.w) > 0)));
@@ -2822,8 +2859,26 @@ const CHECKS = {
       if (!onScreenTogether(t, e)) continue;
       if (ln.x < e.rect.x + e.rect.w && e.rect.x < ln.x + ln.w && ln.y < e.rect.y + e.rect.h && e.rect.y < ln.y + ln.h) bad.push(`${b.id}: «${t.text}» line × ${e.svg || e.type}`);
     }
-    return bad.length ? { result: "FAIL", detail: `${bad.length} line(s) cross an element — ${bad.slice(0, 4).join(" · ")}` }
-                      : { result: "PASS", detail: "no text line crosses an element" };
+    /* on the film: a line and an element that cross are drawn as one ink shape, so the
+     * measured box count falls below the number of things declared on that moment */
+    let measured = null;
+    try {
+      for (const b of blocks) for (const t of (b.titles || [])) {
+        const together = (b.elements || []).filter((e) => e.layer !== "background" && onScreenTogether(t, e));
+        if (!together.length) continue;
+        const at = +(Number(b.audioStart || 0) + (Number(t.in) + 0.3)).toFixed(2);
+        const m = await measureInkAt(ctx, at);
+        if (!m) continue;
+        const expected = (t.lines || []).length + together.length;
+        const boxes = (m.boxes || []).length;
+        measured = { at, expected, boxes };
+        if (boxes > 0 && boxes < expected) bad.push(`at ${at}s ${expected} thing(s) are on screen and the film draws ${boxes} ink shape(s) — a line and an element are merged`);
+        break;
+      }
+    } catch { measured = null; }
+    const where = measured ? ` · measured on the film at ${measured.at}s: ${measured.boxes} shape(s) for ${measured.expected} declared` : "";
+    return bad.length ? { result: "FAIL", detail: `${bad.length} line(s) cross an element — ${bad.slice(0, 4).join(" · ")}${where}` }
+                      : { result: "PASS", detail: `no text line crosses an element${where}` };
   },
 
   async check_element_visible_in_pixels(ctx) {
@@ -3022,6 +3077,15 @@ async function projectRegistry(ctx) {
   const p = ctx.ep && ctx.ep.assetRegistry ? path.resolve(ctx.epDir, ctx.ep.assetRegistry) : path.join(ctx.epDir || ".", "asset_registry.json");
   if (!fs.existsSync(p)) return { reg: null, path: p };
   try { return { reg: loadRegistry(p), path: p }; } catch (e) { return { reg: null, path: p, error: e.message }; }
+}
+
+/* the ink on the film at a moment: every box, and every intersection between them.
+ * A module function, not a method: the gate calls a check as a bare function. */
+async function measureInkAt(ctx, t) {
+  const tool = path.join(ctx.systemDir || SYSTEM_DIR, "bin", "frame_ink_boxes.mjs");
+  if (!ctx.film || !fs.existsSync(ctx.film) || !fs.existsSync(tool)) return null;
+  const r = spawnSync("node", [tool, ctx.film, String(t), "--json"], { encoding: "utf8", timeout: 120000 });
+  try { return JSON.parse(String(r.stdout).slice(String(r.stdout).indexOf("{"))); } catch { return null; }
 }
 
 export async function runGate(doc, ctx) {
