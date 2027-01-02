@@ -9,6 +9,8 @@
  * another episode's values. */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+const sha256 = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const [descPath, titlesPath, outDir, ...rest] = process.argv.slice(2);
 const opt = (k, d) => { const a = rest.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
 const settingsPath = path.resolve(opt("settings", path.join(path.dirname(path.resolve(descPath)), "episode_settings.json")));
@@ -39,8 +41,37 @@ const blocks = D.blocks.map((b) => {
     seconds: b.plate_seconds, srcFps: D.approved_audio.fps || 25,
     audioStart: b.audio_start_s, audioEnd: b.audio_end_s,
     titles,
+    ...(Array.isArray(b.shots) ? { shots: b.shots } : {}),
+    ...(Array.isArray(b.elements) ? { elements: b.elements } : {}),
   };
 });
+/* The build refuses an episode with no words alignment: a title's position is a
+ * word's position, and without the alignment nothing can be placed. The converter
+ * therefore refuses too, instead of writing an episode the build must reject.
+ * (Independent audit, 2 Jan 2027.) */
+const wordsArg = opt("words", null);
+const wordsDecl = D.words_alignment || null;
+const wordsFile = wordsArg ? path.resolve(wordsArg) : wordsDecl && wordsDecl.file ? path.resolve(path.dirname(path.resolve(descPath)), wordsDecl.file) : null;
+if (!wordsFile || !fs.existsSync(wordsFile)) {
+  console.error(`[make_episode] no words alignment — declare it in the descriptor as words_alignment {file, sha256} or pass --words=PATH. An episode without it cannot be built: every title position is a word position.`);
+  process.exit(2);
+}
+const wordsSha = sha256(wordsFile);
+if (wordsDecl && wordsDecl.sha256 && wordsDecl.sha256 !== wordsSha) {
+  console.error(`[make_episode] the alignment on disk is not the one the descriptor names (${wordsSha.slice(0, 12)} vs ${String(wordsDecl.sha256).slice(0, 12)}) — refusing rather than building on a different alignment`);
+  process.exit(2);
+}
+
+/* every plate is a material, recorded with the hash the block carries, so the
+ * episode can say where its pictures came from and a licence can be attached */
+const materials = D.blocks.map((b) => ({
+  id: `${b.block}_plate`, kind: "video", path: rel(b.plate), sha256: b.plate_sha256, role: "block plate",
+  license_status: b.license_status || "UNVERIFIED",
+  license: b.license || null, source_type: b.source_type || null,
+  source: b.source || null, source_url: b.source_url || null,
+  license_documented: Boolean(b.license && b.license_status && b.license_status !== "UNVERIFIED"),
+}));
+
 const ep = {
   id: S.id,
   fps: S.fps, width: S.width, height: S.height,
@@ -52,8 +83,12 @@ const ep = {
   videoBitrateK: S.videoBitrateK,
   fileName: S.fileName,
   blocks,
+  materials,
+  wordsAlignment: { file: path.basename(wordsFile), sha256: wordsSha,
+    note: wordsDecl && wordsDecl.note ? wordsDecl.note : "the alignment this episode is built on; the build refuses any other file or a changed one" },
 };
 fs.mkdirSync(outDir, { recursive: true });
+fs.copyFileSync(wordsFile, path.join(outDir, path.basename(wordsFile)));
 fs.writeFileSync(path.join(outDir, "episode.json"), JSON.stringify(ep, null, 1));
 const total = blocks.reduce((a, b) => a + b.seconds, 0);
 console.log(`[make_episode] ${blocks.length} blocks, ${blocks.reduce((a, b) => a + b.titles.length, 0)} titles, ${total.toFixed(3)}s`);

@@ -5,13 +5,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 const SYS = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 let pass = 0, fail = 0;
 const ok = (n, c, d) => { if (c) { pass++; console.log(`ok   ${n} — ${d}`); } else { fail++; console.log(`BAD  ${n} — ${d}`); } };
 const run = (dir) => spawnSync("node", [path.join(SYS, "bin", "make_episode.mjs"), path.join(dir, "desc.json"), path.join(dir, "titles.json"), path.join(dir, "out")], { encoding: "utf8" });
-const mk = (settings) => {
+const mk = (settings, { words = true } = {}) => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "basira-ep-"));
-  fs.writeFileSync(path.join(d, "desc.json"), JSON.stringify({ approved_audio: { path: "a.wav", sha256: "abc", fps: 25 }, blocks: [] }));
+  /* a real alignment file: the converter records its hash and copies it beside the
+   * episode, so the episode is self-contained */
+  let decl = null;
+  if (words) {
+    fs.writeFileSync(path.join(d, "words.json"), JSON.stringify({ words: [{ word: "x", at: 0.5 }] }));
+    decl = { file: "words.json", sha256: crypto.createHash("sha256").update(fs.readFileSync(path.join(d, "words.json"))).digest("hex") };
+  }
+  fs.writeFileSync(path.join(d, "desc.json"), JSON.stringify({ approved_audio: { path: "a.wav", sha256: "abc", fps: 25 }, blocks: [], ...(decl ? { words_alignment: decl } : {}) }));
   fs.writeFileSync(path.join(d, "titles.json"), "{}");
   if (settings) fs.writeFileSync(path.join(d, "episode_settings.json"), JSON.stringify(settings));
   return d;
@@ -34,5 +42,27 @@ const mk = (settings) => {
     ep ? `id ${ep.id} · ${ep.width}x${ep.height} · ${ep.fileName}` : r.stderr.slice(0, 80));
   ok("no Roanoke value survives in the output", ep && !/roanoke|ayutthaya/i.test(JSON.stringify(ep)), "no roanoke/ayutthaya string in episode.json");
 }
-console.log(`\nMAKE EPISODE TESTS ${fail ? "FAILED" : "PASS"}: ${pass}/${pass + fail} — an episode declares its own numbers or it is refused`);
+
+{
+  const r = run(mk({ id: "ep", fps: 25, width: 1920, height: 1080, endCard: "c.mp4", endCardSeconds: 3, motionPerMinute: 4, videoBitrateK: 16000, fileName: "ep.mp4" }, { words: false }));
+  ok("a descriptor with no words alignment is refused", r.status === 2 && /no words alignment/.test(r.stderr), r.stderr.trim().split("\n")[0].slice(0, 90));
+}
+{
+  const d = mk({ id: "ep", fps: 25, width: 1920, height: 1080, endCard: "c.mp4", endCardSeconds: 3, motionPerMinute: 4, videoBitrateK: 16000, fileName: "ep.mp4" });
+  const r = run(d);
+  const out = path.join(d, "out", "episode.json");
+  const ep = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, "utf8")) : null;
+  ok("a complete descriptor produces an episode with its alignment recorded", r.status === 0 && ep && ep.wordsAlignment && /^[0-9a-f]{64}$/.test(ep.wordsAlignment.sha256), ep ? String(ep.wordsAlignment && ep.wordsAlignment.file) : "no episode");
+  ok("the alignment file is copied beside the episode", ep && fs.existsSync(path.join(d, "out", ep.wordsAlignment.file)));
+  ok("every plate becomes a material with its hash", ep && Array.isArray(ep.materials) && ep.materials.every((m) => m.id && m.sha256 && m.role === "block plate"), ep ? `${(ep.materials || []).length} material(s)` : "");
+}
+{
+  const d = mk({ id: "ep", fps: 25, width: 1920, height: 1080, endCard: "c.mp4", endCardSeconds: 3, motionPerMinute: 4, videoBitrateK: 16000, fileName: "ep.mp4" });
+  const desc = JSON.parse(fs.readFileSync(path.join(d, "desc.json"), "utf8"));
+  desc.words_alignment.sha256 = "0".repeat(64);
+  fs.writeFileSync(path.join(d, "desc.json"), JSON.stringify(desc));
+  const r = run(d);
+  ok("an alignment that is not the one the descriptor names is refused", r.status === 2 && /not the one the descriptor names/.test(r.stderr), r.stderr.trim().split("\n")[0].slice(0, 90));
+}
+console.log(`\nMAKE EPISODE TESTS ${fail ? "FAILED" : "PASS"}: ${pass}/${pass + fail} — an episode declares its own numbers, its alignment and its materials, or it is refused`);
 process.exit(fail ? 1 : 0);
