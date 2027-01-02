@@ -1,8 +1,8 @@
 {
- "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+ "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
  "branch": "fix/runner-and-records",
  "tool": "node",
- "ran_at": "2027-01-02T10:01:52+0200",
+ "ran_at": "2027-01-02T10:15:43+0200",
  "results": {
   "chunk_key_tests.mjs": {
    "rc": 0,
@@ -67,6 +67,13 @@
    "last": "gate_journal_tests: 13 passed, 0 failed",
    "blocked": false
   },
+  "gate_selftest.mjs": {
+   "rc": 0,
+   "out_sha256": "b29e38a1a33cc2251646835af3ff6edad5d2fbdf8519b76988cebdcdf5cba189",
+   "bytes": 20801,
+   "last": "GATE SELFTEST PASS: 134/134",
+   "blocked": false
+  },
   "gate_wiring_tests.mjs": {
    "rc": 0,
    "out_sha256": "09780814371df7d8363149a147bae520848f099f4c3bf9e695a428576b4910c5",
@@ -97,8 +104,8 @@
   },
   "master_audio_rule_tests.mjs": {
    "rc": 0,
-   "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d",
-   "bytes": 736,
+   "out_sha256": "8eb4bf4ee793792f75f89ae47b54774a937aeedef7da6e01d112cc8d1e14b5a1",
+   "bytes": 984,
    "last": "PASS an unreadable film is UNVERIFIED, not a pass — ffprobe could not read the audio stream",
    "blocked": false
   },
@@ -132,9 +139,23 @@
   },
   "selftest_record_tests.mjs": {
    "rc": 0,
-   "out_sha256": "172ce7963e18e93fd4012e05bbe7e288a4c2b7ce59c04ff0981ad0005247fcc4",
+   "out_sha256": "69cc2a5b274f16cd0474a69c5ce2c2a3c526144ba477d88966f62e800d6c8805",
    "bytes": 737,
    "last": "PASS it is stable across calls",
+   "blocked": false
+  },
+  "sfx_sheet_source_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "273595fc4c6f675f2cdb3693e6bed664627123a7db99946c32b86f50e2cb6dec",
+   "bytes": 413,
+   "last": "PASS a sheet that is not the one the episode records is caught — the episode's cue sheet is not the one it records — on disk 853d55a5dbdb0db6, declared 000",
+   "blocked": false
+  },
+  "smoke_stages_tests.mjs": {
+   "rc": 124,
+   "out_sha256": "544753a9c981578b3c5b450cf63ba0283ac952ac7b4c5a3cb39db55643bad269",
+   "bytes": 421,
+   "last": "PASS stage assemble runs without a programming error — exit 0",
    "blocked": false
   },
   "title_ink_window_tests.mjs": {

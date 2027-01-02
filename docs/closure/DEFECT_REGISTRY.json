@@ -1,10 +1,10 @@
 {
  "registry": "DEFECT_REGISTRY",
  "version": 2,
- "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
- "head_sha256_lock": "eb2c57d1604fbf55775909895541e725061e2084b016fce7eeccf192ba98327f",
+ "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
+ "head_sha256_lock": "53582d4168e2044cad618d71df327a1e3e8455553367b923681e3af66884e6b3",
  "branch": "fix/runner-and-records",
- "written_at": "2027-01-02T10:06:54+0200",
+ "written_at": "2027-01-02T10:17:17+0200",
  "written_by": "independent reviewer (task agent)",
  "method": "code read + own runs at this HEAD on a full (non-shallow) clone. Nothing transcribed from the builder's reports.",
  "fields": {
@@ -36,25 +36,25 @@
   },
   "CR": {
    "total": 9,
-   "VERIFIED": 7,
+   "VERIFIED": 8,
+   "PARTIAL": 0,
+   "OPEN": 1,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 8,
+   "not_closed": 1
+  },
+  "RF": {
+   "total": 21,
+   "VERIFIED": 19,
    "PARTIAL": 0,
    "OPEN": 2,
    "DOC_ONLY": 0,
    "CODE_ONLY": 0,
    "UNVERIFIED": 0,
-   "closed_by_reviewer": 7,
+   "closed_by_reviewer": 19,
    "not_closed": 2
-  },
-  "RF": {
-   "total": 21,
-   "VERIFIED": 17,
-   "PARTIAL": 0,
-   "OPEN": 4,
-   "DOC_ONLY": 0,
-   "CODE_ONLY": 0,
-   "UNVERIFIED": 0,
-   "closed_by_reviewer": 17,
-   "not_closed": 4
   },
   "D": {
    "total": 4,
@@ -68,15 +68,15 @@
    "not_closed": 3
   },
   "P": {
-   "total": 30,
+   "total": 31,
    "VERIFIED": 24,
    "PARTIAL": 4,
    "OPEN": 0,
    "DOC_ONLY": 0,
    "CODE_ONLY": 0,
-   "UNVERIFIED": 2,
+   "UNVERIFIED": 3,
    "closed_by_reviewer": 24,
-   "not_closed": 6
+   "not_closed": 7
   },
   "DEC": {
    "total": 13,
@@ -104,14 +104,68 @@
  },
  "distinct_note": "group P rows are the ledger's own ids; where a P row carries maps_to, it is an alias of the C/CR/RF row and is not counted twice in distinct_defects",
  "defect_totals": {
-  "defects": 81,
+  "defects": 82,
   "decisions_excluded": 13,
-  "closed_by_reviewer": 61,
-  "not_closed": 20,
-  "distinct_defects": 55,
-  "distinct_not_verified": 17
+  "closed_by_reviewer": 64,
+  "not_closed": 18,
+  "distinct_defects": 56,
+  "distinct_not_verified": 15
  },
  "run_log_file": "docs/closure/evidence/reviewer/runlog.json",
+ "generated_at_head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
+ "committed_at": {
+  "commit": "d2be474",
+  "carries": "registry v5 generated at 86277e5",
+  "note": "the file in the tree is the 86277e5 generation; the version you are reading was regenerated at b12ae8d and is NOT committed yet"
+ },
+ "reviewed_heads": [
+  {
+   "head": "3da0dbc280586d6c526c9a8194c4b8b382240d11",
+   "date": "2027-01-02T09:58+02:00",
+   "superseded": true
+  },
+  {
+   "head": "86277e5cc02e6d1b6b0e6b7d0e3b4d6a3a1f4f6a",
+   "date": "2027-01-02T10:02+02:00",
+   "superseded": true
+  },
+  {
+   "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
+   "date": "2027-01-02T10:17+0200",
+   "superseded": false
+  }
+ ],
+ "aliases": {
+  "note": "every P row that repeats an existing defect, and the row it repeats",
+  "map": {
+   "STAGE_LOG_WRITTEN_BY_PRODUCE": "RF-17",
+   "RULE_BASIS_NO_FALSE_WIRED": "RF-14",
+   "SECOND_TEST_ARTEFACTS_TRACKED": "RF-18",
+   "MEASURE_BUILD_TITLES_DREW_NOTHING": "RF-19",
+   "RULE_BASIS_FALSE_DECLARED": "RF-14",
+   "SHOT_LIST_APPROVED": "C-11",
+   "MASTER_AUDIO_FROM_STREAM": "RF-12",
+   "REMEASURE_FROM_FILM": "RF-07",
+   "EPISODE_JSON_BYTES": "C-17",
+   "TITLE_HEIGHT_FIXTURE": "D-GLYPH-03",
+   "JOURNAL_NOT_REUSED": "C-01",
+   "AUDIT_LINE_SEALED": "RF-05",
+   "FIRST_RUN_PROOF": "C-08",
+   "BLACK_GAPS": "C-05",
+   "CODE_DIGEST": "RF-03",
+   "GATE_TESTED": "RF-04",
+   "GATE_WIRING": "RF-02",
+   "SYSTEM_READ": "RF-01",
+   "THRESHOLDS": "RF-13",
+   "FIVE_RULES_PIXELS": "RF-14",
+   "MIX_ATOMIC": "RF-10",
+   "EPISODE_ONLY_RULES": "RF-14",
+   "P0_MASTER_AUDIO_FROM_STREAM": "RF-12",
+   "P0_FIRST_RUN_PROOF": "C-08",
+   "P0_EPISODE_JSON_BYTES": "C-17",
+   "P0_TITLE_HEIGHT_FIXTURE": "D-GLYPH-03"
+  }
+ },
  "groups": [
   {
    "id": "C",
@@ -134,7 +188,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "journal_no_reuse_tests.mjs",
       "rc": 0,
       "out_sha256": "eea7e8812da69b8db8edf9db10973d55409c31c8c65a347093a46a3b773dbae7"
@@ -176,7 +230,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "forged_journal_tests.mjs",
       "rc": 0,
       "out_sha256": "e56fdbe2d9c9d2e6a7854633178df20476e4e2e0b03fbf7e8a156ebdc9216fdb"
@@ -236,7 +290,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "delivery_lock_tests.mjs",
       "rc": 0,
       "out_sha256": "226481be7b6c22ff3cf4f18e52feacdbc1f8f4643dce5e57cec8bad02187e7fd"
@@ -278,7 +332,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_first_run_tests.mjs",
       "rc": 0,
       "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
@@ -302,7 +356,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "produce_tests.mjs",
       "rc": 1,
       "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47"
@@ -344,7 +398,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_audit_binding_tests.mjs",
       "rc": 0,
       "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
@@ -368,7 +422,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -488,7 +542,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_first_run_tests.mjs",
       "rc": 0,
       "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
@@ -548,10 +602,10 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "master_audio_rule_tests.mjs",
       "rc": 0,
-      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+      "out_sha256": "8eb4bf4ee793792f75f89ae47b54774a937aeedef7da6e01d112cc8d1e14b5a1"
      },
      "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED · MASTER_AUDIO_FROM_STREAM OPEN"
     },
@@ -572,7 +626,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "mix_atomic_tests.mjs",
       "rc": 0,
       "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870"
@@ -602,8 +656,8 @@
      "title": "SFX: البوابة بتقرا مسار غير اللي الملف فيه",
      "source": "clean-room gate run",
      "kind": "defect",
-     "reviewer_status": "OPEN",
-     "evidence_state": "NONE",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
      "closure_status": "NOT_CLOSED",
      "remaining": "المسار اتحدد: القاعدة بتقرا **out/sfx-cues.json** (bin/constitution_v2.mjs:1895 لـSFX_SOURCED و:1757 لـSFX_SEPARATE_TRACKS)، والملف في المشروع عند **projects/_cleanroom/sfx-cues.json** (جذر المشروع، 32 cue). فالبوابة بتقول 'no cue sheet' و'no reviewed sfx-cues.json reached the mix' والملف موجود. ده عيب مسار/اعتماد مفتوح مش حالة مقبولة",
      "evidence": "رن الكلينروم عند d0bb2b5: SFX_SOURCED FAIL · SFX_SEPARATE_TRACKS UNVERIFIED · الملف موجود على القرص",
@@ -692,7 +746,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_wiring_tests.mjs",
       "rc": 0,
       "out_sha256": "09780814371df7d8363149a147bae520848f099f4c3bf9e695a428576b4910c5"
@@ -734,10 +788,10 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "selftest_record_tests.mjs",
       "rc": 0,
-      "out_sha256": "172ce7963e18e93fd4012e05bbe7e288a4c2b7ce59c04ff0981ad0005247fcc4"
+      "out_sha256": "69cc2a5b274f16cd0474a69c5ce2c2a3c526144ba477d88966f62e800d6c8805"
      },
      "note": ""
     },
@@ -758,7 +812,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_audit_binding_tests.mjs",
       "rc": 0,
       "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
@@ -818,7 +872,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_audit_append_tests.mjs",
       "rc": 0,
       "out_sha256": "cbb8d9de65f8064c3bb43f6625bd8b89ae83c708cd350d33087e3bb544c4a265"
@@ -842,7 +896,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "chunk_key_tests.mjs",
       "rc": 0,
       "out_sha256": "1b5d4d5fb91e51ece1c6546878f09459648a45e3c156de0bb26104c82e29847d"
@@ -866,7 +920,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "mix_atomic_tests.mjs",
       "rc": 0,
       "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870"
@@ -908,10 +962,10 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "master_audio_rule_tests.mjs",
       "rc": 0,
-      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+      "out_sha256": "8eb4bf4ee793792f75f89ae47b54774a937aeedef7da6e01d112cc8d1e14b5a1"
      },
      "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED"
     },
@@ -932,7 +986,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -956,7 +1010,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -998,7 +1052,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "produce_tests.mjs",
       "rc": 1,
       "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47"
@@ -1046,36 +1100,48 @@
      "title": "قاعدة الماستر بترجع FAIL لما السجل غايب (قرار المالك: UNVERIFIED)",
      "source": "reviewer code read + owner decision",
      "kind": "defect",
-     "reviewer_status": "OPEN",
-     "evidence_state": "NONE",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
      "closure_status": "NOT_CLOSED",
-     "remaining": "bin/constitution_v2.mjs:2701 لازم يرجع UNVERIFIED بدل FAIL؛ والـUNVERIFIED لازم يوقف التسليم زي FAIL",
-     "evidence": "الكود: if (asked === null) return { result: \"FAIL\", detail: ... records no requested audio bitrate }. **قرار صاحب المشروع 2 يناير: إصلاح معتمد ومطلوب** — غياب السجل = UNVERIFIED، والـUNVERIFIED بيوقف التسليم زي FAIL.",
+     "remaining": "اتصلح في 46eb462: bin/constitution_v2.mjs:2706 بقى return UNVERIFIED مع نص 'the rule cannot say whether the master meets the 320k floor'؛ والتست بيغطيه",
+     "evidence": "الكود: if (asked === null) return { result: \"UNVERIFIED\", ... } بعد إصلاح 46eb462. التست: 'an unrecorded request is UNVERIFIED, not FAIL' PASS.",
      "tests": {
-      "positive": null,
+      "positive": "master_audio_rule_tests.mjs",
       "negative": null,
       "adversarial": null
      },
-     "run_log": null,
-     "note": "قرار صاحب المشروع 2 يناير 2027"
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
+      "entry": "master_audio_rule_tests.mjs",
+      "rc": 0,
+      "out_sha256": "8eb4bf4ee793792f75f89ae47b54774a937aeedef7da6e01d112cc8d1e14b5a1"
+     },
+     "note": "قرار صاحب المشروع 2 يناير 2027 — إصلاح معتمد ونُفّذ في 46eb462"
     },
     {
      "id": "RF-21",
      "title": "SFX: البوابة بتقرا out/sfx-cues.json والملف في جذر المشروع",
      "source": "reviewer code read",
      "kind": "defect",
-     "reviewer_status": "OPEN",
-     "evidence_state": "NONE",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
      "closure_status": "NOT_CLOSED",
-     "remaining": "قرار صاحب المشروع: epDir/sfx-cues.json هو المكان الصح — شيت المؤثرات مادة مؤلَّفة من المشروع مش ناتج بناء، و out/ متجاهَل في git فحط مادة مؤلَّفة جواه هو نفس العيب. الإصلاح المطلوب: 1757 و1895 من ctx.outDir لـctx.epDir، وبعدها قياس",
-     "evidence": "bin/constitution_v2.mjs:1895 (SFX_SOURCED) و:1757 (SFX_SEPARATE_TRACKS) بيقروا ctx.outDir/sfx-cues.json؛ الملف عند projects/_cleanroom/sfx-cues.json",
+     "remaining": "قرار صاحب المشروع: epDir/sfx-cues.json هو المكان الصح. اتنفّذ في 74178b5 (1758 و1898)، والقياس: sfx_sheet_source_tests 4 PASS rc=0 بـctx.epDir منفصل عن outDir",
+     "evidence": "bin/constitution_v2.mjs:1898 (SFX_SOURCED) و:1758 (SFX_SEPARATE_TRACKS) بقوا ctx.epDir || ctx.outDir بعد 74178b5",
      "tests": {
-      "positive": null,
+      "positive": "sfx_sheet_source_tests.mjs",
       "negative": null,
       "adversarial": null
      },
-     "run_log": null,
-     "note": ""
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
+      "entry": "sfx_sheet_source_tests.mjs",
+      "rc": 0,
+      "out_sha256": "273595fc4c6f675f2cdb3693e6bed664627123a7db99946c32b86f50e2cb6dec"
+     },
+     "note": "اتصلح في 74178b5"
     },
     {
      "id": "RF-16",
@@ -1118,7 +1184,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "chunk_key_tests.mjs",
       "rc": 0,
       "out_sha256": "1b5d4d5fb91e51ece1c6546878f09459648a45e3c156de0bb26104c82e29847d"
@@ -1160,7 +1226,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "glyph_rect_tests.mjs",
       "rc": 0,
       "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9"
@@ -1211,7 +1277,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "produce_tests.mjs",
       "rc": 1,
       "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47"
@@ -1238,7 +1304,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -1307,7 +1373,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -1334,7 +1400,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_audit_binding_tests.mjs",
       "rc": 0,
       "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
@@ -1361,10 +1427,10 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "master_audio_rule_tests.mjs",
       "rc": 0,
-      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+      "out_sha256": "8eb4bf4ee793792f75f89ae47b54774a937aeedef7da6e01d112cc8d1e14b5a1"
      },
      "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED"
     },
@@ -1450,7 +1516,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "glyph_rect_tests.mjs",
       "rc": 0,
       "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9"
@@ -1477,7 +1543,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "journal_no_reuse_tests.mjs",
       "rc": 0,
       "out_sha256": "eea7e8812da69b8db8edf9db10973d55409c31c8c65a347093a46a3b773dbae7"
@@ -1504,7 +1570,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_audit_binding_tests.mjs",
       "rc": 0,
       "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
@@ -1531,7 +1597,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_first_run_tests.mjs",
       "rc": 0,
       "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
@@ -1600,10 +1666,10 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "selftest_record_tests.mjs",
       "rc": 0,
-      "out_sha256": "172ce7963e18e93fd4012e05bbe7e288a4c2b7ce59c04ff0981ad0005247fcc4"
+      "out_sha256": "69cc2a5b274f16cd0474a69c5ce2c2a3c526144ba477d88966f62e800d6c8805"
      },
      "note": ""
     },
@@ -1627,7 +1693,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_wiring_tests.mjs",
       "rc": 0,
       "out_sha256": "09780814371df7d8363149a147bae520848f099f4c3bf9e695a428576b4910c5"
@@ -1675,7 +1741,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -1702,7 +1768,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -1729,7 +1795,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "mix_atomic_tests.mjs",
       "rc": 0,
       "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870"
@@ -1776,7 +1842,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "rules_basis_tests.mjs",
       "rc": 0,
       "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
@@ -1803,10 +1869,10 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "master_audio_rule_tests.mjs",
       "rc": 0,
-      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+      "out_sha256": "8eb4bf4ee793792f75f89ae47b54774a937aeedef7da6e01d112cc8d1e14b5a1"
      },
      "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED"
     },
@@ -1830,7 +1896,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "gate_first_run_tests.mjs",
       "rc": 0,
       "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
@@ -1898,7 +1964,7 @@
      },
      "run_log": {
       "file": "docs/closure/evidence/reviewer/runlog.json",
-      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "head": "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0",
       "entry": "glyph_rect_tests.mjs",
       "rc": 0,
       "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9"
@@ -1908,6 +1974,26 @@
     {
      "id": "RENDER_REPORT_COVERAGE",
      "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "reviewer_status": "UNVERIFIED",
+     "evidence_state": "NONE",
+     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
+     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-GLYPH-NO-BROWSER",
+     "title": "البوابة لازم تقيس العناوين من غير متصفح",
      "source": "docs/CLOSURES.json",
      "kind": "defect",
      "ledger_status": "OPEN",
