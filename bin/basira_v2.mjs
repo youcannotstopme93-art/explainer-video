@@ -25,7 +25,7 @@ import { filmAudioBitrateK, filmAudioArgs, prepareFilmAudio } from "../engine/en
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
-import { journalName, codeDigest } from "../engine/gate_journal.mjs";
+import { journalName, codeDigest, inputsDigest } from "../engine/gate_journal.mjs";
 import { sealed, verifySeal } from "../engine/evidence_seal.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -941,7 +941,9 @@ async function gate(film) {
   const settingsFile = path.join(OUT, "build_settings.json");
   let settingsSha = null;
   if (fs.existsSync(settingsFile)) { try { const b = JSON.parse(fs.readFileSync(settingsFile, "utf8")); settingsSha = b.film_inputs ? b.film_inputs.fingerprint : (b.video ? b.video.fingerprint : null); } catch {} }
-  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha,
+  /* every journal line carries this key, and a line without it is not read */
+  const journalKey = inputsDigest({ film: filmSha, ...journalParts });
+  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha, journalKey,
     // an owner approval is only ever about one film, by hash
     ownerApproval: (() => { const f = path.join(OUT, "owner_approval.json"); try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch { return null; } })() };
   /* A verdict belongs to the film, the episode, the constitution, the settings,

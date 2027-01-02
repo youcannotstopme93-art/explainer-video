@@ -2892,16 +2892,27 @@ export async function runGate(doc, ctx) {
   // a resumed run continues from the journal instead of starting over.
   const journalPath = ctx.gateJournal || null;
   const statePath = ctx.gateState || (journalPath ? journalPath.replace(/\.jsonl$/, ".state.json") : null);
+  /* A journal line is only this run's answer when it carries this run's key: the
+   * film, every input, the sidecars, the settings, the code and the mode. The
+   * audit (2 Jan 2027) wrote PASS for every rule into a journal and the gate took
+   * them all; an entry that cannot name the key it was written under is not read. */
+  const key = ctx.journalKey || null;
   const done = new Map();
+  let ignored = 0;
   if (journalPath && fs.existsSync(journalPath)) {
     for (const line of fs.readFileSync(journalPath, "utf8").split("\n")) {
       if (!line.trim()) continue;
-      try { const it = JSON.parse(line); done.set(it.id, it); } catch {}
+      try {
+        const it = JSON.parse(line);
+        if (!key || it.key !== key) { ignored++; continue; }
+        done.set(it.id, it);
+      } catch {}
     }
   }
+  if (ignored) console.error(`journal: ${ignored} line(s) carry no key for this run — ignored, those rules are checked again`);
   const journal = (it) => {
     if (!journalPath) return;
-    fs.appendFileSync(journalPath, JSON.stringify(it) + "\n");
+    fs.appendFileSync(journalPath, JSON.stringify(key ? { ...it, key } : it) + "\n");
     if (statePath) fs.writeFileSync(statePath, JSON.stringify({
       last: it.id, result: it.result, at: new Date().toISOString(),
       examined: done.size + 1, total: doc.rules.length + 1,
