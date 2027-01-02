@@ -16,15 +16,15 @@ const LIVE = [
   "docs/closure/CLOSURE_REGISTRY.json",
   "docs/closure/MERGED_REGISTRY.json",
   "docs/closure/PHASE_COVERAGE.json",
-  "docs/reports/PHASE0_REPORT.md",
   "docs/reports/STATUS.md",
   "docs/reports/GENERATIONS.md",
   "docs/evidence/index.md",
-  "docs/closure/evidence/phase-0/run-manifest.json",
   "docs/closure/evidence/phase-1/run-manifest.json",
-  "docs/closure/evidence/phase-2/run-manifest.json",
 ];
 const HISTORICAL = [
+  { path: "docs/reports/PHASE0_REPORT.md", generation: "4b92bd1ced7a6db83e744c1ec145c78796115966", reason: "frozen: the phase-0 report is certified at the delivery commit and is never regenerated", note: null },
+  { path: "docs/closure/evidence/phase-0/run-manifest.json", generation: "4b92bd1ced7a6db83e744c1ec145c78796115966", reason: "frozen: phase 0 is closed and certified at the delivery commit; this manifest is never regenerated", note: null },
+  { path: "docs/closure/evidence/phase-2/run-manifest.json", generation: "4b92bd1ced7a6db83e744c1ec145c78796115966", reason: "frozen: phase 2 has not started; the manifest is the one phase 0 was delivered with", note: null },
   { path: "docs/closure/DEFECT_REGISTRY_REVIEWER_b12ae8d.json", generation: "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0", reason: "the reviewer's own defect registry, kept byte for byte", note: "docs/closure/DEFECT_REGISTRY_REVIEWER_b12ae8d.note.md" },
   { path: "docs/closure/VERIFY_REPORT_REVIEWER.md", generation: "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0", reason: "the reviewer's own verification report, kept byte for byte", note: "docs/closure/VERIFY_REPORT_REVIEWER.note.md" },
   { path: "docs/closure/GENERATION_REPORT_REVIEWER.md", generation: "b12ae8d62eb9fc6b6a3d864372082e6be4096dd0", reason: "the reviewer's own generation report, kept byte for byte", note: "docs/closure/GENERATION_REPORT_REVIEWER.note.md" },
