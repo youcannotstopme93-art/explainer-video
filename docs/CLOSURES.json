@@ -67,7 +67,8 @@
     "commit": "6779adc",
     "file": "engine/chunk_key.mjs",
     "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
-   }
+   },
+   "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
   },
   {
    "id": "D-GLYPH-02",
@@ -85,12 +86,13 @@
     "commit": "a2a9cd5",
     "file": "bin/titlecheck.mjs",
     "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
-   }
+   },
+   "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
   },
   {
    "id": "D-GLYPH-03",
-   "status": "CLOSED_CODE_ONLY",
-   "root_cause": "the ink height was measured inside the title band, so any element sharing the band was counted as title ink.",
+   "status": "CLOSED",
+   "root_cause": "the ink height was measured across the title band, so an element sharing the band (a counter 120 px tall beside a 60 px title) was counted as title ink: the band measured 160 px for a 60 px title.",
    "fix_commit": "308face",
    "not_proven_why": "covered by bin/glyph_rect_tests.mjs (6/6, with a plate-cancelling measure and a counter-in-band case) and the second project now measures 105 px inside the 93-112 window, but no exit code before the fix was recorded.",
    "files": [
@@ -103,7 +105,15 @@
     "commit": "308face",
     "file": "engine/title_ink.mjs",
     "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
-   }
+   },
+   "positive_test": "bin/evidence/repro_D-GLYPH-03.mjs — inside the title's own box the same frame measures 60 px, the title's own height; bin/glyph_rect_tests.mjs PASS (exit_after 0)",
+   "negative_test": "the parent commit's own instrument (66d0459, loaded as it shipped) measures 160 px on the same frame: the defect reproduced on the parent, exit_before 1",
+   "adversarial_test": "bin/glyph_rect_tests.mjs carries the case 'inside the title's box the counter does not count — 100': a 100 px counter inside the measured box must not change the title's height",
+   "exit_before": 1,
+   "exit_after": 0,
+   "impact_review": "the second project's VISIBLE_GLYPH_HEIGHT reads 105 px inside the 93-112 window; VERSIONS.lock re-pinned; the fix changes the measurement only, not any drawn pixel or approved text.",
+   "evidence": "evidence_bundle/D-GLYPH-03/{before,after}.log",
+   "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
   },
   {
    "id": "D-SMOKE-01",
@@ -120,7 +130,8 @@
     "commit": "3e2cd56",
     "file": "bin/smoke_stages_tests.mjs",
     "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
-   }
+   },
+   "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
   },
   {
    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
@@ -138,7 +149,8 @@
     "commit": "e91b712",
     "file": "projects/second_test/out/film.mp4",
     "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
-   }
+   },
+   "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
   },
   {
    "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",

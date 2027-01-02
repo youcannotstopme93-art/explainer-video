@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T07:01:30.060Z",
+  "written_at": "2027-01-02T07:03:48.767Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -253,6 +253,10 @@
     "bin/episode_input_immutable_tests.mjs": {
       "sha256": "0e3fe878e4f2f5568d2e44cf5a74518070c3a0eb591f909642806c9872c0b0b5",
       "bytes": 1852
+    },
+    "bin/evidence/repro_D-GLYPH-03.mjs": {
+      "sha256": "1eb905b07d761f2f1382f1c15af3a1651887e5f394af366f8a85a8da225ab6d0",
+      "bytes": 2839
     },
     "bin/evidence_bundle.mjs": {
       "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855",

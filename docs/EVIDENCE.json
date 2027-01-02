@@ -16,9 +16,20 @@
    "before_commit": "8537aab^",
    "fix_commit": "8537aab",
    "file": "bin/produce.mjs",
-   "before_swap": ["bin/produce.mjs"],
+   "before_swap": [
+    "bin/produce.mjs"
+   ],
    "before_cmd": "node bin/produce_tests.mjs",
    "after_cmd": "node bin/produce_tests.mjs"
+  },
+  {
+   "id": "D-GLYPH-03",
+   "title": "the title's ink is measured inside the title's own box",
+   "before_commit": "66d0459",
+   "fix_commit": "308face",
+   "file": "engine/title_ink.mjs",
+   "before_cmd": "node bin/evidence/repro_D-GLYPH-03.mjs",
+   "after_cmd": "node bin/glyph_rect_tests.mjs"
   }
  ]
 }
