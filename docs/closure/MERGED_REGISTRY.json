@@ -1,6 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs.",
- "head": null,
+ "head": "0442958b7e2874e924e0d219caf0d9c983b7dea6",
+ "generated_at_head": "0442958b7e2874e924e0d219caf0d9c983b7dea6",
  "summary": {
   "rows": 96,
   "defects": 82,
