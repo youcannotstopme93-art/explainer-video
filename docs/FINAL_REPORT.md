@@ -1,112 +1,92 @@
 # Titles and font — status on HEAD
 
 Repository `youcannotstopme93-art/explainer-video`, branch `roanoke-v6`.
-This file is regenerated from the gates and tests at the commit it is committed with; the commit that
-carries it is the state it describes. Numbers from an older commit are not evidence of the current one.
+**This file describes commit `fa5e4c5a00c1a555682eae4ccfc58534f2d65970`** and nothing later. It is
+regenerated from the tree, the tests and the measurements at that commit. Any document in this repo
+that names another SHA is older than this one.
 
-The owner asked for two tracks to be kept apart (2 Jan 2027 02:34), so this report has two: **A** is
-closing technical gaps in titles, elements and gates, with evidence and tests. **B** is producing the
-episode's graphics — the drawing, the maps, the tables, the timeline, the composition, the sync with the
-narration. A green gate in A says nothing about B, and a frame that looks right in B is not a closed
-gap in A.
+Two tracks, kept apart (owner, 2 Jan 2027 02:34). **A** is closing technical gaps in titles, elements
+and gates, with evidence and tests. **B** is producing the episode's graphics — the drawing, the maps,
+the tables, the timeline, the composition, the sync with the narration. A green gate in A says nothing
+about B, and a frame that looks right in B is not a closed gap in A. A green gate is also not episode
+readiness.
 
 ## A · Technical gaps
 
-### CLOSED
+### CLOSED, with the evidence at this commit
 
 | item | evidence |
 |---|---|
 | The title face | Noto Kufi Arabic Black, weight 900, one file, one definition. On a real frame: film vs title face IoU 0.9963, film vs control (Cairo) 0.5008. White ink 94 px (window 93–112). `docs/TITLE_FRAME_EVIDENCE.md` |
 | The gold rule | On the same frame: 290 px wide, 2.5 px thick, 6 px below the gold ink, centre 1107.5 vs keyword 1108. Single definition in `engine/gold_rule.js` |
 | One alignment source | `episode.wordsAlignment` with a SHA-256 check; no pin, wrong pin or missing file → `ALIGNMENT_PIN`. No fallback |
-| The gap law | 5 s max, 0 overlap, measured on the clock; `title_gap_rule_tests` 15/15 when the episode has no gap (it is 14/15 today for the b30 hole the owner opened on 2 Jan 2027) |
+| **The page cannot be moved by a title** | `#titles` is clipped, so a wide line cannot widen the RTL document and shift `#stage`. Measured: document scrollWidth 2491 → 1920 on b27, and the same shift was on 12 lines in 10 blocks. `1f66ee0` |
+| **A title is set to fit the frame** | Shrink to the 1030 px reference down to 56 px, then two lines, split where the wider half is smallest. Width measured with the same canvas metric the line is drawn with. 281 titles in 31 blocks: 0 outside the frame, 8 on two lines, scrollWidth 1920 everywhere. `2eedc2a` |
+| **A check that refuses a clipped title** | `bin/title_fit_check.mjs` exits 1 on any canvas outside the frame or a document that is not 1920; `bin/title_fit_tests.mjs` 7/7 with positive and negative cases. On the episode: 281 titles, 0 outside, exit 0. `96b42d6` |
+| **The three content words are measured** | بعدها 105.48–105.72 · يجيلهم 328.46–328.84 · إنجلترا 692.38–692.88, each by forced alignment inside the window between measured neighbours, with the method and its evidence recorded on the token. `words_alignment_tests` 14/14. `baee46c`, `968417f`, `74d806f` |
+| **The gap law** | Widest gap 4.58 s (law 5 s), max overlap 0 → `TITLE_GAP` 0. `title_gap_rule_tests` 15/15. `fa5e4c5` |
 | Counts derived from tokens | `provenance.counts` and `kinds` generated from the tokens, with a test that refuses a mismatch |
-| The build's guard agrees with the law | it stops on the three unmeasured content words, not on 24; `build_guard_tests` 2/2 |
-| `NO_VALUE` | 0. Every string an element draws is in its script line, spoken in its block, documented in `projects/roanoke_v6/documented_labels.json`, or linked to named alignment tokens. The nine that were left were decided by the owner on 2 Jan 2027 02:08 and applied in `7c9a78e`, `4895e38`, `9847165`, `dd41cc5` — each decision is in `docs/OFF_WORD_AND_NO_VALUE.md` |
-| `SPOKEN_EXTENT` | 0. A label linked to the words it is drawn from cannot stay on screen after the last of those words (new reject, `dd41cc5`; `docs/RULES.md`) |
-| `OFF_WORD` | 0. 22 drifts snapped, and the six that were not drifts resolved one by one (`docs/OFF_WORD_AND_NO_VALUE.md`) |
-| `TITLE_END_UNMEASURED` | 0. The rule was reading block-relative `out` as absolute (`ef4e148`) |
+| The build's guard | passes the alignment stage: 0 unverified content words, 21 function words barred from anchoring |
+| `NO_VALUE` · `SPOKEN_EXTENT` · `OFF_WORD` · `TITLE_END_UNMEASURED` | 0 each, as recorded in `docs/RULES.md` and `docs/OFF_WORD_AND_NO_VALUE.md` |
 
-### OPEN
+### The b30 gap is filled by a proposal, not by approved text
 
-| rule | count | why |
+The 13.62 s hole (882.06–895.68) now carries four titles cut from the words measured inside it, each
+anchored on a measured content word. They carry `source: main_proposal`, `proposed_by` and
+`needs_owner_review: true`. **They are not approved text and no document may treat them as approved.**
+The law is satisfied by them; the wording is still the owner's to accept or replace.
+
+### OPEN — and what is actually blocking
+
+| item | state | why |
 |---|---|---|
-| `TITLE_GAP` | 1 | b30 runs 13.62 s with no title (882.06 → 895.68) after the owner deleted its two fragments on 2 Jan 2027 02:43. Filling it is new wording, which is his to write; the rule is not relaxed to hide it |
-| `TITLE_ANCHOR_UNVERIFIED` | 0 | closed in `87175e6` (the anchor may be found 1.5 s before the block's start, distance rule unchanged, four tests) and `bc49fc7` (b23 «مش استنتاج») |
-| `DUP_WORD` | 0 | closed in `2fcaa98` (b13.il enters after the title's gold, on the next measured word) and `5e4c22c` (b27's timeline stops drawing «الخريطة»; the title and its gold stay) |
-| approved assets | 0 missing · 0 unrecorded | `node bin/asset_integrity.mjs` measures every file the episode makes a claim about: **73 of 73 verified by hash**, 0 mismatches, 0 missing. b24's map raster was missing (the element named it and the project did not hold it, so the frame drew the vector coastline) and was put where the renderer looks in `8f47984`, with its hash recorded on the element; the frame at 705 s now draws the shaded relief. The 23 assets that had no hash were recorded on the owner's decision in `docs/APPROVED_ASSETS.json`, which says in its own text that it records today's bytes and is not proof of the original files |
+| The gate as a whole | **UNVERIFIED at this commit** | `--only=gate` needs `out/episode.mp4`; there is no rendered film in the tree. The gate cannot be run, so no total failure count can be claimed |
+| `out/master.mp4` | missing | the sandbox reset removed it; `--only=encode` stops on it. `--only=mix` has to run first |
+| Extracted plate frames | only `b06` has frames (750 files); the other 30 blocks have none | without frames the render path cannot be exercised for those blocks, so "the film renders" is unproven for 30 of 31 |
+| `fixed_assets_tests` | 2 failures | the constitution carries 99 rules and 72 mandatory; the test still pins 97 and 70. Two rules were added without updating that pin |
+| `endcard_scope_tests` | 7/10 | three cases need the render path and stop on the missing film |
+| `frames_cover_tests` | 1 failure | the frames stage exits 1 without frames on disk |
+| `material_coverage_tests` | 1 failure | the render-path case cannot run without the film |
+| `mix_atomic_tests` | 5/7 | the gate does not give its own message for a mix with no report and for a mix made without the limiter |
+| `quality_rules_tests` | 35/37 | two quality rules do not change their answer on a bad input |
+| `runsh_order_test` | 2/4, and over 90 s | four orderings are not held |
+| `dup_word_tests` | 1 failure | pre-existing: its clean-episode fixture writes no `wordsAlignment` pin, so it reports `ALIGNMENT_PIN` |
+| `title_order_tests` | 14/1 | pre-existing b02 case, untouched by this work |
 
-### UNVERIFIED
+## Tests on this commit
 
-- **بعدها · يجيلهم · إنجلترا** — no trusted measurement after four sources (whisper small int8 with sentence prompts, ±1.5/±2.5 s windows, hotwords, 0.85× atempo, and a float32 beam-10 pass). The build stops on them. No estimate, no gap split, no lowered limit.
-- **b04** — anchors on «إنجلترا», one of those three words; it cannot be closed until that word is measured.
+75 test files were run on `fa5e4c5`: `bin/*_tests.mjs`, `bin/*_test.mjs`, `bin/*_tests.py`, each in its
+own process with a 90 s limit, exit code recorded. **66 exit 0 · 8 exit 1 · 1 timed out**
+(`runsh_order_test.mjs`). `plate_letters_tests.py` is Python and was re-run with `python3`: exit 0,
+2 checks, 0 failures. The failures are the table above; none of them is a title or alignment failure.
 
-## B · The episode's graphics — no claim of production readiness
+The counting method: a file counts as a test if it is named `*_tests.mjs`, `*_test.mjs` or
+`*_tests.py` under `bin/`. Probes, measurements and one-off scripts (`elements_align.mjs`,
+`title_ref_measure.mjs`, `gate_smoke.mjs`, …) are not tests and are excluded. Engine modules are the
+21 `.js` files in `engine/`; `bin/` holds 170 `.mjs`/`.py` files, of which 75 are tests.
 
-What has been decided and applied on the owner's word, and what it looks like on a frame:
+## B · Graphics
 
-| change | frame evidence | what is left for the owner |
-|---|---|---|
-| b17.il deleted entirely (`9d6fdad`) | before: the element's «مكان»/«ناس» and gold caption «بعت» sat across the approved title; after: the title reads alone | b17 now carries its last 21.3 s on titles only. The gap rule counts titles as coverage (owner, 1 Jan 2027), so nothing fails — but no element draws in that stretch |
-| b28's table loses its empty «الفئة» column (`24be57b`) | before: two headers, the category column blank; after: one centred column under «العدد» — 7 · 4 · ولدان وست | the frame no longer says what each number counts. The narration says it at that moment; the table does not. Keeping it as it stands, or dropping the table, is a composition decision, not a gate one |
-| b04's timeline drops three events (`7c9a78e`) | 1584 · 1585 · 1588 on one line, evenly spaced | the timeline now shows three of the six years it used to; whether that is still a timeline worth drawing is a composition question |
-| b23's «مين مش استنتاج» loses «مين» (`bc49fc7`) | the title now begins on the word «مش» at 688.58 s | none — it is one word shorter and lands on its own words |
-| b30's two fragments deleted (`85d339f`) | the block now runs four titles instead of six | the 13.62 s hole they leave needs a title written from the words spoken there, or the gap stays |
-| b13.il enters after the title's gold (`2fcaa98`) | the word «نار» is drawn once, by the title | none — the element is 0.388 s later than the 0.33 s asked for, because an entry has to land on a measured word and 366.22 is the next one |
-| b27's timeline stops drawing «الخريطة» (`5e4c22c`) | the year 1608 leaves the timeline with its label; the title keeps its gold | the element is still anchored on the word «1608», a year it no longer draws — a word decision, so it stays |
+- **Lighting of the plates.** Every plate was measured at one-second resolution (`signalstats` YAVG).
+  9 ranges in 8 blocks sit under 60 for more than a second: b05 0–40 s (30.4), b09 40–49 (38.1),
+  b12 25–33 (52.6), b13 0–4 (51.8), b20 0–4 (44.6), b25 0–12 (52.3), b28 0–10 (49.6), b31 3–9 (54.9)
+  and 15–17 (57.9). Six of them are fire or candle subjects (04_fire_light, 06_paper_maps_ink) and are
+  dark by subject; **b13 and b20 are not from the categorised approved stock sets** and are the two
+  that have to be judged against their line, the lighting and the licence before anything is replaced.
+  Nothing was replaced.
+- **What a frame can and cannot show here.** Only b06 has plate frames, so the black in a still of any
+  other block is the missing video, not the element. `docs/GRAPHICS_REVIEW.md` records this and
+  withdrew the earlier band table.
+- **The element-level `rect` on an illustration is read by nothing.** `drawIllustration` places a
+  drawing from `data.pos`, `data.width`, `data.height` (defaults 900×560 at 960,520); `data.rect` is
+  read only by the `d.file` branch. Setting b13's element `rect` to the full frame left the frame
+  byte-identical; changing the data did not. b13's illustration is one 64 px gold word in a 400×300
+  viewBox, so it is a word card whatever box it is given — the owner's composition decision.
 
-Not done, and not claimed: a graphics-motion review of the episode block by block (drawing quality, map
-composition, table legibility, timeline rhythm, sync with the narration as a viewer sees it). The gates
-above prove that what is drawn comes from the narration and lands on its words. They do not prove the
-episode's graphics are ready.
+## Documents
 
-## Tests at this commit
-
-| suite | result | exit |
-|---|---|---|
-| elements_tests | 119 passed, 0 failed | 0 |
-| asset_integrity_tests | 11 passed, 0 failed | 0 |
-| title_gap_rule_tests | 14/15 | 0 — the 15th is the b30 gap above |
-| title_gap_coverage_tests | 6/0 | 0 |
-| title_sync_tests | 14/14 | 0 |
-| title_order_tests | 14 pass, 1 fail | 0 — pre-existing and untouched by this work: its b02 case reads data that did not change, and neither the test nor `engine/title_order.js` differs from `34a64f5` |
-| title_count_rules_tests | 8/0 | 0 |
-| title_timeline_tests | 9/9 | 0 |
-| title_digits_tests | 17/0 | 0 |
-| title_purpose_tests | 8/0 | 0 |
-| title_useful_tests | 7/0 | 0 |
-| overlap_rules_tests | 14/0 | 0 |
-| rejection_tests | 6/0 | 0 |
-| gate_wiring_tests | 3/3 | 0 |
-| gate_audit_tests | 19/0 | 0 |
-| element_dwell_tests | 8/0 | 0 |
-| constitution_tests | 11/0 | 0 |
-| constitution_integrity_tests | 10/0 | 0 |
-| words_alignment_tests | 13/14 | 1 — the 14th is this project's own check, FAIL on the three words |
-| title_font_single_source_tests | 18/18 | 0 |
-| title_face_ready_tests | 4/4 | 0 |
-| gold_rule_render_tests | 8/8 | 0 |
-| gold_rule_single_source_tests | pass (its last line is a source excerpt, the exit code is the result) | 0 |
-| build_guard_tests | 2/2 | 0 |
-| dup_word_tests | 1 failure | 1 — pre-existing and unchanged: its clean-episode fixture writes no `wordsAlignment` pin, so it reports `ALIGNMENT_PIN`; the same suite at `34a64f5` fails the same way |
-
-Gate on this tree: exit 1 — `TITLE_GAP` 1 (b30, 13.62 s) · `TITLE_ANCHOR_UNVERIFIED` 0 · `DUP_WORD` 0 ·
-`OFF_WORD` 0 · `NO_VALUE` 0 · `SPOKEN_EXTENT` 0 · `TITLE_END_UNMEASURED` 0 · `GAP` 0;
-`TITLE_NOT_IN_SCRIPT` 0, `TITLE_ANCHOR_FUNCTION` 0. 31 blocks, 37 typed elements (24 illustrations,
-4 maps, 5 counters, 3 timelines, 1 table), 2081 measured tokens, 65 warnings.
-
-## Text changes and their status
-
-No title wording is changed in the approved path. The six rewrites in 8eb6c7e were restored in 833248f
-and stay in the log only. The five gap-filling titles are approved by the owner as written.
-
-The owner's decisions of 2 Jan 2027 changed element data only: three b04 timeline events removed, three
-b28 row labels removed and then the empty column with them, the two b28 headers documented by name,
-b17's label linked to its words with the element's exit moved from 11.29 s to 8.74 s, b17's
-illustration removed, b23's title one word shorter, b30's two fragments deleted, b13.il's entry moved
-onto the next measured word, and b27's timeline label removed. One wording changed, by his instruction:
-«مين مش استنتاج» became «مش استنتاج». No other approved text was rewritten and no design token was
-touched.
-
-The anchor window was widened by 1.5 s before a block's start on his instruction (`87175e6`); the
-1.5 s distance rule, the function-word rule, the end rule and the gap law are unchanged.
+`PROJECT_INVENTORY.json` and `AUDIT_REPORT.md` were regenerated by `node bin/audit_report.mjs` at this
+commit (574 tracked files). `docs/VIDEO_INVENTORY.json` is the video inventory: 44 paths named by
+episode.json, 44 present, 0 missing, 50 media files outside `out/` of which 22 are unused, and 784
+generated files under `out/` (750 of them b06's frames). `BASIRA_PRODUCTION_SPEC.md` is marked
+historical: it was written on 1 Jan 2027 against an older tree and is not the current state.

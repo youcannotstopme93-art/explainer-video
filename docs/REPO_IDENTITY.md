@@ -1,3 +1,7 @@
+> **تاريخي — ليس الحالة الحالية.** الـSHAs اللي تحت اتقرأت من GitHub في وقت كتابة الملف؛
+> `roanoke-v6` بقى `fa5e4c5a00c1a555682eae4ccfc58534f2d65970`. الملف لسه مرجع لهوية الريبو،
+> لكن أرقام الفروع اللي جواه قديمة.
+
 # Which repository this work lives in — with the evidence
 
 Work for the Roanoke episode lives in **youcannotstopme93-art/explainer-video**, branch **roanoke-v6**.

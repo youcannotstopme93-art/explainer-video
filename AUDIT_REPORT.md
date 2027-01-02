@@ -1,11 +1,11 @@
 # Audit report
 
 - branch: `roanoke-v6`
-- HEAD: `8f28fc90415f147c0006854d8bbe3794f57c05f8`
-- generated: 2027-01-01T12:06:45.739Z
+- HEAD: `fa5e4c5a00c1a555682eae4ccfc58534f2d65970`
+- generated: 2027-01-02T01:41:52.503Z
 - command: `node bin/audit_report.mjs`
-- working tree: clean
-- tracked files: 527
+- working tree: 1 changed path(s)
+- tracked files: 574
 
 ## Assets in custody
 
@@ -90,39 +90,33 @@
 
 | ext | count |
 | --- | --- |
-| .mjs | 150 |
+| .mjs | 181 |
 | .mp4 | 90 |
-| .json | 70 |
+| .json | 74 |
 | .jpg | 64 |
-| .md | 27 |
+| .md | 39 |
+| .js | 21 |
 | .mp3 | 20 |
 | .py | 16 |
-| .js | 15 |
-| .png | 12 |
+| .png | 13 |
 | .svg | 12 |
 | .geojson | 8 |
 | .txt | 8 |
 | .sh | 6 |
-| .ttf | 5 |
+| .ttf | 4 |
 | .html | 4 |
 | .m4a | 3 |
 | .their-backup | 2 |
 | .wav | 2 |
 | .pyc | 2 |
+| .mdc | 1 |
 | (none) | 1 |
 | .csv | 1 |
 | .lock | 1 |
 | .022dda2 | 1 |
-| .prev | 1 |
-| .approved | 1 |
-| .rejected | 1 |
-| .pending | 1 |
-| .v3_68px_045fade | 1 |
-| .v3_unit6_0256328f | 1 |
-| .v3prev | 1 |
 
 ## git status
 
 ```
-(clean)
+?? docs/VIDEO_INVENTORY.json
 ```
