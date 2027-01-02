@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T02:58:55.383Z",
+ "at": "2027-01-02T03:39:41.510Z",
  "head": null,
  "counts": {
   "rendered": 14,
@@ -42,8 +42,8 @@
    "block": "b05",
    "seconds": 30,
    "framesNeeded": 750,
-   "framesOnDisk": 750,
-   "chunks": 2,
+   "framesOnDisk": 266,
+   "chunks": 3,
    "state": "rendered"
   },
   {
@@ -74,8 +74,8 @@
    "block": "b09",
    "seconds": 30,
    "framesNeeded": 750,
-   "framesOnDisk": 750,
-   "chunks": 1,
+   "framesOnDisk": 147,
+   "chunks": 3,
    "state": "rendered"
   },
   {
@@ -106,7 +106,7 @@
    "block": "b13",
    "seconds": 30,
    "framesNeeded": 750,
-   "framesOnDisk": 750,
+   "framesOnDisk": 0,
    "chunks": 3,
    "state": "rendered"
   },
@@ -250,8 +250,8 @@
    "block": "b31",
    "seconds": 20.8,
    "framesNeeded": 520,
-   "framesOnDisk": 520,
-   "chunks": 1,
+   "framesOnDisk": 314,
+   "chunks": 3,
    "state": "rendered"
   }
  ]
