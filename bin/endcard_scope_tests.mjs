@@ -4,6 +4,7 @@
  * render never consumes an end card, so the approved-set gate must not stand in
  * its way; assembly and delivery do consume it, and must refuse exactly as hard.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -27,6 +28,14 @@ const run = (dir, args) => {
   const r = spawnSync("node", ["bin/basira.mjs", dir, ...args], { encoding: "utf8", timeout: 120000 });
   return { status: r.status, out: `${r.stdout || ""}${r.stderr || ""}` };
 };
+/* every fixture here runs the real build, and the build refuses an unpinned
+ * alignment before it reaches the coverage or the closer gate. The fixtures pin
+ * one, so each case measures the rule it is named for. */
+const pinFor = (dir) => {
+  const body = JSON.stringify({ tokens: [{ text: "نار", start: 0.5, end: 1.0, status: "exact", kind: "content" }] });
+  fs.writeFileSync(path.join(dir, "words.json"), body);
+  return { file: "words.json", sha256: crypto.createHash("sha256").update(body).digest("hex") };
+};
 const plate = path.join(ROOT, "short.mp4");
 spawnSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=25:duration=2",
   "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", plate], { timeout: 60000 });
@@ -36,7 +45,7 @@ spawnSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320
   const dir = path.join(ROOT, "render");
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({
-    id: "scope_render", fps: 30,
+    id: "scope_render", fps: 30, wordsAlignment: pinFor(dir),
     blocks: [{ id: "zz_one", seconds: 30, srcFps: 25, plateMaterial: "zz_one_plate", plate: "short.mp4", titles: [], elements: [] }],
     materials: [{ id: "zz_one_plate", path: "short.mp4", sha256: "" }],
   }, null, 1));
@@ -56,7 +65,7 @@ spawnSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320
     { id: "cand.zz2", filename: "also-not-on-disk.mp4", sha256: "1".repeat(64), authoritative: true, status: "approved" },
   ] }));
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({
-    id: "scope_assemble", fps: 30, registry: "reg.json",
+    id: "scope_assemble", fps: 30, wordsAlignment: pinFor(dir), registry: "reg.json",
     blocks: [{ id: "zz_one", seconds: 2, srcFps: 25, plateMaterial: "zz_one_plate", plate: "short.mp4", titles: [], elements: [] }],
     materials: [{ id: "zz_one_plate", path: "short.mp4", sha256: "" }],
   }, null, 1));
@@ -75,7 +84,7 @@ spawnSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320
   const sha = crypto.createHash("sha256").update(fs.readFileSync(card)).digest("hex");
   fs.writeFileSync(path.join(dir, "reg.json"), JSON.stringify({ assets: [{ id: "scope.card", filename: "card.mp4", sha256: sha, authoritative: true, status: "approved" }] }));
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({
-    id: "scope_ok", fps: 30, registry: "reg.json", endCard: "card.mp4",
+    id: "scope_ok", fps: 30, wordsAlignment: pinFor(dir), registry: "reg.json", endCard: "card.mp4",
     blocks: [{ id: "zz_one", seconds: 2, srcFps: 25, plateMaterial: "zz_one_plate", plate: "short.mp4", titles: [], elements: [] }],
     materials: [{ id: "zz_one_plate", path: "short.mp4", sha256: "" }],
   }, null, 1));
