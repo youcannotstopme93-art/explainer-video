@@ -143,3 +143,32 @@ Moving b30.il onto «وصلت» at 872.12 s put the element's label «وصلت»
 owner-approved title «المجموعة وصلت هناك» shows the same word in gold: **DUP_WORD rose 2 → 3**, 4.28 s
 together. Nothing was changed to hide it. The choice is the title's gold keyword («وصلت» → «المجموعة»)
 or the element's label — both are approved design, so both need his word.
+
+## Proof for the four, on the published commit
+
+| element | commit | before | after | duration | origin |
+|---|---|---|---|---|---|
+| b08.il | 24701a9 | b07 180–210, b08 210–240, b08.il in 0.771 | b07 180–209.84, b08 209.84–240, b08.il in 0.00 | unchanged (28.40) | in 24701a9 |
+| b24.mp | 24701a9 | in 0.4, out 29.91 | in 7.79 on «عن», out 30.00 (clamped) | 29.51 -> 22.21 on screen | in 24701a9 |
+| b27.timeline1 | 24701a9 | in 0.96 on «1608» at 780.96 | in 5.64 on «١٦٠٨» at 785.64 | 20.94, unchanged | in 24701a9 |
+| b28.table1 | 24701a9 | in 0.27, out 29.0 | in 13.14 on «رجالة» at 823.14, out 30.00 | 28.73 -> 16.86 | in 24701a9 |
+
+b08 boundary: the film still ends at 920.8 s, there are still 31 blocks in the same order, and b07/b08
+meet at 209.84 with no overlap. b24.mp and b28.table1 were clamped at their block end rather than given
+time outside the block.
+
+## The three DUP_WORD cases and where each came from
+
+1. **b13** — title «وبالليل شافوا نور نار كبير» carries gold «نار» while the illustration on screen says
+   «نار» (0.32 s together). Approved text on both sides; open by the owner's decision.
+2. **b27** — title «مش من الخريطة» carries gold «الخريطة» while the timeline says «الخريطة» (0.90 s).
+   Same: approved text, open by decision.
+3. **b30** — created by moving b30.il onto «وصلت» at 872.12: the element's caption «وصلت» sat under the
+   approved title «المجموعة وصلت هناك» whose gold is «وصلت» (4.28 s). The owner directed removing the
+   element's duplicate caption and keeping its visual function; the caption is gone, the two gold
+   circles remain, and the title is untouched. DUP_WORD is back to 2.
+
+Frame evidence: before `/tmp/b30before/b30_875p5.png`, after `/tmp/b30after/b30_875p5.png` — same
+moment, the caption under the title is gone and the title with its gold word and rule is unchanged.
+Observation worth naming: the illustration's two circles are not visible in that frame either way, so
+what the element contributes visually at 875.5 s is nothing but the caption that was removed.
