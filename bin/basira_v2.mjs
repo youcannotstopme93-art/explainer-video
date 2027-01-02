@@ -28,7 +28,7 @@ import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
 import { journalName, codeDigest, inputsDigest } from "../engine/gate_journal.mjs";
-import { sealed, verifySeal } from "../engine/evidence_seal.mjs";
+import { seal, sealed, verifySeal } from "../engine/evidence_seal.mjs";
 import { downgradeFast } from "../engine/gate_mode.mjs";
 import path from "node:path";
 import crypto from "node:crypto";

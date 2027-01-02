@@ -1,8 +1,8 @@
 {
- "run_id": "11f5abe136ca39a2eed1d6eb",
- "at": "2027-01-02T04:40:37.170Z",
+ "run_id": "6858640edf1d875ea98a5bbb",
+ "at": "2027-01-02T05:02:35.414Z",
  "film": "cleanroom.mp4",
- "film_sha256": "4109c94e3e25b589b95e3e2616f3fb51b981fef3e96dbabf36cdbe403ca7d226",
+ "film_sha256": "6fdcb916f86744ef5912a907482ea17dbd4b9c0c05f65837ee3276ca2437bce0",
  "decision": "FAIL",
  "gate_mode": "delivery",
  "items": [
@@ -27,8 +27,8 @@
   {
    "id": "NARRATOR_IN_MIX",
    "type": "mandatory",
-   "result": "PASS",
-   "detail": "film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = 0.905 — the narrator's sound is in the film"
+   "result": "FAIL",
+   "detail": "film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.345 — the film does not carry this recording"
   },
   {
    "id": "MUSIC_SOURCE_UNTOUCHED",
@@ -45,8 +45,8 @@
   {
    "id": "LOGO_IN_FILM",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "logo 130px at 56,44 · 1.1s 0.762 · 5.5s 0.762 · 9.9s 0.055 · floor 0.45 — the logo is not in that box on the film"
+   "result": "PASS",
+   "detail": "logo 130px at 56,44 · 0.8s 0.762 · 4s 0.762 · 7.21s 0.762 · floor 0.45"
   },
   {
    "id": "LICENSE_EVERY_ASSET",
@@ -57,8 +57,8 @@
   {
    "id": "NO_SUCCESS_WITHOUT_PROOF",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "no out/gate_history.json — this film has no record of an earlier run"
+   "result": "PASS",
+   "detail": "first run on film 6fdcb916f867: the verdict FAIL was reached by both passes of this run (1 earlier run(s) on disk)"
   },
   {
    "id": "YOUTUBE_READONLY",
@@ -94,13 +94,13 @@
    "id": "MASTER_LUFS",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "-36.15 LUFS vs target -16 ±1.0"
+   "detail": "-17.75 LUFS vs target -16 ±1.0"
   },
   {
    "id": "TRUE_PEAK",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "-34.68 dBTP vs ceiling -1.5"
+   "detail": "-1.83 dBTP vs ceiling -1.5"
   },
   {
    "id": "TITLE_SYNC",
@@ -172,7 +172,7 @@
    "id": "MUSIC_MINUS_19DB",
    "type": "quality",
    "result": "FAIL",
-   "detail": "no out/audio_report.json — nothing measured the mix"
+   "detail": "the mix produced no music stem — the music/narrator balance cannot be measured"
   },
   {
    "id": "TITLE_SIZE_NUMERIC",
@@ -303,14 +303,14 @@
   {
    "id": "SFX_SEPARATE_TRACKS",
    "type": "quality",
-   "result": "FAIL",
-   "detail": "cue sheet has 32 cues but out/mix.m4a does not exist — nothing was mixed"
+   "result": "MEASURED",
+   "detail": "2 cues on the sfx stem · mix.m4a present (aac,2) · 1 files"
   },
   {
    "id": "MIX_IS_NEW_FILE",
    "type": "quality",
    "result": "MEASURED",
-   "detail": "film audio b844d490f2fb vs recording 6ebb5cf54f43 (both decoded to 48k stereo PCM) — the film's audio is a new file"
+   "detail": "film audio 90331373c08f vs recording 6ebb5cf54f43 (both decoded to 48k stereo PCM) — the film's audio is a new file"
   },
   {
    "id": "QUALITY_TITLE_SCALE_BY_DENSITY",
@@ -328,19 +328,19 @@
    "id": "SFX_SOURCED",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "the episode carries no sfx-cues.json — there is no sheet to compare with the approved one"
+   "detail": "2 cues against 2 titles — auto-generation indicator, cues must follow events not every line of text"
   },
   {
    "id": "SFX_BALANCE",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "no out/audio_report.json — the mix stage produced no measured report"
+   "detail": "the audio report is from run 54a15b22, the film was built in run 25bdefda"
   },
   {
    "id": "AUDIO_BUS_MEASURED",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "the measurement could not run: no out/audio_report.json — the mix stage recorded no stems, so the film's sound cannot be split into narrator and bus"
+   "detail": "the measurement could not run: the film's audio is not the mix sum (correlation 0.948 < 0.98) — the stems describe a different mix, so measuring them would not measure this film"
   },
   {
    "id": "RENDER_COMPLETE",
@@ -351,68 +351,68 @@
   {
    "id": "BUILD_GATE_SETTINGS_MATCH",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "out/build_settings.json is missing a section (needs video, audio_gate and film_inputs) — the build did not fingerprint what it built"
+   "result": "PASS",
+   "detail": "video 3a6359333e50 match · audio_gate 4d5662a8b546 match · film_inputs 5ed154decba3 match · carried_video_build 3a6359333e50 (2027-01-02T04:31:05.690Z) · gate code changed since the build (6 file(s): file bin/constitution_v2.mjs: build 639cc0874e0e ≠ gate undefined; file bin/settings_v2.mjs: build 80fd0e3c8eb8 ≠ gate undefined) — recorded, not a picture change"
   },
   {
    "id": "FILM_MATCHES_BUILD",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "film 4109c94e3e25 matches the build that wrote it · 15787644 bytes"
+   "detail": "film 6fdcb916f867 matches the build that wrote it · 15916763 bytes"
   },
   {
    "id": "HUMAN_MOTION_BEAUTY",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "HUMAN_COMPOSITION",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "HUMAN_MAP_STORY",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "HUMAN_MATERIAL_FIT",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "HUMAN_ARABIC",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "HUMAN_LEVEL_ABOVE_B01",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "HUMAN_FILM_APPROVAL",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "the end card's last 3.00s carry no readable audio — the end-card sound is missing"
+   "result": "PASS",
+   "detail": "film 11.008s = master 11.000s (0.2 frame, tolerance 1) · end-card tail 3.00s at -18.3 dB"
   },
   {
    "id": "SPEC_SCOPE",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "docs/DECISIONS_LOCKED.json · D15_TITLE_GOLD_ONLY: no scope recorded | docs/DECISIONS_LOCKED.json · D15_TITLE_GOLD_ONLY: no approved_at recorded | docs/DECISIONS_LOCKED.json · D01_TITLE_SHAPE is scoped to roanoke_episode — it does not cover cleanroom | docs/DECISIONS_LOCKED.json · D04_MUSIC_MINUS_19DB_NOT_APPLICABLE is scoped to roanoke_episode — it does not cover cleanroom (+2)"
+   "result": "PASS",
+   "detail": "117 specs and decisions each carry scope, approved_at and source; 4 scoped to another episode and correctly not applied here, the rest cover cleanroom; 2 old-episode spec(s) absent from this build"
   },
   {
    "id": "NO_EPISODE_ABSOLUTE_PATHS",
@@ -430,7 +430,7 @@
    "id": "MIX_GATE",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "the mix gate produced no measurement (exit 1): rnal/process/task_queues:103:5)\n    at async Promise.all (index 1)\n    at async file:///workspace/merged_basira/basira/bin/mix_gate.mjs:87:33\n\nNode.js v22.24.0\n"
+   "detail": "bus -38.1 LU under the narrator · true peak -1.8 dBFS · 0 clipped sample(s) · speech coverage null% — SFX bus is only -38.1 LU under the voice where it sounds (min 10) — too loud; 31 window(s) above +10 dB over the voice (any duration fails); sustained exceedance of +38.1 dB lasting more than 100 ms (max +3)"
   },
   {
    "id": "TITLE_NOT_IN_SCRIPT",
@@ -483,8 +483,8 @@
   {
    "id": "RULE_PARITY",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "rules with no implementation: none · checks with no rule: check_fixed_assets_persisted"
+   "result": "PASS",
+   "detail": "100 rules and 90 checks line up in both directions"
   },
   {
    "id": "PROFESSIONAL_REFERENCE_MAX",
@@ -496,7 +496,7 @@
    "id": "MASTER_AUDIO_320K",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "240 kbps aac — a 320k master measures about 315 kbps"
+   "detail": "267 kbps aac measured, and out/build_settings.json records no requested audio bitrate — the master's quality is unproven"
   },
   {
    "id": "ILLUSTRATION_REQUIRED",
@@ -519,8 +519,8 @@
   {
    "id": "GENERATED_VIDEO_ACCOUNTED",
    "type": "mandatory",
-   "result": "FAIL",
-   "detail": "15 generated clip(s) in the source pool, 15 neither used nor declared: flow_01_island_aerial-957f2230.mp4, flow_02_arrival-7b62b85a.mp4, flow_03_settlement-bd5a9c46.mp4, video-473cf4ea.mp4, video-713faf2b.mp4, video-8c99e4f8.mp4, video-8f04c265.mp4, video-9f07600e.mp4, video-a8877011.mp4, video-dba364f7.mp4, video-e0557356.mp4, video-e7e36a0a.mp4, video-e98d4c72.mp4, video-f508b55c.mp4, video-fe6dc819.mp4 — flow_01_island_aerial-957f2230.mp4 1280x720 24fps 5.034667s unaccounted · flow_02_arrival-7b62b85a.mp4 1280x720 24fps 5.034667s unaccounted · flow_03_settlement-bd5a9c46.mp4 1280x720 24fps 5.034667s unaccounted · video-473cf4ea.mp4 1280x720 24fps 5.034667s unaccounted · video-713faf2b.mp4 1280x720 24fps 5.034667s unaccounted · video-8c99e4f8.mp4 1280x720 24fps 5.034667s unaccounted · video-8f04c265.mp4 1280x720 24fps 5.034667s unaccounted · video-9f07600e.mp4 1280x720 24fps 5.034667s unaccounted · video-a8877011.mp4 1280x720 24fps 5.034667s unaccounted · video-dba364f7.mp4 1280x720 24fps 5.034667s unaccounted · video-e0557356.mp4 1280x720 24fps 5.034667s unaccounted · video-e7e36a0a.mp4 1280x720 24fps 5.034667s unaccounted · video-e98d4c72.mp4 1280x720 24fps 5.034667s unaccounted · video-f508b55c.mp4 1280x720 24fps 5.034667s unaccounted · video-fe6dc819.mp4 1280x720 24fps 5.034667s unaccounted"
+   "result": "UNVERIFIED",
+   "detail": "episode.json declares no generatedVideoSourceDirs — this episode has no generated-clip pool, and no other project's folder is scanned in its place"
   },
   {
    "id": "GENERATED_CLIP_REGISTERED_ON_ARRIVAL",
@@ -562,7 +562,7 @@
    "id": "CREATIVE_REVIEW_INDEPENDENT",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 4109c94e3e25"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 6fdcb916f867"
   },
   {
    "id": "SHOT_MATERIAL_BOUND",
