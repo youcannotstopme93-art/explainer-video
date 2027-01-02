@@ -109,7 +109,12 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
   try {
     if (fs.existsSync(journalPath)) for (const line of fs.readFileSync(journalPath, "utf8").split("\n")) {
       if (!line.trim()) continue;
-      try { const r = JSON.parse(line); done.set(r.block + "|" + r.text + "|" + r.moment + "|" + r.at, r); } catch {}
+      /* A journalled row is only reused when it was produced by the measure in use
+       * now. The cleanroom gate read 125 px rows measured before the plate-cancelling
+       * measure existed, because a row on disk outlived the code that made it
+       * (independent review, 2 Jan 2027). */
+      try { const r = JSON.parse(line); if (r.ink_measure !== "plate_delta") continue;
+        done.set(r.block + "|" + r.text + "|" + r.moment + "|" + r.at, r); } catch {}
     }
   } catch {}
   let page = null;

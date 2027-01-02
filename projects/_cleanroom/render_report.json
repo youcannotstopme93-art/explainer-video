@@ -1,0 +1,140 @@
+{
+ "titles": [
+  {
+   "text": "مرحبا بالعالم",
+   "font": "700 82px AmiriX",
+   "tofu": [],
+   "connected": true,
+   "width": 427,
+   "isolated": 605.4
+  },
+  {
+   "text": "تاني",
+   "font": "700 82px AmiriX",
+   "tofu": [],
+   "connected": true,
+   "width": 139,
+   "isolated": 224.4
+  }
+ ],
+ "in_film": {
+  "result": "PASS",
+  "titles": [
+   {
+    "block": "c01",
+    "text": "مرحبا بالعالم",
+    "gold": null,
+    "moment": "entry",
+    "at": 1.1,
+    "expected_ink_px": 20347,
+    "coverage": 1,
+    "extra": 0,
+    "gold_coverage": 1,
+    "glyph_runs": 0,
+    "glyph_runs_widest_px": 0,
+    "ink_height_px": 104,
+    "ink_measure": "plate_delta",
+    "block_height_px": 104
+   },
+   {
+    "block": "c01",
+    "text": "مرحبا بالعالم",
+    "gold": null,
+    "moment": "middle",
+    "at": 2,
+    "expected_ink_px": 20347,
+    "coverage": 1,
+    "extra": 0,
+    "gold_coverage": 1,
+    "glyph_runs": 0,
+    "glyph_runs_widest_px": 0,
+    "ink_height_px": 104,
+    "ink_measure": "plate_delta",
+    "block_height_px": 104
+   },
+   {
+    "block": "c01",
+    "text": "مرحبا بالعالم",
+    "gold": null,
+    "moment": "late",
+    "at": 3.05,
+    "expected_ink_px": 20347,
+    "coverage": 1,
+    "extra": 0,
+    "gold_coverage": 1,
+    "glyph_runs": 0,
+    "glyph_runs_widest_px": 0,
+    "ink_height_px": 104,
+    "ink_measure": "plate_delta",
+    "block_height_px": 104
+   },
+   {
+    "block": "c01",
+    "text": "تاني",
+    "gold": null,
+    "moment": "entry",
+    "at": 4.7,
+    "expected_ink_px": 7323,
+    "coverage": 1,
+    "extra": 0,
+    "gold_coverage": 1,
+    "glyph_runs": 0,
+    "glyph_runs_widest_px": 0,
+    "ink_height_px": 125,
+    "ink_measure": "plate_delta",
+    "block_height_px": 125
+   },
+   {
+    "block": "c01",
+    "text": "تاني",
+    "gold": null,
+    "moment": "middle",
+    "at": 5.1,
+    "expected_ink_px": 7323,
+    "coverage": 1,
+    "extra": 0,
+    "gold_coverage": 1,
+    "glyph_runs": 0,
+    "glyph_runs_widest_px": 0,
+    "ink_height_px": 125,
+    "ink_measure": "plate_delta",
+    "block_height_px": 125
+   },
+   {
+    "block": "c01",
+    "text": "تاني",
+    "gold": null,
+    "moment": "late",
+    "at": 5.65,
+    "expected_ink_px": 7323,
+    "coverage": 1,
+    "extra": 0,
+    "gold_coverage": 1,
+    "glyph_runs": 0,
+    "glyph_runs_widest_px": 0,
+    "ink_height_px": 125,
+    "ink_measure": "plate_delta",
+    "block_height_px": 125
+   }
+  ],
+  "detail": "6 scored title moments of 6 across 1 block(s) · worst coverage 1 (\"مرحبا بالعالم\" @ 1.1s) · most stray ink 0"
+ },
+ "blocks": [
+  {
+   "id": "c01",
+   "seconds": 8,
+   "titles": 2,
+   "elements": 0,
+   "status": "ok",
+   "chunks": 1,
+   "attempts": [],
+   "log": "out/logs/c01.ffmpeg.log",
+   "chunk_seconds": 10,
+   "rendered_seconds": 10,
+   "started_at": "2027-01-02T04:30:46.827Z"
+  }
+ ],
+ "__code": "f8de3907bbc3",
+ "__film": "6fdcb916f86744ef5912a907482ea17dbd4b9c0c05f65837ee3276ca2437bce0",
+ "__measure": "plate_delta"
+}

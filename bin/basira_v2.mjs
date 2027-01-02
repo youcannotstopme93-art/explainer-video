@@ -922,7 +922,11 @@ async function gate(film) {
   // only a complete measurement is cached: caching a failed or half-run title
   // layer would make the next window skip the check and report nothing
   if (renderReport && renderReport.in_film && Array.isArray(renderReport.in_film.titles) && renderReport.in_film.titles.length)
-    { ctxCache.renderReport = bindReport(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) }); saveCtxCache(); }
+    { const bound = bindReport(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) });
+      ctxCache.renderReport = bound; saveCtxCache();
+      /* the measurement lives in the project, not only in a cache: a number nobody
+       * can read in the repository is not evidence (independent review, 2 Jan 2027) */
+      try { fs.writeFileSync(path.join(epDir, "render_report.json"), JSON.stringify(bound, null, 1)); } catch {} }
   // is the narrator actually in the film's sound?
   let narrator = ctxCache.narrator ?? null;
   if (narrator) log(`narrator in film: cached (${narrator.result})`);
