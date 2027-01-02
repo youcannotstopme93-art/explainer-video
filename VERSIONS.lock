@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T08:29:17.877Z",
+  "written_at": "2027-01-02T08:38:50.611Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -123,8 +123,8 @@
       "bytes": 1944
     },
     "bin/closure_pack.mjs": {
-      "sha256": "c76fc02b2c4c47a9acf496840e9c07ed48dc01871219df356eee8cef6a385d00",
-      "bytes": 9272
+      "sha256": "dced59948239504f65882edaa2570ada5a024606d7bc639eb2f0482141d59cac",
+      "bytes": 9330
     },
     "bin/closure_record_tests.mjs": {
       "sha256": "570a87a2f5bef75bf862fd1b402e8db5f70b6b813743576f517a8b64b4031911",
@@ -139,8 +139,8 @@
       "bytes": 2278
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "3b60b5268c5d151c10c05b2e05c70015d30a3db40a1563f43e0cdb3bbc3ec32f",
-      "bytes": 217074
+      "sha256": "32a533e76d8d7901c161069a79a80a4507794dc95ac28017bb31abf2d0c9ef8b",
+      "bytes": 217302
     },
     "bin/content_matrix.mjs": {
       "sha256": "13c243d3510fc71a4f316c73be602f609b0d4c8b1e190b22906af53cfd33491c",
@@ -347,8 +347,8 @@
       "bytes": 4222
     },
     "bin/gate_first_run_tests.mjs": {
-      "sha256": "9c90daaec622f91e3c50497defd8f465f23f98de30a7ad0b742e8f2649ee604d",
-      "bytes": 2490
+      "sha256": "80311162d5237c5c95445af2bdbaee8013b78b0a9143a0a354152d475b273ccb",
+      "bytes": 2915
     },
     "bin/gate_journal_tests.mjs": {
       "sha256": "51303d3b3509798308fdf165016ab4c4321d02a7d3bbf96a05c8655b4600b6c5",
@@ -383,16 +383,16 @@
       "bytes": 4325
     },
     "bin/generation_binding.mjs": {
-      "sha256": "1c29d1d441ff5d110f1c71221837bcdba46c88833dd04de1e1f55a34bb57324e",
-      "bytes": 6706
+      "sha256": "3a8629906e840320dc1656382a83367bf0d6aa941e8994c013eae46de8f52472",
+      "bytes": 8654
     },
     "bin/generation_binding_tests.mjs": {
-      "sha256": "eb08c0e7a3794af53334434b3b672b96c3e09dc1e97710f965515405899e10c4",
-      "bytes": 3587
+      "sha256": "417de802e2bd087bb9f5f10be469800583b8b2334300da06db73c716464ebd54",
+      "bytes": 3676
     },
     "bin/generations.mjs": {
-      "sha256": "7ebbf8a55c147c654bde31921fd476d17c0e82d1ae60ae6a75000550374fff53",
-      "bytes": 2778
+      "sha256": "ae92cee12012d887205d00a9f7eb6bef0a8236695a32f7156af291cb6bb065e7",
+      "bytes": 2805
     },
     "bin/glyph_height_known_tests.mjs": {
       "sha256": "e441c758f3e643ce90a731f5bec8277e985bd83a1c5329aea38fa125fe4fdc66",
@@ -531,8 +531,8 @@
       "bytes": 4437
     },
     "bin/merged_registry.mjs": {
-      "sha256": "a5aa307f55ae3883d4bf4ad21bb6d04949b6236a5e8c809331bf833041f4ed54",
-      "bytes": 3895
+      "sha256": "7e4080360eabdb112bb6cbd64326dd7a0d7b39ff286806c071fc3b484be11b43",
+      "bytes": 3929
     },
     "bin/mix.mjs": {
       "sha256": "ccc065cf6ad808c705262b480d43694996158135fc1242daf8292de5297e8269",
@@ -611,8 +611,8 @@
       "bytes": 3988
     },
     "bin/phase_reports.mjs": {
-      "sha256": "9ac5bfeb17bd8b54cb3d10dc49bd7594c56dba91a91946f2d1d2e92ade1cd6a7",
-      "bytes": 11759
+      "sha256": "290138bac20e0f9e84391f744f34d88596a3b966ce40e131a54a6fdfaa2a225b",
+      "bytes": 12059
     },
     "bin/pixel_rules_tests.mjs": {
       "sha256": "ea52fcba95676eda7313abb4da0f7eb653e6bdd74b148b01d31ac56b0e8b7d5c",
@@ -687,8 +687,8 @@
       "bytes": 2836
     },
     "bin/registry_paths_tests.mjs": {
-      "sha256": "7d76a4613a57cbe18b5605ca5714d47e4cd1ee7a21b79e641b7b46298ec68579",
-      "bytes": 2999
+      "sha256": "9c73c507a8c5ba3c591311b9c1cab71d6964e74cef8b273863eb81363109e248",
+      "bytes": 3016
     },
     "bin/rejection_tests.mjs": {
       "sha256": "2c79aef0cdf09ed45058c1dae5a3962b27bb7f5cb1b9e7250e17a5e49cc89edd",
@@ -783,8 +783,8 @@
       "bytes": 2588
     },
     "bin/status_evidence_tests.mjs": {
-      "sha256": "1654eca30f1f1610482961a4c0626cd6c094870fbd488f8a3899165f2bd337e7",
-      "bytes": 5701
+      "sha256": "4f6becc169ea2599a8c544b1516fd7265cc8816eba430f0ed4caf9903550042f",
+      "bytes": 5718
     },
     "bin/subbutton.mjs": {
       "sha256": "d59ccd888670f0aa624a93f9ee82f16e9e1697ef716f9d836502fd917239ce68",
@@ -857,6 +857,10 @@
     "bin/title_gap_segments.mjs": {
       "sha256": "60143fa0390cedbea3885eca66b24bb0e0b5da9ae43d2d16aa6c498652bc4054",
       "bytes": 5683
+    },
+    "bin/title_height_fixture_tests.mjs": {
+      "sha256": "6c1ceea9484831fdb4daeac25086439dd1c18f06f99c611ca58a3726ee2e8501",
+      "bytes": 2189
     },
     "bin/title_ink_window_tests.mjs": {
       "sha256": "dba25ca9a0e7a9d72629ddd3a2d45924054b28a3bee11f6ddbc5be544128f4dc",
