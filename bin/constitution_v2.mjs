@@ -1752,7 +1752,10 @@ const CHECKS = {
   },
 
   async check_sfx_tracks(ctx) {
-    const cueFile = path.join(ctx.outDir, "sfx-cues.json");
+    /* CR-07: the cue sheet is the episode's own file, not an artefact of the
+     * output folder. Reading outDir meant a project whose sheet lives beside its
+     * episode.json was reported as having no cue sheet at all. */
+    const cueFile = path.join(ctx.epDir || ctx.outDir, "sfx-cues.json");
     const mixFile = path.join(ctx.outDir, "mix.m4a");
     if (!fs.existsSync(cueFile)) return { result: "UNVERIFIED", detail: "no cue sheet" };
     // the approved sheet is an object with a cues array; an older sheet is a
@@ -1892,7 +1895,7 @@ const CHECKS = {
     const v = validateLibrary(ctx.systemDir);
     if (!v.total) return { result: "FAIL", detail: "no sfx library in assets/sfx/manifest.json" };
     if (v.problems.length) return { result: "FAIL", detail: `${v.problems.length} library problems: ${v.problems.slice(0, 4).join("; ")}` };
-    const cueFile = path.join(ctx.outDir, "sfx-cues.json");
+    const cueFile = path.join(ctx.epDir || ctx.outDir, "sfx-cues.json");
     if (!fs.existsSync(cueFile)) return { result: "FAIL", detail: "cue sheet معتمد مفقود — no reviewed sfx-cues.json reached the mix" };
     let cues;
     try { cues = JSON.parse(fs.readFileSync(cueFile, "utf8")); }
