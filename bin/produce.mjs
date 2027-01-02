@@ -60,7 +60,9 @@ export const STAGES = [
   { id: "encode", rule: "ENCODE", run: (ep) => ["bin/basira.mjs", ep, "--only=encode"], cwd: ROOT },
   { id: "assemble", rule: "ASSEMBLY", run: (ep) => ["bin/basira.mjs", ep, "--only=assemble"], cwd: ROOT },
   { id: "gate", rule: "CONSTITUTION", run: (ep) => ["bin/basira.mjs", ep, "--only=gate"], cwd: ROOT },
-  { id: "delivery", rule: "DELIVERY", run: (ep) => ["bin/basira.mjs", ep, "--only=gate"], cwd: ROOT },
+  /* delivery is refused when the closure ledger is not honest: an item closed
+   * without its seven elements is not a delivered item (owner, 2 Jan 2027) */
+  { id: "delivery", rule: "DELIVERY", run: (ep) => ["bin/closure_record_tests.mjs"], cwd: ROOT },
 ];
 
 /* The stage log is written by the cycle itself, not by hand (independent review,
