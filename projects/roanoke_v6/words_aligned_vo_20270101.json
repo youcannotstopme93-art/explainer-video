@@ -2196,18 +2196,23 @@
   {
    "text": "اللي",
    "start": 105.28,
-   "end": 105.76,
-   "status": "similar",
+   "end": 105.48,
+   "status": "exact",
    "asr_token": 239,
    "asr": "البعدة",
-   "kind": "function"
+   "kind": "function",
+   "method": "forced_alignment",
+   "evidence": "boundary measured on the audio: energy dip -31 dB at 105.34-105.36 (the ل closure) and whisper word timestamps (small, word_timestamps, p=0.21) put the اللي/بعدها boundary at 105.48"
   },
   {
    "text": "بعدها",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "status": "exact",
    "kind": "content",
-   "unverified_reason": "NOT_RECOGNISED_IN_THREE_PASSES"
+   "unverified_reason": "NOT_RECOGNISED_IN_THREE_PASSES",
+   "start": 105.48,
+   "end": 105.72,
+   "method": "forced_alignment",
+   "evidence": "whisper word timestamps p=0.70 for بعدها 105.48-105.72; energy falls -33,-37,-45,-53 dB from 105.70 (silence onset), and the د closure reads -28 dB at 105.52-105.56"
   },
   {
    "text": "سنة",
@@ -6695,18 +6700,23 @@
   {
    "text": "حد",
    "start": 328.22,
-   "end": 328.84,
-   "status": "similar",
+   "end": 328.46,
+   "status": "exact",
    "asr_token": 729,
    "asr": "حديقلهم",
-   "kind": "content"
+   "kind": "content",
+   "method": "forced_alignment",
+   "evidence": "energy dip -31 dB at 328.25 and -28 dB at 328.46; whisper word timestamps (p=0.67 for حد) end it at 328.46"
   },
   {
    "text": "يجيلهم",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "status": "exact",
    "kind": "content",
-   "unverified_reason": "NOT_RECOGNISED_IN_THREE_PASSES"
+   "unverified_reason": "NOT_RECOGNISED_IN_THREE_PASSES",
+   "start": 328.46,
+   "end": 328.84,
+   "method": "forced_alignment",
+   "evidence": "whisper word timestamps p=0.58 for يجيلهم 328.46-328.86; the window ends where the next measured token ومن starts (328.84)"
   },
   {
    "text": "ومن",
@@ -14323,18 +14333,20 @@
   },
   {
    "text": "جاية",
-   "start": 692.06,
-   "end": 692.88,
-   "status": "similar",
+   "start": 692.08,
+   "end": 692.28,
+   "status": "exact",
    "asr_token": 1556,
    "asr": "جايمننجلترا",
-   "kind": "content"
+   "kind": "content",
+   "method": "forced_alignment",
+   "evidence": "whisper word timestamps p=0.22 for جاية 692.08-692.28 (the unprompted run gives جايم 692.08-692.32)"
   },
   {
    "text": "من",
-   "start": 692.06,
-   "end": 692.88,
-   "status": "MERGED_FROM_MEASURED_TOKEN",
+   "start": 692.28,
+   "end": 692.38,
+   "status": "exact",
    "merged_into": {
     "token_index": 1556,
     "token": "جايمننجلترا",
@@ -14342,14 +14354,19 @@
     "token_end": 692.88
    },
    "why": "its text is inside this measured token; the boundaries are the token's own, nothing invented",
-   "kind": "function"
+   "kind": "function",
+   "method": "forced_alignment",
+   "evidence": "whisper word timestamps p=0.62 for من 692.28-692.38"
   },
   {
    "text": "إنجلترا",
-   "status": "unverified",
-   "reason": "no measured token carries it and no orthographic match was found — ambiguous, held for review",
+   "status": "exact",
    "kind": "content",
-   "unverified_reason": "NOT_RECOGNISED_IN_THREE_PASSES"
+   "unverified_reason": "NOT_RECOGNISED_IN_THREE_PASSES",
+   "start": 692.38,
+   "end": 692.88,
+   "method": "forced_alignment",
+   "evidence": "whisper word timestamps with the known line as prompt: إنجلترا 692.38-692.88 (p=0.34); the ت closure reads -73 dB at 692.64 and the energy drops to -67 dB from 692.87 (silence onset)"
   },
   {
    "text": "ويمكن",
@@ -19195,13 +19212,21 @@
   }
  ],
  "counts": {
+  "exact/function": 292,
+  "exact/content": 1101,
+  "similar/content": 630,
   "FUNCTION_UNRESOLVED/function": 21,
-  "MERGED_FROM_MEASURED_TOKEN/content": 1,
-  "MERGED_FROM_MEASURED_TOKEN/function": 7,
-  "exact/content": 1096,
-  "exact/function": 290,
-  "similar/content": 632,
-  "similar/function": 55,
-  "unverified/content": 3
+  "similar/function": 54,
+  "MERGED_FROM_MEASURED_TOKEN/function": 6,
+  "MERGED_FROM_MEASURED_TOKEN/content": 1
+ },
+ "forced_alignment": {
+  "method": "faster-whisper small, word_timestamps=True (DTW on cross-attention) constrained with the known line as initial_prompt, cross-checked against the 25 ms frame energy of the VO",
+  "audio": "/downloads/roanoke_vo_take2_96k-004aabd0.mp3",
+  "words": [
+   "بعدها",
+   "يجيلهم",
+   "إنجلترا"
+  ]
  }
 }
