@@ -1,0 +1,20 @@
+# CODE_DIGEST — before the fix
+
+item: CODE_DIGEST (phase 1)
+tree: git archive 8a3de729f3e486ed5847c83299fc189770b0c427 (parent of the fix commit 38bab1b) extracted to /tmp/before-cd
+fix commit under test: 38bab1b "the broken tests follow the new semantics, and the record is judged by sha and code digest"
+test file (identical on both sides): bin/code_digest_tests.mjs sha256 7d94af7e4faf746726038858712e91bbb0f1e751f6a284e0e51feac1a14dcf13
+command: cd /tmp/before-cd && node bin/code_digest_tests.mjs
+cwd: /tmp/before-cd · HEAD: 8a3de729f3e486ed5847c83299fc189770b0c427
+date: 2027-01-02T14:21:15+02:00
+
+```
+FAIL adding a test file does not change the digest — 8327cde829cb → d02d40d5870a
+PASS changing a runtime file changes the digest — title_ink.mjs: d02d40d5870a → c86e27e8f0d0
+PASS a tree missing two of the three directories still yields a digest — 29af9b2a44dc
+
+1 case(s) failed
+```
+exit code: 1
+
+the defect: codeDigest hashes every file in bin, engine and config, tests included. Adding one test moves the digest (8327cde829cb -> d02d40d5870a), which invalidates every stored measurement and every seal on a film nothing touched.

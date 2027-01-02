@@ -1,0 +1,35 @@
+# CODE_DIGEST — after the fix
+
+item: CODE_DIGEST (phase 1)
+fix commit: 38bab1b
+test file (identical on both sides): bin/code_digest_tests.mjs sha256 7d94af7e4faf746726038858712e91bbb0f1e751f6a284e0e51feac1a14dcf13
+command: cd <repo> && node bin/code_digest_tests.mjs
+cwd: repo root · HEAD: 208ff54fe5dd75b93b46f476967a5e326b94747b
+date: 2027-01-02T14:21:15+02:00
+
+```
+PASS adding a test file does not change the digest — 3ffffcee0c38 → 3ffffcee0c38
+PASS changing a runtime file changes the digest — title_ink.mjs: 3ffffcee0c38 → 2348732bfa20
+PASS a tree missing two of the three directories still yields a digest — 29af9b2a44dc
+
+all cases pass
+```
+exit code: 0
+
+## impact review on a real film
+
+system tree: git archive HEAD in /tmp/sys-head · film: projects/second_test/out/film.mp4, 832,880 bytes, sha f5778bd43c9649be... (copy in /tmp/cd-real)
+
+run 1, node bin/basira_v2.mjs /tmp/cd-real --only=gate --gate-fast (exit 1, verdict FAIL)
+```
+[basira] black gaps: 4 (8.87s total, 4 sudden, YMAX floor 32, logo masked)
+[basira] pass 2 measures again: 330 frames, 4 black gaps
+```
+then bin/probe_tests.mjs was added to the system tree.
+
+run 2, same command (exit 1, verdict FAIL)
+```
+[basira] black gaps: 4 (cached for this film, seal verified)
+[basira] pass 2 measures again: 330 frames, 4 black gaps
+```
+the seal still verifies: adding a test no longer throws away a measurement of a film nothing changed.
