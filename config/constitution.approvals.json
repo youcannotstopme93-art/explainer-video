@@ -250,6 +250,15 @@
    "at": "2027-01-01T23:16:00+02:00",
    "approved_by": "owner (decision relayed by main agent, 2027-01-01)",
    "reason": "WORDS_ALIGNMENT_COMPLETE now applies to content words at 100% and lets a function word stay unverified only if it is named with its reason, never anchors a title (the gate refuses), and is reported by the gate."
+  },
+  {
+   "sha256": "1223bbef3083ed382a1b48c64f9c12e263f28329f4eaac2d043b9353e7f067fe",
+   "rule_text_digest": "f2802b187d7018d8be26e076f0b6f6dad28b73c5b84c15b9e2f0ec6a54175fe8",
+   "previous_sha256": "84bbb20e2a10c8b1eb592b67bf699aab2b6805af8f90736358b6bdaa39bb2b8b",
+   "source_only": false,
+   "at": "2027-01-02T04:22:00+02:00",
+   "approved_by": "owner (decision relayed by main agent, 2027-01-02)",
+   "reason": "BASIRA_CREATIVE_AUTONOMY added by owner decision: the technical and creative decision is the executor's, white and gold belong to the titles and the type, each element type carries its own identity and no single template covers the whole episode, quality is the highest approved reference per type, and review, repair and retest are the executor's responsibility. Facts, meaning and approved editorial decisions may not change."
   }
  ]
 }

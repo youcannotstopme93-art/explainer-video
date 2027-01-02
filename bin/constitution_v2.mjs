@@ -2727,6 +2727,37 @@ const CHECKS = {
   // the highest reference he has seen, not a version that works. A reference is
   // a named artefact with a source and a date; "working" and "unset" are not
   // references. The registry is gov/reference_standards.json.
+  async check_creative_autonomy(ctx) {
+    /* The titles' palette is theirs. An element that paints its own shapes in the
+     * title white or gold is borrowing the title's voice, and an episode where
+     * every element declares the same identity is one template repeated — both are
+     * what this rule refuses. The reference level per element type is measured by
+     * PROFESSIONAL_REFERENCE_MAX; this check does not repeat it. */
+    const TITLE_INK = new Set(["gold", "#faf7ef", "#fff", "white", "#ffffff"]);
+    const ep = ctx.ep || {};
+    const borrowed = [], identities = new Map(), types = new Set();
+    for (const b of (ep.blocks || [])) for (const e of (b.elements || [])) {
+      if (!e) continue;
+      if (e.type) types.add(e.type);
+      const d = e.data || {};
+      const walk = (sh) => {
+        for (const s of (sh || [])) {
+          if (!s || typeof s !== "object") continue;
+          const f = String(s.fill || "").toLowerCase();
+          if (f && TITLE_INK.has(f)) borrowed.push(`${b.id}/${e.id}:${f}`);
+          if (s.shapes) walk(s.shapes);
+        }
+      };
+      walk(d.shapes);
+      const id = d.palette || d.scene || d.style;
+      if (id) identities.set(e.id, JSON.stringify(id));
+    }
+    if (borrowed.length) return { result: "FAIL", detail: `an element paints with the titles' white or gold: ${borrowed.slice(0, 6).join(", ")}${borrowed.length > 6 ? ` (+${borrowed.length - 6})` : ""}` };
+    const vals = [...identities.values()];
+    if (vals.length >= 3 && new Set(vals).size === 1) return { result: "FAIL", detail: `every element declares the same visual identity (${vals[0]}) — one template for the whole episode` };
+    return { result: "MEASURED", detail: `${identities.size} element(s) declare their own identity, ${types.size} element type(s) in use, no element borrows the titles' white or gold` };
+  },
+
   async check_professional_reference_max(ctx) {
     const f = path.join(ctx.systemDir || "", "gov", "reference_standards.json");
     if (!fs.existsSync(f)) return { result: "UNVERIFIED", detail: "gov/reference_standards.json is missing — no element type has a named reference, so 'professional' has nothing to be measured against" };

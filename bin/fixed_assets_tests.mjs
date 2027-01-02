@@ -59,13 +59,14 @@ const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 /* 6 · the rule is NOT a constitutional rule: it is a project guard, and the
  * approved constitution stays at a fixed count (owner via main, 1 Jan 2027).
  * The count moved from 97/70 to 99/72 by two owner decisions of 1 Jan 2027:
- * TITLE_GAP (f1cd5bd) and WORDS_ALIGNMENT_COMPLETE (9e37e39). The pin is
- * updated to those two and to nothing else, so any third rule still fails here. */
+ * TITLE_GAP (f1cd5bd) and WORDS_ALIGNMENT_COMPLETE (9e37e39), and to 100/73 by
+ * BASIRA_CREATIVE_AUTONOMY (owner, 2 Jan 2027). The pin names every rule that
+ * moved it, so a rule added without a name here still fails. */
 {
   const cons = JSON.parse(fs.readFileSync(path.join(root, "config/constitution.json"), "utf8"));
   const rules = cons.rules || [];
-  check("the approved constitution stays at 99 rules", rules.length === 99, String(rules.length));
-  check("and 72 of them mandatory", rules.filter((r) => r.type === "mandatory").length === 72,
+  check("the approved constitution stays at 100 rules", rules.length === 100, String(rules.length));
+  check("and 73 of them mandatory", rules.filter((r) => r.type === "mandatory").length === 73,
     String(rules.filter((r) => r.type === "mandatory").length));
   check("FIXED_ASSETS_PERSISTED is not one of them", !rules.some((r) => r.id === "FIXED_ASSETS_PERSISTED"));
   const guardFile = path.join(root, "bin/guards/fixed_assets_persist.mjs");

@@ -1824,6 +1824,22 @@
    ],
    "approved_at": "2027-01-01",
    "source": "owner decision relayed by main, 1 Jan 2027 (16:55)"
+  },
+  {
+   "id": "BASIRA_CREATIVE_AUTONOMY",
+   "type": "mandatory",
+   "section": "قرار صاحب القناة ٢٠٢٧-٠١-٠٢ — استقلالية التنفيذ الإبداعي",
+   "text": "القرار الفني والإبداعي مسؤولية المنفّذ: حرية ابتكار الخرايط والجداول والإنفوجرافيك والموشن والانتقالات والتكوينات داخل هوية بصيرة. الأبيض والدهبي للعناوين والخط فقط، ولكل نوع عنصر هويته اللونية والبصرية، وممنوع قالب واحد أو خلفية واحدة لكل العناصر. الجودة تطابق أعلى مرجع معتمد لكل نوع (PROFESSIONAL_REFERENCE_MAX) أو تتجاوزه، والمراجعة والإصلاح وإعادة الاختبار مسؤولية المنفّذ. ممنوع تغيير الحقائق أو المعاني أو القرارات التحريرية المعتمدة.",
+   "threshold": null,
+   "check": "check_creative_autonomy",
+   "origin": "owner_decision",
+   "origin_date": "2027-01-02",
+   "origin_reason": "owner via main, 2 Jan 2027: the creative decision is the executor's, white and gold belong to the titles, each element type has its own identity, and no review becomes a repeated request to the owner",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2027-01-02",
+   "source": "owner message relayed by main, 2 Jan 2027 04:15 (BASIRA_CREATIVE_AUTONOMY)"
   }
  ],
  "type_decisions": [
