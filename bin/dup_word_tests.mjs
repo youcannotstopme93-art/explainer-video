@@ -7,6 +7,7 @@
  * it with DUP_WORD, then removes the second copy and requires the same episode
  * to pass — so a gate that fails everything is caught too.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -38,12 +39,23 @@ const block = (withCaption) => ({
 
 const write = (dir, withCaption) => {
   fs.mkdirSync(dir, { recursive: true });
+  /* the recording the gate holds the title to: the word is spoken at 1.00s, and
+   * it is a measured token, so the title sits on it. A fixture whose alignment
+   * is unpinned or carries no status is refused by ALIGNMENT_PIN before the
+   * duplicated word is ever looked at, which is a different defect than the one
+   * this file is about. */
+  const alignment = JSON.stringify({
+    tokens: [
+      { text: "نار", start: 1.0, end: 1.4, status: "exact", kind: "content" },
+      { text: "قال", start: 2.0, end: 2.4, status: "exact", kind: "content" },
+    ],
+  });
+  fs.writeFileSync(path.join(dir, "words_aligned_forced_seq2.json"), alignment);
+  const sha256 = crypto.createHash("sha256").update(alignment).digest("hex");
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({
     id: "dup_word", fps: 30, width: 1920, height: 1080, blocks: [block(withCaption)],
+    wordsAlignment: { file: "words_aligned_forced_seq2.json", sha256 },
   }, null, 1));
-  /* the recording the gate holds the title to: the word is spoken at 1.00s */
-  fs.writeFileSync(path.join(dir, "words_aligned_forced_seq2.json"),
-    JSON.stringify({ tokens: [{ text: "نار", start: 1.0 }, { text: "قال", start: 2.0 }] }));
   return dir;
 };
 
