@@ -19,11 +19,10 @@ const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex")
 /* positive: the real episode, every recorded hash on disk */
 const real = verifyAssets(path.join(ROOT, "projects/roanoke_v6"), { root: ROOT });
 ok("positive: every recorded asset hash matches the file on disk", real.mismatches.length === 0, JSON.stringify({ m: real.mismatches.map((a) => a.file) }));
-/* the one asset the episode names and the project does not hold, pinned so it
- * cannot disappear quietly: b24's map raster is not under the project directory,
- * so the renderer falls back to the vector coastline. When the file is put where
- * the renderer looks, this assertion flips and says so. */
-ok("the missing raster is b24's map and nothing else", real.missing.length === 1 && /terrain_roanoke\.png$/.test(real.missing[0].file), JSON.stringify(real.missing.map((a) => a.file)));
+/* b24's raster was missing on 2 Jan 2027 and was put where the renderer looks
+ * (owner decision); this assertion keeps it from going missing again. */
+ok("every recorded asset is on disk — b24's map raster included", real.missing.length === 0 && real.checked.some((a) => /terrain_roanoke\.png$/.test(a.file)), JSON.stringify(real.missing.map((a) => a.file)));
+ok("the assets recorded after the fact are verified against the register", real.checked.some((a) => a.recorded_in === "docs/APPROVED_ASSETS.json"), JSON.stringify(real.unrecorded.map((a) => a.file)));
 ok("positive: the audio master is among the verified files", real.checked.some((a) => /audio master/.test(a.what)), JSON.stringify(real.checked.map((a) => a.what).slice(0, 3)));
 
 /* fixtures: one plate, one hash, three ways to be wrong */
@@ -54,7 +53,23 @@ ok("negative: an asset with no recorded hash is unrecorded, never verified", noH
 
 /* the CLI's exit code is the answer a build reads */
 const cli = spawnSync(process.execPath, [path.join(HERE, "asset_integrity.mjs"), path.join(ROOT, "projects/roanoke_v6"), "--json"], { encoding: "utf8" });
-ok("the CLI fails while a recorded asset is missing, and names it", cli.status === 1 && /MISSING/.test(cli.stdout) && /terrain_roanoke/.test(cli.stdout), String(cli.stdout || cli.stderr).slice(-300));
+ok("the CLI exits 0 on the real episode, with every asset verified", cli.status === 0 && /"unrecorded":0/.test(cli.stdout) && /"mismatches":0/.test(cli.stdout), String(cli.stdout || cli.stderr).slice(-300));
+
+/* the register is a claim like any other, and it has to refuse as well as pass */
+{
+  const d = path.join(dir, "register");
+  fs.mkdirSync(path.join(d, "docs"), { recursive: true });
+  fs.mkdirSync(path.join(d, "projects", "p"), { recursive: true });
+  fs.mkdirSync(path.join(d, "assets", "fixed", "cards"), { recursive: true });
+  fs.copyFileSync(plate, path.join(d, "assets", "fixed", "cards", "card.mp4"));
+  fs.writeFileSync(path.join(d, "docs", "APPROVED_ASSETS.json"), JSON.stringify({ assets: { "assets/fixed/cards/card.mp4": { sha256: good, bytes: 31 } } }));
+  fs.writeFileSync(path.join(d, "projects", "p", "episode.json"), JSON.stringify({ id: "p", blocks: [{ id: "b01", elements: [] }] }));
+  const r1 = verifyAssets(path.join(d, "projects", "p"), { root: d });
+  ok("a registered asset is verified against the register's hash", r1.checked.some((a) => a.recorded_in === "docs/APPROVED_ASSETS.json") && r1.mismatches.length === 0, JSON.stringify(r1));
+  fs.writeFileSync(path.join(d, "assets", "fixed", "cards", "card.mp4"), Buffer.from("a plate, in place of a plate, changed"));
+  const r2 = verifyAssets(path.join(d, "projects", "p"), { root: d });
+  ok("a registered asset whose bytes changed is a mismatch", r2.mismatches.length === 1 && r2.mismatches[0].recorded_in === "docs/APPROVED_ASSETS.json", JSON.stringify(r2.mismatches));
+}
 
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });

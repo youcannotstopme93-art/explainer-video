@@ -1,0 +1,122 @@
+{
+ "why": "Recorded on 2 Jan 2027 by the owner's decision (via main, 02:52): these assets were already approved and on disk when this record was written. It records today's bytes. It is not proof that they are the original approved files — a hash proves a file existed, it does not keep one, and this file was written after the fact.",
+ "recorded_at": "2027-01-02",
+ "decision": "owner via main, 2 Jan 2027 02:52",
+ "assets": {
+  "assets/fonts/noto-kufi-arabic.ttf": {
+   "sha256": "494f6b61469d7a02a2d63f0fc4930bb007388d8cfe551de5eb98354e100889f3",
+   "bytes": 434204,
+   "what": "the title face"
+  },
+  "assets/fixed/cards/basira_h_04_world_skyline_wide-8ef7699c.mp4": {
+   "sha256": "8ef7699c7f3c44b2532f5d53762bc25e22a061a7ea8934632773037d0d8268ec",
+   "bytes": 5322667,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_11_cosmos_waterfall_wide-863a49b5.mp4": {
+   "sha256": "863a49b5802ad1adbbef577ad948aaee6f99bfe8b2f51bf2e70ddb19cd3d7dc5",
+   "bytes": 8437114,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_12_cosmos_milkyway_wide-243f3127.mp4": {
+   "sha256": "243f3127f8138bdb894e785c1f5248dd7cbe469c6d4a373d24a09c74aa899af5",
+   "bytes": 6450437,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_13_history_ayutthaya_wide-ee7afb6c.mp4": {
+   "sha256": "ee7afb6cea5074a450dcd8934c886a0c1300d626214f0746a8c5ebbfbaa6d0f0",
+   "bytes": 10335003,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_14_places_coast_wide-24e47814.mp4": {
+   "sha256": "24e47814e9fa997818cad11fa51ed671879194484fb44e34a328e255e5bf1c8d",
+   "bytes": 9709651,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_15_places_river_wide-32e49ed5.mp4": {
+   "sha256": "32e49ed58a51a31f13ae823ab12a1933779c7d24a778a072839e2e6dd70f54cf",
+   "bytes": 11646062,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_17_world_city_wide-6d6bad00.mp4": {
+   "sha256": "6d6bad00c5bd132536655c8b41ee995f28738c844d4853143a9065c46dd4b9f0",
+   "bytes": 6637419,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_18_secrets_fog_wide-f44c73c8.mp4": {
+   "sha256": "f44c73c85790350ddb829e9deb7b13adf9e44d0f34bda09bb9a79fc8c6fff268",
+   "bytes": 7395186,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_19_history_karnak_wide-d529c226.mp4": {
+   "sha256": "d529c2269239d10cf30298c66cbd27cf48ca3105aab2083bc4c544de1a87fc98",
+   "bytes": 5243015,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_h_20_secrets_house_wide-5931ce87.mp4": {
+   "sha256": "5931ce8758204f3648d33fd29aaf3a7a12b978f5863b21fb7b877617881f323e",
+   "bytes": 3632601,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_01_secrets_fog_vertical-e2748f25.mp4": {
+   "sha256": "e2748f25ae3a107c5164584a368cb79847b4ccdf831f7429079ded70d8cd9803",
+   "bytes": 8043052,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_02_world_skyline_vertical-1c5a370b.mp4": {
+   "sha256": "1c5a370b3020fdeafd0be1cb8489164477cc2ef9ecb3f396065ac809df1d17b2",
+   "bytes": 2478325,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_03_cosmos_waterfall_vertical-80dce79b.mp4": {
+   "sha256": "80dce79b05905cb08414d7124f597cc3a58c1759f46f98eaa6efddabee2c84f3",
+   "bytes": 4989022,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_05_history_karnak_vertical-b48272f5.mp4": {
+   "sha256": "b48272f5cb4c3970fffa74352dd15239e15ab4dca9bf66e88cee3faa4ccf4445",
+   "bytes": 3565625,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_06_secrets_house_vertical-a3de16f8.mp4": {
+   "sha256": "a3de16f83c34cc7946dc0ca131d11db8a1bbb80be390b62d2f8a27a43ab6268f",
+   "bytes": 4709814,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_07_cosmos_milkyway_vertical-4d6e0aec.mp4": {
+   "sha256": "4d6e0aecad70dfb55761e0ecab0a9395aad8532d47e0ebb81a1c734b98ade1ba",
+   "bytes": 4534789,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_08_places_river_vertical-10f556e4.mp4": {
+   "sha256": "10f556e4f82a7745ef0a4fa3cf50f461dad99bd8f82319bda4ced1d4f0b0fcc1",
+   "bytes": 8503407,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_09_places_coast_vertical-72aa7df6.mp4": {
+   "sha256": "72aa7df61aa693ff7359d3122dfafa54e22db45e26196a6340966a522f8a85e4",
+   "bytes": 8040963,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_10_world_city_vertical-965dea98.mp4": {
+   "sha256": "965dea98dd7dceab9519cdd3c504e02e6f79cc35fc580ff5db9bedd37b0ede44",
+   "bytes": 4379224,
+   "what": "a fixed card"
+  },
+  "assets/fixed/cards/basira_v_16_history_ayutthaya_vertical-9bf3c413.mp4": {
+   "sha256": "9bf3c4134e8db527d87160e847bdfde9db58649afbde5a11d00253aa5cfe1d5f",
+   "bytes": 6835182,
+   "what": "a fixed card"
+  },
+  "projects/roanoke_v6/assets/map/terrain_coast.png": {
+   "sha256": "034517cf1eb2cf491fdd96e7f345d4fadc0c41658194087b3028902a47b48a12",
+   "bytes": 2346873,
+   "what": "the map raster of b05.mp"
+  },
+  "projects/roanoke_v6/assets/map/terrain_atlantic_voyage.png": {
+   "sha256": "f5867146932cb025e437cc6b72a0c7b2c7cbbeeb27cb107ac22c8b2f37222c4b",
+   "bytes": 1030710,
+   "what": "the map raster of b11.mp"
+  }
+ }
+}

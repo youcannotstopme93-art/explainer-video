@@ -40,6 +40,14 @@ export function fixedAssets(root) {
   return out;
 }
 
+/* the assets that were approved before anyone wrote a hash down, recorded on
+ * the owner's decision of 2 Jan 2027. It records today's bytes and says so. */
+export function approvalRegister(root) {
+  const f = path.join(root, "docs/APPROVED_ASSETS.json");
+  if (!fs.existsSync(f)) return {};
+  try { return JSON.parse(fs.readFileSync(f, "utf8")).assets || {}; } catch { return {}; }
+}
+
 export function verifyAssets(episodeDir, { root = null } = {}) {
   const ep = JSON.parse(fs.readFileSync(path.join(episodeDir, "episode.json"), "utf8"));
   const base = root || path.resolve(episodeDir, "..", "..");
@@ -47,15 +55,19 @@ export function verifyAssets(episodeDir, { root = null } = {}) {
    * assets a decision names are relative to the repository root */
   const list = declaredAssets(ep).map((a) => ({ ...a, base: episodeDir }))
     .concat(fixedAssets(base).map((a) => ({ ...a, base })));
+  const REG = approvalRegister(base);
   const checked = [], mismatches = [], missing = [], unrecorded = [];
   for (const a of list) {
     const f = path.isAbsolute(a.file) ? a.file : path.join(a.base, a.file);
+    const rel = path.relative(base, f);
+    const reg = REG[rel] || null;
+    const claim = a.sha || (reg && reg.sha256) || null;
     if (!fs.existsSync(f)) { missing.push(a); continue; }
-    if (!a.sha) { unrecorded.push(a); continue; }
+    if (!claim) { unrecorded.push(a); continue; }
     const got = sha256(f);
-    const row = { ...a, got };
+    const row = { ...a, got, recorded_in: a.sha ? a.where : "docs/APPROVED_ASSETS.json" };
     delete row.base;
-    if (got !== a.sha) mismatches.push(row); else checked.push(row);
+    if (got !== claim) { row.sha = claim; mismatches.push(row); } else checked.push(row);
   }
   return { total: list.length, checked, mismatches, missing, unrecorded };
 }

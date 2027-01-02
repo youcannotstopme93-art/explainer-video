@@ -34,7 +34,7 @@ gap in A.
 | `TITLE_GAP` | 1 | b30 runs 13.62 s with no title (882.06 → 895.68) after the owner deleted its two fragments on 2 Jan 2027 02:43. Filling it is new wording, which is his to write; the rule is not relaxed to hide it |
 | `TITLE_ANCHOR_UNVERIFIED` | 0 | closed in `87175e6` (the anchor may be found 1.5 s before the block's start, distance rule unchanged, four tests) and `bc49fc7` (b23 «مش استنتاج») |
 | `DUP_WORD` | 0 | closed in `2fcaa98` (b13.il enters after the title's gold, on the next measured word) and `5e4c22c` (b27's timeline stops drawing «الخريطة»; the title and its gold stay) |
-| approved assets | 1 missing · 24 unrecorded | `node bin/asset_integrity.mjs` measures every file the episode makes a claim about: 48 verified by hash (the audio master, every block plate, every picture) with **0 mismatches**, and b24's map raster `assets/map/terrain_roanoke.png` is named by the element and is not under the project directory, so that map draws the vector coastline instead of its raster (frame checked at 705 s). The title face, the 23 fixed cards and the three map rasters carry no recorded hash: unrecorded, never reported as verified |
+| approved assets | 0 missing · 0 unrecorded | `node bin/asset_integrity.mjs` measures every file the episode makes a claim about: **73 of 73 verified by hash**, 0 mismatches, 0 missing. b24's map raster was missing (the element named it and the project did not hold it, so the frame drew the vector coastline) and was put where the renderer looks in `8f47984`, with its hash recorded on the element; the frame at 705 s now draws the shaded relief. The 23 assets that had no hash were recorded on the owner's decision in `docs/APPROVED_ASSETS.json`, which says in its own text that it records today's bytes and is not proof of the original files |
 
 ### UNVERIFIED
 
@@ -65,7 +65,7 @@ episode's graphics are ready.
 | suite | result | exit |
 |---|---|---|
 | elements_tests | 119 passed, 0 failed | 0 |
-| asset_integrity_tests | 8 passed, 0 failed | 0 |
+| asset_integrity_tests | 11 passed, 0 failed | 0 |
 | title_gap_rule_tests | 14/15 | 0 — the 15th is the b30 gap above |
 | title_gap_coverage_tests | 6/0 | 0 |
 | title_sync_tests | 14/14 | 0 |
