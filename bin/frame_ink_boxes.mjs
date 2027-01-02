@@ -136,7 +136,10 @@ const ep = fs.existsSync(path.join(epDir, "episode.json")) ? JSON.parse(fs.readF
 /* the film can be named directly, so the tool can measure a test film that
  * lives beside the project instead of only out/episode.mp4 */
 const filmArg = (args.find((a) => a.startsWith("--film=")) || "").split("=")[1];
-const film = filmArg ? path.resolve(filmArg) : (ep ? path.resolve(epDir, "out/episode.mp4") : path.resolve(pos[0]));
+/* the film's name is the episode's own: a project whose film is cleanroom.mp4 was
+ * measured against a path that does not exist (independent review, 2 Jan 2027) */
+const filmName = (() => { try { return JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8")).fileName || "episode.mp4"; } catch { return "episode.mp4"; } })();
+const film = filmArg ? path.resolve(filmArg) : (ep ? path.resolve(epDir, "out", filmName) : path.resolve(pos[0]));
 const W = (ep && ep.width) || 1920, H = (ep && ep.height) || 1080;
 
 if (args.includes("--titles") && ep) {
