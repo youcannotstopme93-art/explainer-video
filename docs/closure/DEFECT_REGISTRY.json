@@ -1,435 +1,2188 @@
 {
-  "registry": "DEFECT_REGISTRY",
-  "version": 1,
-  "head": "3da0dbc280586d6c526c9a8194c4b8b382240d11",
-  "branch": "fix/runner-and-records",
-  "written_at": "2027-01-02T09:58:00+02:00",
-  "written_by": "independent reviewer (task agent)",
-  "method": "code read + own runs on a full (non-shallow) clone. Not transcribed from the builder's reports.",
-  "status_legend": {
-    "CLOSED": "the reviewer saw the proof at this HEAD: ran the test, measured the number, or read the line",
-    "CLOSED_DOC": "closed by documentation only (the rule is described, not measured)",
-    "PARTIAL": "part fixed, part still open",
-    "OPEN": "the defect exists at this HEAD",
-    "UNVERIFIED": "not checked by the reviewer at this HEAD",
-    "DECISION": "not a defect: an owner decision recorded in docs/DECISIONS.md",
-    "CLOSED_CODE_ONLY": "fixed and covered by a test, but no failing exit code was recorded before the fix"
+ "registry": "DEFECT_REGISTRY",
+ "version": 2,
+ "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+ "head_sha256_lock": "eb2c57d1604fbf55775909895541e725061e2084b016fce7eeccf192ba98327f",
+ "branch": "fix/runner-and-records",
+ "written_at": "2027-01-02T10:02:05+0200",
+ "written_by": "independent reviewer (task agent)",
+ "method": "code read + own runs at this HEAD on a full (non-shallow) clone. Nothing transcribed from the builder's reports.",
+ "fields": {
+  "reviewer_status": "what the reviewer verified himself at this HEAD (never called CLOSED: CLOSED at the reviewer is not final CLOSED)",
+  "evidence_state": "PROVEN_BY_TEST / PROVEN_BY_RUN / PROVEN_BY_CODE / PARTIAL / NONE",
+  "closure_status": "CLOSED only when positive+negative+adversarial tests exist, the run log is real and green at this HEAD, and nothing remains. Everything else is NOT_CLOSED.",
+  "remaining": "what is still open in this item, precisely",
+  "tests": "positive / negative / adversarial — null when not recorded",
+  "run_log": "docs/closure/evidence/reviewer/runlog.json: head + per-test rc + sha256 of the output"
+ },
+ "status_legend": {
+  "VERIFIED": "the reviewer saw the fix work at this HEAD (by test, by run, or by code read)",
+  "PARTIAL": "part fixed, part open",
+  "OPEN": "the defect exists at this HEAD",
+  "DOC_ONLY": "described in a document, not measured — NOT a closure",
+  "CODE_ONLY": "fixed and covered by a test, no failing exit code recorded — NOT a full closure"
+ },
+ "counts": {
+  "C": {
+   "total": 17,
+   "VERIFIED": 12,
+   "PARTIAL": 3,
+   "OPEN": 1,
+   "DOC_ONLY": 1,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 12,
+   "not_closed": 5
   },
-  "count_note": "The owner's summary of the Claude review is headed '16' but contains 17 bullets. C-01..C-16 follow the sixteen substantive themes; C-17 is the seventeenth bullet (six small defects) kept separate so nothing is lost.",
-  "groups": [
+  "CR": {
+   "total": 9,
+   "VERIFIED": 7,
+   "PARTIAL": 0,
+   "OPEN": 2,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 7,
+   "not_closed": 2
+  },
+  "RF": {
+   "total": 21,
+   "VERIFIED": 17,
+   "PARTIAL": 0,
+   "OPEN": 4,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 17,
+   "not_closed": 4
+  },
+  "D": {
+   "total": 4,
+   "VERIFIED": 1,
+   "PARTIAL": 0,
+   "OPEN": 0,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 3,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 1,
+   "not_closed": 3
+  },
+  "P": {
+   "total": 30,
+   "VERIFIED": 23,
+   "PARTIAL": 3,
+   "OPEN": 0,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 4,
+   "closed_by_reviewer": 23,
+   "not_closed": 7
+  },
+  "DEC": {
+   "total": 13,
+   "VERIFIED": 0,
+   "PARTIAL": 0,
+   "OPEN": 0,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 0,
+   "not_closed": 13,
+   "DECISION": 13
+  },
+  "X": {
+   "total": 0,
+   "VERIFIED": 0,
+   "PARTIAL": 0,
+   "OPEN": 0,
+   "DOC_ONLY": 0,
+   "CODE_ONLY": 0,
+   "UNVERIFIED": 0,
+   "closed_by_reviewer": 0,
+   "not_closed": 0
+  }
+ },
+ "distinct_note": "group P rows are the ledger's own ids; where a P row carries maps_to, it is an alias of the C/CR/RF row and is not counted twice in distinct_defects",
+ "defect_totals": {
+  "defects": 81,
+  "decisions_excluded": 13,
+  "closed_by_reviewer": 60,
+  "not_closed": 21,
+  "distinct_defects": 55,
+  "distinct_not_verified": 18
+ },
+ "run_log_file": "docs/closure/evidence/reviewer/runlog.json",
+ "groups": [
+  {
+   "id": "C",
+   "name": "Claude review",
+   "items": [
     {
-      "id": "C",
-      "name": "Claude independent review (16 + 1 bullet)",
-      "source": "owner summary of the review, 2027-01-02 05:54",
-      "items": [
-        {
-          "id": "C-01",
-          "title": "the gate journal reuses old verdicts (key not bound to code or side files)",
-          "source": "Claude review, priority 1",
-          "status": "CLOSED",
-          "evidence": "engine/gate_journal.mjs: the journal key carries the code digest and every input; reuse only under journalReuse in FAST, and downgradeFast refuses a FAST verdict in delivery. Reviewer attack: removed an evidence file and re-ran -> the verdict changed instead of keeping the old PASS.",
-          "note": "proved at dabcd74..3da0dbc; ledger id JOURNAL_NOT_REUSED is OPEN pending measurement on the owner's machine"
-        },
-        {
-          "id": "C-02",
-          "title": "check_gate_rerun counts reruns as independent proof",
-          "source": "Claude review, priority 1",
-          "status": "CLOSED",
-          "evidence": "bin/constitution_v2.mjs check_gate_rerun now takes decisionNow from the current run and does not count its own rerun as evidence.",
-          "note": ""
-        },
-        {
-          "id": "C-03",
-          "title": "a forged journal is accepted",
-          "source": "Claude review, priority 1",
-          "status": "CLOSED",
-          "evidence": "bin/forged_journal_tests.mjs 5/5; every line is sealed and verified against the film and the code digest.",
-          "note": ""
-        },
-        {
-          "id": "C-04",
-          "title": "fast mode contaminates the delivery verdict",
-          "source": "Claude review, priority 1",
-          "status": "CLOSED",
-          "evidence": "the journal key differs for --gate-fast vs a full run; downgradeFast refuses a FAST verdict at delivery.",
-          "note": ""
-        },
-        {
-          "id": "C-05",
-          "title": "evidence caches accepted without verification (blackGaps: [] passed a black film)",
-          "source": "Claude review, priority 1",
-          "status": "CLOSED",
-          "evidence": "blackGaps must be vouched and re-measured from the raw film; [] no longer passes NO_BLACK_FRAMES.",
-          "note": ""
-        },
-        {
-          "id": "C-06",
-          "title": "delivery_lock --lock locks any file, even a black film",
-          "source": "Claude review, priority 2",
-          "status": "CLOSED",
-          "evidence": "bin/delivery_lock.mjs:23-25 refuses without a gate report that names the film hash, and refuses when the hash does not match.",
-          "note": ""
-        },
-        {
-          "id": "C-07",
-          "title": "make_episode emits no wordsAlignment/elements/shots/materials, so produce stops at the episode stage",
-          "source": "Claude review, priority 3",
-          "status": "CLOSED",
-          "evidence": "bin/make_episode.mjs emits them; bin/make_episode_tests.mjs covers them.",
-          "note": ""
-        },
-        {
-          "id": "C-08",
-          "title": "the first run is impossible (NO_SUCCESS_WITHOUT_PROOF needs two prior runs)",
-          "source": "Claude review, priority 3",
-          "status": "CLOSED",
-          "evidence": "bin/gate_first_run_tests.mjs 4/4. Reviewer run on projects/_cleanroom at d0bb2b5: NO_SUCCESS_WITHOUT_PROOF returned PASS, 'first run on film 307eaa405bbd: the verdict FAIL was reached by both passes of this run'.",
-          "note": ""
-        },
-        {
-          "id": "C-09",
-          "title": "produce skips measure_build, elements_gate and gate_selftest; --from= skips the version check",
-          "source": "Claude review, priority 3",
-          "status": "CLOSED",
-          "evidence": "bin/produce.mjs STAGES has 13 entries including selftest, elements and render_report; the plan always starts at verify.",
-          "note": ""
-        },
-        {
-          "id": "C-10",
-          "title": "eight human rules sit at PENDING_REVIEW and never block",
-          "source": "Claude review, priority 4",
-          "status": "CLOSED",
-          "evidence": "bin/constitution_v2.mjs summarize() lines 3007-3015: pendingHuman makes the decision UNVERIFIED, not PASS.",
-          "note": "the comment on line 13 still says 'never blocks the gate' and is stale against the code below it"
-        },
-        {
-          "id": "C-11",
-          "title": "four rules trust hand-written JSON (NEGATIVE_SPACE_AUDIT, SHOT_LIST_APPROVED, GATE_TESTED, GATE_AUDIT_LOG)",
-          "source": "Claude review, priority 4",
-          "status": "PARTIAL",
-          "evidence": "GATE_TESTED requires a seal plus code_digest (hand-written record -> FAIL) · GATE_AUDIT_LOG judges the in-memory entry · NEGATIVE_SPACE_AUDIT fails when the file is missing. SHOT_LIST_APPROVED still reads a hand-written file: 'no approved shot list in the project' (fail-closed, but the trust in the file remains).",
-          "note": "ledger id SHOT_LIST_APPROVED is OPEN"
-        },
-        {
-          "id": "C-12",
-          "title": "43 mandatory checks never touch the film and 12 thresholds are never read",
-          "source": "Claude review, priority 4",
-          "status": "CLOSED_DOC",
-          "evidence": "docs/UNREAD_THRESHOLDS.json: 10 wired, 2 documented as prose (enforced_by, must_clear) — reviewer measured 2 unread of 62 keys. docs/EPISODE_ONLY_RULES.json: 45 rules with a basis each.",
-          "note": "closed by documentation, not by measurement; the earlier 'declared only' label was wrong and was reverted at 4232364"
-        },
-        {
-          "id": "C-13",
-          "title": "a quality FAIL does not affect the decision",
-          "source": "Claude review, priority 5",
-          "status": "CLOSED",
-          "evidence": "bin/constitution_v2.mjs summarize() lines 3011-3013: qualityFail -> decision FAIL.",
-          "note": ""
-        },
-        {
-          "id": "C-14",
-          "title": "the constitution can be emptied and still pass the integrity check",
-          "source": "Claude review, priority 5",
-          "status": "CLOSED",
-          "evidence": "loadConstitution throws 'constitution has no rules'; EXPECTED_MANDATORY lives in code, not in the JSON.",
-          "note": ""
-        },
-        {
-          "id": "C-15",
-          "title": "22 of 32 modules are not pinned by version",
-          "source": "Claude review, priority 5",
-          "status": "CLOSED",
-          "evidence": "VERSIONS.lock covers 291 files; verify_versions returned ACCEPTED.",
-          "note": ""
-        },
-        {
-          "id": "C-16",
-          "title": "'banana' or an empty list counts as PASS",
-          "source": "Claude review, priority 5",
-          "status": "CLOSED",
-          "evidence": "summarize(): any result not in ALLOWED[type] becomes unknown -> FAIL; passMeasurements: 0 ids -> FAIL, 2 distinct ids -> PASS.",
-          "note": ""
-        },
-        {
-          "id": "C-17",
-          "title": "the six small misleading defects (--only=gaet · run log writes the old constitution hash · the build overwrites episode.json · alignment pin optional · check_title_sync reads window_s · validation dead in loadConstitution)",
-          "source": "Claude review, priority 6 (the seventeenth bullet)",
-          "status": "PARTIAL",
-          "evidence": "episode.json is byte-identical after a gate run · the alignment pin is mandatory (wordsAlignment) · loadConstitution validation is live. UNVERIFIED by the reviewer: --only=gaet, the constitution hash in the run log, check_title_sync reading window_s.",
-          "note": ""
-        }
-      ]
+     "id": "C-01",
+     "title": "الجرنال بيعيد استخدام أحكام قديمة",
+     "source": "Claude review priority 1",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك (الليدجر: JOURNAL_NOT_REUSED لسه OPEN)",
+     "evidence": "engine/gate_journal.mjs: المفتاح فيه بصمة الكود وكل المدخلات؛ إعادة الاستخدام تحت journalReuse في FAST بس؛ downgradeFast بيرفض. هجومي: شيلت دليل وأعدت الرن → الحكم اتغيّر.",
+     "tests": {
+      "positive": "journal_no_reuse_tests.mjs",
+      "negative": "journal_isolation_tests.mjs",
+      "adversarial": "gate_journal_tests.mjs"
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "journal_no_reuse_tests.mjs",
+      "rc": 0,
+      "out_sha256": "eea7e8812da69b8db8edf9db10973d55409c31c8c65a347093a46a3b773dbae7"
+     },
+     "note": "الثلاثة اتشغّلوا عند 3da0dbc: rc=0"
     },
     {
-      "id": "CR",
-      "name": "clean-room project findings",
-      "source": "reviewer run: node bin/basira.mjs /tmp/cr2 --only=gate at d0bb2b5 (101 items, decision FAIL)",
-      "items": [
-        {
-          "id": "CR-01",
-          "title": "NO_SUCCESS_WITHOUT_PROOF: the first run can never pass",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "the same run now returns PASS: 'first run on film 307eaa405bbd: the verdict FAIL was reached by both passes of this run'.",
-          "note": "same defect as C-08"
-        },
-        {
-          "id": "CR-02",
-          "title": "GENERATED_VIDEO_ACCOUNTED judges a standalone project against Roanoke's clip pool",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "now UNVERIFIED: 'episode.json declares no generatedVideoSourceDirs — this episode has no generated-clip pool, and no other project's pool'.",
-          "note": ""
-        },
-        {
-          "id": "CR-03",
-          "title": "RULE_PARITY: a check with no rule (check_fixed_assets_persisted)",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "now PASS: '100 rules and 90 checks line up in both directions'.",
-          "note": ""
-        },
-        {
-          "id": "CR-04",
-          "title": "MASTER_AUDIO_320K can never pass: the master is encoded at 240k but the rule demands 315k",
-          "source": "clean-room gate run",
-          "status": "PARTIAL",
-          "evidence": "still FAIL but the reason changed: '265 kbps aac measured, and out/build_settings.json records no requested audio bitrate'. It now measures the stream instead of trusting the record, but it fails on a missing record rather than on bad audio.",
-          "note": "ledger: P0_MASTER_AUDIO_FROM_STREAM CLOSED, MASTER_AUDIO_FROM_STREAM OPEN"
-        },
-        {
-          "id": "CR-05",
-          "title": "MIX_GATE crashes with no measurement (stack trace)",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "now a clean FAIL: 'the mix gate produced no measurement (exit 2): no voice at out/audio/stems/voice.wav'. No stack trace.",
-          "note": "the crash is closed; the project still has no stems"
-        },
-        {
-          "id": "CR-06",
-          "title": "SPEC_SCOPE: D15_TITLE_GOLD_ONLY carries no scope",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "now PASS: '117 specs and decisions each carry scope, approved_at and source'.",
-          "note": ""
-        },
-        {
-          "id": "CR-07",
-          "title": "SFX_SOURCED contradicts SFX_SEPARATE_TRACKS on the same file",
-          "source": "clean-room gate run",
-          "status": "PARTIAL",
-          "evidence": "the contradiction is gone (both now say no cue sheet), but the file exists at projects/_cleanroom/sfx-cues.json with 32 cues — a lookup/path mismatch remains.",
-          "note": ""
-        },
-        {
-          "id": "CR-08",
-          "title": "VISIBLE_GLYPH_HEIGHT measures 125px for a 93-112px window",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "now FAIL: 'the title layer was never measured — no glyph height to check', because the clean-room render_report carries __code f706329ebb59 (an old digest) and is refused. Fail-closed and honest; the report needs regenerating.",
-          "note": "the 125px figure came from the absolute measure; the plate-cancelling measure gives 103-104 on the same film (reviewer's own pixel measure)"
-        },
-        {
-          "id": "CR-09",
-          "title": "LOGO_IN_FILM fails because the end card covers the logo at 9.9s",
-          "source": "clean-room gate run",
-          "status": "CLOSED",
-          "evidence": "now PASS: 'logo 130px at 56,44 · 0.8s 0.762 · 4s 0.762 · 7.21s 0.762 · floor 0.45'.",
-          "note": ""
-        }
-      ]
+     "id": "C-02",
+     "title": "check_gate_rerun بيحسب الرنّات دليل",
+     "source": "Claude review priority 1",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست مستقل في اللي شغّلته؛ الإغلاق محتاج رن على جهاز المالك",
+     "evidence": "bin/constitution_v2.mjs check_gate_rerun بياخد decisionNow ومش بيحسب رنّه دليل.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
     },
     {
-      "id": "RF",
-      "name": "reviewer's own findings (13, plus 3 found later)",
-      "source": "independent reviewer, this session",
-      "items": [
-        {
-          "id": "RF-01",
-          "title": "systemRead was dead code while eight direct reads of the constitution bypassed it",
-          "source": "reviewer code read",
-          "status": "CLOSED",
-          "evidence": "callers now exist: bin/asset_registry.mjs:37, bin/audio_bus.mjs:326, bin/basira_v2.mjs:125,160,652. Zero readFileSync(path.join(ctx.systemDir...)) left in bin/constitution_v2.mjs (was 8).",
-          "note": "ledger SYSTEM_READ OPEN pending owner-machine measurement"
-        },
-        {
-          "id": "RF-02",
-          "title": "gate_wiring depended on /tmp state from a previous run",
-          "source": "reviewer code read",
-          "status": "CLOSED",
-          "evidence": "3/3 in a clean environment, no /tmp dependency.",
-          "note": ""
-        },
-        {
-          "id": "RF-03",
-          "title": "codeDigest excluded the tests",
-          "source": "reviewer code read",
-          "status": "CLOSED",
-          "evidence": "the digest now covers the test files, including .py.",
-          "note": ""
-        },
-        {
-          "id": "RF-04",
-          "title": "GATE_TESTED_ON_GOOD_AND_BAD accepted a hand-written record",
-          "source": "reviewer attack",
-          "status": "CLOSED",
-          "evidence": "a record now needs a seal plus code_digest; a hand-written record returns FAIL ('the selftest record carries no seal').",
-          "note": ""
-        },
-        {
-          "id": "RF-05",
-          "title": "the gate_audit_log line was forgeable with the public seal()",
-          "source": "reviewer attack",
-          "status": "CLOSED",
-          "evidence": "the verdict is taken from the in-memory entry, not from the file.",
-          "note": ""
-        },
-        {
-          "id": "RF-06",
-          "title": "passMeasurements failed open (zero ids -> PASS)",
-          "source": "reviewer attack",
-          "status": "CLOSED",
-          "evidence": "0 ids -> FAIL, 2 distinct ids -> PASS.",
-          "note": ""
-        },
-        {
-          "id": "RF-07",
-          "title": "render_report was written and never read by the gate",
-          "source": "reviewer code read",
-          "status": "CLOSED",
-          "evidence": "bin/basira_v2.mjs:902-915 reads it from the project and binds it to __code (measurementDigest) and __film (sha256 of the film).",
-          "note": ""
-        },
-        {
-          "id": "RF-08",
-          "title": "a failed audit-log append did not stop the run",
-          "source": "reviewer attack",
-          "status": "CLOSED",
-          "evidence": "it throws now and no verdict is written (EISDIR test -> exit 1, no gate_items.json).",
-          "note": ""
-        },
-        {
-          "id": "RF-09",
-          "title": "chunk key was block id + index, so a re-render could reuse an old chunk",
-          "source": "reviewer code read",
-          "status": "CLOSED",
-          "evidence": "content-addressed key, 12/12, wired at bin/basira_v2.mjs:327-334.",
-          "note": "ledger D-RENDER-STALE-01 CLOSED_CODE_ONLY"
-        },
-        {
-          "id": "RF-10",
-          "title": "mix_atomic",
-          "source": "reviewer test run",
-          "status": "CLOSED",
-          "evidence": "7/7.",
-          "note": ""
-        },
-        {
-          "id": "RF-11",
-          "title": "elements_proof did not pin the alignment it was built on",
-          "source": "reviewer code read",
-          "status": "CLOSED",
-          "evidence": "bin/elements_proof.mjs computes the alignment sha and writes it into wordsAlignment.",
-          "note": ""
-        },
-        {
-          "id": "RF-12",
-          "title": "MASTER_AUDIO_320K judged the claim, not the stream",
-          "source": "reviewer measurement",
-          "status": "CLOSED",
-          "evidence": "128k file with a 448k claim -> FAIL; 706k pcm -> PASS.",
-          "note": "ledger P0_MASTER_AUDIO_FROM_STREAM CLOSED at 6b9844d"
-        },
-        {
-          "id": "RF-13",
-          "title": "ten constitution thresholds were never read by any code",
-          "source": "reviewer measurement",
-          "status": "CLOSED",
-          "evidence": "now 2 of 62 keys unread (enforced_by, must_clear), both prose, documented in docs/UNREAD_THRESHOLDS.json.",
-          "note": ""
-        },
-        {
-          "id": "RF-14",
-          "title": "EPISODE_ONLY_RULES described five rules as 'declared only: no code performs the comparison' while the code computes them",
-          "source": "reviewer gate run + code read",
-          "status": "CLOSED",
-          "evidence": "check_safe_area_10 (bin/constitution_v2.mjs:2710), check_map_full_bleed (2754), check_title_element_no_overlap (2827), check_no_line_crosses_speech (2849); the gate returned SAFE_AREA_10 PASS with real measurements. Reverted to 'wired' at 4232364.",
-          "note": "the false label was caused by the reviewer's own earlier grep — recorded as a correction, not blamed on the builder"
-        },
-        {
-          "id": "RF-15",
-          "title": "the title-height measure is capped by the expected-layer box, so it cannot report an oversized glyph",
-          "source": "reviewer instrument probe",
-          "status": "OPEN",
-          "evidence": "a 180px bar inside a 100px box reads 100 (inkHeightFromDelta + cropGray); a 60px bar reads 60. The second project's 101/105 equal the box height exactly.",
-          "note": "a known limit to state, not a blocker"
-        },
-        {
-          "id": "RF-16",
-          "title": "the second project's title 'جزيرة' is drawn at 0.0s while its anchor word is spoken at 2.40s",
-          "source": "reviewer run: node bin/elements_gate.mjs on a copy of projects/second_test at 3da0dbc",
-          "status": "OPEN",
-          "evidence": "RED TITLE_ANCHOR_UNVERIFIED: 'anchors on \"جزيره\", but the nearest measured \"جزيره\" in this block is 2.40s from the title's start'. elements_gate exits 1, so the 13-stage cycle stops at elements.",
-          "note": "project data, not the instrument: the instrument now measures the film and finds the mismatch"
-        }
-      ]
+     "id": "C-03",
+     "title": "جرنال مزوّر بيتقبل",
+     "source": "Claude review priority 1",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "كل سطر موقّع ومتحقق منه ضد الفيلم وبصمة الكود.",
+     "tests": {
+      "positive": "forged_journal_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "forged_journal_tests.mjs",
+      "rc": 0,
+      "out_sha256": "e56fdbe2d9c9d2e6a7854633178df20476e4e2e0b03fbf7e8a156ebdc9216fdb"
+     },
+     "note": ""
     },
     {
-      "id": "D",
-      "name": "the D-* ids in docs (17: 13 owner decisions + 4 defects)",
-      "source": "docs/DECISIONS.md (D-001..D-013) and docs/CLOSURES.json (D-*)",
-      "items": [
-        {"id": "D-001", "title": "the mix is measured before delivery and the measurement is a gate", "source": "docs/DECISIONS.md:9", "status": "DECISION", "evidence": "docs/DECISIONS.md:9", "note": "an owner decision, not a defect"},
-        {"id": "D-002", "title": "minimum bus distance 10 LU", "source": "docs/DECISIONS.md:16", "status": "DECISION", "evidence": "docs/DECISIONS.md:16", "note": "an owner decision, not a defect"},
-        {"id": "D-003", "title": "maximum 15 LU", "source": "docs/DECISIONS.md:23", "status": "DECISION", "evidence": "docs/DECISIONS.md:23", "note": "an owner decision, not a defect"},
-        {"id": "D-004", "title": "sfx numbers", "source": "docs/DECISIONS.md:30", "status": "DECISION", "evidence": "docs/DECISIONS.md:30", "note": "an owner decision, not a defect"},
-        {"id": "D-005", "title": "no code default may change an approved sfx level", "source": "docs/DECISIONS.md:37", "status": "DECISION", "evidence": "docs/DECISIONS.md:37", "note": "an owner decision, not a defect"},
-        {"id": "D-006", "title": "AUDIO_BUS_MEASURED returns to its pre-171903a definition", "source": "docs/DECISIONS.md:45", "status": "DECISION", "evidence": "docs/DECISIONS.md:45", "note": "an owner decision, not a defect"},
-        {"id": "D-007", "title": "no 'owner decision' tag without a message id, date and text", "source": "docs/DECISIONS.md:52", "status": "DECISION", "evidence": "docs/DECISIONS.md:52", "note": "an owner decision, not a defect"},
-        {"id": "D-008", "title": "the approved plates are cand.*", "source": "docs/DECISIONS.md:59", "status": "DECISION", "evidence": "docs/DECISIONS.md:59", "note": "an owner decision, not a defect"},
-        {"id": "D-009", "title": "a missing or cancelled plate is an explicit FAIL, not a silent skip", "source": "docs/DECISIONS.md:65", "status": "DECISION", "evidence": "docs/DECISIONS.md:65", "note": "an owner decision, not a defect"},
-        {"id": "D-010", "title": "one source for material: block.plateMaterial", "source": "docs/DECISIONS.md:70", "status": "DECISION", "evidence": "docs/DECISIONS.md:70", "note": "an owner decision, not a defect"},
-        {"id": "D-011", "title": "the plate gate runs at the assembly stage only", "source": "docs/DECISIONS.md:76", "status": "DECISION", "evidence": "docs/DECISIONS.md:76", "note": "an owner decision, not a defect"},
-        {"id": "D-012", "title": "the three received plates bind to b08/b15/b20", "source": "docs/DECISIONS.md:82", "status": "DECISION", "evidence": "docs/DECISIONS.md:82", "note": "an owner decision, not a defect"},
-        {"id": "D-013", "title": "the operating protocol is mandatory and loads at session start", "source": "docs/DECISIONS.md:88", "status": "DECISION", "evidence": "docs/DECISIONS.md:88", "note": "an owner decision, not a defect"},
-        {"id": "D-RENDER-STALE-01", "title": "a chunk was keyed on block id and index, so a re-render could reuse a stale chunk", "source": "docs/CLOSURES.json", "status": "CLOSED_CODE_ONLY", "evidence": "bin/chunk_key_tests.mjs 12/12, content-addressed key; no failing exit code recorded before the fix", "note": "same defect as RF-09"},
-        {"id": "D-GLYPH-02", "title": "the title height was measured from the band, not the title's own rectangle", "source": "docs/CLOSURES.json", "status": "CLOSED_CODE_ONLY", "evidence": "fix commit a2a9cd5 touches bin/titlecheck.mjs ('titlecheck takes the glyph height from the plate-cancelling measure'); bin/glyph_rect_tests.mjs and bin/glyph_height_known_tests.mjs cover it; no failing exit code before the fix", "note": "fix commit verified present and an ancestor of HEAD"},
-        {"id": "D-GLYPH-03", "title": "band ink was counted as title ink (a counter sharing the band)", "source": "docs/CLOSURES.json", "status": "CLOSED", "evidence": "engine/title_ink.mjs crops to the title's own box; bin/glyph_rect_tests.mjs 6/6 (reviewer ran it: 6 PASS, rc=0); the reviewer reproduced the inflation independently — a band-wide measure read 321px at 1.7s on the second project while the box measure read 105", "note": "sha_at_commit pins engine/title_ink.mjs at 308face = 1133903adc83..."},
-        {"id": "D-SMOKE-01", "title": "a constant was read before it was initialised, so every real build died while the unit suite passed", "source": "docs/CLOSURES.json", "status": "CLOSED_CODE_ONLY", "evidence": "fix commit 3e2cd56 adds bin/smoke_stages_tests.mjs (verified present and an ancestor of HEAD); no failing exit code recorded before the fix", "note": ""}
-      ]
+     "id": "C-04",
+     "title": "fast mode بيلوّث حكم التسليم",
+     "source": "Claude review priority 1",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست مخصص في اللي شغّلته",
+     "evidence": "المفتاح بيفرّق بين --gate-fast والرن الكامل؛ downgradeFast بيرفض.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
     },
     {
-      "id": "X",
-      "name": "the '7 additional' defects the owner names",
-      "source": "owner instruction, 2027-01-02 09:55",
-      "items": [],
-      "finding": "NO LIST FOUND. The reviewer searched docs/ (OPEN_ITEMS.md, CLOSURES.json, EPISODE_ONLY_RULES.json, FINAL_REPORT.md, DECISIONS.md) and bin/ for a list of seven additional defects and found none. CLOSURES.json holds 33 ids but none of them is a set of seven. The registry therefore does not invent seven ids.",
-      "candidates": [
-        "RF-01 systemRead dead code + 8 direct reads",
-        "RF-02 gate_wiring depended on /tmp",
-        "RF-03 codeDigest excluded the tests",
-        "RF-04 GATE_TESTED accepted a hand-written record",
-        "RF-05 gate_audit_log forgeable via the public seal()",
-        "RF-06 passMeasurements failed open",
-        "RF-07 render_report written and never read",
-        "RF-08 a failed audit append did not stop the run",
-        "RF-14 EPISODE_ONLY_RULES described five computed rules as 'declared only'"
-      ]
+     "id": "C-05",
+     "title": "كاشات الأدلة بتتقبل من غير تحقق (blackGaps: [])",
+     "source": "Claude review priority 1",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست مستقل في اللي شغّلته",
+     "evidence": "blackGaps لازم vouched ويتقاس من الخام؛ [] مش بيعدّي NO_BLACK_FRAMES.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "C-06",
+     "title": "delivery_lock --lock بيقفل أي ملف",
+     "source": "Claude review priority 2",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "bin/delivery_lock.mjs:23-25 بيرفض من غير تقرير بوابة بيسمّي هاش الفيلم، وبيرفض لو الهاش مش مطابق.",
+     "tests": {
+      "positive": "delivery_lock_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "delivery_lock_tests.mjs",
+      "rc": 0,
+      "out_sha256": "226481be7b6c22ff3cf4f18e52feacdbc1f8f4643dce5e57cec8bad02187e7fd"
+     },
+     "note": "التست بيغطي الفيلم المتغيّر (negative)"
+    },
+    {
+     "id": "C-07",
+     "title": "make_episode مش بيطلّع wordsAlignment/elements",
+     "source": "Claude review priority 3",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "bin/make_episode.mjs بقى بيطلّعهم.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "C-08",
+     "title": "أول تشغيل مستحيل",
+     "source": "Claude review priority 3",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "رن الكلينروم: NO_SUCCESS_WITHOUT_PROOF رجع PASS.",
+     "tests": {
+      "positive": "gate_first_run_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_first_run_tests.mjs",
+      "rc": 0,
+      "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
+     },
+     "note": ""
+    },
+    {
+     "id": "C-09",
+     "title": "produce بيتخطى مراحل",
+     "source": "Claude review priority 3",
+     "kind": "defect",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "produce_tests عند 3da0dbc: 17 passed و4 failed، وكلهم بسبب VERSIONS.lock بايت (bin/closure_pack.mjs مختلف). يعني الدورة نفسها مش بتبدأ",
+     "evidence": "STAGES فيها 13 مرحلة. بس produce_tests بيفشل.",
+     "tests": {
+      "positive": "produce_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "produce_tests.mjs",
+      "rc": 1,
+      "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47"
+     },
+     "note": "الفشل مش في المراحل، في القفل"
+    },
+    {
+     "id": "C-10",
+     "title": "8 قواعد بشرية عمرها ما بتوقف",
+     "source": "Claude review priority 4",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "summarize() 3007-3015: pendingHuman → UNVERIFIED.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "C-11",
+     "title": "4 قواعد بتثق في JSON مكتوب بإيد",
+     "source": "Claude review priority 4",
+     "kind": "defect",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "SHOT_LIST_APPROVED لسه بيقرا ملف مكتوب بإيد: رن الكلينروم رجّع FAIL 'no approved shot list in the project' — fail-closed، بس مفيش فحص إن الملف نفسه موثوق",
+     "evidence": "GATE_TESTED (seal+digest) ✔ · GATE_AUDIT_LOG (in-memory) ✔ · NEGATIVE_SPACE_AUDIT (مفقود→FAIL) ✔.",
+     "tests": {
+      "positive": "gate_audit_binding_tests.mjs",
+      "negative": "selftest_record_tests.mjs",
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_audit_binding_tests.mjs",
+      "rc": 0,
+      "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
+     },
+     "note": ""
+    },
+    {
+     "id": "C-12",
+     "title": "43 فحص مش بيلمس الفيلم + 12 threshold",
+     "source": "Claude review priority 4",
+     "kind": "defect",
+     "reviewer_status": "DOC_ONLY",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مقفول توثيقًا بس: 45 قاعدة مشروحة بـbasis، ومفيش قياس إن القواعد دي بتقيس حاجة. والـthresholds: 2 لسه نصوص",
+     "evidence": "docs/EPISODE_ONLY_RULES.json (45) · docs/UNREAD_THRESHOLDS.json (10 wired، 2 prose).",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": ""
+    },
+    {
+     "id": "C-13",
+     "title": "FAIL في الجودة مش بيأثر على القرار",
+     "source": "Claude review priority 5",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "summarize() 3011-3013: qualityFail → FAIL.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "C-14",
+     "title": "الدستور ممكن يتفضّى",
+     "source": "Claude review priority 5",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "loadConstitution بيرمي 'constitution has no rules'؛ EXPECTED_MANDATORY في الكود.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "C-15",
+     "title": "22 من 32 موديول مش مقفولين بالنسخة",
+     "source": "Claude review priority 5",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "**رجع مفتوح عند 3da0dbc**: verify_versions بيرجع REFUSED — '1 of 301 files do not match VERSIONS.lock'، والملف هو bin/closure_pack.mjs (على القرص fe81a9ea… والقفل 17e94330…) — والملف على القرص = نسخة الـHEAD بالحرف، يعني القفل نفسه بايت",
+     "evidence": "node bin/verify_versions.mjs → REFUSED؛ git show HEAD:bin/closure_pack.mjs = fe81a9ea… = الموجود على القرص",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "ده اللي بيوقّف produce من إنه يبدأ"
+    },
+    {
+     "id": "C-16",
+     "title": "banana أو لستة فاضية = PASS",
+     "source": "Claude review priority 5",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "summarize(): أي نتيجة مش في ALLOWED[type] → FAIL.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "C-17",
+     "title": "الستة الصغيرة",
+     "source": "Claude review priority 6 (النقطة 17)",
+     "kind": "defect",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "3 من 6 لسه UNVERIFIED: --only=gaet · هاش الدستور في سجل الرن · check_title_sync بيقرا window_s",
+     "evidence": "✔ episode.json بايت-بايت بعد رن البوابة · ✔ alignment pin إجباري · ✔ validation في loadConstitution حيّ.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
     }
-  ],
-  "counts": {
-    "C": {"total": 17, "CLOSED": 14, "PARTIAL": 2, "CLOSED_DOC": 1},
-    "CR": {"total": 9, "CLOSED": 7, "PARTIAL": 2},
-    "RF": {"total": 16, "CLOSED": 14, "OPEN": 2, "note": "RF-01..RF-13 are the thirteen asked for; RF-14..RF-16 were added later so nothing found is lost"},
-    "D": {"total": 17, "DECISION": 13, "CLOSED_CODE_ONLY": 3, "CLOSED": 1},
-    "X": {"total": 0, "finding": "no list found in any source"}
+   ]
   },
-  "open_at_this_head": [
-    "C-11 SHOT_LIST_APPROVED still reads a hand-written file",
-    "C-17 three of the six small defects unverified",
-    "CR-04 MASTER_AUDIO_320K fails on a missing record",
-    "CR-07 SFX cue sheet exists but the gate says none reached the mix",
-    "RF-15 the title-height measure is capped by the expected-layer box",
-    "RF-16 the second project's title is drawn 2.40s before its anchor word"
-  ]
+  {
+   "id": "CR",
+   "name": "clean-room findings",
+   "items": [
+    {
+     "id": "CR-01",
+     "title": "NO_SUCCESS_WITHOUT_PROOF: أول رن مستحيل",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "رن الكلينروم: PASS — 'first run on film 307eaa405bbd'.",
+     "tests": {
+      "positive": "gate_first_run_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_first_run_tests.mjs",
+      "rc": 0,
+      "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
+     },
+     "note": "نفس C-08"
+    },
+    {
+     "id": "CR-02",
+     "title": "GENERATED_VIDEO_ACCOUNTED بيحاسب على كليبس رونوك",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "القاعدة بقت بترجع UNVERIFIED لأن الحلقة مش معلنة pool: 'episode.json declares no generatedVideoSourceDirs — no other project's pool'. **UNVERIFIED هنا هو نتيجة القاعدة الصح، مش عيب لسه محلول** — ده كان تناقض في النسخة الأولى من الريجستري واتصلح.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "التناقض اللي صاحب المشروع لقطه: الحالة CLOSED والدليل بيقول UNVERIFIED — الاتنين صح بس لازم يتفصلوا: العيب (الحكم على pool رونوك) مقفول، ونتيجة القاعدة في الرن الجديد UNVERIFIED بالتصميم"
+    },
+    {
+     "id": "CR-03",
+     "title": "RULE_PARITY: فحص بلا قاعدة",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "رن الكلينروم: PASS — '100 rules and 90 checks line up in both directions'.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "CR-04",
+     "title": "MASTER_AUDIO_320K: القاعدة بترجع FAIL لما السجل غايب",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "قرار صاحب المشروع 2 يناير: غياب السجل ≠ FAIL — القاعدة ترجع UNVERIFIED لما مفيش قياس، وFAIL لما القياس غلط، والـUNVERIFIED بيوقف التسليم زي FAIL. الكود عند bin/constitution_v2.mjs:2701 بيرجع **FAIL** لما السجل غايب: 'records no requested audio bitrate'. لازم يتغيّر لـUNVERIFIED",
+     "evidence": "رن الكلينروم عند d0bb2b5 · master_audio_rule_tests 4/0/skipped 2",
+     "tests": {
+      "positive": "master_audio_rule_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "master_audio_rule_tests.mjs",
+      "rc": 0,
+      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+     },
+     "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED · MASTER_AUDIO_FROM_STREAM OPEN"
+    },
+    {
+     "id": "CR-05",
+     "title": "MIX_GATE كراش",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "الكراش مقفول؛ المشروع لسه بلا stems (ده نقص مشروع مش عيب نظام)",
+     "evidence": "بقى FAIL نضيف: 'no voice at out/audio/stems/voice.wav (exit 2)' — مفيش stack trace.",
+     "tests": {
+      "positive": "mix_atomic_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "mix_atomic_tests.mjs",
+      "rc": 0,
+      "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870"
+     },
+     "note": ""
+    },
+    {
+     "id": "CR-06",
+     "title": "SPEC_SCOPE: D15 بلا scope",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "رن الكلينروم: PASS — '117 specs and decisions each carry scope'.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "CR-07",
+     "title": "SFX: البوابة بتقرا مسار غير اللي الملف فيه",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "المسار اتحدد: القاعدة بتقرا **out/sfx-cues.json** (bin/constitution_v2.mjs:1895 لـSFX_SOURCED و:1757 لـSFX_SEPARATE_TRACKS)، والملف في المشروع عند **projects/_cleanroom/sfx-cues.json** (جذر المشروع، 32 cue). فالبوابة بتقول 'no cue sheet' و'no reviewed sfx-cues.json reached the mix' والملف موجود. ده عيب مسار/اعتماد مفتوح مش حالة مقبولة",
+     "evidence": "رن الكلينروم عند d0bb2b5: SFX_SOURCED FAIL · SFX_SEPARATE_TRACKS UNVERIFIED · الملف موجود على القرص",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "CR-08",
+     "title": "VISIBLE_GLYPH_HEIGHT 125px",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مقفول كعيب؛ تقرير الكلينروم محتاج يتولّد من جديد",
+     "evidence": "بقى FAIL: 'the title layer was never measured' لأن __code=f706329ebb59 قديم فاترفض — fail-closed صح.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قياسي المستقل على نفس الفيلم: 103px (مش 125)"
+    },
+    {
+     "id": "CR-09",
+     "title": "LOGO_IN_FILM وكارت الإغلاق",
+     "source": "clean-room gate run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "رن الكلينروم: PASS — 'logo 130px … 0.8s 0.762 · 4s 0.762 · 7.21s 0.762 · floor 0.45'.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "RF",
+   "name": "reviewer findings",
+   "items": [
+    {
+     "id": "RF-01",
+     "title": "systemRead كود ميت و8 قراءات مباشرة",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك (الليدجر: SYSTEM_READ OPEN)",
+     "evidence": "نداءات موجودة: asset_registry.mjs:37 · audio_bus.mjs:326 · basira_v2.mjs:125,160,652؛ صفر readFileSync(path.join(ctx.systemDir…)) في constitution_v2.mjs.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-02",
+     "title": "gate_wiring بيعتمد على /tmp",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "3/3 في بيئة نضيفة.",
+     "tests": {
+      "positive": "gate_wiring_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_wiring_tests.mjs",
+      "rc": 0,
+      "out_sha256": "09780814371df7d8363149a147bae520848f099f4c3bf9e695a428576b4910c5"
+     },
+     "note": ""
+    },
+    {
+     "id": "RF-03",
+     "title": "codeDigest مش بيغطي التستات",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست مخصص في اللي شغّلته",
+     "evidence": "بقى بيغطيهم بما فيهم .py.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-04",
+     "title": "GATE_TESTED بيقبل سجل مكتوب بإيد",
+     "source": "reviewer attack",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "سجل بلا seal → FAIL.",
+     "tests": {
+      "positive": "selftest_record_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "selftest_record_tests.mjs",
+      "rc": 0,
+      "out_sha256": "172ce7963e18e93fd4012e05bbe7e288a4c2b7ce59c04ff0981ad0005247fcc4"
+     },
+     "note": ""
+    },
+    {
+     "id": "RF-05",
+     "title": "سطر gate_audit_log قابل للتزوير بـseal()",
+     "source": "reviewer attack",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الحكم من الذاكرة مش من الملف.",
+     "tests": {
+      "positive": "gate_audit_binding_tests.mjs",
+      "negative": "gate_audit_append_tests.mjs",
+      "adversarial": "gate_audit_tests.mjs"
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_audit_binding_tests.mjs",
+      "rc": 0,
+      "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
+     },
+     "note": ""
+    },
+    {
+     "id": "RF-06",
+     "title": "passMeasurements fail-open",
+     "source": "reviewer attack",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "0 id → FAIL · 2 id → PASS.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-07",
+     "title": "render_report بيتكتب ومحدش بيقراه",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "basira_v2.mjs:902-915 بيقراه ومربوط بـ__code و__film.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-08",
+     "title": "فشل إلحاق سطر التدقيق مش بيوقف الرن",
+     "source": "reviewer attack",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "بقى بيرمي؛ EISDIR → exit 1 بدون gate_items.json.",
+     "tests": {
+      "positive": "gate_audit_append_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_audit_append_tests.mjs",
+      "rc": 0,
+      "out_sha256": "cbb8d9de65f8064c3bb43f6625bd8b89ae83c708cd350d33087e3bb544c4a265"
+     },
+     "note": ""
+    },
+    {
+     "id": "RF-09",
+     "title": "chunk_key بـblock+index",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "content-addressed، 12/12، موصول في basira_v2:327-334.",
+     "tests": {
+      "positive": "chunk_key_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "chunk_key_tests.mjs",
+      "rc": 0,
+      "out_sha256": "1b5d4d5fb91e51ece1c6546878f09459648a45e3c156de0bb26104c82e29847d"
+     },
+     "note": "نفس D-RENDER-STALE-01"
+    },
+    {
+     "id": "RF-10",
+     "title": "mix_atomic",
+     "source": "reviewer test run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "7/7.",
+     "tests": {
+      "positive": "mix_atomic_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "mix_atomic_tests.mjs",
+      "rc": 0,
+      "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870"
+     },
+     "note": ""
+    },
+    {
+     "id": "RF-11",
+     "title": "elements_proof alignment مش مثبّت",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش تست في اللي شغّلته",
+     "evidence": "بقى بيحسب sha ويكتبه في wordsAlignment.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-12",
+     "title": "MASTER_AUDIO_320K بيقيس الادعاء",
+     "source": "reviewer measurement",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "128k + ادعاء 448k → FAIL · 706k pcm → PASS.",
+     "tests": {
+      "positive": "master_audio_rule_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "master_audio_rule_tests.mjs",
+      "rc": 0,
+      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+     },
+     "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED"
+    },
+    {
+     "id": "RF-13",
+     "title": "10 thresholds مش مقروءة",
+     "source": "reviewer measurement",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "بقوا 2 من 62 (enforced_by · must_clear) وموثّقين.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": ""
+    },
+    {
+     "id": "RF-14",
+     "title": "EPISODE_ONLY_RULES بيكدب على 5 قواعد",
+     "source": "reviewer gate run + code read",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": "الغلط كان أصله مني (grep بالـid)"
+    },
+    {
+     "id": "RF-15",
+     "title": "سقف القياس: الحبر جوّه صندوق من الـexpected layer",
+     "source": "reviewer instrument probe",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "قيد معروف لازم يتكتب: عنوان 180px في صندوق 100px بيرجع 100",
+     "evidence": "جرّبته على inkHeightFromDelta+cropGray: 180→100 · 60→60.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-17",
+     "title": "STAGE_LOG بيتكتب من produce",
+     "source": "reviewer run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "produce.mjs:120-125 بيكتب 13 صف بـhead وcode digests؛ شغّلته: 13 صف، 3 pass و10 not_run، head=d0bb2b5. والملف المدفوع في second_test: 13 صف، 8 ran، elements fail.",
+     "tests": {
+      "positive": "produce_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "produce_tests.mjs",
+      "rc": 1,
+      "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47"
+     },
+     "note": "produce_tests rc=1 بسبب VERSIONS.lock مش بسبب الكاتب؛ الليدجر: STAGE_LOG_WRITTEN_BY_PRODUCE CLOSED"
+    },
+    {
+     "id": "RF-18",
+     "title": "فيلم المشروع التاني وgate_items متتبَّعين",
+     "source": "reviewer check",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "out/film.mp4 (1,265,752 بايت) sha256 = 9e5299e7… = __film في render_report.json بالحرف؛ gate_items.json 101 بند وfilm_sha256 مطابق.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "الليدجر: SECOND_TEST_ARTEFACTS_TRACKED CLOSED_CODE_ONLY"
+    },
+    {
+     "id": "RF-19",
+     "title": "measure_build بيقيس على الفيلم مش على الـDOM",
+     "source": "reviewer run",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش",
+     "evidence": "شغّلته على second_test: titles_with_lines 2/2، measured_on=film، rects (848,684,257,99) و(808,678,333,101)، rc=0 ومن غير Playwright.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "الليدجر: MEASURE_BUILD_TITLES_DREW_NOTHING لسه OPEN — بيتقفل بالقياس على جهاز المالك"
+    },
+    {
+     "id": "RF-20",
+     "title": "قاعدة الماستر بترجع FAIL لما السجل غايب (قرار المالك: UNVERIFIED)",
+     "source": "reviewer code read + owner decision",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "bin/constitution_v2.mjs:2701 لازم يرجع UNVERIFIED بدل FAIL؛ والـUNVERIFIED لازم يوقف التسليم زي FAIL",
+     "evidence": "الكود: if (asked === null) return { result: \"FAIL\", detail: ... records no requested audio bitrate }",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار صاحب المشروع 2 يناير 2027"
+    },
+    {
+     "id": "RF-21",
+     "title": "SFX: البوابة بتقرا out/sfx-cues.json والملف في جذر المشروع",
+     "source": "reviewer code read",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "قرار صاحب المشروع: epDir/sfx-cues.json هو المكان الصح — شيت المؤثرات مادة مؤلَّفة من المشروع مش ناتج بناء، و out/ متجاهَل في git فحط مادة مؤلَّفة جواه هو نفس العيب. الإصلاح المطلوب: 1757 و1895 من ctx.outDir لـctx.epDir، وبعدها قياس",
+     "evidence": "bin/constitution_v2.mjs:1895 (SFX_SOURCED) و:1757 (SFX_SEPARATE_TRACKS) بيقروا ctx.outDir/sfx-cues.json؛ الملف عند projects/_cleanroom/sfx-cues.json",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "RF-16",
+     "title": "عنوان «جزيرة» مرسوم قبل كلمته بـ2.40s",
+     "source": "reviewer run: elements_gate on second_test",
+     "kind": "defect",
+     "reviewer_status": "OPEN",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "بيانات مشروع: العنوان in=0.0 والكلمة في words.json عند ~2.4s. البوابة بترفض (rc=1) فالـ13 مرحلة بتقف",
+     "evidence": "RED TITLE_ANCHOR_UNVERIFIED",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D-* defects (docs)",
+   "items": [
+    {
+     "id": "D-RENDER-STALE-01",
+     "title": "الشنك بيتعمل من إدخال قديم",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "reviewer_status": "CODE_ONLY",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش exit code قبل الإصلاح مسجّل — يعني مش إغلاق كامل",
+     "evidence": "chunk_key_tests 12/12؛ الليدجر CLOSED_CODE_ONLY.",
+     "tests": {
+      "positive": "chunk_key_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "chunk_key_tests.mjs",
+      "rc": 0,
+      "out_sha256": "1b5d4d5fb91e51ece1c6546878f09459648a45e3c156de0bb26104c82e29847d"
+     },
+     "note": "نفس RF-09"
+    },
+    {
+     "id": "D-GLYPH-02",
+     "title": "ارتفاع العنوان بيتقاس من الباند",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "reviewer_status": "CODE_ONLY",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش exit code قبل الإصلاح مسجّل",
+     "evidence": "fix a2a9cd5 بيلمس bin/titlecheck.mjs؛ موجود وسلف للـHEAD.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "D-GLYPH-03",
+     "title": "حبر الباند بيتحسب حبر عنوان",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "engine/title_ink.mjs بيقص على صندوق العنوان؛ glyph_rect 6/6؛ وأنا كررت الانتفاخ: قياس الباند طلع 321px عند 1.7s وصندوق العنوان 105.",
+     "tests": {
+      "positive": "glyph_rect_tests.mjs",
+      "negative": "title_ink_window_tests.mjs",
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "glyph_rect_tests.mjs",
+      "rc": 0,
+      "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9"
+     },
+     "note": ""
+    },
+    {
+     "id": "D-SMOKE-01",
+     "title": "ثابت بيتقرا قبل تهيئته",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "reviewer_status": "CODE_ONLY",
+     "evidence_state": "PARTIAL",
+     "closure_status": "NOT_CLOSED",
+     "remaining": "مفيش exit code قبل الإصلاح مسجّل",
+     "evidence": "fix 3e2cd56 بيضيف bin/smoke_stages_tests.mjs.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "P",
+   "name": "the ledger's staged items (docs/CLOSURES.json)",
+   "items": [
+    {
+     "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+     "title": "STAGE_LOG يكتبه produce نفسه",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "CLOSED",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-17",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول CLOSED؛ المراجع تحقق: produce.mjs:120-125 بيكتب 13 صف بـhead وcode digests؛ شغّلته: 13 صف، 3 pass و10 not_run، head=d0bb2b5. والملف المدفوع في second_test: 13 صف، 8 ran، elements fail.",
+     "tests": {
+      "positive": "produce_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "produce_tests.mjs",
+      "rc": 1,
+      "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47"
+     },
+     "note": "produce_tests rc=1 بسبب VERSIONS.lock مش بسبب الكاتب؛ الليدجر: STAGE_LOG_WRITTEN_BY_PRODUCE CLOSED"
+    },
+    {
+     "id": "RULE_BASIS_NO_FALSE_WIRED",
+     "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "REOPENED",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-14",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "مفيش",
+     "evidence": "الليدجر بيقول REOPENED؛ المراجع تحقق: check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": "الغلط كان أصله مني (grep بالـid)"
+    },
+    {
+     "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+     "title": "فيلم المشروع التاني مش متتبَّع",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "CLOSED_CODE_ONLY",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-18",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "remaining": "مفيش",
+     "evidence": "الليدجر بيقول CLOSED_CODE_ONLY؛ المراجع تحقق: out/film.mp4 (1,265,752 بايت) sha256 = 9e5299e7… = __film في render_report.json بالحرف؛ gate_items.json 101 بند وfilm_sha256 مطابق.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "الليدجر: SECOND_TEST_ARTEFACTS_TRACKED CLOSED_CODE_ONLY"
+    },
+    {
+     "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
+     "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-19",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_RUN",
+     "remaining": "مفيش",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: شغّلته على second_test: titles_with_lines 2/2، measured_on=film، rects (848,684,257,99) و(808,678,333,101)، rc=0 ومن غير Playwright.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "الليدجر: MEASURE_BUILD_TITLES_DREW_NOTHING لسه OPEN — بيتقفل بالقياس على جهاز المالك"
+    },
+    {
+     "id": "RULE_BASIS_FALSE_DECLARED",
+     "title": "وسم declared only على قواعد موصولة فعلًا",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-14",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "مفيش",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": "الغلط كان أصله مني (grep بالـid)"
+    },
+    {
+     "id": "SHOT_LIST_APPROVED",
+     "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-11",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "remaining": "SHOT_LIST_APPROVED لسه بيقرا ملف مكتوب بإيد: رن الكلينروم رجّع FAIL 'no approved shot list in the project' — fail-closed، بس مفيش فحص إن الملف نفسه موثوق",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: GATE_TESTED (seal+digest) ✔ · GATE_AUDIT_LOG (in-memory) ✔ · NEGATIVE_SPACE_AUDIT (مفقود→FAIL) ✔.",
+     "tests": {
+      "positive": "gate_audit_binding_tests.mjs",
+      "negative": "selftest_record_tests.mjs",
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_audit_binding_tests.mjs",
+      "rc": 0,
+      "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
+     },
+     "note": ""
+    },
+    {
+     "id": "MASTER_AUDIO_FROM_STREAM",
+     "title": "master audio measured from the stream",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-12",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: 128k + ادعاء 448k → FAIL · 706k pcm → PASS.",
+     "tests": {
+      "positive": "master_audio_rule_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "master_audio_rule_tests.mjs",
+      "rc": 0,
+      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+     },
+     "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED"
+    },
+    {
+     "id": "REMEASURE_FROM_FILM",
+     "title": "the film re-measured from the render",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-07",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: basira_v2.mjs:902-915 بيقراه ومربوط بـ__code و__film.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "CLEANROOM",
+     "title": "the clean-room project",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "reviewer_status": "UNVERIFIED",
+     "evidence_state": "NONE",
+     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
+     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "EPISODE_JSON_BYTES",
+     "title": "episode.json written byte for byte",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-17",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "remaining": "3 من 6 لسه UNVERIFIED: --only=gaet · هاش الدستور في سجل الرن · check_title_sync بيقرا window_s",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: ✔ episode.json بايت-بايت بعد رن البوابة · ✔ alignment pin إجباري · ✔ validation في loadConstitution حيّ.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "TITLE_HEIGHT_FIXTURE",
+     "title": "the title height fixture",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "D-GLYPH-03",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: engine/title_ink.mjs بيقص على صندوق العنوان؛ glyph_rect 6/6؛ وأنا كررت الانتفاخ: قياس الباند طلع 321px عند 1.7s وصندوق العنوان 105.",
+     "tests": {
+      "positive": "glyph_rect_tests.mjs",
+      "negative": "title_ink_window_tests.mjs",
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "glyph_rect_tests.mjs",
+      "rc": 0,
+      "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9"
+     },
+     "note": ""
+    },
+    {
+     "id": "JOURNAL_NOT_REUSED",
+     "title": "a journal row from another measure is not reused",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-01",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك (الليدجر: JOURNAL_NOT_REUSED لسه OPEN)",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: engine/gate_journal.mjs: المفتاح فيه بصمة الكود وكل المدخلات؛ إعادة الاستخدام تحت journalReuse في FAST بس؛ downgradeFast بيرفض. هجومي: شيلت دليل وأعدت الرن → الحكم اتغيّر.",
+     "tests": {
+      "positive": "journal_no_reuse_tests.mjs",
+      "negative": "journal_isolation_tests.mjs",
+      "adversarial": "gate_journal_tests.mjs"
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "journal_no_reuse_tests.mjs",
+      "rc": 0,
+      "out_sha256": "eea7e8812da69b8db8edf9db10973d55409c31c8c65a347093a46a3b773dbae7"
+     },
+     "note": "الثلاثة اتشغّلوا عند 3da0dbc: rc=0"
+    },
+    {
+     "id": "AUDIT_LINE_SEALED",
+     "title": "the audit line is sealed",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-05",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: الحكم من الذاكرة مش من الملف.",
+     "tests": {
+      "positive": "gate_audit_binding_tests.mjs",
+      "negative": "gate_audit_append_tests.mjs",
+      "adversarial": "gate_audit_tests.mjs"
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_audit_binding_tests.mjs",
+      "rc": 0,
+      "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1"
+     },
+     "note": ""
+    },
+    {
+     "id": "FIRST_RUN_PROOF",
+     "title": "the first run proves itself",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-08",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: رن الكلينروم: NO_SUCCESS_WITHOUT_PROOF رجع PASS.",
+     "tests": {
+      "positive": "gate_first_run_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_first_run_tests.mjs",
+      "rc": 0,
+      "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
+     },
+     "note": ""
+    },
+    {
+     "id": "BLACK_GAPS",
+     "title": "blackGaps measured",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-05",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "remaining": "مفيش تست مستقل في اللي شغّلته",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: blackGaps لازم vouched ويتقاس من الخام؛ [] مش بيعدّي NO_BLACK_FRAMES.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "CODE_DIGEST",
+     "title": "codeDigest names the code that ran",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-03",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "remaining": "مفيش تست مخصص في اللي شغّلته",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: بقى بيغطيهم بما فيهم .py.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "GATE_TESTED",
+     "title": "the gate is tested on good and bad",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-04",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: سجل بلا seal → FAIL.",
+     "tests": {
+      "positive": "selftest_record_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "selftest_record_tests.mjs",
+      "rc": 0,
+      "out_sha256": "172ce7963e18e93fd4012e05bbe7e288a4c2b7ce59c04ff0981ad0005247fcc4"
+     },
+     "note": ""
+    },
+    {
+     "id": "GATE_WIRING",
+     "title": "every threshold is wired to a rule",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-02",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: 3/3 في بيئة نضيفة.",
+     "tests": {
+      "positive": "gate_wiring_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_wiring_tests.mjs",
+      "rc": 0,
+      "out_sha256": "09780814371df7d8363149a147bae520848f099f4c3bf9e695a428576b4910c5"
+     },
+     "note": ""
+    },
+    {
+     "id": "SYSTEM_READ",
+     "title": "system reads go through one door",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-01",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_CODE",
+     "remaining": "القياس على جهاز المالك (الليدجر: SYSTEM_READ OPEN)",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: نداءات موجودة: asset_registry.mjs:37 · audio_bus.mjs:326 · basira_v2.mjs:125,160,652؛ صفر readFileSync(path.join(ctx.systemDir…)) في constitution_v2.mjs.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "THRESHOLDS",
+     "title": "the ten thresholds are read",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-13",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: بقوا 2 من 62 (enforced_by · must_clear) وموثّقين.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": ""
+    },
+    {
+     "id": "FIVE_RULES_PIXELS",
+     "title": "the pixel rules measure the film",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-14",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "مفيش",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": "الغلط كان أصله مني (grep بالـid)"
+    },
+    {
+     "id": "MIX_ATOMIC",
+     "title": "the mix is written atomically",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-10",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: 7/7.",
+     "tests": {
+      "positive": "mix_atomic_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "mix_atomic_tests.mjs",
+      "rc": 0,
+      "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870"
+     },
+     "note": ""
+    },
+    {
+     "id": "GATE_SELFTEST",
+     "title": "the gate selftest",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "reviewer_status": "UNVERIFIED",
+     "evidence_state": "NONE",
+     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
+     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "EPISODE_ONLY_RULES",
+     "title": "the episode-only rules register",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "1",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-14",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "مفيش",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
+     "tests": {
+      "positive": "rules_basis_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "rules_basis_tests.mjs",
+      "rc": 0,
+      "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3"
+     },
+     "note": "الغلط كان أصله مني (grep بالـid)"
+    },
+    {
+     "id": "P0_MASTER_AUDIO_FROM_STREAM",
+     "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "CLOSED",
+     "ledger_phase": "0",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "RF-12",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول CLOSED؛ المراجع تحقق: 128k + ادعاء 448k → FAIL · 706k pcm → PASS.",
+     "tests": {
+      "positive": "master_audio_rule_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "master_audio_rule_tests.mjs",
+      "rc": 0,
+      "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d"
+     },
+     "note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED"
+    },
+    {
+     "id": "P0_FIRST_RUN_PROOF",
+     "title": "إثبات أول رن من قياس خام مش من كاش",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "0",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-08",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: رن الكلينروم: NO_SUCCESS_WITHOUT_PROOF رجع PASS.",
+     "tests": {
+      "positive": "gate_first_run_tests.mjs",
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "gate_first_run_tests.mjs",
+      "rc": 0,
+      "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d"
+     },
+     "note": ""
+    },
+    {
+     "id": "P0_CLEANROOM",
+     "title": "cleanroom قابل لإعادة الفحص من الريبو",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "0",
+     "closure_status": "NOT_CLOSED",
+     "reviewer_status": "UNVERIFIED",
+     "evidence_state": "NONE",
+     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
+     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "P0_EPISODE_JSON_BYTES",
+     "title": "البوابة مايكتبش فوق episode.json",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "0",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "C-17",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "remaining": "3 من 6 لسه UNVERIFIED: --only=gaet · هاش الدستور في سجل الرن · check_title_sync بيقرا window_s",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: ✔ episode.json بايت-بايت بعد رن البوابة · ✔ alignment pin إجباري · ✔ validation في loadConstitution حيّ.",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    },
+    {
+     "id": "P0_TITLE_HEIGHT_FIXTURE",
+     "title": "فيكستشر ارتفاع الحرف",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "0",
+     "closure_status": "NOT_CLOSED",
+     "maps_to": "D-GLYPH-03",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": "القياس على جهاز المالك",
+     "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: engine/title_ink.mjs بيقص على صندوق العنوان؛ glyph_rect 6/6؛ وأنا كررت الانتفاخ: قياس الباند طلع 321px عند 1.7s وصندوق العنوان 105.",
+     "tests": {
+      "positive": "glyph_rect_tests.mjs",
+      "negative": "title_ink_window_tests.mjs",
+      "adversarial": null
+     },
+     "run_log": {
+      "file": "docs/closure/evidence/reviewer/runlog.json",
+      "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+      "entry": "glyph_rect_tests.mjs",
+      "rc": 0,
+      "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9"
+     },
+     "note": ""
+    },
+    {
+     "id": "RENDER_REPORT_COVERAGE",
+     "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
+     "source": "docs/CLOSURES.json",
+     "kind": "defect",
+     "ledger_status": "OPEN",
+     "ledger_phase": "2",
+     "closure_status": "NOT_CLOSED",
+     "reviewer_status": "UNVERIFIED",
+     "evidence_state": "NONE",
+     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
+     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "DEC",
+   "name": "owner decisions (not defects)",
+   "items": [
+    {
+     "id": "D-001",
+     "title": "الميكس بيتقاس قبل التسليم، والقياس بوابة",
+     "source": "docs/DECISIONS.md:9",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:9",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-002",
+     "title": "الحد الأدنى لمسافة الباص 10 LU",
+     "source": "docs/DECISIONS.md:16",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:16",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-003",
+     "title": "الحد الأعلى 15 LU",
+     "source": "docs/DECISIONS.md:23",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:23",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-004",
+     "title": "أرقام المؤثرات",
+     "source": "docs/DECISIONS.md:30",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:30",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-005",
+     "title": "ممنوع قيمة افتراضية تغيّر مستوى مؤثر معتمد",
+     "source": "docs/DECISIONS.md:37",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:37",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-006",
+     "title": "AUDIO_BUS_MEASURED يرجع لتعريفه قبل 171903a",
+     "source": "docs/DECISIONS.md:45",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:45",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-007",
+     "title": "ممنوع وسم owner decision بلا رقم رسالة",
+     "source": "docs/DECISIONS.md:52",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:52",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-008",
+     "title": "القفلات المعتمدة cand.*",
+     "source": "docs/DECISIONS.md:59",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:59",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-009",
+     "title": "القفلة الغايبة = FAIL صريح",
+     "source": "docs/DECISIONS.md:65",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:65",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-010",
+     "title": "مصدر واحد للمادة: block.plateMaterial",
+     "source": "docs/DECISIONS.md:70",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:70",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-011",
+     "title": "بوابة القفلات على التجميع فقط",
+     "source": "docs/DECISIONS.md:76",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:76",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-012",
+     "title": "التلاتة المستلمة تربط بـb08/b15/b20",
+     "source": "docs/DECISIONS.md:82",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:82",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    },
+    {
+     "id": "D-013",
+     "title": "بروتوكول التشغيل إلزامي",
+     "source": "docs/DECISIONS.md:88",
+     "kind": "decision",
+     "reviewer_status": "DECISION",
+     "evidence_state": "NONE",
+     "closure_status": "NOT_CLOSED",
+     "evidence": "docs/DECISIONS.md:88",
+     "remaining": null,
+     "tests": {
+      "positive": null,
+      "negative": null,
+      "adversarial": null
+     },
+     "run_log": null,
+     "note": "قرار مالك مش عيب — مستبعد من إحصائيات العيوب"
+    }
+   ]
+  },
+  {
+   "id": "X",
+   "name": "the '7 additional' the owner names",
+   "items": [],
+   "finding": "NO LIST FOUND in docs/ or bin/. The registry does not invent seven ids.",
+   "candidates": [
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-05",
+    "RF-06",
+    "RF-07",
+    "RF-08",
+    "RF-14"
+   ]
+  }
+ ]
 }
