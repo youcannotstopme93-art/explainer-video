@@ -1,12 +1,13 @@
 {
  "at": "2027-01-02",
- "method": "every video-*.mp4 and flow_*.mp4 under projects/roanoke_v6 (out/ excluded), plus every name episode.json declares as a binding, an unused clip or a block shot; each hashed and probed for duration; a declared name with no file is missing",
+ "method": "every video-*.mp4 and flow_*.mp4 under projects/roanoke_v6 (out/ excluded), plus every name episode.json declares as a binding, an unused clip or a block shot; hashed and probed for duration; a declared name with no file is missing",
  "counts": {
-  "on_tree": 12,
-  "declared": 14,
-  "present_used": 12,
+  "on_tree": 15,
+  "declared": 17,
+  "present_used": 15,
   "present_unused": 0,
   "missing": 2,
+  "owner_supplied": 3,
   "blocks_served": [
    "b01",
    "b03",
@@ -18,7 +19,9 @@
    "b16",
    "b17",
    "b18",
-   "b20"
+   "b20",
+   "b28",
+   "b29"
   ]
  },
  "rows": [
@@ -31,11 +34,7 @@
    "blocks": [
     "b01"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "flow_02_arrival-7b62b85a.mp4",
@@ -46,11 +45,7 @@
    "blocks": [
     "b04"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "flow_03_settlement-bd5a9c46.mp4",
@@ -61,11 +56,7 @@
    "blocks": [
     "b03"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-37130f7f.mp4",
@@ -74,10 +65,7 @@
    "seconds": null,
    "state": "declared, missing from the tree",
    "blocks": [],
-   "roles": [
-    "unused"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-473cf4ea.mp4",
@@ -88,11 +76,7 @@
    "blocks": [
     "b13"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-713faf2b.mp4",
@@ -103,11 +87,7 @@
    "blocks": [
     "b16"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-8c99e4f8.mp4",
@@ -118,11 +98,7 @@
    "blocks": [
     "b07"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-8f04c265.mp4",
@@ -133,11 +109,29 @@
    "blocks": [
     "b03"
    ],
-   "roles": [
-    "binding",
-    "shot"
+   "owner_supplied": null
+  },
+  {
+   "name": "video-9f07600e.mp4",
+   "path": "media/downloads/video-9f07600e.mp4",
+   "sha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b29"
    ],
-   "drop_folder": true
+   "owner_supplied": "2027-01-02"
+  },
+  {
+   "name": "video-a8877011.mp4",
+   "path": "media/downloads/video-a8877011.mp4",
+   "sha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b13"
+   ],
+   "owner_supplied": "2027-01-02"
   },
   {
    "name": "video-d0565560.mp4",
@@ -146,10 +140,7 @@
    "seconds": null,
    "state": "declared, missing from the tree",
    "blocks": [],
-   "roles": [
-    "unused"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-dba364f7.mp4",
@@ -160,11 +151,7 @@
    "blocks": [
     "b15"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-e0557356.mp4",
@@ -175,11 +162,18 @@
    "blocks": [
     "b17"
    ],
-   "roles": [
-    "binding",
-    "shot"
+   "owner_supplied": null
+  },
+  {
+   "name": "video-e7e36a0a.mp4",
+   "path": "media/downloads/video-e7e36a0a.mp4",
+   "sha256": "ae274048c732d091596bdb8428184c48a52486da7be134389af4de1bc5af1e79",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b28"
    ],
-   "drop_folder": true
+   "owner_supplied": "2027-01-02"
   },
   {
    "name": "video-e98d4c72.mp4",
@@ -190,11 +184,7 @@
    "blocks": [
     "b18"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-f508b55c.mp4",
@@ -205,11 +195,7 @@
    "blocks": [
     "b08"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   },
   {
    "name": "video-fe6dc819.mp4",
@@ -220,11 +206,7 @@
    "blocks": [
     "b20"
    ],
-   "roles": [
-    "binding",
-    "shot"
-   ],
-   "drop_folder": true
+   "owner_supplied": null
   }
  ]
 }
