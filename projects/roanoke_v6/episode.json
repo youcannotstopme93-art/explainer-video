@@ -3384,8 +3384,8 @@
    "seconds": 30,
    "audioStart": 360,
    "audioEnd": 390,
-   "plate": "media/downloads/video-473cf4ea.mp4",
-   "plateSha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+   "plate": "media/downloads/video-a8877011.mp4",
+   "plateSha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
    "srcFps": 25,
    "titles": [
     {
@@ -3565,11 +3565,12 @@
    "plateMotionNote": "night search among the trees, firelight ahead",
    "shots": [
     {
-     "path": "media/downloads/video-473cf4ea.mp4",
-     "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
-     "seconds": 5.0347,
+     "path": "media/downloads/video-a8877011.mp4",
+     "sha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
+     "seconds": 5,
      "in": 0,
-     "why": "the night in the trees: men with lanterns walking toward a big fire"
+     "why": "the night in the trees: a big fire between the trees and three men seen from behind, walking toward it (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
     },
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
@@ -3581,7 +3582,7 @@
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
      "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
-     "seconds": 8.4905,
+     "seconds": 8.526,
      "in": 48.327,
      "why": "period replacement for b08_03_mud.mp4 (modern element found on the frames)"
     }
@@ -6059,8 +6060,8 @@
    "seconds": 30,
    "audioStart": 810,
    "audioEnd": 840,
-   "plate": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
-   "plateSha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
+   "plate": "media/downloads/video-e7e36a0a.mp4",
+   "plateSha256": "ae274048c732d091596bdb8428184c48a52486da7be134389af4de1bc5af1e79",
    "srcFps": 25,
    "titles": [
     {
@@ -6246,18 +6247,27 @@
    "plateMaterial": "b28_plate",
    "shots": [
     {
-     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__a-burning-candle-by-an-old-book-and-a-compass__pexels-11140035.mp4",
-     "sha256": "46257f3ced376d1686518e8d4d01eb747bffb05430cae1027a226f09a9bbc04c",
-     "seconds": 11.242,
+     "path": "media/downloads/video-e7e36a0a.mp4",
+     "sha256": "ae274048c732d091596bdb8428184c48a52486da7be134389af4de1bc5af1e79",
+     "seconds": 5.035,
      "in": 0,
-     "why": "this block's own approved plate"
+     "why": "the 1612 account: an open manuscript, a burning candle, a brass compass and a quill (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
     },
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
      "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
-     "seconds": 18.758,
+     "seconds": 20.1,
      "in": 30,
      "why": "plan material 22"
+    },
+    {
+     "path": "media/downloads/video-e7e36a0a.mp4",
+     "sha256": "ae274048c732d091596bdb8428184c48a52486da7be134389af4de1bc5af1e79",
+     "seconds": 4.865,
+     "in": 0,
+     "why": "the 1612 account: an open manuscript, a burning candle, a brass compass and a quill (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
     }
    ],
    "frameCount": 750
@@ -6267,8 +6277,8 @@
    "seconds": 30,
    "audioStart": 840,
    "audioEnd": 870,
-   "plate": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
-   "plateSha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
+   "plate": "media/downloads/video-9f07600e.mp4",
+   "plateSha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
    "srcFps": 25,
    "titles": [
     {
@@ -6457,18 +6467,43 @@
    "plateMaterial": "b29_plate",
    "shots": [
     {
-     "path": "media/downloads/stock_expansion/13_extra_marsh_river/extra_marsh_river__rope-in-forest__pexels-7645657.mp4",
-     "sha256": "f9bd7365eb5ffaf1e344fb682fab5818c5723d469d183f789c5d123548273b99",
-     "seconds": 22.489,
+     "path": "media/downloads/video-9f07600e.mp4",
+     "sha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
+     "seconds": 5.035,
      "in": 0,
-     "why": "period replacement for village_houses__charming-english-cottage-in-rural-setting__pexels-29779739.mp4 (modern element on the frames)"
+     "why": "the abandoned settlement: collapsing wooden houses, open doors, no people at all (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
     },
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__video-of-a-bonfire__pexels-7062672.mp4",
      "sha256": "4131d402334900bd87fcb194dacd071b45f10a27e4d492671eb5902d79112aac",
-     "seconds": 7.511,
+     "seconds": 10.068,
      "in": 0,
      "why": "plan material 24"
+    },
+    {
+     "path": "media/downloads/video-9f07600e.mp4",
+     "sha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
+     "seconds": 5,
+     "in": 0,
+     "why": "the abandoned settlement: collapsing wooden houses, open doors, no people at all (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
+    },
+    {
+     "path": "media/downloads/video-9f07600e.mp4",
+     "sha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
+     "seconds": 5,
+     "in": 0,
+     "why": "the abandoned settlement: collapsing wooden houses, open doors, no people at all (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
+    },
+    {
+     "path": "media/downloads/video-9f07600e.mp4",
+     "sha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
+     "seconds": 4.897,
+     "in": 0,
+     "why": "the abandoned settlement: collapsing wooden houses, open doors, no people at all (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
     }
    ]
   },
@@ -6996,6 +7031,30 @@
    "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
    "bytes": 3662483,
    "reason": "b03 draws it as a shot (plan material 41), so it is a generated binding like the rest; it was used in the block but missing from this list, which made the inventory undercount the generated material"
+  },
+  {
+   "block": "b13",
+   "clip": "video-a8877011.mp4",
+   "sha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
+   "bytes": 2866011,
+   "owner_supplied": "2027-01-02",
+   "reason": "the night in the trees: a big fire between the trees and three men seen from behind, walking toward it (owner-generated 2027-01-02)"
+  },
+  {
+   "block": "b28",
+   "clip": "video-e7e36a0a.mp4",
+   "sha256": "ae274048c732d091596bdb8428184c48a52486da7be134389af4de1bc5af1e79",
+   "bytes": 2370109,
+   "owner_supplied": "2027-01-02",
+   "reason": "the 1612 account: an open manuscript, a burning candle, a brass compass and a quill (owner-generated 2027-01-02)"
+  },
+  {
+   "block": "b29",
+   "clip": "video-9f07600e.mp4",
+   "sha256": "ff6f092db0fc482b43ec2e57cb01b54cab4d1cbac50ccdb042e2911d118cd341",
+   "bytes": 2715460,
+   "owner_supplied": "2027-01-02",
+   "reason": "the abandoned settlement: collapsing wooden houses, open doors, no people at all (owner-generated 2027-01-02)"
   }
  ],
  "subject": "history.ayutthaya",
