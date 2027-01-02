@@ -1,72 +1,72 @@
 {
   "schema": "generation-binding/2",
-  "generated_at": "2027-01-02T08:38:42.542Z",
-  "code_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-  "generated_at_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
+  "generated_at": "2027-01-02T08:39:01.865Z",
+  "code_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+  "generated_at_head": "e34884ec0b762ace1124750350ccbea348be17bb",
   "carried_by_note": "carried_by is the commit whose tree holds these exact bytes (HEAD at build, proven by diff-index and blob sha256). No artifact names its own carrier: a value written inside a file names the commit before the one that carries those bytes. The binding's own carrier is recomputed by check.",
   "artifacts": [
     {
       "path": "docs/closure/CLOSURE_REGISTRY.json",
-      "sha256": "3036b0ad45ac94c3bc7b1d0fe78077d797ba37f33a45cc37617be02a641f5792",
+      "sha256": "11a7073f8f791bf48f03a9ae23858cbecce8371b0e07ea4d8f7e2ec364185fa9",
       "bytes": 54114,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/PHASE_COVERAGE.json",
-      "sha256": "7b8fc4c4a648aca5be525785c54c2e2df1ec99f6752b5987385c62704829e25f",
+      "sha256": "ac75b899b633ee9c72be9718b8cbc16b9f3245030ced3fad250c5e88a6e77d77",
       "bytes": 1511,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/reports/PHASE0_REPORT.md",
-      "sha256": "70c83e0bf203ae34adc017394fca6613feb9963bcffa29953d7c41fa800dabca",
+      "sha256": "5e9750e5670e86285d5d231026e7cc6b54af0fb738fed0206a463d9c3cac4b4f",
       "bytes": 33881,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/reports/STATUS.md",
-      "sha256": "c56f60e987ee48d7e69f8a905df87391f2218793ae2aaa396fd3b0260619a649",
+      "sha256": "37b57e2945f9c824b2d4f43769b00a5db4bcb1439f020ce91ec24c3d71879164",
       "bytes": 636,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/reports/GENERATIONS.md",
-      "sha256": "24e8c8660f2d89098e7cd60f245d4604829fca8d8e21d9df1a4412b1e9bac1f9",
+      "sha256": "2b774675d11fd6d3c7e8ac3b3e592d01d4869bf08837fdebe5e8333cf977910c",
       "bytes": 2105,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/evidence/index.md",
-      "sha256": "a488d508091c2c7ba6fff5c1f5178eafa0a869e274e0e51f27cbad3b775f8889",
+      "sha256": "f92148bc40d8ea6c0f1409b2e802c748098168ec06f9551982fb14b88addbcf1",
       "bytes": 1081,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/evidence/phase-0/run-manifest.json",
-      "sha256": "716ed5fb9c5f20fa04b75ed70f78a334ac3c7ab0db1af55feb8e2be11167fb74",
+      "sha256": "adc7714485355346fbf87a6203ef7cae59983579083da69888d27b2aaaf6577d",
       "bytes": 2441,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/evidence/phase-1/run-manifest.json",
-      "sha256": "d168bec709926a5b6146b54026325410ce4ee75c82406461c31cb72358b4f968",
+      "sha256": "df97b7dc96d312a521598a2cdc487ed0b6b74ee89db6e31a5f6bfbd7386c7abe",
       "bytes": 2102,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/evidence/phase-2/run-manifest.json",
-      "sha256": "631085ddf41bd86fca833cc6a44c3386a7df7b61117a30e2abb935c6852e9372",
+      "sha256": "a2c9323ff2921e721f14fe5bf3585b254fe19c7a00b856b961d82071e3a814b2",
       "bytes": 3498,
-      "declared_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "declared_head": "e34884ec0b762ace1124750350ccbea348be17bb",
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     }
   ],
   "historical": [
@@ -77,7 +77,7 @@
       "note": "docs/closure/DEFECT_REGISTRY_REVIEWER_b12ae8d.note.md",
       "sha256": "772a313cbc4f51e36fb8bcb18970bf11cd615138992d8c74e92d87b066652622",
       "bytes": 83822,
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/VERIFY_REPORT_REVIEWER.md",
@@ -86,7 +86,7 @@
       "note": "docs/closure/VERIFY_REPORT_REVIEWER.note.md",
       "sha256": "c4dc8599c7e4c503eb88542a6b384e6679ac580734c323309199fb8ba9c1ea50",
       "bytes": 6402,
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/GENERATION_REPORT_REVIEWER.md",
@@ -95,7 +95,7 @@
       "note": "docs/closure/GENERATION_REPORT_REVIEWER.note.md",
       "sha256": "82e3bd8229247e9031b0a54b990894db5dad196ea9d4303ef6ede05ad8b64075",
       "bytes": 7426,
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     },
     {
       "path": "docs/closure/evidence/reviewer/runlog.json",
@@ -104,7 +104,7 @@
       "note": null,
       "sha256": "c3e32817c3e3f7b73d19a317724e501a3e46a3d1cd02e5d9cbe23ecb58da58d7",
       "bytes": 5784,
-      "carried_by": "0753882f26f5bcc16a4b1b4ed84ca2990e905e51"
+      "carried_by": "1bb872e7a80202b9bc90d95fd1959b71e54788d2"
     }
   ],
   "problems": []
