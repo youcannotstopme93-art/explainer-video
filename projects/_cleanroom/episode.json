@@ -1,0 +1,60 @@
+{
+ "id": "cleanroom",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "approvedAudio": "raw/vo.wav",
+ "approvedAudioSha256": "d97afd54fc364c9b2a46642ee605852e1fee1dc5bf1b180f16233dceeb7046f3",
+ "endCard": "../../assets/fixed/cards/basira_h_11_cosmos_waterfall_wide-863a49b5.mp4",
+ "endCardSeconds": 3,
+ "motionPerMinute": 4,
+ "videoBitrateK": 12000,
+ "fileName": "cleanroom.mp4",
+ "blocks": [
+  {
+   "id": "c01",
+   "plate": "raw/plate.mp4",
+   "plateSha256": "5459fc85038fd3fe09bb970b621d51ddbefd2ea5b46bc97106958cdad567268f",
+   "seconds": 8,
+   "srcFps": 25,
+   "audioStart": 0,
+   "audioEnd": 8,
+   "titles": [
+    {
+     "text": "مرحبا بالعالم",
+     "gold": "",
+     "in": 0.6,
+     "out": 3.4,
+     "source": "cleanroom"
+    },
+    {
+     "text": "تاني",
+     "gold": "",
+     "in": 4.2,
+     "out": 6,
+     "source": "cleanroom"
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "id": "c01_plate",
+   "kind": "video",
+   "path": "raw/plate.mp4",
+   "sha256": "5459fc85038fd3fe09bb970b621d51ddbefd2ea5b46bc97106958cdad567268f",
+   "role": "block plate",
+   "license_status": "OWN",
+   "license": "made for this fixture with ffmpeg",
+   "source_type": "generated",
+   "source": "ffmpeg lavfi",
+   "source_url": null,
+   "license_documented": true
+  }
+ ],
+ "wordsAlignment": {
+  "file": "words.json",
+  "sha256": "419460756364b8e78ea8b5dc778cbe07912300bbcc16d83e7114c3c0851de81b",
+  "note": "clean-room fixture"
+ }
+}

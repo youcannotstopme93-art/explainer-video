@@ -1,0 +1,12 @@
+{
+ "id": "cleanroom",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "endCard": "../../assets/fixed/cards/basira_h_11_cosmos_waterfall_wide-863a49b5.mp4",
+ "endCardSeconds": 3,
+ "motionPerMinute": 4,
+ "videoBitrateK": 12000,
+ "fileName": "cleanroom.mp4",
+ "plates": "raw"
+}

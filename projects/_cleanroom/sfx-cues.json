@@ -1,0 +1,22 @@
+[
+ {
+  "block": "c01",
+  "file": "click_01.mp3",
+  "provenance": "documented_mixkit",
+  "at": 1.0,
+  "at_in_block": 1.0,
+  "level_db": -24,
+  "kind": "click",
+  "reason": "clean-room fixture cue"
+ },
+ {
+  "block": "c01",
+  "file": "click_01.mp3",
+  "provenance": "documented_mixkit",
+  "at": 4.5,
+  "at_in_block": 4.5,
+  "level_db": -24,
+  "kind": "click",
+  "reason": "clean-room fixture cue"
+ }
+]

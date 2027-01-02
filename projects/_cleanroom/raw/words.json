@@ -1,0 +1,30 @@
+{
+ "kind": "words_aligned_vo",
+ "provenance": {
+  "audio": {
+   "path": "raw/vo.wav",
+   "seconds": 8.0
+  },
+  "note": "clean-room fixture: three words on an eight-second tone, made for this test"
+ },
+ "tokens": [
+  {
+   "word": "مرحبا",
+   "start": 0.6,
+   "end": 1.4,
+   "status": "verified"
+  },
+  {
+   "word": "بالعالم",
+   "start": 2.4,
+   "end": 3.2,
+   "status": "verified"
+  },
+  {
+   "word": "تاني",
+   "start": 4.2,
+   "end": 5.0,
+   "status": "verified"
+  }
+ ]
+}

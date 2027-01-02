@@ -1,0 +1,16 @@
+{
+ "c01": [
+  {
+   "text": "مرحبا بالعالم",
+   "enter_s": 0.6,
+   "exit_s": 3.4,
+   "source": "cleanroom"
+  },
+  {
+   "text": "تاني",
+   "enter_s": 4.2,
+   "exit_s": 6.0,
+   "source": "cleanroom"
+  }
+ ]
+}

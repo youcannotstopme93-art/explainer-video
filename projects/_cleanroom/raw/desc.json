@@ -1,0 +1,26 @@
+{
+ "approved_audio": {
+  "path": "vo.wav",
+  "sha256": "d97afd54fc364c9b2a46642ee605852e1fee1dc5bf1b180f16233dceeb7046f3",
+  "fps": 25
+ },
+ "words_alignment": {
+  "file": "words.json",
+  "sha256": "419460756364b8e78ea8b5dc778cbe07912300bbcc16d83e7114c3c0851de81b",
+  "note": "clean-room fixture"
+ },
+ "blocks": [
+  {
+   "block": "c01",
+   "plate": "plate.mp4",
+   "plate_sha256": "5459fc85038fd3fe09bb970b621d51ddbefd2ea5b46bc97106958cdad567268f",
+   "plate_seconds": 8,
+   "audio_start_s": 0,
+   "audio_end_s": 8,
+   "license_status": "OWN",
+   "license": "made for this fixture with ffmpeg",
+   "source_type": "generated",
+   "source": "ffmpeg lavfi"
+  }
+ ]
+}
