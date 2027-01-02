@@ -23,11 +23,13 @@ const required = [
   "engine/templates.js",
   "assets/logo130.png",
   "assets/sfx/manifest.json",
-  "projects/_fixtures/roanoke_sample/episode.json",
   "bin/constitution.mjs",
   "bin/basira.mjs",
   "bin/gate_selftest.mjs",
 ];
+/* A package is the system, not an episode: requiring a project inside it made the
+ * system depend on Roanoke's folder and broke the clean-room claim (owner rule,
+ * 2 Jan 2027). Episodes are checked by the episode's own preflight. */
 const missing = required.filter((rel) => !fs.existsSync(path.join(SYSTEM, rel)));
 console.log(`PREFLIGHT — ${SYSTEM}`);
 console.log(`${required.length} required files, ${required.length - missing.length} present, ${missing.length} missing`);
