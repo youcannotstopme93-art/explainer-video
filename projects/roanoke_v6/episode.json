@@ -5270,16 +5270,16 @@
      }
     },
     {
-     "text": "مين مش استنتاج",
+     "text": "مش استنتاج",
      "gold": "استنتاج",
-     "in": 28.33,
+     "in": 28.58,
      "out": 29.53,
      "source": "episode.ts",
      "purpose": "clarify",
      "rewritten_from": "يمكن حد",
      "anchor": {
-      "word": "مين",
-      "at": 28.33
+      "word": "مش",
+      "at": 28.58
      }
     }
    ],
