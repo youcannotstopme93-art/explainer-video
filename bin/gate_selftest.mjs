@@ -524,7 +524,10 @@ for (const c of cases) {
 // in that object that is never defined kills the gate before it can judge, and no
 // logical case sees it: this is how `loudness` was deleted and left in the object.
 {
-  const src = fs.readFileSync(path.join(SYSTEM, "bin", "basira.mjs"), "utf8");
+  /* the gate is assembled in the entrypoint that builds ctx; reading the other
+   file found no ctx object at all and passed on 0 names, which proves nothing */
+  const entry = ["basira_v2.mjs", "basira.mjs"].map((f) => path.join(SYSTEM, "bin", f)).find((f) => fs.existsSync(f));
+  const src = fs.readFileSync(entry, "utf8");
   const at = src.indexOf("const ctx = { epDir");
   const end = at < 0 ? -1 : src.indexOf("};", at);
   const m = at < 0 || end < 0 ? null : [null, src.slice(at + "const ctx = {".length, end)];

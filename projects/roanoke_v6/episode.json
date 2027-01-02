@@ -7159,7 +7159,11 @@
    "clip": "video-473cf4ea.mp4",
    "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
    "bytes": 2637070,
-   "reason": "b13 is the night in the trees: they see a big firelight among the trees and walk toward it — the clip is two men walking with lanterns through dark woods past a big campfire. No modern object in frame (period doublets, wooden ground, open fire)."
+   "reason": "b13 is the night in the trees: they see a big firelight among the trees and walk toward it — the clip is two men walking with lanterns through dark woods past a big campfire. No modern object in frame (period doublets, wooden ground, open fire).",
+   "superseded": true,
+   "superseded_by": "video-a8877011_graded.mp4",
+   "superseded_at": "2027-01-02",
+   "superseded_reason": "the owner supplied the clip this block is about; the picture moved to it, the earlier binding is kept as history"
   },
   {
    "block": "b07",
