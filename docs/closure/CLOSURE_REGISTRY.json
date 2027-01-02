@@ -1,7 +1,7 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "ac92b3fa64839bdb8958dba65acd5f1937a33787",
- "generated_at": "2027-01-02T07:33:49.315Z",
+ "head": "70df3f81b02b2858879209946aa18eaf15ced2b5",
+ "generated_at": "2027-01-02T07:53:33.744Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -816,7 +816,7 @@
    "phase": "0",
    "title": "فيكستشر ارتفاع الحرف",
    "root_cause": "the title height had no fixture of known height, so a measurement could not be told right from wrong",
-   "fix_commit": "396da8c",
+   "fix_commit": "6b9844d",
    "files": [
     "bin/glyph_height_known_tests.mjs"
    ],
@@ -832,8 +832,21 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "decide whether the fixture is a test (it passes and guards the instrument) or a proof of a defect (it is not); if a proof is wanted, reproduce the parent's measurement path on a known-height glyph the way D-GLYPH-03 does",
-   "measured_note": "measured 2 Jan 2027: git archive 396da8c^ bin engine config docs into /tmp/before-P0_TH, the current bin/glyph_height_known_tests.mjs copied in and run there → exit_before 0 (4/4 pass). The fixture passes on the parent as well, so it does not reproduce a defect: it was added with the fix. This item cannot be closed by a before/after pair; it stays OPEN and the available evidence says the fixture works, not that it caught anything."
+   "next_step": "write the reproduction against 6b9844d^'s own inline measure in bin/titlecheck.mjs on a bright-plate frame, the way repro_D-GLYPH-03.mjs loads the parent's module; the clean-room film does not carry the defect",
+   "measured_note": "measured 2 Jan 2027: git archive 396da8c^ bin engine config docs into /tmp/before-P0_TH, the current bin/glyph_height_known_tests.mjs copied in and run there → exit_before 0 (4/4 pass). The fixture passes on the parent as well, so it does not reproduce a defect: it was added with the fix. This item cannot be closed by a before/after pair; it stays OPEN and the available evidence says the fixture works, not that it caught anything. Second measurement: engine/title_ink.mjs was CREATED in 6b9844d (git log --diff-filter=A), the same commit that introduced inkHeightFromDelta — so the parent 6b9844d^ has no title_ink.mjs and the fixture cannot even import there. Running the parent's gate on the clean-room project measures VISIBLE_GLYPH_HEIGHT 104 px (window 93-112), i.e. the absolute-brightness defect does not show on that film: its plate is dark. The reviewer's inflated number was on the real episode. The defect therefore needs a synthetic bright-plate reproduction against the parent's inline measure in bin/titlecheck.mjs, not against a module that did not exist."
+  },
+  {
+   "id": "RENDER_REPORT_COVERAGE",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
+   "root_cause": "bin/titlecheck.mjs compare() scores the title's coverage against the expected DOM layer. On projects/second_test at 2.8 s the film's band carries 9224 ink px in the box x 847-1105, y 123-223 (band coordinates) — the expected layer's own numbers are expected_ink_px 9158 and title_rect x 847 y 123 w 259 h 101, i.e. the film and the expected layer agree on both place and amount — yet compare() returns coverage 0.058 and render_report writes 'FAIL — 4 of 6 title moments are not on the film'. The film and the expected layer are not the problem; the coverage computation is.",
+   "files": [
+    "bin/titlecheck.mjs",
+    "bin/render_report.mjs"
+   ],
+   "measured_note": "measured 2 Jan 2027 on projects/second_test/out/film.mp4 (sha f5778bd4, 832880 bytes): ffmpeg crop=1920:520:0:560 at 2.8 s, pixels >= 140 counted in node → 9224 px, box x 847-1105 y 123-223. render_report.json for the same moment: coverage 0.058, ink_height_px 36, title_rect y 123. The frames /tmp/f28.png and /tmp/f12.png show both titles drawn and alone on the plate.",
+   "next_step": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment"
   }
  ]
 }

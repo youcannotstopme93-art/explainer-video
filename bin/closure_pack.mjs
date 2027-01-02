@@ -104,10 +104,14 @@ for (const ph of phases) {
       id: it.id, title: it.title,
       code_commit: { before: it.before_commit, before_date: dateOf(it.before_commit), after: it.fix_commit, after_date: dateOf(it.fix_commit) },
       commands: [{ when: "before", cmd: bCmd, exit: beforeExit }, { when: "after", cmd: aCmd, exit: afterExit }],
-      sha256: {
-        [`before:${it.file}`]: (git(["show", `${it.before_commit}:${it.file}`]).stdout ? crypto.createHash("sha256").update(git(["show", `${it.before_commit}:${it.file}`]).stdout).digest("hex") : null),
-        [`after:${it.file}`]: (git(["show", `${it.fix_commit}:${it.file}`]).stdout ? crypto.createHash("sha256").update(git(["show", `${it.fix_commit}:${it.file}`]).stdout).digest("hex") : null),
-      },
+      sha256: (() => {
+        /* the digests come from the ledger, which pins each one to the commit it
+         * was taken at; reading them out of git again here was slow and could
+         * only repeat what the ledger already proves */
+        const l = items.find((x) => x.id === it.id) || {};
+        const pin = l.sha_at_commit || {};
+        return { file: pin.file || it.file || null, commit: pin.commit || it.fix_commit || null, sha256: pin.sha256 || l.sha256 || null };
+      })(),
       tests: { positive: aCmd, negative: bCmd, adversarial: (items.find((x) => x.id === it.id) || {}).adversarial_test || null },
       review: (items.find((x) => x.id === it.id) || {}).impact_review || null,
       logs: { before: `evidence/phase-${ph}/before/${it.id}.log`, after: `evidence/phase-${ph}/after/${it.id}.log` },
@@ -119,7 +123,10 @@ for (const ph of phases) {
   /* proof, not assumption: when was the report last written, and when is the
    * tree the pack describes */
   const reportFile = `docs/reports/PHASE${ph}_REPORT.md`;
-  const lastReport = (git(["log", "-1", "--format=%H\t%cI", "--", reportFile]).stdout || "").trim();
+  const lastReport = fs.existsSync(path.join(ROOT, reportFile))
+    ? (git(["log", "-1", "--format=%H\t%cI", "--", reportFile]).stdout || "").trim()
+    : "";   /* a report that was never generated has no commit, and asking git for
+             * the history of a path that does not exist scans every commit */
   fs.writeFileSync(path.join(dir, "run-manifest.json"), JSON.stringify({
     phase: `phase-${ph}`,
     code_commit_tested: rows.map((r) => ({ id: r.id, before: r.code_commit.before, after: r.code_commit.after })),

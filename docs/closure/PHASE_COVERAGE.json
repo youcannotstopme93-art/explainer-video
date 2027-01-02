@@ -1,5 +1,5 @@
 {
- "head": "ac92b3fa64839bdb8958dba65acd5f1937a33787",
+ "head": "70df3f81b02b2858879209946aa18eaf15ced2b5",
  "phases": {
   "phase-0": {
    "items": 5,
@@ -48,7 +48,7 @@
    "reopened": []
   },
   "phase-2": {
-   "items": 6,
+   "items": 7,
    "closed": [
     "STAGE_LOG_WRITTEN_BY_PRODUCE"
    ],
@@ -58,7 +58,8 @@
    "open": [
     "MEASURE_BUILD_TITLES_DREW_NOTHING",
     "RULE_BASIS_FALSE_DECLARED",
-    "SHOT_LIST_APPROVED"
+    "SHOT_LIST_APPROVED",
+    "RENDER_REPORT_COVERAGE"
    ],
    "reopened": [
     "RULE_BASIS_NO_FALSE_WIRED"
