@@ -15,6 +15,7 @@ import { launch } from "../engine/browser.mjs";
 import { titlesInFilm } from "./titlecheck.mjs";
 import { bindReport } from "../engine/render_report_binding.mjs";
 import { measurementDigest } from "../engine/gate_journal.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const epDir = path.resolve(process.argv[2] || ".");
@@ -25,8 +26,10 @@ const ep = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"))
 const film = path.join(epDir, "out", ep.fileName || "episode.mp4");
 if (!fs.existsSync(film)) { console.error(`no film at ${path.relative(SYSTEM, film)} — render it first`); process.exit(2); }
 
-const cfg = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
-const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+/* reading the system is a decision: the two files it needs are on the reviewed list */
+const sys = { systemDir: SYSTEM };
+const cfg = JSON.parse(systemReadSync(sys, "config.json"));
+const doc = JSON.parse(systemReadSync(sys, "config/constitution.json"));
 const tRule = (doc.rules || []).find((r) => r.id === "TITLE_IN_FILM") || {};
 
 let srv = null, br = null, report = null;
