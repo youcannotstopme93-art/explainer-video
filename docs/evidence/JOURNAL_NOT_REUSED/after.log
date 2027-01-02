@@ -1,0 +1,24 @@
+# JOURNAL_NOT_REUSED — after the fix
+
+item: JOURNAL_NOT_REUSED (phase 1, maps_to C-01)
+fix commit: 8a9c564 (engine/gate_journal.mjs introduced: sha256 188369186b6fd66bb3953eb3893ce85b2e6be9f2c3c042d964fb78806d6e00b3)
+tree: working tree at HEAD, branch fix/runner-and-records
+test file (identical on both sides): bin/journal_key_tests.mjs sha256 1b004e55d203cd85470cdca76705889bad11d1cf213a02a5fa63ed5902693b35
+command: cd <repo> && node bin/journal_key_tests.mjs
+cwd: repo root · HEAD: 031e298e2399b51d1381b825728aef0261636aec
+film under test: projects/second_test/out/film.mp4 sha256 f5778bd43c9649be… 832880 bytes (a real rendered film, not a fixture)
+date: 2027-01-02T14:13:28+02:00
+
+```
+entry bin/basira_v2.mjs · project projects/second_test
+  run exit 1: [basira] gate verdict FAIL — the run exits non-zero
+  run exit 1: [basira] gate verdict FAIL — the run exits non-zero
+PASS two runs with the same inputs reuse one journal name — run 1 ["gate_pass1_f5778bd43c96_f05a8958c1b0.jsonl"], run 2 ["gate_pass1_f5778bd43c96_f05a8958c1b0.jsonl"]
+  run exit 1: [basira] gate verdict FAIL — the run exits non-zero
+PASS a changed input writes a different journal name — after rewriting episode.json with the same content in different bytes the run wrote ["gate_pass1_f5778bd43c96_5682c73f8b22.jsonl"] (the earlier name was "gate_pass1_f5778bd43c96_f05a8958c1b0.jsonl")
+PASS the old journal is left alone, not extended with the new run's answers — /tmp/journal-key-RGwgBb/p/out/gate_pass1_f5778bd43c96_f05a8958c1b0.jsonl was 17922 bytes and is 17922
+PASS a changed code digest is a different key — codeDigest 3ffffcee0c38 before, 6abb9e3046f1 after one engine file is added · journal names gate_pass1_f5778bd43c96_d8798cfd3e4f and gate_pass1_f5778bd43c96_d740de4e780c
+
+all cases pass
+```
+exit code: 0

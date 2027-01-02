@@ -1,0 +1,26 @@
+# JOURNAL_NOT_REUSED — before the fix
+
+item: JOURNAL_NOT_REUSED (phase 1, maps_to C-01)
+tree: git archive b870e1a8b47ddc390ab5d5fede6e0c66ddc0aa38 (parent of the fix commit 8a9c564) extracted to /tmp/before-8a9c564
+fix commit under test: 8a9c564 "gate: the journal belongs to the inputs it was written against"
+test file (identical on both sides): bin/journal_key_tests.mjs sha256 1b004e55d203cd85470cdca76705889bad11d1cf213a02a5fa63ed5902693b35
+command: cd /tmp/before-8a9c564 && node bin/journal_key_tests.mjs --project /workspace/merged_basira/basira/projects/second_test
+cwd: /tmp/before-8a9c564 · HEAD: b870e1a8b47ddc390ab5d5fede6e0c66ddc0aa38 (no .git; the tree is the archive of that commit)
+film under test: projects/second_test/out/film.mp4 sha256 f5778bd43c9649be… 832880 bytes (a real rendered film, not a fixture)
+date: 2027-01-02T14:13:28+02:00
+
+```
+entry bin/basira_v2.mjs · project ../../workspace/merged_basira/basira/projects/second_test
+  run exit 1: [basira] gate verdict FAIL — the run exits non-zero
+  run exit 1: [basira] gate verdict FAIL — the run exits non-zero
+PASS two runs with the same inputs reuse one journal name — run 1 ["gate_pass1_f5778bd43c96.jsonl"], run 2 ["gate_pass1_f5778bd43c96.jsonl"]
+  run exit 1: [basira] gate verdict FAIL — the run exits non-zero
+FAIL a changed input writes a different journal name — after rewriting episode.json with the same content in different bytes the run wrote [] (the earlier name was "gate_pass1_f5778bd43c96.jsonl")
+PASS the old journal is left alone, not extended with the new run's answers — /tmp/journal-key-e740d8/p/out/gate_pass1_f5778bd43c96.jsonl was 16934 bytes and is 16934
+FAIL a changed code digest is a different key — no code digest: Cannot find module '/tmp/before-8a9c564/engine/gate_journal.mjs' imported from /tmp/before-8a9c564/bin/journal_key_tests.mjs
+
+2 case(s) failed
+```
+exit code: 1
+
+the defect: the journal is named gate_pass1_<film sha>.jsonl (bin/basira_v2.mjs:755-756 at this commit), so the episode rewritten with different bytes still found the old journal and the run wrote nothing new — cases 2 and 3 fail. engine/gate_journal.mjs does not exist here.
