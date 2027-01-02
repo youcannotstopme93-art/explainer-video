@@ -61,3 +61,35 @@ export function inkHeightFromDelta(nowGray, gapGray, w, h, { delta = TITLE_DELTA
   }
   return top >= 0 ? { height: bottom - top + 1, top, bottom, rows: rows.length } : { height: null, top: null, bottom: null, rows: 0 };
 }
+
+/* The title's own box, measured on the EXPECTED layer: that layer holds the title and
+ * nothing else, so its ink box is the title's box. Measuring the whole band counted a
+ * counter that shared the screen as title ink (222 px, D-GLYPH-03). */
+export function titleBoxFromGray(gray, w, h, inkLevel = 140) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (gray[y * w + x] > inkLevel) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  return x1 > x0 && y1 > y0 ? { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 } : null;
+}
+
+/* A frame with no title on it. A moment 0.3 s before a title can land inside the next
+ * title, and then the "plate" already carries ink and the delta collapses (a 120 px
+ * title read 17 px on the second project). */
+export function gapMoment(titles, t, blockSeconds) {
+  const busy = (x) => (titles || []).some((o) => x >= o.in - 0.05 && x <= o.out + 0.05);
+  const candidates = [t.in - 0.3, t.out + 0.3, t.in - 0.6, t.out + 0.6, 0.1, blockSeconds - 0.2];
+  const found = candidates.map((x) => +x.toFixed(2)).find((x) => x > 0 && x < blockSeconds && !busy(x));
+  return found ?? (t.in > 0.35 ? t.in - 0.3 : Math.min(blockSeconds - 0.1, t.out + 0.3));
+}
+
+/* the delta ink inside a box, cropped out of a band */
+export function cropGray(gray, bandW, bandH, box) {
+  if (!box) return { g: gray, w: bandW, h: bandH };
+  const x0 = Math.max(0, box.x), y0 = Math.max(0, box.y);
+  const w = Math.min(box.w, bandW - x0), h = Math.min(box.h, bandH - y0);
+  if (w <= 0 || h <= 0) return { g: gray, w: bandW, h: bandH };
+  const o = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o[y * w + x] = gray[(y + y0) * bandW + (x + x0)];
+  return { g: o, w, h };
+}

@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T06:25:49.235Z",
+  "written_at": "2027-01-02T06:30:08.596Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -357,6 +357,10 @@
     "bin/glyph_height_known_tests.mjs": {
       "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1",
       "bytes": 2632
+    },
+    "bin/glyph_rect_tests.mjs": {
+      "sha256": "21be8b738dd50f2c7f16b70c29b66236d5e11b063b1090f35915a73d4c32e001",
+      "bytes": 2342
     },
     "bin/gold_rule_render_tests.mjs": {
       "sha256": "532bac81209ecdcbffedfca4fc51349fb7012841cf1caa7dd6cb265025875cb5",
@@ -831,8 +835,8 @@
       "bytes": 2316
     },
     "bin/titlecheck.mjs": {
-      "sha256": "5b17f35e49040c60bab263741f3cefcfa6b0df8906eddb85b66b1c0efbfcbef6",
-      "bytes": 17547
+      "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e",
+      "bytes": 18885
     },
     "bin/titles_anchor_report.mjs": {
       "sha256": "86bf63dc8e3a8ad442a066f5769bd7e5934acc41b8dfd554ad564e67a6af49ed",
@@ -1111,8 +1115,8 @@
       "bytes": 1071
     },
     "engine/title_ink.mjs": {
-      "sha256": "a8a10c2440bb638bb9ab1acb7db3a2abe51c30a441b25f88f26be047300bb7c5",
-      "bytes": 3066
+      "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc",
+      "bytes": 4877
     },
     "engine/title_order.js": {
       "sha256": "d10856b49275ff9d4cda338cfcc97fa82f2ddafddd02b218e400eca0562633f8",

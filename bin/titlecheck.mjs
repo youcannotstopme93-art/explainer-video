@@ -14,6 +14,8 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 
 const BAND = { y: 560, h: 520, w: 1920 };
+/* the measure version: a row measured by an older instrument is not reused */
+const MEASURE_VERSION = 4;
 const INK = 140;        // luminance above which a pixel counts as title ink (block)
 const WHITE_INK = 230;  // the white title line alone: #fff 255 vs the lightest gold 210
 // D15: the title layer is gold only, with no white line. The visible glyph is
@@ -98,6 +100,9 @@ function compare(expected, filmNow, filmGap) {
  * @returns {{result:"PASS"|"FAIL", detail:string, titles:Array}}
  */
 export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, tmpDir, thresholds = {}, onlyBlocks = null }) {
+  /* one import, at the top of the function: these are used inside the loop below, and a
+   * dynamic import there left them in the temporal dead zone (2 Jan 2027) */
+  const { inkHeightFromDelta, titleBoxFromGray, gapMoment, cropGray } = await import("../engine/title_ink.mjs");
   const MIN_COVERAGE = Number(thresholds.min_coverage ?? 0.55);
   const MAX_STRAY = Number(thresholds.max_stray_ink ?? 0.35);
   /* the rule's numbers, not the module's: a threshold in the constitution that the code
@@ -118,7 +123,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
        * now. The cleanroom gate read 125 px rows measured before the plate-cancelling
        * measure existed, because a row on disk outlived the code that made it
        * (independent review, 2 Jan 2027). */
-      try { const r = JSON.parse(line); if (r.ink_measure !== "plate_delta") continue;
+      try { const r = JSON.parse(line); if (r.ink_measure !== "plate_delta" || r.v !== MEASURE_VERSION) continue;
         done.set(r.block + "|" + r.text + "|" + r.moment + "|" + r.at, r); } catch {}
     }
   } catch {}
@@ -187,12 +192,19 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
           const expPng = path.join(tmpDir, `exp_${blockId}_${Math.round(m.at * 1000)}.png`);
           await page.screenshot({ path: expPng, clip: { x: 0, y: BAND.y, width: BAND.w, height: BAND.h } });
           const expGray = await grayFromPng(expPng);
+          /* The title's own rectangle, from the EXPECTED layer: that layer holds the
+           * title and nothing else, so its ink box is the title's box. The band is wider
+           * than the letters, and anything else drawn in it was counted as title ink
+           * (222 px at a moment where a counter shared the screen — D-GLYPH-03). */
+          const rect = titleBoxFromGray(expGray, BAND.w, BAND.h, INK_LEVEL);
+
           // the film's own absolute time
           const abs = blockOffset + m.at;
           const nowGray = await grayFromFilm(film, abs);
           // the empty band comes from just outside this title's own window, so the
           // plate under it is the same plate, a fraction of a second earlier
-          const gapAt = t.in > 0.35 ? t.in - 0.3 : Math.min(blockSeconds - 0.1, t.out + 0.3);
+          /* the gap frame must show NO title (engine/title_ink.mjs gapMoment) */
+          const gapAt = gapMoment(titles, t, blockSeconds);
           const gapAbs = blockOffset + gapAt;
           const gapGray = await grayFromFilm(film, gapAbs);
           const c = compare(expGray, nowGray, gapGray);
@@ -226,8 +238,14 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
           /* measured against the same frame with no title, so a bright plate cannot
            * be counted as glyph (see engine/title_ink.mjs — an absolute threshold read
            * 140 px for a 100 px glyph over a bright band) */
-          const { inkHeightFromDelta } = await import("../engine/title_ink.mjs");
-          const goldMeasure = inkHeightFromDelta(nowGray, gapGray, BAND.w, BAND.h, DELTA_LEVEL ? { delta: DELTA_LEVEL } : {});
+          /* measure inside the title's rectangle when the renderer gave one */
+          /* rect is already in band coordinates: it was measured on the band crop */
+          const band = rect && rect.w > 0 && rect.h > 0
+            ? { x: Math.max(0, rect.x), y: Math.max(0, rect.y), w: Math.min(BAND.w - rect.x, rect.w), h: Math.min(BAND.h - rect.y, rect.h) }
+            : null;
+          const crop = (g) => cropGray(g, BAND.w, BAND.h, band);
+          const cn = crop(nowGray), cg = crop(gapGray);
+          const goldMeasure = inkHeightFromDelta(cn.g, cg.g, cn.w, cn.h, DELTA_LEVEL ? { delta: DELTA_LEVEL } : {});
           const goldHeight = goldMeasure.height;
           const whiteHeight = top >= 0 ? bottom - top + 1 : null;
           /* The white-line measure reads the EXPECTED layer at an absolute
@@ -244,7 +262,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
             expected_ink_px: c.ink, coverage: c.ink ? +c.coverage.toFixed(3) : null, extra: +c.extra.toFixed(3),
             gold_coverage: c.gold_coverage == null ? null : +c.gold_coverage.toFixed(3),
             glyph_runs: c.glyph_runs ?? null, glyph_runs_widest_px: c.glyph_runs_widest_px ?? null,
-            ink_height_px: inkHeight, ink_measure: inkMeasure, block_height_px: blockHeight };
+            ink_height_px: inkHeight, ink_measure: inkMeasure, title_rect: rect, v: MEASURE_VERSION, block_height_px: blockHeight };
           out.push(row);
           try { fs.appendFileSync(journalPath, JSON.stringify(row) + "\n"); } catch {}
         }
