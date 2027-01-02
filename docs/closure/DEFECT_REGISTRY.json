@@ -1,738 +1,435 @@
 {
- "note": "One row per defect. Generated from the ledger and from the ids the documents name; the reviewer's own registry can replace this file and the table reads it.",
- "defects": [
-  {
-   "number": 1,
-   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
-   "title": "STAGE_LOG يكتبه produce نفسه",
-   "status": "CLOSED",
-   "phase": "2",
-   "evidence": [
-    "bin/produce.mjs",
-    "bin/produce_tests.mjs"
-   ],
-   "fix_commit": "8537aab",
-   "sha_at_commit": {
-    "commit": "8537aab",
-    "file": "bin/produce.mjs",
-    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
-   }
+  "registry": "DEFECT_REGISTRY",
+  "version": 1,
+  "head": "3da0dbc280586d6c526c9a8194c4b8b382240d11",
+  "branch": "fix/runner-and-records",
+  "written_at": "2027-01-02T09:58:00+02:00",
+  "written_by": "independent reviewer (task agent)",
+  "method": "code read + own runs on a full (non-shallow) clone. Not transcribed from the builder's reports.",
+  "status_legend": {
+    "CLOSED": "the reviewer saw the proof at this HEAD: ran the test, measured the number, or read the line",
+    "CLOSED_DOC": "closed by documentation only (the rule is described, not measured)",
+    "PARTIAL": "part fixed, part still open",
+    "OPEN": "the defect exists at this HEAD",
+    "UNVERIFIED": "not checked by the reviewer at this HEAD",
+    "DECISION": "not a defect: an owner decision recorded in docs/DECISIONS.md",
+    "CLOSED_CODE_ONLY": "fixed and covered by a test, but no failing exit code was recorded before the fix"
   },
-  {
-   "number": 2,
-   "id": "RULE_BASIS_NO_FALSE_WIRED",
-   "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
-   "status": "REOPENED",
-   "phase": "2",
-   "evidence": [
-    "docs/EPISODE_ONLY_RULES.json",
-    "bin/rules_basis_tests.mjs"
-   ],
-   "fix_commit": "8537aab",
-   "sha_at_commit": {
-    "commit": "8537aab",
-    "file": "docs/EPISODE_ONLY_RULES.json",
-    "sha256": "ff399b54e613b4a4ed83877b0a6c226357328c16ce85f245ce2faca739fa842d"
-   }
+  "count_note": "The owner's summary of the Claude review is headed '16' but contains 17 bullets. C-01..C-16 follow the sixteen substantive themes; C-17 is the seventeenth bullet (six small defects) kept separate so nothing is lost.",
+  "groups": [
+    {
+      "id": "C",
+      "name": "Claude independent review (16 + 1 bullet)",
+      "source": "owner summary of the review, 2027-01-02 05:54",
+      "items": [
+        {
+          "id": "C-01",
+          "title": "the gate journal reuses old verdicts (key not bound to code or side files)",
+          "source": "Claude review, priority 1",
+          "status": "CLOSED",
+          "evidence": "engine/gate_journal.mjs: the journal key carries the code digest and every input; reuse only under journalReuse in FAST, and downgradeFast refuses a FAST verdict in delivery. Reviewer attack: removed an evidence file and re-ran -> the verdict changed instead of keeping the old PASS.",
+          "note": "proved at dabcd74..3da0dbc; ledger id JOURNAL_NOT_REUSED is OPEN pending measurement on the owner's machine"
+        },
+        {
+          "id": "C-02",
+          "title": "check_gate_rerun counts reruns as independent proof",
+          "source": "Claude review, priority 1",
+          "status": "CLOSED",
+          "evidence": "bin/constitution_v2.mjs check_gate_rerun now takes decisionNow from the current run and does not count its own rerun as evidence.",
+          "note": ""
+        },
+        {
+          "id": "C-03",
+          "title": "a forged journal is accepted",
+          "source": "Claude review, priority 1",
+          "status": "CLOSED",
+          "evidence": "bin/forged_journal_tests.mjs 5/5; every line is sealed and verified against the film and the code digest.",
+          "note": ""
+        },
+        {
+          "id": "C-04",
+          "title": "fast mode contaminates the delivery verdict",
+          "source": "Claude review, priority 1",
+          "status": "CLOSED",
+          "evidence": "the journal key differs for --gate-fast vs a full run; downgradeFast refuses a FAST verdict at delivery.",
+          "note": ""
+        },
+        {
+          "id": "C-05",
+          "title": "evidence caches accepted without verification (blackGaps: [] passed a black film)",
+          "source": "Claude review, priority 1",
+          "status": "CLOSED",
+          "evidence": "blackGaps must be vouched and re-measured from the raw film; [] no longer passes NO_BLACK_FRAMES.",
+          "note": ""
+        },
+        {
+          "id": "C-06",
+          "title": "delivery_lock --lock locks any file, even a black film",
+          "source": "Claude review, priority 2",
+          "status": "CLOSED",
+          "evidence": "bin/delivery_lock.mjs:23-25 refuses without a gate report that names the film hash, and refuses when the hash does not match.",
+          "note": ""
+        },
+        {
+          "id": "C-07",
+          "title": "make_episode emits no wordsAlignment/elements/shots/materials, so produce stops at the episode stage",
+          "source": "Claude review, priority 3",
+          "status": "CLOSED",
+          "evidence": "bin/make_episode.mjs emits them; bin/make_episode_tests.mjs covers them.",
+          "note": ""
+        },
+        {
+          "id": "C-08",
+          "title": "the first run is impossible (NO_SUCCESS_WITHOUT_PROOF needs two prior runs)",
+          "source": "Claude review, priority 3",
+          "status": "CLOSED",
+          "evidence": "bin/gate_first_run_tests.mjs 4/4. Reviewer run on projects/_cleanroom at d0bb2b5: NO_SUCCESS_WITHOUT_PROOF returned PASS, 'first run on film 307eaa405bbd: the verdict FAIL was reached by both passes of this run'.",
+          "note": ""
+        },
+        {
+          "id": "C-09",
+          "title": "produce skips measure_build, elements_gate and gate_selftest; --from= skips the version check",
+          "source": "Claude review, priority 3",
+          "status": "CLOSED",
+          "evidence": "bin/produce.mjs STAGES has 13 entries including selftest, elements and render_report; the plan always starts at verify.",
+          "note": ""
+        },
+        {
+          "id": "C-10",
+          "title": "eight human rules sit at PENDING_REVIEW and never block",
+          "source": "Claude review, priority 4",
+          "status": "CLOSED",
+          "evidence": "bin/constitution_v2.mjs summarize() lines 3007-3015: pendingHuman makes the decision UNVERIFIED, not PASS.",
+          "note": "the comment on line 13 still says 'never blocks the gate' and is stale against the code below it"
+        },
+        {
+          "id": "C-11",
+          "title": "four rules trust hand-written JSON (NEGATIVE_SPACE_AUDIT, SHOT_LIST_APPROVED, GATE_TESTED, GATE_AUDIT_LOG)",
+          "source": "Claude review, priority 4",
+          "status": "PARTIAL",
+          "evidence": "GATE_TESTED requires a seal plus code_digest (hand-written record -> FAIL) · GATE_AUDIT_LOG judges the in-memory entry · NEGATIVE_SPACE_AUDIT fails when the file is missing. SHOT_LIST_APPROVED still reads a hand-written file: 'no approved shot list in the project' (fail-closed, but the trust in the file remains).",
+          "note": "ledger id SHOT_LIST_APPROVED is OPEN"
+        },
+        {
+          "id": "C-12",
+          "title": "43 mandatory checks never touch the film and 12 thresholds are never read",
+          "source": "Claude review, priority 4",
+          "status": "CLOSED_DOC",
+          "evidence": "docs/UNREAD_THRESHOLDS.json: 10 wired, 2 documented as prose (enforced_by, must_clear) — reviewer measured 2 unread of 62 keys. docs/EPISODE_ONLY_RULES.json: 45 rules with a basis each.",
+          "note": "closed by documentation, not by measurement; the earlier 'declared only' label was wrong and was reverted at 4232364"
+        },
+        {
+          "id": "C-13",
+          "title": "a quality FAIL does not affect the decision",
+          "source": "Claude review, priority 5",
+          "status": "CLOSED",
+          "evidence": "bin/constitution_v2.mjs summarize() lines 3011-3013: qualityFail -> decision FAIL.",
+          "note": ""
+        },
+        {
+          "id": "C-14",
+          "title": "the constitution can be emptied and still pass the integrity check",
+          "source": "Claude review, priority 5",
+          "status": "CLOSED",
+          "evidence": "loadConstitution throws 'constitution has no rules'; EXPECTED_MANDATORY lives in code, not in the JSON.",
+          "note": ""
+        },
+        {
+          "id": "C-15",
+          "title": "22 of 32 modules are not pinned by version",
+          "source": "Claude review, priority 5",
+          "status": "CLOSED",
+          "evidence": "VERSIONS.lock covers 291 files; verify_versions returned ACCEPTED.",
+          "note": ""
+        },
+        {
+          "id": "C-16",
+          "title": "'banana' or an empty list counts as PASS",
+          "source": "Claude review, priority 5",
+          "status": "CLOSED",
+          "evidence": "summarize(): any result not in ALLOWED[type] becomes unknown -> FAIL; passMeasurements: 0 ids -> FAIL, 2 distinct ids -> PASS.",
+          "note": ""
+        },
+        {
+          "id": "C-17",
+          "title": "the six small misleading defects (--only=gaet · run log writes the old constitution hash · the build overwrites episode.json · alignment pin optional · check_title_sync reads window_s · validation dead in loadConstitution)",
+          "source": "Claude review, priority 6 (the seventeenth bullet)",
+          "status": "PARTIAL",
+          "evidence": "episode.json is byte-identical after a gate run · the alignment pin is mandatory (wordsAlignment) · loadConstitution validation is live. UNVERIFIED by the reviewer: --only=gaet, the constitution hash in the run log, check_title_sync reading window_s.",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "CR",
+      "name": "clean-room project findings",
+      "source": "reviewer run: node bin/basira.mjs /tmp/cr2 --only=gate at d0bb2b5 (101 items, decision FAIL)",
+      "items": [
+        {
+          "id": "CR-01",
+          "title": "NO_SUCCESS_WITHOUT_PROOF: the first run can never pass",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "the same run now returns PASS: 'first run on film 307eaa405bbd: the verdict FAIL was reached by both passes of this run'.",
+          "note": "same defect as C-08"
+        },
+        {
+          "id": "CR-02",
+          "title": "GENERATED_VIDEO_ACCOUNTED judges a standalone project against Roanoke's clip pool",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "now UNVERIFIED: 'episode.json declares no generatedVideoSourceDirs — this episode has no generated-clip pool, and no other project's pool'.",
+          "note": ""
+        },
+        {
+          "id": "CR-03",
+          "title": "RULE_PARITY: a check with no rule (check_fixed_assets_persisted)",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "now PASS: '100 rules and 90 checks line up in both directions'.",
+          "note": ""
+        },
+        {
+          "id": "CR-04",
+          "title": "MASTER_AUDIO_320K can never pass: the master is encoded at 240k but the rule demands 315k",
+          "source": "clean-room gate run",
+          "status": "PARTIAL",
+          "evidence": "still FAIL but the reason changed: '265 kbps aac measured, and out/build_settings.json records no requested audio bitrate'. It now measures the stream instead of trusting the record, but it fails on a missing record rather than on bad audio.",
+          "note": "ledger: P0_MASTER_AUDIO_FROM_STREAM CLOSED, MASTER_AUDIO_FROM_STREAM OPEN"
+        },
+        {
+          "id": "CR-05",
+          "title": "MIX_GATE crashes with no measurement (stack trace)",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "now a clean FAIL: 'the mix gate produced no measurement (exit 2): no voice at out/audio/stems/voice.wav'. No stack trace.",
+          "note": "the crash is closed; the project still has no stems"
+        },
+        {
+          "id": "CR-06",
+          "title": "SPEC_SCOPE: D15_TITLE_GOLD_ONLY carries no scope",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "now PASS: '117 specs and decisions each carry scope, approved_at and source'.",
+          "note": ""
+        },
+        {
+          "id": "CR-07",
+          "title": "SFX_SOURCED contradicts SFX_SEPARATE_TRACKS on the same file",
+          "source": "clean-room gate run",
+          "status": "PARTIAL",
+          "evidence": "the contradiction is gone (both now say no cue sheet), but the file exists at projects/_cleanroom/sfx-cues.json with 32 cues — a lookup/path mismatch remains.",
+          "note": ""
+        },
+        {
+          "id": "CR-08",
+          "title": "VISIBLE_GLYPH_HEIGHT measures 125px for a 93-112px window",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "now FAIL: 'the title layer was never measured — no glyph height to check', because the clean-room render_report carries __code f706329ebb59 (an old digest) and is refused. Fail-closed and honest; the report needs regenerating.",
+          "note": "the 125px figure came from the absolute measure; the plate-cancelling measure gives 103-104 on the same film (reviewer's own pixel measure)"
+        },
+        {
+          "id": "CR-09",
+          "title": "LOGO_IN_FILM fails because the end card covers the logo at 9.9s",
+          "source": "clean-room gate run",
+          "status": "CLOSED",
+          "evidence": "now PASS: 'logo 130px at 56,44 · 0.8s 0.762 · 4s 0.762 · 7.21s 0.762 · floor 0.45'.",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "RF",
+      "name": "reviewer's own findings (13, plus 3 found later)",
+      "source": "independent reviewer, this session",
+      "items": [
+        {
+          "id": "RF-01",
+          "title": "systemRead was dead code while eight direct reads of the constitution bypassed it",
+          "source": "reviewer code read",
+          "status": "CLOSED",
+          "evidence": "callers now exist: bin/asset_registry.mjs:37, bin/audio_bus.mjs:326, bin/basira_v2.mjs:125,160,652. Zero readFileSync(path.join(ctx.systemDir...)) left in bin/constitution_v2.mjs (was 8).",
+          "note": "ledger SYSTEM_READ OPEN pending owner-machine measurement"
+        },
+        {
+          "id": "RF-02",
+          "title": "gate_wiring depended on /tmp state from a previous run",
+          "source": "reviewer code read",
+          "status": "CLOSED",
+          "evidence": "3/3 in a clean environment, no /tmp dependency.",
+          "note": ""
+        },
+        {
+          "id": "RF-03",
+          "title": "codeDigest excluded the tests",
+          "source": "reviewer code read",
+          "status": "CLOSED",
+          "evidence": "the digest now covers the test files, including .py.",
+          "note": ""
+        },
+        {
+          "id": "RF-04",
+          "title": "GATE_TESTED_ON_GOOD_AND_BAD accepted a hand-written record",
+          "source": "reviewer attack",
+          "status": "CLOSED",
+          "evidence": "a record now needs a seal plus code_digest; a hand-written record returns FAIL ('the selftest record carries no seal').",
+          "note": ""
+        },
+        {
+          "id": "RF-05",
+          "title": "the gate_audit_log line was forgeable with the public seal()",
+          "source": "reviewer attack",
+          "status": "CLOSED",
+          "evidence": "the verdict is taken from the in-memory entry, not from the file.",
+          "note": ""
+        },
+        {
+          "id": "RF-06",
+          "title": "passMeasurements failed open (zero ids -> PASS)",
+          "source": "reviewer attack",
+          "status": "CLOSED",
+          "evidence": "0 ids -> FAIL, 2 distinct ids -> PASS.",
+          "note": ""
+        },
+        {
+          "id": "RF-07",
+          "title": "render_report was written and never read by the gate",
+          "source": "reviewer code read",
+          "status": "CLOSED",
+          "evidence": "bin/basira_v2.mjs:902-915 reads it from the project and binds it to __code (measurementDigest) and __film (sha256 of the film).",
+          "note": ""
+        },
+        {
+          "id": "RF-08",
+          "title": "a failed audit-log append did not stop the run",
+          "source": "reviewer attack",
+          "status": "CLOSED",
+          "evidence": "it throws now and no verdict is written (EISDIR test -> exit 1, no gate_items.json).",
+          "note": ""
+        },
+        {
+          "id": "RF-09",
+          "title": "chunk key was block id + index, so a re-render could reuse an old chunk",
+          "source": "reviewer code read",
+          "status": "CLOSED",
+          "evidence": "content-addressed key, 12/12, wired at bin/basira_v2.mjs:327-334.",
+          "note": "ledger D-RENDER-STALE-01 CLOSED_CODE_ONLY"
+        },
+        {
+          "id": "RF-10",
+          "title": "mix_atomic",
+          "source": "reviewer test run",
+          "status": "CLOSED",
+          "evidence": "7/7.",
+          "note": ""
+        },
+        {
+          "id": "RF-11",
+          "title": "elements_proof did not pin the alignment it was built on",
+          "source": "reviewer code read",
+          "status": "CLOSED",
+          "evidence": "bin/elements_proof.mjs computes the alignment sha and writes it into wordsAlignment.",
+          "note": ""
+        },
+        {
+          "id": "RF-12",
+          "title": "MASTER_AUDIO_320K judged the claim, not the stream",
+          "source": "reviewer measurement",
+          "status": "CLOSED",
+          "evidence": "128k file with a 448k claim -> FAIL; 706k pcm -> PASS.",
+          "note": "ledger P0_MASTER_AUDIO_FROM_STREAM CLOSED at 6b9844d"
+        },
+        {
+          "id": "RF-13",
+          "title": "ten constitution thresholds were never read by any code",
+          "source": "reviewer measurement",
+          "status": "CLOSED",
+          "evidence": "now 2 of 62 keys unread (enforced_by, must_clear), both prose, documented in docs/UNREAD_THRESHOLDS.json.",
+          "note": ""
+        },
+        {
+          "id": "RF-14",
+          "title": "EPISODE_ONLY_RULES described five rules as 'declared only: no code performs the comparison' while the code computes them",
+          "source": "reviewer gate run + code read",
+          "status": "CLOSED",
+          "evidence": "check_safe_area_10 (bin/constitution_v2.mjs:2710), check_map_full_bleed (2754), check_title_element_no_overlap (2827), check_no_line_crosses_speech (2849); the gate returned SAFE_AREA_10 PASS with real measurements. Reverted to 'wired' at 4232364.",
+          "note": "the false label was caused by the reviewer's own earlier grep — recorded as a correction, not blamed on the builder"
+        },
+        {
+          "id": "RF-15",
+          "title": "the title-height measure is capped by the expected-layer box, so it cannot report an oversized glyph",
+          "source": "reviewer instrument probe",
+          "status": "OPEN",
+          "evidence": "a 180px bar inside a 100px box reads 100 (inkHeightFromDelta + cropGray); a 60px bar reads 60. The second project's 101/105 equal the box height exactly.",
+          "note": "a known limit to state, not a blocker"
+        },
+        {
+          "id": "RF-16",
+          "title": "the second project's title 'جزيرة' is drawn at 0.0s while its anchor word is spoken at 2.40s",
+          "source": "reviewer run: node bin/elements_gate.mjs on a copy of projects/second_test at 3da0dbc",
+          "status": "OPEN",
+          "evidence": "RED TITLE_ANCHOR_UNVERIFIED: 'anchors on \"جزيره\", but the nearest measured \"جزيره\" in this block is 2.40s from the title's start'. elements_gate exits 1, so the 13-stage cycle stops at elements.",
+          "note": "project data, not the instrument: the instrument now measures the film and finds the mismatch"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "the D-* ids in docs (17: 13 owner decisions + 4 defects)",
+      "source": "docs/DECISIONS.md (D-001..D-013) and docs/CLOSURES.json (D-*)",
+      "items": [
+        {"id": "D-001", "title": "the mix is measured before delivery and the measurement is a gate", "source": "docs/DECISIONS.md:9", "status": "DECISION", "evidence": "docs/DECISIONS.md:9", "note": "an owner decision, not a defect"},
+        {"id": "D-002", "title": "minimum bus distance 10 LU", "source": "docs/DECISIONS.md:16", "status": "DECISION", "evidence": "docs/DECISIONS.md:16", "note": "an owner decision, not a defect"},
+        {"id": "D-003", "title": "maximum 15 LU", "source": "docs/DECISIONS.md:23", "status": "DECISION", "evidence": "docs/DECISIONS.md:23", "note": "an owner decision, not a defect"},
+        {"id": "D-004", "title": "sfx numbers", "source": "docs/DECISIONS.md:30", "status": "DECISION", "evidence": "docs/DECISIONS.md:30", "note": "an owner decision, not a defect"},
+        {"id": "D-005", "title": "no code default may change an approved sfx level", "source": "docs/DECISIONS.md:37", "status": "DECISION", "evidence": "docs/DECISIONS.md:37", "note": "an owner decision, not a defect"},
+        {"id": "D-006", "title": "AUDIO_BUS_MEASURED returns to its pre-171903a definition", "source": "docs/DECISIONS.md:45", "status": "DECISION", "evidence": "docs/DECISIONS.md:45", "note": "an owner decision, not a defect"},
+        {"id": "D-007", "title": "no 'owner decision' tag without a message id, date and text", "source": "docs/DECISIONS.md:52", "status": "DECISION", "evidence": "docs/DECISIONS.md:52", "note": "an owner decision, not a defect"},
+        {"id": "D-008", "title": "the approved plates are cand.*", "source": "docs/DECISIONS.md:59", "status": "DECISION", "evidence": "docs/DECISIONS.md:59", "note": "an owner decision, not a defect"},
+        {"id": "D-009", "title": "a missing or cancelled plate is an explicit FAIL, not a silent skip", "source": "docs/DECISIONS.md:65", "status": "DECISION", "evidence": "docs/DECISIONS.md:65", "note": "an owner decision, not a defect"},
+        {"id": "D-010", "title": "one source for material: block.plateMaterial", "source": "docs/DECISIONS.md:70", "status": "DECISION", "evidence": "docs/DECISIONS.md:70", "note": "an owner decision, not a defect"},
+        {"id": "D-011", "title": "the plate gate runs at the assembly stage only", "source": "docs/DECISIONS.md:76", "status": "DECISION", "evidence": "docs/DECISIONS.md:76", "note": "an owner decision, not a defect"},
+        {"id": "D-012", "title": "the three received plates bind to b08/b15/b20", "source": "docs/DECISIONS.md:82", "status": "DECISION", "evidence": "docs/DECISIONS.md:82", "note": "an owner decision, not a defect"},
+        {"id": "D-013", "title": "the operating protocol is mandatory and loads at session start", "source": "docs/DECISIONS.md:88", "status": "DECISION", "evidence": "docs/DECISIONS.md:88", "note": "an owner decision, not a defect"},
+        {"id": "D-RENDER-STALE-01", "title": "a chunk was keyed on block id and index, so a re-render could reuse a stale chunk", "source": "docs/CLOSURES.json", "status": "CLOSED_CODE_ONLY", "evidence": "bin/chunk_key_tests.mjs 12/12, content-addressed key; no failing exit code recorded before the fix", "note": "same defect as RF-09"},
+        {"id": "D-GLYPH-02", "title": "the title height was measured from the band, not the title's own rectangle", "source": "docs/CLOSURES.json", "status": "CLOSED_CODE_ONLY", "evidence": "fix commit a2a9cd5 touches bin/titlecheck.mjs ('titlecheck takes the glyph height from the plate-cancelling measure'); bin/glyph_rect_tests.mjs and bin/glyph_height_known_tests.mjs cover it; no failing exit code before the fix", "note": "fix commit verified present and an ancestor of HEAD"},
+        {"id": "D-GLYPH-03", "title": "band ink was counted as title ink (a counter sharing the band)", "source": "docs/CLOSURES.json", "status": "CLOSED", "evidence": "engine/title_ink.mjs crops to the title's own box; bin/glyph_rect_tests.mjs 6/6 (reviewer ran it: 6 PASS, rc=0); the reviewer reproduced the inflation independently — a band-wide measure read 321px at 1.7s on the second project while the box measure read 105", "note": "sha_at_commit pins engine/title_ink.mjs at 308face = 1133903adc83..."},
+        {"id": "D-SMOKE-01", "title": "a constant was read before it was initialised, so every real build died while the unit suite passed", "source": "docs/CLOSURES.json", "status": "CLOSED_CODE_ONLY", "evidence": "fix commit 3e2cd56 adds bin/smoke_stages_tests.mjs (verified present and an ancestor of HEAD); no failing exit code recorded before the fix", "note": ""}
+      ]
+    },
+    {
+      "id": "X",
+      "name": "the '7 additional' defects the owner names",
+      "source": "owner instruction, 2027-01-02 09:55",
+      "items": [],
+      "finding": "NO LIST FOUND. The reviewer searched docs/ (OPEN_ITEMS.md, CLOSURES.json, EPISODE_ONLY_RULES.json, FINAL_REPORT.md, DECISIONS.md) and bin/ for a list of seven additional defects and found none. CLOSURES.json holds 33 ids but none of them is a set of seven. The registry therefore does not invent seven ids.",
+      "candidates": [
+        "RF-01 systemRead dead code + 8 direct reads",
+        "RF-02 gate_wiring depended on /tmp",
+        "RF-03 codeDigest excluded the tests",
+        "RF-04 GATE_TESTED accepted a hand-written record",
+        "RF-05 gate_audit_log forgeable via the public seal()",
+        "RF-06 passMeasurements failed open",
+        "RF-07 render_report written and never read",
+        "RF-08 a failed audit append did not stop the run",
+        "RF-14 EPISODE_ONLY_RULES described five computed rules as 'declared only'"
+      ]
+    }
+  ],
+  "counts": {
+    "C": {"total": 17, "CLOSED": 14, "PARTIAL": 2, "CLOSED_DOC": 1},
+    "CR": {"total": 9, "CLOSED": 7, "PARTIAL": 2},
+    "RF": {"total": 16, "CLOSED": 14, "OPEN": 2, "note": "RF-01..RF-13 are the thirteen asked for; RF-14..RF-16 were added later so nothing found is lost"},
+    "D": {"total": 17, "DECISION": 13, "CLOSED_CODE_ONLY": 3, "CLOSED": 1},
+    "X": {"total": 0, "finding": "no list found in any source"}
   },
-  {
-   "number": 3,
-   "id": "D-RENDER-STALE-01",
-   "title": "الشنك بيتعمل من إدخال قديم",
-   "status": "CLOSED_CODE_ONLY",
-   "phase": "1",
-   "evidence": [
-    "engine/chunk_key.mjs",
-    "bin/chunk_key_tests.mjs"
-   ],
-   "fix_commit": "6779adc",
-   "sha_at_commit": {
-    "commit": "6779adc",
-    "file": "engine/chunk_key.mjs",
-    "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
-   }
-  },
-  {
-   "number": 4,
-   "id": "D-GLYPH-02",
-   "title": "ارتفاع العنوان بيتقاس من الباند",
-   "status": "CLOSED_CODE_ONLY",
-   "phase": "1",
-   "evidence": [
-    "bin/titlecheck.mjs",
-    "bin/glyph_rect_tests.mjs"
-   ],
-   "fix_commit": "a2a9cd5",
-   "sha_at_commit": {
-    "commit": "a2a9cd5",
-    "file": "bin/titlecheck.mjs",
-    "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
-   }
-  },
-  {
-   "number": 5,
-   "id": "D-GLYPH-03",
-   "title": "حبر الباند بيتحسب حبر عنوان",
-   "status": "CLOSED",
-   "phase": "1",
-   "evidence": [
-    "engine/title_ink.mjs",
-    "bin/glyph_rect_tests.mjs"
-   ],
-   "fix_commit": "308face",
-   "sha_at_commit": {
-    "commit": "308face",
-    "file": "engine/title_ink.mjs",
-    "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
-   }
-  },
-  {
-   "number": 6,
-   "id": "D-SMOKE-01",
-   "title": "ثابت بيتقرا قبل تهيئته فكل بناء بيموت",
-   "status": "CLOSED_CODE_ONLY",
-   "phase": "1",
-   "evidence": [
-    "bin/smoke_stages_tests.mjs"
-   ],
-   "fix_commit": "3e2cd56",
-   "sha_at_commit": {
-    "commit": "3e2cd56",
-    "file": "bin/smoke_stages_tests.mjs",
-    "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
-   }
-  },
-  {
-   "number": 7,
-   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
-   "title": "فيلم المشروع التاني مش متتبَّع",
-   "status": "CLOSED_CODE_ONLY",
-   "phase": "2",
-   "evidence": [
-    "projects/second_test/out/film.mp4",
-    "projects/second_test/out/gate_items.json"
-   ],
-   "fix_commit": "e91b712",
-   "sha_at_commit": {
-    "commit": "e91b712",
-    "file": "projects/second_test/out/film.mp4",
-    "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
-   }
-  },
-  {
-   "number": 8,
-   "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
-   "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم",
-   "status": "OPEN",
-   "phase": "2",
-   "evidence": [
-    "bin/measure_build.mjs",
-    "bin/frame_ink_boxes.mjs"
-   ],
-   "fix_commit": null,
-   "sha_at_commit": null
-  },
-  {
-   "number": 9,
-   "id": "RULE_BASIS_FALSE_DECLARED",
-   "title": "وسم declared only على قواعد موصولة فعلًا",
-   "status": "OPEN",
-   "phase": "2",
-   "evidence": [
-    "docs/EPISODE_ONLY_RULES.json",
-    "bin/rules_basis_tests.mjs",
-    "bin/constitution_v2.mjs",
-    "config/constitution.json"
-   ],
-   "fix_commit": null,
-   "sha_at_commit": null
-  },
-  {
-   "number": 10,
-   "id": "SHOT_LIST_APPROVED",
-   "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
-   "status": "OPEN",
-   "phase": "2",
-   "evidence": [
-    "bin/constitution_v2.mjs"
-   ],
-   "fix_commit": null,
-   "sha_at_commit": null
-  },
-  {
-   "number": 11,
-   "id": "MASTER_AUDIO_FROM_STREAM",
-   "title": "master audio measured from the stream",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "bin/constitution_v2.mjs",
-    "bin/master_audio_rule_tests.mjs",
-    "bin/titlecheck.mjs",
-    "engine/title_ink.mjs"
-   ],
-   "fix_commit": "6b9844d",
-   "sha_at_commit": {
-    "commit": "6b9844d",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
-   }
-  },
-  {
-   "number": 12,
-   "id": "REMEASURE_FROM_FILM",
-   "title": "the film re-measured from the render",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "bin/basira_v2.mjs",
-    "bin/film_remeasure_tests.mjs",
-    "engine/film_remeasure.mjs"
-   ],
-   "fix_commit": "71fc704",
-   "sha_at_commit": {
-    "commit": "71fc704",
-    "file": "bin/basira_v2.mjs",
-    "sha256": "e8960329f0b42dc090f8f93ce6eabac21f6e830351acff0e387f742a9295fddf"
-   }
-  },
-  {
-   "number": 13,
-   "id": "CLEANROOM",
-   "title": "the clean-room project",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/smoke_stages_tests.mjs"
-   ],
-   "fix_commit": "3e2cd56",
-   "sha_at_commit": {
-    "commit": "3e2cd56",
-    "file": "VERSIONS.lock",
-    "sha256": "089838bd123c35cc08635f118cbd63de82b3d6469f1a915480ca95cb1540545e"
-   }
-  },
-  {
-   "number": 14,
-   "id": "EPISODE_JSON_BYTES",
-   "title": "episode.json written byte for byte",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "bin/basira_v2.mjs",
-    "bin/episode_input_immutable_tests.mjs",
-    "engine/episode_persist.mjs",
-    "projects/_cleanroom/words.json"
-   ],
-   "fix_commit": "c42b475",
-   "sha_at_commit": {
-    "commit": "c42b475",
-    "file": "bin/basira_v2.mjs",
-    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
-   }
-  },
-  {
-   "number": 15,
-   "id": "TITLE_HEIGHT_FIXTURE",
-   "title": "the title height fixture",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/produce.mjs",
-    "bin/produce_tests.mjs",
-    "bin/rules_basis_tests.mjs",
-    "docs/EPISODE_ONLY_RULES.json",
-    "projects/second_test/STAGE_LOG.json"
-   ],
-   "fix_commit": "8537aab",
-   "sha_at_commit": {
-    "commit": "8537aab",
-    "file": "bin/produce.mjs",
-    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
-   }
-  },
-  {
-   "number": 16,
-   "id": "JOURNAL_NOT_REUSED",
-   "title": "a journal row from another measure is not reused",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/glyph_rect_tests.mjs",
-    "bin/titlecheck.mjs",
-    "engine/title_ink.mjs",
-    "projects/second_test/episode.json",
-    "projects/second_test/render_report.json"
-   ],
-   "fix_commit": "308face",
-   "sha_at_commit": {
-    "commit": "308face",
-    "file": "bin/titlecheck.mjs",
-    "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e"
-   }
-  },
-  {
-   "number": 17,
-   "id": "AUDIT_LINE_SEALED",
-   "title": "the audit line is sealed",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/constitution_v2.mjs",
-    "bin/gate_wiring_tests.mjs",
-    "bin/selftest_record_tests.mjs",
-    "engine/gate_journal.mjs"
-   ],
-   "fix_commit": "dabcd74",
-   "sha_at_commit": {
-    "commit": "dabcd74",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
-   }
-  },
-  {
-   "number": 18,
-   "id": "FIRST_RUN_PROOF",
-   "title": "the first run proves itself",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "bin/constitution_v2.mjs",
-    "bin/gate_first_run_tests.mjs",
-    "bin/mix_atomic_tests.mjs"
-   ],
-   "fix_commit": "638d968",
-   "sha_at_commit": {
-    "commit": "638d968",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91"
-   }
-  },
-  {
-   "number": 19,
-   "id": "BLACK_GAPS",
-   "title": "blackGaps measured",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/measure_build.mjs",
-    "bin/measure_titles_on_film_tests.mjs",
-    "projects/second_test/episode.json"
-   ],
-   "fix_commit": "e14f053",
-   "sha_at_commit": {
-    "commit": "e14f053",
-    "file": "bin/measure_build.mjs",
-    "sha256": "71f3d8ec7878262bf8bc9aae63fc564edc624aa4cd8d619a7d4bedbba11fc73b"
-   }
-  },
-  {
-   "number": 20,
-   "id": "CODE_DIGEST",
-   "title": "codeDigest names the code that ran",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/constitution_v2.mjs",
-    "bin/gate_wiring_tests.mjs",
-    "bin/selftest_record_tests.mjs",
-    "engine/gate_journal.mjs"
-   ],
-   "fix_commit": "dabcd74",
-   "sha_at_commit": {
-    "commit": "dabcd74",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
-   }
-  },
-  {
-   "number": 21,
-   "id": "GATE_TESTED",
-   "title": "the gate is tested on good and bad",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/constitution_v2.mjs",
-    "bin/gate_wiring_tests.mjs",
-    "bin/selftest_record_tests.mjs",
-    "engine/gate_journal.mjs"
-   ],
-   "fix_commit": "dabcd74",
-   "sha_at_commit": {
-    "commit": "dabcd74",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
-   }
-  },
-  {
-   "number": 22,
-   "id": "GATE_WIRING",
-   "title": "every threshold is wired to a rule",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/closure_record_tests.mjs",
-    "bin/evidence_bundle.mjs",
-    "bin/measure_build.mjs",
-    "bin/measure_titles_on_film_tests.mjs",
-    "bin/phase_reports.mjs"
-   ],
-   "fix_commit": "4232364",
-   "sha_at_commit": {
-    "commit": "4232364",
-    "file": "bin/evidence_bundle.mjs",
-    "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855"
-   }
-  },
-  {
-   "number": 23,
-   "id": "SYSTEM_READ",
-   "title": "system reads go through one door",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/asset_registry.mjs",
-    "bin/audio_bus.mjs",
-    "bin/basira_v2.mjs",
-    "bin/constitution.mjs",
-    "bin/constitution_v2.mjs"
-   ],
-   "fix_commit": "2ff173a",
-   "sha_at_commit": {
-    "commit": "2ff173a",
-    "file": "bin/asset_registry.mjs",
-    "sha256": "d7e6591e796631dfa657ec652c1b6e37127e566ae384750e617fe037b3b899aa"
-   }
-  },
-  {
-   "number": 24,
-   "id": "THRESHOLDS",
-   "title": "the ten thresholds are read",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/constitution_v2.mjs",
-    "docs/UNREAD_THRESHOLDS.json"
-   ],
-   "fix_commit": "2bc4210",
-   "sha_at_commit": {
-    "commit": "2bc4210",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "8d6a07db01fdf6069f2e56881a87a17b3543139372eb9dcbdc7858ef1c32b22a"
-   }
-  },
-  {
-   "number": 25,
-   "id": "FIVE_RULES_PIXELS",
-   "title": "the pixel rules measure the film",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "docs/EPISODE_ONLY_RULES.json"
-   ],
-   "fix_commit": "9ed2654",
-   "sha_at_commit": {
-    "commit": "9ed2654",
-    "file": "VERSIONS.lock",
-    "sha256": "333c84063c78bed8815a9f0e8e389ba1c29026e940436c0cf70b5f304e49a22b"
-   }
-  },
-  {
-   "number": 26,
-   "id": "MIX_ATOMIC",
-   "title": "the mix is written atomically",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "bin/constitution_v2.mjs",
-    "bin/gate_first_run_tests.mjs",
-    "bin/mix_atomic_tests.mjs"
-   ],
-   "fix_commit": "638d968",
-   "sha_at_commit": {
-    "commit": "638d968",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91"
-   }
-  },
-  {
-   "number": 27,
-   "id": "GATE_SELFTEST",
-   "title": "the gate selftest",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/closure_record_tests.mjs",
-    "bin/ledger_pin.mjs",
-    "bin/phase_reports.mjs",
-    "docs/CLOSURES.json",
-    "docs/PHASE0_REPORT.md"
-   ],
-   "fix_commit": "a13410f",
-   "sha_at_commit": {
-    "commit": "a13410f",
-    "file": "bin/ledger_pin.mjs",
-    "sha256": "55eb606d070dd1cf1010d3fbeb22dc482ab7458cd1f5c877423f5aee5b3a43e2"
-   }
-  },
-  {
-   "number": 28,
-   "id": "EPISODE_ONLY_RULES",
-   "title": "the episode-only rules register",
-   "status": "OPEN",
-   "phase": "1",
-   "evidence": [
-    "VERSIONS.lock",
-    "bin/produce.mjs",
-    "bin/produce_tests.mjs",
-    "bin/rules_basis_tests.mjs",
-    "docs/EPISODE_ONLY_RULES.json",
-    "projects/second_test/STAGE_LOG.json"
-   ],
-   "fix_commit": "8537aab",
-   "sha_at_commit": {
-    "commit": "8537aab",
-    "file": "bin/produce.mjs",
-    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
-   }
-  },
-  {
-   "number": 29,
-   "id": "P0_MASTER_AUDIO_FROM_STREAM",
-   "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
-   "status": "CLOSED",
-   "phase": "0",
-   "evidence": [
-    "bin/constitution_v2.mjs",
-    "bin/master_audio_rule_tests.mjs"
-   ],
-   "fix_commit": "6b9844d",
-   "sha_at_commit": {
-    "commit": "6b9844d",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
-   }
-  },
-  {
-   "number": 30,
-   "id": "P0_FIRST_RUN_PROOF",
-   "title": "إثبات أول رن من قياس خام مش من كاش",
-   "status": "OPEN",
-   "phase": "0",
-   "evidence": [
-    "bin/constitution_v2.mjs"
-   ],
-   "fix_commit": "4ad5fb2",
-   "sha_at_commit": {
-    "commit": "4ad5fb2",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "1a723abdd64deecbc57774c0dc0fbb9514157a584b7f94bd38a491ba57c3bb46"
-   }
-  },
-  {
-   "number": 31,
-   "id": "P0_CLEANROOM",
-   "title": "cleanroom قابل لإعادة الفحص من الريبو",
-   "status": "OPEN",
-   "phase": "0",
-   "evidence": [
-    "projects/_cleanroom/episode.json"
-   ],
-   "fix_commit": "9960dd9",
-   "sha_at_commit": {
-    "commit": "9960dd9",
-    "file": "projects/_cleanroom/episode.json",
-    "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe"
-   }
-  },
-  {
-   "number": 32,
-   "id": "P0_EPISODE_JSON_BYTES",
-   "title": "البوابة مايكتبش فوق episode.json",
-   "status": "OPEN",
-   "phase": "0",
-   "evidence": [
-    "bin/basira_v2.mjs"
-   ],
-   "fix_commit": "c42b475",
-   "sha_at_commit": {
-    "commit": "c42b475",
-    "file": "bin/basira_v2.mjs",
-    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
-   }
-  },
-  {
-   "number": 33,
-   "id": "P0_TITLE_HEIGHT_FIXTURE",
-   "title": "فيكستشر ارتفاع الحرف",
-   "status": "OPEN",
-   "phase": "0",
-   "evidence": [
-    "bin/glyph_height_known_tests.mjs"
-   ],
-   "fix_commit": "6b9844d",
-   "sha_at_commit": {
-    "commit": "396da8c",
-    "file": "bin/glyph_height_known_tests.mjs",
-    "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1"
-   }
-  },
-  {
-   "number": 34,
-   "id": "RENDER_REPORT_COVERAGE",
-   "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
-   "status": "OPEN",
-   "phase": "2",
-   "evidence": [
-    "bin/titlecheck.mjs",
-    "bin/render_report.mjs"
-   ],
-   "fix_commit": null,
-   "sha_at_commit": null
-  },
-  {
-   "number": 35,
-   "id": "D-001",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 36,
-   "id": "D-002",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 37,
-   "id": "D-003",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 38,
-   "id": "D-004",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 39,
-   "id": "D-005",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 40,
-   "id": "D-006",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 41,
-   "id": "D-007",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 42,
-   "id": "D-008",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 43,
-   "id": "D-009",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 44,
-   "id": "D-010",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 45,
-   "id": "D-011",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 46,
-   "id": "D-012",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md"
-   ]
-  },
-  {
-   "number": 47,
-   "id": "D-013",
-   "title": "(no ledger record)",
-   "status": "OPEN",
-   "phase": "",
-   "evidence": [
-    "docs/DECISIONS.md",
-    "docs/OPERATING_PROTOCOL.md",
-    "docs/RULES.md"
-   ]
-  }
- ]
+  "open_at_this_head": [
+    "C-11 SHOT_LIST_APPROVED still reads a hand-written file",
+    "C-17 three of the six small defects unverified",
+    "CR-04 MASTER_AUDIO_320K fails on a missing record",
+    "CR-07 SFX cue sheet exists but the gate says none reached the mix",
+    "RF-15 the title-height measure is capped by the expected-layer box",
+    "RF-16 the second project's title is drawn 2.40s before its anchor word"
+  ]
 }

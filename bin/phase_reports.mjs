@@ -137,41 +137,35 @@ for (const ph of ["0", "1", "2"]) {
     }
     L.push("");
   }
-  L.push(`## Coverage table`);
+  L.push(`## Gap table`);
   L.push("");
-  L.push(`Every defect named by a document in \`docs/\`, every item in the ledger, and every open item, with its status and where its evidence lives. A defect with no ledger record is OPEN here, never omitted.`);
+  L.push(`Generated from \`docs/closure/DEFECT_REGISTRY.json\` — one row per defect, with its id, title, source, status and evidence. No totals in place of rows.`);
   L.push("");
-  L.push(`| # | defect | title | status | evidence |`);
-  L.push(`|---|---|---|---|---|`);
-  const seen = new Set();
-  let n = 0;
-  for (const it of items) {
-    seen.add(it.id);
-    n++;
-    const ev = (it.files || []).length ? it.files.map((f) => `\`${f}\``).join(", ") : "—";
-    L.push(`| ${it.defect_number || n} | ${it.id} | ${esc(it.title || "")} | ${statusOf(it)} | ${ev} |`);
-  }
-  for (const [id, files] of [...registerIds].sort()) {
-    if (seen.has(id)) continue;
-    n++;
-    L.push(`| ${id.replace(/\D/g, "") || n} | ${id} | (no ledger record) | OPEN | named in ${[...files].map((f) => `\`${f}\``).join(", ")} |`);
+  const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json");
+  if (fs.existsSync(REG)) {
+    const reg = JSON.parse(fs.readFileSync(REG, "utf8"));
+    L.push(`| id | title | source | status | evidence |`);
+    L.push(`|---|---|---|---|---|`);
+    for (const g of reg.groups || []) {
+      if (!(g.items || []).length) {
+        L.push(`| ${g.id}-* | ${esc(g.name)} — no items recorded: ${esc(g.source || "")} | ${esc(g.source || "")} | NO SOURCE | the registry itself says this group has no items; no numbers are invented for it |`);
+        continue;
+      }
+      for (const it of g.items) {
+        const led = items.find((x) => x.id === it.id);
+        const st = led ? statusOf(led) : (it.status || "OPEN");
+        L.push(`| ${it.id} | ${esc(it.title || "")} | ${esc(it.source || g.source || "")} | ${st} | ${esc(it.evidence || "")} |`);
+      }
+    }
+    L.push("");
+    L.push(`The '7 additional' the owner names are group X in the registry and carry no items: the table says NO SOURCE for them rather than inventing seven rows. The nine candidates the reviewer listed stay candidates.`);
+  } else {
+    L.push(`The registry is not in the tree: no gap table is printed rather than a table made up from the ledger.`);
   }
   L.push("");
   L.push(`Registers the owner named that are not machine-readable in this repository (16 defects, 7 additional, 9 found by the clean-room): their members cannot be enumerated from the tree, so they cannot be given a row each. Every one of them is OPEN here until a ledger record names it — the count is stated rather than the table pretending to be complete.`);
   L.push("");
   fs.mkdirSync(OUT, { recursive: true });
-  {
-    /* the registry the gap table is read from: one entry per defect, numbered,
-     * so a defect is a row and never an aggregate count */
-    const reg = items.map((it, i) => ({ number: it.defect_number || i + 1, id: it.id, title: it.title || "", status: statusOf(it),
-      phase: String(it.phase || ""), evidence: (it.files || []), fix_commit: it.fix_commit || null,
-      sha_at_commit: it.sha_at_commit || null }));
-    const extra = [...registerIds].filter(([id]) => !items.some((i) => i.id === id))
-      .map(([id, files], i) => ({ number: reg.length + i + 1, id, title: "(no ledger record)", status: "OPEN", phase: "", evidence: [...files] }));
-    fs.mkdirSync(OUT, { recursive: true });
-    fs.writeFileSync(path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json"),
-      JSON.stringify({ note: "One row per defect. Generated from the ledger and from the ids the documents name; the reviewer's own registry can replace this file and the table reads it.", defects: [...reg, ...extra] }, null, 1));
-  }
   const f = path.join(OUT, `${phaseName[ph].replace(" ", "").toUpperCase()}_REPORT.md`);
   fs.writeFileSync(f, L.join("\n"));
   console.log(`wrote ${path.relative(ROOT, f)} — ${mine.length} item(s), ${registerIds.size} register id(s)`);
