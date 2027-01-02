@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T05:50:40.040Z",
+  "written_at": "2027-01-02T05:51:08.175Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -261,6 +261,10 @@
     "bin/film_remeasure_tests.mjs": {
       "sha256": "ee096a2533ad659159461483a49e8324dedb9b245d4180476bbb7a78715b5282",
       "bytes": 2072
+    },
+    "bin/film_touch_audit_tests.mjs": {
+      "sha256": "e3d8c13b884cf4b10a1715ac03178a0d64b2a66d5354caf03b2dd3c0a2eb45e9",
+      "bytes": 2913
     },
     "bin/fixed_assets.mjs": {
       "sha256": "1944286d3349b9386e6cd7a91168c1653e0eebccbd4978e08ae814e6119d1e72",

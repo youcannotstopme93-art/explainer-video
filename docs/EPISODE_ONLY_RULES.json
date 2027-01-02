@@ -1,0 +1,74 @@
+{
+ "note": "Every mandatory rule that reads neither the film nor a media file, and why it is mandatory anyway. 'pixels' means it should be wired to a measurement of the rendered frame and is open work; 'episode' means the rule judges a record and cannot be answered by a frame.",
+ "written_at": "2027-01-02",
+ "rules": {
+  "LICENSE_EVERY_ASSET": {
+   "basis": "episode",
+   "why": "a licence is a property of the material record, not of a frame; the film cannot show whether a licence was recorded"
+  },
+  "MATERIAL_SOURCE_BEFORE_BUILD": {
+   "basis": "episode",
+   "why": "the source and the build order are recorded facts about the project, not pixels"
+  },
+  "NO_MISSING_BEFORE_SOURCE": {
+   "basis": "episode",
+   "why": "the claim list is compared with the script; a frame cannot say what was never claimed"
+  },
+  "ARABIC_RTL": {
+   "basis": "episode",
+   "why": "the direction is declared in the text and applied by the renderer; the rule reads the declaration"
+  },
+  "NO_GENERATED_AS_DOCUMENT": {
+   "basis": "episode",
+   "why": "the material's provenance is a record, not a look"
+  },
+  "GENERATED_CLIP_REGISTERED_ON_ARRIVAL": {
+   "basis": "episode",
+   "why": "registration happens when a clip arrives, before any film exists"
+  },
+  "GENERATED_NATIVE_AUDIO": {
+   "basis": "episode",
+   "why": "the audio record is inspected when the clip is registered"
+  },
+  "SHOT_MATERIAL_BOUND": {
+   "basis": "episode",
+   "why": "the binding of a shot to an asset is a record"
+  },
+  "TEMPLATE_NOT_REPEATED": {
+   "basis": "pixels",
+   "why": "candidate: the same template repeated is visible — wire it to element rectangles on the film"
+  },
+  "SAFE_AREA_10": {
+   "basis": "pixels",
+   "why": "candidate: safe area is measurable on the frame"
+  },
+  "MAP_FULL_BLEED": {
+   "basis": "pixels",
+   "why": "candidate: full bleed is measurable on the frame"
+  },
+  "TITLE_ELEMENT_NO_OVERLAP": {
+   "basis": "pixels",
+   "why": "candidate: overlap is measurable on the frame"
+  },
+  "NO_LINE_CROSSES_SPEECH": {
+   "basis": "pixels",
+   "why": "candidate: the line boxes are declared; the check should read the rendered frame"
+  },
+  "ILLUSTRATION_REQUIRED": {
+   "basis": "episode",
+   "why": "counts the illustrations the episode declares; whether they read well is a human rule"
+  },
+  "TITLE_PURPOSE": {
+   "basis": "episode",
+   "why": "the purpose of a title is an editorial decision recorded beside it"
+  },
+  "TITLE_USEFUL": {
+   "basis": "episode",
+   "why": "usefulness is judged against the narration text"
+  },
+  "BASIRA_CREATIVE_AUTONOMY": {
+   "basis": "episode",
+   "why": "the element identities are declared per element"
+  }
+ }
+}
