@@ -96,3 +96,16 @@ Status: OPEN (2 Jan 2027)
 - `episode.json` in `projects/_cleanroom` had its second title text changed. `node bin/basira.mjs projects/_cleanroom --only=render` logged "c01: decoding 200 frames", then went straight to the film summary; `out/cleanroom.mp4` kept its old sha256 `6fdcb916f867…` and its 06:47 timestamp. The film was not rebuilt.
 - So the title in the film still reads `تاني`, and the glyph measurement still returns 125 px for it. The fixture change is committed but has no effect until the chunk is rebuilt.
 - Next: find what the render uses to decide a block is current and make an episode change (titles, elements, timings) invalidate the chunk it touches. This is the same class as the other cache defects closed today: a derived artefact outliving its input.
+
+## D-GLYPH-03 — the title ink measure counts an element's ink
+
+Status: OPEN (2 Jan 2027)
+
+- The second project's fresh render report reads 121, 121, 120, 105, 105, **222** px.
+- The 222 px row is at 1.7 s, where the counter element (1.6–3.6 s) shares the screen with
+  the title: `bin/titlecheck.mjs` measures the plate-cancelling delta over the whole band, so
+  anything drawn over the plate in that band is counted as title ink.
+- The earlier "106 px" for this project came from a cached report and is not a measurement of
+  this film. The rule would read 121 px median today, which is outside 93–112.
+- Next: restrict the ink measure to the title's own rectangle (the renderer knows it), then
+  re-measure. Do not change the window.
