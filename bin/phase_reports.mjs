@@ -56,7 +56,10 @@ const missing = (it) => {
   if (it.status === "CLOSED_CODE_ONLY") return ["the failing exit code before the fix (status CLOSED_CODE_ONLY)"];
   return ["a closure record (status OPEN)"];
 };
-const statusOf = (it) => (it.status === "CLOSED" ? "CLOSED" : it.status === "CLOSED_CODE_ONLY" ? "CLOSED_CODE_ONLY" : "OPEN");
+/* one status everywhere: an item is reported with the status the ledger gives it,
+ * never folded into OPEN — a reopened closure and an untouched item are different
+ * facts and the review found them printed as one */
+const statusOf = (it) => (["CLOSED", "CLOSED_CODE_ONLY", "REOPENED", "OPEN"].includes(it.status) ? it.status : "OPEN");
 
 /* every D-* id any document names, so a defect cannot fall out of the table */
 const registerIds = new Map();
@@ -122,29 +125,53 @@ for (const ph of ["0", "1", "2"]) {
     const miss = missing(it);
     if (miss.length) L.push(`- **Still owed (status ${statusOf(it)}):** ${miss.join("; ")}`);
     if (it.not_proven_why) L.push(`- Not proven because: ${esc(it.not_proven_why)}`);
-    if (it.next_step) L.push(`- Next step: ${esc(it.next_step)}`);
+    /* a closed item has no next step: printing the open-time note beside a CLOSED
+     * status is the contradiction the review found in this report */
+    if (it.next_step && statusOf(it) !== "CLOSED") L.push(`- Next step: ${esc(it.next_step)}`);
+    /* the raw run output, not the name of a script: the reviewer reads the log */
+    for (const when of ["before", "after"]) {
+      const f = path.join(ROOT, "docs", "evidence", it.id, `${when}.log`);
+      if (!fs.existsSync(f)) continue;
+      L.push("");
+      L.push(`\`\`\`\n${fs.readFileSync(f, "utf8").trim()}\n\`\`\``);
+    }
     L.push("");
   }
   L.push(`## Coverage table`);
   L.push("");
   L.push(`Every defect named by a document in \`docs/\`, every item in the ledger, and every open item, with its status and where its evidence lives. A defect with no ledger record is OPEN here, never omitted.`);
   L.push("");
-  L.push(`| defect | title | status | evidence |`);
-  L.push(`|---|---|---|---|`);
+  L.push(`| # | defect | title | status | evidence |`);
+  L.push(`|---|---|---|---|---|`);
   const seen = new Set();
+  let n = 0;
   for (const it of items) {
     seen.add(it.id);
+    n++;
     const ev = (it.files || []).length ? it.files.map((f) => `\`${f}\``).join(", ") : "—";
-    L.push(`| ${it.id} | ${esc(it.title || "")} | ${statusOf(it)} | ${ev} |`);
+    L.push(`| ${it.defect_number || n} | ${it.id} | ${esc(it.title || "")} | ${statusOf(it)} | ${ev} |`);
   }
   for (const [id, files] of [...registerIds].sort()) {
     if (seen.has(id)) continue;
-    L.push(`| ${id} | (no ledger record) | OPEN | named in ${[...files].map((f) => `\`${f}\``).join(", ")} |`);
+    n++;
+    L.push(`| ${id.replace(/\D/g, "") || n} | ${id} | (no ledger record) | OPEN | named in ${[...files].map((f) => `\`${f}\``).join(", ")} |`);
   }
   L.push("");
   L.push(`Registers the owner named that are not machine-readable in this repository (16 defects, 7 additional, 9 found by the clean-room): their members cannot be enumerated from the tree, so they cannot be given a row each. Every one of them is OPEN here until a ledger record names it — the count is stated rather than the table pretending to be complete.`);
   L.push("");
   fs.mkdirSync(OUT, { recursive: true });
+  {
+    /* the registry the gap table is read from: one entry per defect, numbered,
+     * so a defect is a row and never an aggregate count */
+    const reg = items.map((it, i) => ({ number: it.defect_number || i + 1, id: it.id, title: it.title || "", status: statusOf(it),
+      phase: String(it.phase || ""), evidence: (it.files || []), fix_commit: it.fix_commit || null,
+      sha_at_commit: it.sha_at_commit || null }));
+    const extra = [...registerIds].filter(([id]) => !items.some((i) => i.id === id))
+      .map(([id, files], i) => ({ number: reg.length + i + 1, id, title: "(no ledger record)", status: "OPEN", phase: "", evidence: [...files] }));
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json"),
+      JSON.stringify({ note: "One row per defect. Generated from the ledger and from the ids the documents name; the reviewer's own registry can replace this file and the table reads it.", defects: [...reg, ...extra] }, null, 1));
+  }
   const f = path.join(OUT, `${phaseName[ph].replace(" ", "").toUpperCase()}_REPORT.md`);
   fs.writeFileSync(f, L.join("\n"));
   console.log(`wrote ${path.relative(ROOT, f)} — ${mine.length} item(s), ${registerIds.size} register id(s)`);

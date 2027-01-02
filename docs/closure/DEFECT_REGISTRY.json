@@ -1,0 +1,738 @@
+{
+ "note": "One row per defect. Generated from the ledger and from the ids the documents name; the reviewer's own registry can replace this file and the table reads it.",
+ "defects": [
+  {
+   "number": 1,
+   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+   "title": "STAGE_LOG يكتبه produce نفسه",
+   "status": "CLOSED",
+   "phase": "2",
+   "evidence": [
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs"
+   ],
+   "fix_commit": "8537aab",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   }
+  },
+  {
+   "number": 2,
+   "id": "RULE_BASIS_NO_FALSE_WIRED",
+   "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
+   "status": "REOPENED",
+   "phase": "2",
+   "evidence": [
+    "docs/EPISODE_ONLY_RULES.json",
+    "bin/rules_basis_tests.mjs"
+   ],
+   "fix_commit": "8537aab",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "docs/EPISODE_ONLY_RULES.json",
+    "sha256": "ff399b54e613b4a4ed83877b0a6c226357328c16ce85f245ce2faca739fa842d"
+   }
+  },
+  {
+   "number": 3,
+   "id": "D-RENDER-STALE-01",
+   "title": "الشنك بيتعمل من إدخال قديم",
+   "status": "CLOSED_CODE_ONLY",
+   "phase": "1",
+   "evidence": [
+    "engine/chunk_key.mjs",
+    "bin/chunk_key_tests.mjs"
+   ],
+   "fix_commit": "6779adc",
+   "sha_at_commit": {
+    "commit": "6779adc",
+    "file": "engine/chunk_key.mjs",
+    "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
+   }
+  },
+  {
+   "number": 4,
+   "id": "D-GLYPH-02",
+   "title": "ارتفاع العنوان بيتقاس من الباند",
+   "status": "CLOSED_CODE_ONLY",
+   "phase": "1",
+   "evidence": [
+    "bin/titlecheck.mjs",
+    "bin/glyph_rect_tests.mjs"
+   ],
+   "fix_commit": "a2a9cd5",
+   "sha_at_commit": {
+    "commit": "a2a9cd5",
+    "file": "bin/titlecheck.mjs",
+    "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
+   }
+  },
+  {
+   "number": 5,
+   "id": "D-GLYPH-03",
+   "title": "حبر الباند بيتحسب حبر عنوان",
+   "status": "CLOSED",
+   "phase": "1",
+   "evidence": [
+    "engine/title_ink.mjs",
+    "bin/glyph_rect_tests.mjs"
+   ],
+   "fix_commit": "308face",
+   "sha_at_commit": {
+    "commit": "308face",
+    "file": "engine/title_ink.mjs",
+    "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
+   }
+  },
+  {
+   "number": 6,
+   "id": "D-SMOKE-01",
+   "title": "ثابت بيتقرا قبل تهيئته فكل بناء بيموت",
+   "status": "CLOSED_CODE_ONLY",
+   "phase": "1",
+   "evidence": [
+    "bin/smoke_stages_tests.mjs"
+   ],
+   "fix_commit": "3e2cd56",
+   "sha_at_commit": {
+    "commit": "3e2cd56",
+    "file": "bin/smoke_stages_tests.mjs",
+    "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
+   }
+  },
+  {
+   "number": 7,
+   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+   "title": "فيلم المشروع التاني مش متتبَّع",
+   "status": "CLOSED_CODE_ONLY",
+   "phase": "2",
+   "evidence": [
+    "projects/second_test/out/film.mp4",
+    "projects/second_test/out/gate_items.json"
+   ],
+   "fix_commit": "e91b712",
+   "sha_at_commit": {
+    "commit": "e91b712",
+    "file": "projects/second_test/out/film.mp4",
+    "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
+   }
+  },
+  {
+   "number": 8,
+   "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
+   "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم",
+   "status": "OPEN",
+   "phase": "2",
+   "evidence": [
+    "bin/measure_build.mjs",
+    "bin/frame_ink_boxes.mjs"
+   ],
+   "fix_commit": null,
+   "sha_at_commit": null
+  },
+  {
+   "number": 9,
+   "id": "RULE_BASIS_FALSE_DECLARED",
+   "title": "وسم declared only على قواعد موصولة فعلًا",
+   "status": "OPEN",
+   "phase": "2",
+   "evidence": [
+    "docs/EPISODE_ONLY_RULES.json",
+    "bin/rules_basis_tests.mjs",
+    "bin/constitution_v2.mjs",
+    "config/constitution.json"
+   ],
+   "fix_commit": null,
+   "sha_at_commit": null
+  },
+  {
+   "number": 10,
+   "id": "SHOT_LIST_APPROVED",
+   "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
+   "status": "OPEN",
+   "phase": "2",
+   "evidence": [
+    "bin/constitution_v2.mjs"
+   ],
+   "fix_commit": null,
+   "sha_at_commit": null
+  },
+  {
+   "number": 11,
+   "id": "MASTER_AUDIO_FROM_STREAM",
+   "title": "master audio measured from the stream",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "bin/constitution_v2.mjs",
+    "bin/master_audio_rule_tests.mjs",
+    "bin/titlecheck.mjs",
+    "engine/title_ink.mjs"
+   ],
+   "fix_commit": "6b9844d",
+   "sha_at_commit": {
+    "commit": "6b9844d",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
+   }
+  },
+  {
+   "number": 12,
+   "id": "REMEASURE_FROM_FILM",
+   "title": "the film re-measured from the render",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "bin/basira_v2.mjs",
+    "bin/film_remeasure_tests.mjs",
+    "engine/film_remeasure.mjs"
+   ],
+   "fix_commit": "71fc704",
+   "sha_at_commit": {
+    "commit": "71fc704",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "e8960329f0b42dc090f8f93ce6eabac21f6e830351acff0e387f742a9295fddf"
+   }
+  },
+  {
+   "number": 13,
+   "id": "CLEANROOM",
+   "title": "the clean-room project",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/smoke_stages_tests.mjs"
+   ],
+   "fix_commit": "3e2cd56",
+   "sha_at_commit": {
+    "commit": "3e2cd56",
+    "file": "VERSIONS.lock",
+    "sha256": "089838bd123c35cc08635f118cbd63de82b3d6469f1a915480ca95cb1540545e"
+   }
+  },
+  {
+   "number": 14,
+   "id": "EPISODE_JSON_BYTES",
+   "title": "episode.json written byte for byte",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "bin/basira_v2.mjs",
+    "bin/episode_input_immutable_tests.mjs",
+    "engine/episode_persist.mjs",
+    "projects/_cleanroom/words.json"
+   ],
+   "fix_commit": "c42b475",
+   "sha_at_commit": {
+    "commit": "c42b475",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
+   }
+  },
+  {
+   "number": 15,
+   "id": "TITLE_HEIGHT_FIXTURE",
+   "title": "the title height fixture",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs",
+    "bin/rules_basis_tests.mjs",
+    "docs/EPISODE_ONLY_RULES.json",
+    "projects/second_test/STAGE_LOG.json"
+   ],
+   "fix_commit": "8537aab",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   }
+  },
+  {
+   "number": 16,
+   "id": "JOURNAL_NOT_REUSED",
+   "title": "a journal row from another measure is not reused",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/glyph_rect_tests.mjs",
+    "bin/titlecheck.mjs",
+    "engine/title_ink.mjs",
+    "projects/second_test/episode.json",
+    "projects/second_test/render_report.json"
+   ],
+   "fix_commit": "308face",
+   "sha_at_commit": {
+    "commit": "308face",
+    "file": "bin/titlecheck.mjs",
+    "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e"
+   }
+  },
+  {
+   "number": 17,
+   "id": "AUDIT_LINE_SEALED",
+   "title": "the audit line is sealed",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "bin/gate_wiring_tests.mjs",
+    "bin/selftest_record_tests.mjs",
+    "engine/gate_journal.mjs"
+   ],
+   "fix_commit": "dabcd74",
+   "sha_at_commit": {
+    "commit": "dabcd74",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+   }
+  },
+  {
+   "number": 18,
+   "id": "FIRST_RUN_PROOF",
+   "title": "the first run proves itself",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "bin/constitution_v2.mjs",
+    "bin/gate_first_run_tests.mjs",
+    "bin/mix_atomic_tests.mjs"
+   ],
+   "fix_commit": "638d968",
+   "sha_at_commit": {
+    "commit": "638d968",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91"
+   }
+  },
+  {
+   "number": 19,
+   "id": "BLACK_GAPS",
+   "title": "blackGaps measured",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/measure_build.mjs",
+    "bin/measure_titles_on_film_tests.mjs",
+    "projects/second_test/episode.json"
+   ],
+   "fix_commit": "e14f053",
+   "sha_at_commit": {
+    "commit": "e14f053",
+    "file": "bin/measure_build.mjs",
+    "sha256": "71f3d8ec7878262bf8bc9aae63fc564edc624aa4cd8d619a7d4bedbba11fc73b"
+   }
+  },
+  {
+   "number": 20,
+   "id": "CODE_DIGEST",
+   "title": "codeDigest names the code that ran",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "bin/gate_wiring_tests.mjs",
+    "bin/selftest_record_tests.mjs",
+    "engine/gate_journal.mjs"
+   ],
+   "fix_commit": "dabcd74",
+   "sha_at_commit": {
+    "commit": "dabcd74",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+   }
+  },
+  {
+   "number": 21,
+   "id": "GATE_TESTED",
+   "title": "the gate is tested on good and bad",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "bin/gate_wiring_tests.mjs",
+    "bin/selftest_record_tests.mjs",
+    "engine/gate_journal.mjs"
+   ],
+   "fix_commit": "dabcd74",
+   "sha_at_commit": {
+    "commit": "dabcd74",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+   }
+  },
+  {
+   "number": 22,
+   "id": "GATE_WIRING",
+   "title": "every threshold is wired to a rule",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/closure_record_tests.mjs",
+    "bin/evidence_bundle.mjs",
+    "bin/measure_build.mjs",
+    "bin/measure_titles_on_film_tests.mjs",
+    "bin/phase_reports.mjs"
+   ],
+   "fix_commit": "4232364",
+   "sha_at_commit": {
+    "commit": "4232364",
+    "file": "bin/evidence_bundle.mjs",
+    "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855"
+   }
+  },
+  {
+   "number": 23,
+   "id": "SYSTEM_READ",
+   "title": "system reads go through one door",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/asset_registry.mjs",
+    "bin/audio_bus.mjs",
+    "bin/basira_v2.mjs",
+    "bin/constitution.mjs",
+    "bin/constitution_v2.mjs"
+   ],
+   "fix_commit": "2ff173a",
+   "sha_at_commit": {
+    "commit": "2ff173a",
+    "file": "bin/asset_registry.mjs",
+    "sha256": "d7e6591e796631dfa657ec652c1b6e37127e566ae384750e617fe037b3b899aa"
+   }
+  },
+  {
+   "number": 24,
+   "id": "THRESHOLDS",
+   "title": "the ten thresholds are read",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/constitution_v2.mjs",
+    "docs/UNREAD_THRESHOLDS.json"
+   ],
+   "fix_commit": "2bc4210",
+   "sha_at_commit": {
+    "commit": "2bc4210",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "8d6a07db01fdf6069f2e56881a87a17b3543139372eb9dcbdc7858ef1c32b22a"
+   }
+  },
+  {
+   "number": 25,
+   "id": "FIVE_RULES_PIXELS",
+   "title": "the pixel rules measure the film",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "docs/EPISODE_ONLY_RULES.json"
+   ],
+   "fix_commit": "9ed2654",
+   "sha_at_commit": {
+    "commit": "9ed2654",
+    "file": "VERSIONS.lock",
+    "sha256": "333c84063c78bed8815a9f0e8e389ba1c29026e940436c0cf70b5f304e49a22b"
+   }
+  },
+  {
+   "number": 26,
+   "id": "MIX_ATOMIC",
+   "title": "the mix is written atomically",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "bin/constitution_v2.mjs",
+    "bin/gate_first_run_tests.mjs",
+    "bin/mix_atomic_tests.mjs"
+   ],
+   "fix_commit": "638d968",
+   "sha_at_commit": {
+    "commit": "638d968",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "4efd21e5c7466eea18822e6c6b692fae377daaaa847423fee355e06bb47dbb91"
+   }
+  },
+  {
+   "number": 27,
+   "id": "GATE_SELFTEST",
+   "title": "the gate selftest",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/closure_record_tests.mjs",
+    "bin/ledger_pin.mjs",
+    "bin/phase_reports.mjs",
+    "docs/CLOSURES.json",
+    "docs/PHASE0_REPORT.md"
+   ],
+   "fix_commit": "a13410f",
+   "sha_at_commit": {
+    "commit": "a13410f",
+    "file": "bin/ledger_pin.mjs",
+    "sha256": "55eb606d070dd1cf1010d3fbeb22dc482ab7458cd1f5c877423f5aee5b3a43e2"
+   }
+  },
+  {
+   "number": 28,
+   "id": "EPISODE_ONLY_RULES",
+   "title": "the episode-only rules register",
+   "status": "OPEN",
+   "phase": "1",
+   "evidence": [
+    "VERSIONS.lock",
+    "bin/produce.mjs",
+    "bin/produce_tests.mjs",
+    "bin/rules_basis_tests.mjs",
+    "docs/EPISODE_ONLY_RULES.json",
+    "projects/second_test/STAGE_LOG.json"
+   ],
+   "fix_commit": "8537aab",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   }
+  },
+  {
+   "number": 29,
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
+   "status": "CLOSED",
+   "phase": "0",
+   "evidence": [
+    "bin/constitution_v2.mjs",
+    "bin/master_audio_rule_tests.mjs"
+   ],
+   "fix_commit": "6b9844d",
+   "sha_at_commit": {
+    "commit": "6b9844d",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
+   }
+  },
+  {
+   "number": 30,
+   "id": "P0_FIRST_RUN_PROOF",
+   "title": "إثبات أول رن من قياس خام مش من كاش",
+   "status": "OPEN",
+   "phase": "0",
+   "evidence": [
+    "bin/constitution_v2.mjs"
+   ],
+   "fix_commit": "4ad5fb2",
+   "sha_at_commit": {
+    "commit": "4ad5fb2",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "1a723abdd64deecbc57774c0dc0fbb9514157a584b7f94bd38a491ba57c3bb46"
+   }
+  },
+  {
+   "number": 31,
+   "id": "P0_CLEANROOM",
+   "title": "cleanroom قابل لإعادة الفحص من الريبو",
+   "status": "OPEN",
+   "phase": "0",
+   "evidence": [
+    "projects/_cleanroom/episode.json"
+   ],
+   "fix_commit": "9960dd9",
+   "sha_at_commit": {
+    "commit": "9960dd9",
+    "file": "projects/_cleanroom/episode.json",
+    "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe"
+   }
+  },
+  {
+   "number": 32,
+   "id": "P0_EPISODE_JSON_BYTES",
+   "title": "البوابة مايكتبش فوق episode.json",
+   "status": "OPEN",
+   "phase": "0",
+   "evidence": [
+    "bin/basira_v2.mjs"
+   ],
+   "fix_commit": "c42b475",
+   "sha_at_commit": {
+    "commit": "c42b475",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
+   }
+  },
+  {
+   "number": 33,
+   "id": "P0_TITLE_HEIGHT_FIXTURE",
+   "title": "فيكستشر ارتفاع الحرف",
+   "status": "OPEN",
+   "phase": "0",
+   "evidence": [
+    "bin/glyph_height_known_tests.mjs"
+   ],
+   "fix_commit": "6b9844d",
+   "sha_at_commit": {
+    "commit": "396da8c",
+    "file": "bin/glyph_height_known_tests.mjs",
+    "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1"
+   }
+  },
+  {
+   "number": 34,
+   "id": "RENDER_REPORT_COVERAGE",
+   "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
+   "status": "OPEN",
+   "phase": "2",
+   "evidence": [
+    "bin/titlecheck.mjs",
+    "bin/render_report.mjs"
+   ],
+   "fix_commit": null,
+   "sha_at_commit": null
+  },
+  {
+   "number": 35,
+   "id": "D-001",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 36,
+   "id": "D-002",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 37,
+   "id": "D-003",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 38,
+   "id": "D-004",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 39,
+   "id": "D-005",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 40,
+   "id": "D-006",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 41,
+   "id": "D-007",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 42,
+   "id": "D-008",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 43,
+   "id": "D-009",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 44,
+   "id": "D-010",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 45,
+   "id": "D-011",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 46,
+   "id": "D-012",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md"
+   ]
+  },
+  {
+   "number": 47,
+   "id": "D-013",
+   "title": "(no ledger record)",
+   "status": "OPEN",
+   "phase": "",
+   "evidence": [
+    "docs/DECISIONS.md",
+    "docs/OPERATING_PROTOCOL.md",
+    "docs/RULES.md"
+   ]
+  }
+ ]
+}
