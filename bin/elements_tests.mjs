@@ -668,6 +668,18 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: a first word 5.0 s before the block's start — another block — is still refused", mk("edge-5", 55.0, 0.4).length === 1);
 }
 
+/* DUP_WORD: b13's element must not enter while the title's gold word is on screen
+ * (owner, 2 Jan 2027 02:43 — the approved title keeps its «نار», so the element
+ * moves to the next measured word and no word is rewritten). */
+{
+  const ep = JSON.parse(fs.readFileSync(path.join(HERE, "..", "projects", "roanoke_v6", "episode.json"), "utf8"));
+  const b13 = (ep.blocks || []).find((b) => b.id === "b13");
+  const gold = (b13.titles || []).find((t) => t.gold === "نار");
+  const il = (b13.elements || []).find((e) => e.id === "b13.il");
+  ok("b13: the element no longer enters while the title's gold «نار» is up", !!gold && !!il && Number(il.in) >= Number(gold.out), JSON.stringify({ gold_out: gold && gold.out, il_in: il && il.in }));
+  ok("b13: the element enters on a measured word, not on a guessed time", !!il && il.anchor && typeof il.anchor.at === "number" && Math.abs(il.anchor.at - (Number(b13.audioStart) + Number(il.in))) < 0.001, JSON.stringify(il && il.anchor));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
