@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
- "generated_at_head": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
- "code_commit_tested": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
- "generated_at": "2027-01-02T09:06:56.444Z",
+ "head": "7dfefaf7e5543131763ea3a1492659850b200c9f",
+ "generated_at_head": "7dfefaf7e5543131763ea3a1492659850b200c9f",
+ "code_commit_tested": "7dfefaf7e5543131763ea3a1492659850b200c9f",
+ "generated_at": "2027-01-02T09:07:06.522Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -764,7 +764,7 @@
   },
   {
    "id": "P0_CLEANROOM",
-   "status": "UNVERIFIED",
+   "status": "OPEN",
    "phase": "0",
    "title": "cleanroom قابل لإعادة الفحص من الريبو",
    "root_cause": "the clean-room project was not in the tree, so the gate could not be reproduced from a clean clone",

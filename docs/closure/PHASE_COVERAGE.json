@@ -1,5 +1,5 @@
 {
- "head": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
+ "head": "7dfefaf7e5543131763ea3a1492659850b200c9f",
  "note": "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
  "phases": {
   "phase-0": {
@@ -11,7 +11,8 @@
    ],
    "closed_code_only": [],
    "open": [
-    "P0_FIRST_RUN_PROOF"
+    "P0_FIRST_RUN_PROOF",
+    "P0_CLEANROOM"
    ],
    "reopened": []
   },

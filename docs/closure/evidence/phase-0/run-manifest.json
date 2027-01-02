@@ -1,6 +1,6 @@
 {
  "phase": "phase-0",
- "generated_at_head": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
+ "generated_at_head": "7dfefaf7e5543131763ea3a1492659850b200c9f",
  "code_commit_tested": [
   {
    "id": "P0_MASTER_AUDIO_FROM_STREAM",
@@ -10,14 +10,14 @@
  ],
  "evidence_commit": {
   "note": "the commit that stores this pack; it is a later commit than the code it describes",
-  "head_when_generated": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
-  "head_date": "2027-01-02T11:06:56+02:00"
+  "head_when_generated": "7dfefaf7e5543131763ea3a1492659850b200c9f",
+  "head_date": "2027-01-02T11:07:06+02:00"
  },
  "report_age": {
   "report": "docs/reports/PHASE0_REPORT.md",
-  "last_report_commit": "b287d983672e07d5ed476b24de93992923eb8736",
-  "last_report_date": "2027-01-02T11:06:38+02:00",
-  "head_date": "2027-01-02T11:06:56+02:00",
+  "last_report_commit": "03e56c0f507725a62fca2d67cb7e0d19f84a94db",
+  "last_report_date": "2027-01-02T11:07:00+02:00",
+  "head_date": "2027-01-02T11:07:06+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },
  "items": [
