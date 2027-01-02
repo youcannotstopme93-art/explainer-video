@@ -66,3 +66,15 @@ across runs. Rendered so far: b01, b06, b07, b13, b17, b31.
 The cycle is `bin/produce.mjs` (verify → episode → frames → render → mix → encode → assemble → gate →
 delivery). The mix joins the rendered chunks, so it cannot run before the render; that order was wrong
 in the first version and is fixed in d60dee1.
+
+## b13 — the owner's night shot reads black after the grade (measured, fix pending)
+
+The three owner clips of 2027-01-02 measure, on the source: b13 (video-a8877011) YAVG 36.5–41.7,
+b28 (video-e7e36a0a) 86.7–94.2, b29 (video-9f07600e) 74.4–79.8. b13's is a night scene and dark by
+design, but on the rendered frame it measures 13.1–15.1 — the engine's grade and the scrim for the
+title crush it by about 20 points, so the picture reads as black behind the element.
+
+The fix is technical and belongs here: a graded copy of that clip (shadow lift and a small exposure
+gain, derived from the source and recorded as such) or a lighter scrim on a plate whose own YAVG is
+under 50, then re-frame and re-render b13. No other block is affected: b28 and b29 are at 87 and 78
+before the grade.
