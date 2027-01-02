@@ -9,14 +9,14 @@
  ],
  "evidence_commit": {
   "note": "the commit that stores this pack; it is a later commit than the code it describes",
-  "head_when_generated": "4d0ba45c858402c4a28c87fb906b1b2a93777253",
-  "head_date": "2027-01-02T10:20:09+02:00"
+  "head_when_generated": "ca589f377da026b8bb102d1a7b5b234bf349874c",
+  "head_date": "2027-01-02T10:37:50+02:00"
  },
  "report_age": {
   "report": "docs/reports/PHASE0_REPORT.md",
-  "last_report_commit": "a02207413fabcc0c9ee40da9c9fd229be88ffc8e",
-  "last_report_date": "2027-01-02T10:18:52+02:00",
-  "head_date": "2027-01-02T10:20:09+02:00",
+  "last_report_commit": "ad3d0f7a84a12448986e086ba2f76fb027a66f27",
+  "last_report_date": "2027-01-02T10:28:56+02:00",
+  "head_date": "2027-01-02T10:37:50+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },
  "items": [

@@ -15,7 +15,6 @@ const BINDING = "docs/closure/GENERATION_BINDING.json";
 const LIVE = [
   "docs/closure/CLOSURE_REGISTRY.json",
   "docs/closure/PHASE_COVERAGE.json",
-  "docs/closure/PHASE_0_REPORT.md",
   "docs/reports/PHASE0_REPORT.md",
   "docs/reports/STATUS.md",
   "docs/reports/GENERATIONS.md",
@@ -37,7 +36,11 @@ const sha256 = (b) => createHash("sha256").update(b).digest("hex");
 const isAncestor = (a, b) => { try { execFileSync("git", ["merge-base", "--is-ancestor", a, b], { cwd: ROOT, stdio: "ignore" }); return true; } catch { return false; } };
 const blobAt = (c, p) => { try { return execFileSync("git", ["show", `${c}:${p}`], { cwd: ROOT, maxBuffer: 1 << 28 }); } catch { return null; } };
 const clean = (p) => { try { execFileSync("git", ["diff-index", "--quiet", "HEAD", "--", p], { cwd: ROOT, stdio: "ignore" }); return true; } catch { return false; } };
-const declaredOf = (text) => { try { const j = JSON.parse(text); return j.generated_at_head || j.head || null; } catch { return null; } };
+const declaredOf = (text) => {
+  try { const j = JSON.parse(text); return j.generated_at_head || j.head || null; } catch { /* markdown */ }
+  const m = text.match(/HEAD `([0-9a-f]{40})`/) || text.match(/HEAD ([0-9a-f]{40})/);
+  return m ? m[1] : null;
+};
 
 function build() {
   const C = (process.env.BASIRA_HEAD || git("rev-parse", "HEAD")).trim();
