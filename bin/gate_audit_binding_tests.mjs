@@ -9,6 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { CHECKS } from "./constitution_v2.mjs";
+import { sealed } from "../engine/evidence_seal.mjs";
 
 let fails = 0;
 const t = (name, ok, detail) => { console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`); if (!ok) fails++; };
@@ -18,7 +19,10 @@ const film = path.join(dir, "episode.mp4");
 fs.writeFileSync(film, "the film");
 const sha = crypto.createHash("sha256").update(fs.readFileSync(film)).digest("hex");
 const log = path.join(dir, "gate_audit.jsonl");
-const row = (over) => JSON.stringify({ run_id: "run-A", film: "episode.mp4", film_sha256: sha, command: "node bin/basira_v2.mjs projects/x --only=gate", exit_code: 0, result: "PASS", allowed_by: "owner", ...over });
+const raw = (over) => ({ run_id: "run-A", film: "episode.mp4", film_sha256: sha, command: "node bin/basira_v2.mjs projects/x --only=gate", exit_code: 0, result: "PASS", allowed_by: "owner", ...over });
+/* every real line the gate writes is sealed; a test that writes unsealed lines is
+ * testing the forgery case, which is exactly what the new rule must refuse */
+const row = (over) => JSON.stringify(sealed(raw(over), sha, process.cwd()));
 const ctx = (extra) => ({ outDir: dir, film, runId: "run-A", ...extra });
 
 fs.writeFileSync(log, "");
@@ -40,6 +44,15 @@ t("an entry with no one named does not pass", (await CHECKS.check_gate_audit_log
 
 fs.writeFileSync(log, row({ film_sha256: "0".repeat(64) }) + "\n");
 t("an entry for another film does not pass", (await CHECKS.check_gate_audit_log(ctx())).result === "FAIL");
+
+/* the review's attack: a real line recording a bad exit, then a forged line pasted
+ * after it with the same run id and a PASS */
+fs.writeFileSync(log, row({ exit_code: 1, result: "FAIL" }) + "\n" + JSON.stringify(raw({ exit_code: 0, result: "PASS" })) + "\n");
+const appended = await CHECKS.check_gate_audit_log(ctx());
+t("a forged line pasted after a real one does not flip the verdict", appended.result === "FAIL", appended.detail);
+
+fs.writeFileSync(log, row({}) + "\n" + JSON.stringify(raw({ exit_code: 1 })) + "\n");
+t("an unsealed line cannot make a good record bad either", (await CHECKS.check_gate_audit_log(ctx())).result === "PASS");
 
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fails ? 1 : 0);

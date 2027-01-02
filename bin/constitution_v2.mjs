@@ -1342,8 +1342,14 @@ const CHECKS = {
   async check_gate_audit_log(ctx) {
     const file = path.join(ctx.outDir || ".", "gate_audit.jsonl");
     if (!fs.existsSync(file)) return { result: "FAIL", detail: "no out/gate_audit.jsonl — nothing records which gate let this film through, with what command, what exit code and who allowed it" };
-    const rows = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-    if (!rows.length) return { result: "FAIL", detail: "out/gate_audit.jsonl holds no readable entry" };
+    const all = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+    if (!all.length) return { result: "FAIL", detail: "out/gate_audit.jsonl holds no readable entry" };
+    /* Only lines the gate sealed are read. A line pasted in after a real one carries
+     * no seal for this film and this code, so it cannot turn a FAIL into a PASS
+     * (independent review, 2 Jan 2027). */
+    const { verifySeal } = await import(path.join(ctx.systemDir || SYSTEM_DIR, "engine", "evidence_seal.mjs"));
+    const rows = all.filter((r) => r && r.film_sha256 && verifySeal(r, r.film_sha256, ctx.systemDir || SYSTEM_DIR));
+    if (!rows.length) return { result: "FAIL", detail: `${all.length} audit line(s), none sealed by this system for its film — an unsealed line is not a record` };
     const filmSha = ctx.film && fs.existsSync(ctx.film) ? sha256(ctx.film) : null;
     const mine = rows.filter((r) => r.film_sha256 && filmSha && r.film_sha256 === filmSha);
     const last = mine[mine.length - 1] || rows[rows.length - 1];

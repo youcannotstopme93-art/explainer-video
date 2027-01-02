@@ -978,11 +978,15 @@ async function gate(film) {
    * Written by the gate itself, one JSON line per run, bound to the film's own sha. */
   const appendGateAudit = (decision) => {
     try {
-      appendGateAuditEntry(path.join(OUT, "gate_audit.jsonl"), buildGateAuditEntry({
+      const entry = buildGateAuditEntry({
         runId: RUN_ID, film, filmSha256: sha256(film), constitutionSha256: sha256(consFile),
         items: (report && report.items) || [], decision, fast: FAST,
         command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
-      }));
+      });
+      /* sealed like any other measurement: a line pasted in after a real one cannot
+       * verify, and the rule reads only lines that do (independent review, 2 Jan 2027) */
+      entry.__seal = seal(entry, entry.film_sha256, SYSTEM);
+      appendGateAuditEntry(path.join(OUT, "gate_audit.jsonl"), entry);
     } catch (e) { console.error("[gate] audit append failed:", e.message); }
   };
 
