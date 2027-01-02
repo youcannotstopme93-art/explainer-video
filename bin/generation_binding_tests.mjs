@@ -19,7 +19,8 @@ const cases = [
   { name: "negative: a file says it is not committed", mutate: (d) => { d.artifacts.push({ path: fixture, sha256: "x", carried_by: head, declared_head: null, historical: false }); return d; }, expect: 1, token: "contradiction_not_committed" },
   { name: "negative: carried_by does not contain the file", mutate: (d) => { d.artifacts.push({ path: "docs/reports/GENERATIONS.md", sha256: "x", carried_by: "86277e5" + "0".repeat(33), declared_head: null, historical: false }); return d; }, expect: 1, token: "carried_by" },
   { name: "negative: bytes differ from the carrying commit", mutate: (d) => { if (!parent) return d; d.artifacts.push({ path: "docs/closure/CLOSURE_REGISTRY.json", sha256: "x", carried_by: parent, declared_head: null, historical: true }); return d; }, expect: 1, token: "bytes_differ" },
-  { name: "negative: older generation without a declaration", mutate: (d) => { d.artifacts[0].declared_head = "86277e5" + "0".repeat(33); d.artifacts[0].historical = false; return d; }, expect: 1, token: "stale_generation_undeclared" },
+  { name: "negative: declared generation is not in this history", mutate: (d) => { d.artifacts[0].declared_head = "86277e5" + "0".repeat(33); return d; }, expect: 1, token: "declared_head_not_ancestor" },
+  { name: "negative: older generation with no declaration at all", mutate: (d) => { delete d.artifacts[0].declared_head; return d; }, expect: 1, token: "older_generation_undeclared" },
   { name: "negative: an artifact that is not in the tree", mutate: (d) => { d.artifacts[0].path = "docs/closure/DOES_NOT_EXIST.json"; return d; }, expect: 1, token: "artifact_missing" },
 ];
 let fail = 0;

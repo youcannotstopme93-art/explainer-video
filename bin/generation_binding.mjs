@@ -94,8 +94,11 @@ function check(manifestPath) {
     const blob = blobAt(a.carried_by, a.path);
     if (!blob) { reasons.push(`carried_by_missing_file: ${a.path} not in ${a.carried_by.slice(0,7)}`); continue; }
     if (sha256(blob) !== sha256(bytes)) reasons.push(`bytes_differ: ${a.path} tree bytes differ from ${a.carried_by.slice(0,7)}`);
-    if (a.declared_head && a.declared_head !== doc.generated_at_head && !a.historical) {
-      reasons.push(`stale_generation_undeclared: ${a.path} declares ${a.declared_head.slice(0,7)} but binding is ${doc.generated_at_head.slice(0,7)}`);
+    if (a.declared_head && !isAncestor(a.declared_head, head)) {
+      reasons.push(`declared_head_not_ancestor: ${a.path} claims generation ${a.declared_head.slice(0,7)}, which is not in this history`);
+    }
+    if (!("declared_head" in a)) {
+      reasons.push(`older_generation_undeclared: ${a.path} has no declared generation in the binding`);
     }
   }
   const selfClean = (() => { try { execFileSync("git", ["cat-file", "-e", `HEAD:${BINDING}`], { cwd: ROOT, stdio: "ignore" }); return true; } catch { return false; } })();

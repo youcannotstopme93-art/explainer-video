@@ -1,0 +1,22 @@
+# AFTER — HEAD 977ac4133adf38df6634b595596363bfa88acd14
+$ node bin/generation_binding.mjs build
+binding built at 977ac4133adf38df6634b595596363bfa88acd14: 12 artifacts, 0 problems
+exit=0
+$ node bin/generation_binding.mjs check
+checked /workspace/merged_basira/basira/docs/closure/GENERATION_BINDING.json against HEAD 977ac41; binding bytes in HEAD: no
+ACCEPTED: every artifact's bytes are carried by a real commit and no file claims it is uncommitted
+exit=0
+$ node bin/generation_binding_tests.mjs
+PASS positive: the real binding is accepted — exit 0 (expected 0), reason named
+PASS negative: no generated_at_head — exit 1 (expected 1), reason named
+PASS negative: generated_at_head is not an ancestor — exit 1 (expected 1), reason named
+PASS negative: a file says it is not committed — exit 1 (expected 1), reason named
+fatal: path 'docs/reports/GENERATIONS.md' exists on disk, but not in '86277e5000000000000000000000000000000000'
+PASS negative: carried_by does not contain the file — exit 1 (expected 1), reason named
+PASS negative: bytes differ from the carrying commit — exit 1 (expected 1), reason named
+PASS negative: declared generation is not in this history — exit 1 (expected 1), reason named
+PASS negative: older generation with no declaration at all — exit 1 (expected 1), reason named
+PASS negative: an artifact that is not in the tree — exit 1 (expected 1), reason named
+
+9/9 generation-binding cases pass
+exit=0
