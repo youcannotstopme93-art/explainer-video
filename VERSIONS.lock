@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T05:48:51.537Z",
+  "written_at": "2027-01-02T05:50:40.040Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -127,8 +127,8 @@
       "bytes": 2278
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "60cb941baabdc75376b533fc4342b653aa6b4a340965c391a006d5b35f146fa9",
-      "bytes": 209771
+      "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+      "bytes": 210239
     },
     "bin/content_matrix.mjs": {
       "sha256": "13c243d3510fc71a4f316c73be602f609b0d4c8b1e190b22906af53cfd33491c",
@@ -327,8 +327,8 @@
       "bytes": 1982
     },
     "bin/gate_wiring_tests.mjs": {
-      "sha256": "02d93b269710c0d6e32b1fb5be02c0ad1f5528bc9a9afc58575232fe86f32d43",
-      "bytes": 2329
+      "sha256": "77a00ebdb92ad7956ba7f1e56ebe7e0987ded8c2eebdeb457c72a71bcb1e63e5",
+      "bytes": 2652
     },
     "bin/generated_audio_probe.mjs": {
       "sha256": "98f4735f3bc3ad6fa0f6d99f189e9706324e891c2b60ad66523936b133dc333d",
@@ -629,6 +629,10 @@
     "bin/selftest.mjs": {
       "sha256": "e6c4ed8ff9a9737cb20af7ef4a0b7267869455505a70f5215908218d21e45f7b",
       "bytes": 2235
+    },
+    "bin/selftest_record_tests.mjs": {
+      "sha256": "5c796193dc1bade38c0af5a990dfbaeb099a9c55dfcfa693d1bdc63fd0e47e08",
+      "bytes": 2723
     },
     "bin/settings.mjs": {
       "sha256": "3411d176d37480656c71ba429f5705c786143c6715bfc8a579137849754056f4",
@@ -999,8 +1003,8 @@
       "bytes": 1749
     },
     "engine/gate_journal.mjs": {
-      "sha256": "a28749716ddc6c82b421e991992a2a804068fad178b88860676c5cb1e8843b09",
-      "bytes": 2174
+      "sha256": "d05e0fc55308acda62647d81981e8c864f770933bf83051b53d7a8bf9bb3b26a",
+      "bytes": 2190
     },
     "engine/gate_limits.js": {
       "sha256": "f5479652871230de4fe19d86fbbdfbc0c58daf75e2aef9d72d780bb7a83b988b",

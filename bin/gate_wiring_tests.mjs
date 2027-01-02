@@ -16,13 +16,16 @@ import os from "node:os";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const FIXTURE = "/tmp/negfix";
-const FILM = "/tmp/gate_pos2/out/episode.mp4";
+/* the fixture is built here, not borrowed from a previous run on someone's machine:
+ * an absolute path into /tmp is a test that only passes where it was written
+ * (independent review, 2 Jan 2027) */
+const FIXTURE = path.join(ROOT, "projects", "_cleanroom");
+const FILM = path.join(FIXTURE, "out", "cleanroom.mp4");
 const results = [];
 const rec = (n, pass, d) => { results.push({ n, pass, d }); console.log(`${pass ? "PASS" : "FAIL"}  ${n} — ${d}`); };
 
 if (!fs.existsSync(FIXTURE) || !fs.existsSync(FILM)) {
-  console.error(`missing fixture ${FIXTURE} or film ${FILM}`);
+  console.error(`the cleanroom fixture or its film is missing (${FIXTURE}) — run node bin/basira.mjs projects/_cleanroom --only=render first`);
   process.exit(2);
 }
 

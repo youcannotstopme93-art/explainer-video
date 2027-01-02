@@ -36,7 +36,7 @@ export function codeDigest(root) {
       if (!/\.(mjs|js|json|py)$/.test(f)) continue;
       /* the digest is the code that runs, not the tests of it: adding a test used to
        * invalidate every stored measurement (independent review, 2 Jan 2027) */
-      if (/(^|[._-])tests?\.mjs$/.test(f) || /_tests?\.mjs$/.test(f)) continue;
+      if (/(^|[._-])tests?\.(mjs|js|py)$/.test(f) || /_tests?\.(mjs|js|py)$/.test(f)) continue;
       files.push(path.join(d, f));
     }
   }
