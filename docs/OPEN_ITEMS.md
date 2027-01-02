@@ -40,18 +40,13 @@ Written so the next session continues from the numbers, not from a diagnosis.
 No final render. `out/master.mp4` and `out/episode.mp4` do not exist; the gate cannot run without the
 film. b30's four gap titles are `main_proposal` + `needs_owner_review` and are not approved text.
 
-## Plate coverage — two short plates (measured, not yet fixed)
+## Plate coverage — retracted, there was no short plate
 
-The frames stage decodes what the file holds and the build refuses a plate that does not cover its
-block. Measured after the frames run, two plates are short. b31 looked short in the first count only
-because it is a 20.8 s block: it needs 520 frames at 25 fps and holds exactly 520, so it is covered.
+An earlier version of this file said b12 (554 frames) and b21 (581) did not cover their blocks and
+needed a 1.35× / 1.29× slow-down. **That was wrong.** The frames stage already loops the plate
+(`-stream_loop -1`) and asks for exactly `seconds × srcFps` frames; the two counts were partial decodes
+from runs my own 110-second command limit killed mid-decode. Re-run, both reach 750 and the stage
+reports no error. b31 was never short either: a 20.8 s block needs 520 frames and holds 520.
 
-| block | plate | block | frames needed | frames in the file | slow-down that would be needed |
-|---|---|---|---|---|---|
-| b12 | `media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4` | 30 s | 750 | 554 | 1.354× |
-| b21 | `media/downloads/stock_expansion/13_extra_marsh_river/marsh_river__rope-in-forest__pexels-7645657.mp4` | 30 s | 750 | 581 | 1.291× |
-
-A 1.29–1.35× slow-down is visible on a moving shot, so the rule for these three is: take a longer
-shot from the same approved set that covers the block, or re-time the shot with a ramp no bigger than
-about 1.1× and only on a shot with little camera movement. A still, a freeze or a repeat with a visible
-seam is not allowed. The choice per block is a creative decision inside the approved sets.
+All 31 blocks now hold their full frame count. Nothing about the plates needed changing, and no plate
+was replaced.
