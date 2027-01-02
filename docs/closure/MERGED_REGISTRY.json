@@ -2,9 +2,9 @@
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs.",
  "head": null,
  "summary": {
-  "rows": 90,
+  "rows": 91,
   "reviewer_says_closed": 36,
-  "closure_says_closed": 3,
+  "closure_says_closed": 4,
   "both_closed": 1,
   "closed_one_side_only": [
    {
@@ -191,9 +191,14 @@
     "id": "P0_MASTER_AUDIO_FROM_STREAM",
     "reviewer_status": "NOT IN REVIEWER REGISTRY",
     "closure_status": "CLOSED"
+   },
+   {
+    "id": "RF-20",
+    "reviewer_status": "NOT IN REVIEWER REGISTRY",
+    "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 4,
+  "with_run_logs": 5,
   "no_source": 1
  },
  "rows": [
@@ -1018,6 +1023,18 @@
    "closure_status": "OPEN",
    "remaining": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment",
    "run_log": []
+  },
+  {
+   "id": "RF-20",
+   "title": "غياب سجل الماستر يرجّع UNVERIFIED مش FAIL",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "CLOSED",
+   "remaining": "",
+   "run_log": [
+    "docs/evidence/RF-20/before.log",
+    "docs/evidence/RF-20/after.log"
+   ]
   }
  ]
 }

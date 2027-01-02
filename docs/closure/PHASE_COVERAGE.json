@@ -1,5 +1,5 @@
 {
- "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+ "head": "46eb4624b41b219bc9b15c0bb14a965e7815806c",
  "phases": {
   "phase-0": {
    "items": 5,
@@ -48,9 +48,10 @@
    "reopened": []
   },
   "phase-2": {
-   "items": 7,
+   "items": 8,
    "closed": [
-    "STAGE_LOG_WRITTEN_BY_PRODUCE"
+    "STAGE_LOG_WRITTEN_BY_PRODUCE",
+    "RF-20"
    ],
    "closed_code_only": [
     "SECOND_TEST_ARTEFACTS_TRACKED"

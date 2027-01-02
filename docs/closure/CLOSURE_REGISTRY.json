@@ -1,7 +1,7 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
- "generated_at": "2027-01-02T08:00:50.216Z",
+ "head": "46eb4624b41b219bc9b15c0bb14a965e7815806c",
+ "generated_at": "2027-01-02T08:03:15.476Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -847,6 +847,30 @@
    ],
    "measured_note": "measured 2 Jan 2027 on projects/second_test/out/film.mp4 (sha f5778bd4, 832880 bytes): ffmpeg crop=1920:520:0:560 at 2.8 s, pixels >= 140 counted in node → 9224 px, box x 847-1105 y 123-223. render_report.json for the same moment: coverage 0.058, ink_height_px 36, title_rect y 123. The frames /tmp/f28.png and /tmp/f12.png show both titles drawn and alone on the plate.",
    "next_step": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment"
+  },
+  {
+   "id": "RF-20",
+   "status": "CLOSED",
+   "phase": "2",
+   "title": "غياب سجل الماستر يرجّع UNVERIFIED مش FAIL",
+   "root_cause": "check_master_audio_320k returned FAIL when out/build_settings.json recorded no requested bitrate: the rule could not answer the question (what was asked for) and reported it as a measured failure.",
+   "fix_commit": "46eb462",
+   "files": [
+    "bin/constitution_v2.mjs",
+    "bin/master_audio_rule_tests.mjs"
+   ],
+   "sha256": "a4be10300c4fa8c4f311e130b99fc928f4bb909190b76653e0ee1a9f4f1842e8",
+   "sha_at_commit": {
+    "commit": "46eb462",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "a4be10300c4fa8c4f311e130b99fc928f4bb909190b76653e0ee1a9f4f1842e8"
+   },
+   "positive_test": "bin/master_audio_rule_tests.mjs — an unrecorded request is UNVERIFIED and the detail names what is missing (exit_after 0)",
+   "negative_test": "the same suite before the change, expecting UNVERIFIED: FAIL on the old rule that returned FAIL (exit_before 1)",
+   "adversarial_test": "a master with no record cannot be read as a pass: a mandatory rule that is not PASS blocks approval exactly as FAIL",
+   "exit_before": 1,
+   "exit_after": 0,
+   "impact_review": "no threshold or approved setting changed; a missing record moves from FAIL to UNVERIFIED and delivery is still blocked."
   }
  ]
 }
