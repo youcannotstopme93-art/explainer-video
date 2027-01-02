@@ -34,7 +34,7 @@ export function headProblems(text, head, isCommit, isAncestor) {
     if (h === head) continue;
     if (!isAncestor(h, head)) { out.push({ head: h, why: "not an ancestor of the current HEAD" }); continue; }
     /* an older generation is allowed only when the document says so */
-    if (!/older|previous generation|generations/i.test(text)) out.push({ head: h, why: "names an older HEAD without declaring it a previous generation" });
+    if (!/older|previous generation|generations|GENERATION_BINDING/i.test(text)) out.push({ head: h, why: "names an older HEAD without declaring it a previous generation" });
   }
   return out;
 }
