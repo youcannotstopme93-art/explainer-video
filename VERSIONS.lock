@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T08:10:33.744Z",
+  "written_at": "2027-01-02T08:14:31.637Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -903,8 +903,12 @@
       "bytes": 2316
     },
     "bin/titlecheck.mjs": {
-      "sha256": "2cdb1b278eb74a788bba1e4ae80f3eba6c887d78c63582b58bef8a77a96e1f80",
-      "bytes": 20820
+      "sha256": "380eef99fcdba57f4afe6587e52a17872d71fd681b9e7e7a229e418b16323457",
+      "bytes": 21442
+    },
+    "bin/titlecheck_journal_tests.mjs": {
+      "sha256": "f06ed914c328310f1f832cfe9a3d6f69e1c66da9e76a2767028afe58f97c38a8",
+      "bytes": 3330
     },
     "bin/titles_anchor_report.mjs": {
       "sha256": "86bf63dc8e3a8ad442a066f5769bd7e5934acc41b8dfd554ad564e67a6af49ed",

@@ -149,6 +149,12 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
   // A title check over a 15-minute film does not fit one run window; without this
   // the film could never be judged at all.
   const journalPath = path.join(tmpDir, "titlecheck.jsonl");
+  /* The journal is keyed by the FILM, not only by the title's name and moment.
+   * Rows measured against an older film were reused after the titles moved and
+   * after a re-render: "جزيرة" at 2.68 s scored 0.061 for a film that draws it,
+   * and a fresh journal scored 1.000 on the same film (measured 2 Jan 2027). */
+  const { createHash } = await import("node:crypto");
+  const filmSha = (() => { try { return createHash("sha256").update(fs.readFileSync(film)).digest("hex").slice(0, 16); } catch { return "nofilm"; } })();
   const done = new Map();
   try {
     if (fs.existsSync(journalPath)) for (const line of fs.readFileSync(journalPath, "utf8").split("\n")) {
@@ -157,7 +163,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
        * now. The cleanroom gate read 125 px rows measured before the plate-cancelling
        * measure existed, because a row on disk outlived the code that made it
        * (independent review, 2 Jan 2027). */
-      try { const r = JSON.parse(line); if (r.ink_measure !== "plate_delta" || r.v !== MEASURE_VERSION) continue;
+      try { const r = JSON.parse(line); if (r.ink_measure !== "plate_delta" || r.v !== MEASURE_VERSION) continue; if (r.film_sha && r.film_sha !== filmSha) continue;
         done.set(r.block + "|" + r.text + "|" + r.moment + "|" + r.at, r); } catch {}
     }
   } catch {}
@@ -216,7 +222,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
         for (const m of moments) {
           if (m.at <= 0 || m.at >= blockSeconds) continue;
           const abs0 = +(blockOffset + m.at).toFixed(2);
-          const key = blockId + "|" + t.text + "|" + m.name + "|" + abs0;
+          const key = filmSha + "|" + blockId + "|" + t.text + "|" + m.name + "|" + abs0;
           if (done.has(key)) { out.push(done.get(key)); continue; }
           await page.evaluate((time) => {
             window.seekTo(time);
@@ -297,7 +303,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
             expected_ink_px: c.ink, coverage: c.ink ? +c.coverage.toFixed(3) : null, extra: +c.extra.toFixed(3),
             gold_coverage: c.gold_coverage == null ? null : +c.gold_coverage.toFixed(3),
             glyph_runs: c.glyph_runs ?? null, glyph_runs_widest_px: c.glyph_runs_widest_px ?? null,
-            ink_height_px: inkHeight, ink_measure: inkMeasure, title_rect: rect, v: MEASURE_VERSION, block_height_px: blockHeight };
+            ink_height_px: inkHeight, ink_measure: inkMeasure, title_rect: rect, v: MEASURE_VERSION, block_height_px: blockHeight, film_sha: filmSha };
           out.push(row);
           try { fs.appendFileSync(journalPath, JSON.stringify(row) + "\n"); } catch {}
         }
