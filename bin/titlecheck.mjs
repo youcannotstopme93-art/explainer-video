@@ -213,18 +213,12 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
            * tallest CLUSTER of gold ink rows: rows of a text line sit within a
            * few px of each other, while the rule is its own thin line above the
            * text and the plate's bright tan is far less dense per row. */
-          const textRows = [];
-          for (let y = 0; y < BAND.h; y++) {
-            let ink = 0;
-            for (let x = 0; x < BAND.w; x++) if (expGray[y * BAND.w + x] >= GOLD_LO) ink++;
-            if (ink >= 5) textRows.push(y);
-          }
-          let goldTop = -1, goldBottom = -1, runTop = -1;
-          for (let i = 0; i < textRows.length; i++) {
-            if (i === 0 || textRows[i] - textRows[i - 1] > 14) runTop = textRows[i];
-            if (textRows[i] - runTop + 1 > (goldBottom - goldTop + 1)) { goldTop = runTop; goldBottom = textRows[i]; }
-          }
-          const goldHeight = goldTop >= 0 ? goldBottom - goldTop + 1 : null;
+          /* measured against the same frame with no title, so a bright plate cannot
+           * be counted as glyph (see engine/title_ink.mjs — an absolute threshold read
+           * 140 px for a 100 px glyph over a bright band) */
+          const { inkHeightFromDelta } = await import("../engine/title_ink.mjs");
+          const goldMeasure = inkHeightFromDelta(nowGray, gapGray, BAND.w, BAND.h);
+          const goldHeight = goldMeasure.height;
           const whiteHeight = top >= 0 ? bottom - top + 1 : null;
           const inkHeight = Math.max(whiteHeight || 0, goldHeight || 0) || null;
           const blockHeight = bTop >= 0 ? bBottom - bTop + 1 : null;

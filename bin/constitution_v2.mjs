@@ -2612,22 +2612,23 @@ const CHECKS = {
     if (!st) return { result: "FAIL", detail: "the master carries no audio stream" };
     const bps = Number(st.bit_rate);
     if (!Number.isFinite(bps) || bps <= 0) return { result: "UNVERIFIED", detail: "the container reports no audio bitrate" };
-    /* The achieved rate is signal-dependent: AAC spends bits on what is there, and a
-     * sparse or tonal film lands far under the request however high it is (the
-     * clean-room fixture asked for 448k and measured 267k). A rule that can never
-     * pass is not a rule, so the floor is applied to the request the build recorded,
-     * and the achieved rate is reported beside it. An unrecorded request is a FAIL —
-     * a master nobody can show was asked for 320k is not proven. (Independent review,
-     * 2 Jan 2027; owner's own option: the rule follows the approved setting.) */
+    /* The rule measures the stream that ships. The request recorded in
+     * build_settings.json is compared against it: a file whose bytes say 128k while
+     * the record claims 448k is a claim about a master that does not exist
+     * (independent review, 2 Jan 2027 — the first version of this check passed
+     * exactly that pair). */
     let asked = null;
     try {
       const bs = JSON.parse(fs.readFileSync(path.join(ctx.outDir || ".", "build_settings.json"), "utf8"));
       asked = Number(bs.audio && (bs.audio.bitrate_k || bs.audio.bitrateK)) || null;
     } catch {}
     if (asked === null) return { result: "FAIL", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} measured, and out/build_settings.json records no requested audio bitrate — the master's quality is unproven` };
-    if (asked < 310) return { result: "FAIL", detail: `the build asked for ${asked}k — the master floor is 320k (measured ${Math.round(bps / 1000)} kbps ${st.codec_name})` };
-    if (bps < 310000) return { result: "PASS", detail: `${Math.round(bps / 1000)} kbps measured from a ${asked}k AAC request (${st.sample_rate} Hz, ${st.channels} ch) — the rate is signal-dependent and the request is the approved setting` };
-    return { result: "PASS", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} ${st.sample_rate} Hz ${st.channels} ch` };
+    if (asked < 310) return { result: "FAIL", detail: `the build asked for ${asked}k — the master floor is 320k` };
+    if (bps < 310000) return { result: "FAIL", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} in the file, ${asked}k requested — a 320k master measures about 315 kbps, and this master does not` };
+    /* the claim may not exceed the bytes: a lossless master measures above its
+     * request and is fine, an inflated claim is not */
+    if (bps < asked * 1000 * 0.75) return { result: "FAIL", detail: `the file measures ${Math.round(bps / 1000)} kbps but the build records ${asked}k — the claim is ${Math.round((asked * 1000 / bps - 1) * 100)}% above the bytes` };
+    return { result: "PASS", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} ${st.sample_rate} Hz ${st.channels} ch · requested ${asked}k` };
   },
 
   async check_safe_area_10(ctx) {
