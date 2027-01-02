@@ -24,7 +24,7 @@ const LOCK = path.join(ROOT, "VERSIONS.lock");
 // The files the build actually runs. bin/constitution.mjs and bin/basira.mjs are
 // the first generation of the same two programs; they are kept on disk and
 // recorded as superseded below, and they are not part of the live build.
-const FILES = [
+export const FILES = [
   "config/constitution.json",
   "bin/constitution_v2.mjs",
   "bin/basira_v2.mjs",
@@ -91,6 +91,27 @@ const FILES = [
 
 // Kept on disk, not used by the build, recorded so nothing goes unaccounted for.
 const SUPERSEDED = ["bin/constitution.mjs", "bin/basira.mjs"];
+
+/* The hand-kept list went stale: modules were added and never locked, so the
+ * build could run code no review had recorded (the independent audit counted 22
+ * of 32). Every source file under these folders is locked, discovered rather than
+ * remembered — a new module is locked by existing, and an unlocked one refuses. */
+const SCAN = ["bin", "engine", "config", "registry", "gov", "data"];
+{
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return [];
+    const out = [];
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { out.push(...walk(p)); continue; }
+      if (!/\.(mjs|js|json|py|html)$/.test(e.name)) continue;
+      out.push(path.relative(ROOT, p));
+    }
+    return out;
+  };
+  for (const d of SCAN) for (const f of walk(path.join(ROOT, d))) if (!FILES.includes(f) && !SUPERSEDED.includes(f)) FILES.push(f);
+  FILES.sort();
+}
 
 const sha = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 
