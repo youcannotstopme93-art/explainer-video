@@ -1,0 +1,148 @@
+{
+ "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+ "branch": "fix/runner-and-records",
+ "tool": "node",
+ "ran_at": "2027-01-02T10:01:52+0200",
+ "results": {
+  "chunk_key_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "1b5d4d5fb91e51ece1c6546878f09459648a45e3c156de0bb26104c82e29847d",
+   "bytes": 468,
+   "last": "PASS a matching key with no chunks rebuilds",
+   "blocked": false
+  },
+  "closure_record_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "6e17e638f31973bec140abc4bbbf608deaf6130fcb4702411fee9411517f6a5a",
+   "bytes": 773,
+   "last": "16 passed, 0 failed",
+   "blocked": false
+  },
+  "delivery_lock_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "226481be7b6c22ff3cf4f18e52feacdbc1f8f4643dce5e57cec8bad02187e7fd",
+   "bytes": 826,
+   "last": "PASS a changed film is refused by its own lock — REFUSED the file changed after it passed: locked 7e8e91fafcc8 · on disk b1153ae08239 — it must be re-checked fr",
+   "blocked": false
+  },
+  "forged_journal_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "e56fdbe2d9c9d2e6a7854633178df20476e4e2e0b03fbf7e8a156ebdc9216fdb",
+   "bytes": 619,
+   "last": "journal: 6 line(s) carry no key for this run — ignored, those rules are checked again",
+   "blocked": false
+  },
+  "gate_audit_append_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "cbb8d9de65f8064c3bb43f6625bd8b89ae83c708cd350d33087e3bb544c4a265",
+   "bytes": 276,
+   "last": "PASS the gate no longer logs the failure and carries on",
+   "blocked": false
+  },
+  "gate_audit_binding_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "8cfedbf3c59136e8d2bd91d6592e8510e17ad9b1f40ccdf6893b3002de1731b1",
+   "bytes": 664,
+   "last": "PASS this run's entry carrying another run id is refused",
+   "blocked": false
+  },
+  "gate_audit_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "3ee9a19af8d7195621920818a874aefe63bb77546cd2e05cbf87f01918e52f52",
+   "bytes": 866,
+   "last": "gate_audit_tests: 19 passed, 0 failed",
+   "blocked": false
+  },
+  "gate_first_run_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "6368b8d84690bee65ca1525d4d8bcd3249f615d868c99788106cb0de91979a7d",
+   "bytes": 1045,
+   "last": "PASS a history of other films does not count as earlier runs — first run on film 563cabd05793: the verdict FAIL was reached by both passes of this run, measured",
+   "blocked": false
+  },
+  "gate_journal_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "64961220e91e8e55acb6178313d485455b42187f4b3f296dbf0ba3643d5fc999",
+   "bytes": 615,
+   "last": "gate_journal_tests: 13 passed, 0 failed",
+   "blocked": false
+  },
+  "gate_wiring_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "09780814371df7d8363149a147bae520848f099f4c3bf9e695a428576b4910c5",
+   "bytes": 347,
+   "last": "3/3 passed",
+   "blocked": false
+  },
+  "glyph_rect_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "7dca366b292b40fb94e8f3beec62621b345566e6566b80c2cdf398c3491065a9",
+   "bytes": 354,
+   "last": "PASS and for the second too — 2.3",
+   "blocked": false
+  },
+  "journal_isolation_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "423c7d1c70cdda6fdce1c56f3d839c747bd81ad36cce6431d9716f8671e320cd",
+   "bytes": 822,
+   "last": "PASS a missing part is not the same as an empty one",
+   "blocked": false
+  },
+  "journal_no_reuse_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "eea7e8812da69b8db8edf9db10973d55409c31c8c65a347093a46a3b773dbae7",
+   "bytes": 313,
+   "last": "PASS only an explicit dev resume reads the journal — PASS,PASS,PASS,PASS,PASS",
+   "blocked": false
+  },
+  "master_audio_rule_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "58a11f5fb31453243143dff3a32ff065c009d7011d51629347e3a24bee49f26d",
+   "bytes": 736,
+   "last": "PASS an unreadable film is UNVERIFIED, not a pass — ffprobe could not read the audio stream",
+   "blocked": false
+  },
+  "master_audio_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "4e9022c2cdbc116258a9188ab8b66a9ba63ea92a90316d3509cd1760175d3c3d",
+   "bytes": 178,
+   "last": "{\"pass\":4,\"fail\":0,\"skipped\":2,\"measured_192k\":null,\"measured_320k\":null}",
+   "blocked": false
+  },
+  "mix_atomic_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "9ed4f07d95c5e79fd84c647ae5566d35f105b1b89d9b9a16fd12906ebf55f870",
+   "bytes": 866,
+   "last": "7/7 passed",
+   "blocked": false
+  },
+  "produce_tests.mjs": {
+   "rc": 1,
+   "out_sha256": "290acb2ece02d5047af4f39cf5262130b507faf0fb505ec500ee21037fd0ee47",
+   "bytes": 1321,
+   "last": "20 passed, 1 failed",
+   "blocked": false
+  },
+  "rules_basis_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "d85a025be49c4f1308cc6f8c26c0852805743faada9652be9c949c20c35855b3",
+   "bytes": 715,
+   "last": "12 passed, 0 failed",
+   "blocked": false
+  },
+  "selftest_record_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "172ce7963e18e93fd4012e05bbe7e288a4c2b7ce59c04ff0981ad0005247fcc4",
+   "bytes": 737,
+   "last": "PASS it is stable across calls",
+   "blocked": false
+  },
+  "title_ink_window_tests.mjs": {
+   "rc": 0,
+   "out_sha256": "8560fe98823608fc80ad44d4f218407652cbed655719178992b9e90ce07f2bf0",
+   "bytes": 380,
+   "last": "7 passed, 0 failed",
+   "blocked": false
+  }
+ }
+}
