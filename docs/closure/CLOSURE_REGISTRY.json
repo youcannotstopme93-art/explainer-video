@@ -1,7 +1,7 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "91990a991d3ac56f684e65845b26124f3cbb2ca7",
- "generated_at": "2027-01-02T07:56:24.488Z",
+ "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
+ "generated_at": "2027-01-02T08:00:50.216Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -779,11 +779,11 @@
    },
    "positive_test": "the gate runs from a clean clone",
    "negative_test": "node bin/basira.mjs projects/_cleanroom --only=gate on the parent commit without the pinned alignment → exit 1, WORDS_ALIGNMENT_COMPLETE named (measured)",
-   "adversarial_test": "",
+   "adversarial_test": "attempted 2 Jan 2027: a copy of the clean room with the first token of words.json changed → the gate was started on it and produced no stdout before it was killed at 90 s; a gate_items.json with 101 items and decision FAIL was present afterwards but cannot be attributed to that run, so the tamper was NOT shown to be refused. UNVERIFIED, not passed.",
    "exit_before": null,
    "exit_after": null,
    "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 9960dd9^ into /tmp/before-P0_CLEANROOM, run the suite there (exit_before), then on 9960dd9 (exit_after)",
-   "measured_note": "measured 2 Jan 2027: git archive c42b475^ bin engine config docs projects/_cleanroom into /tmp/before-P0_EP and `node bin/basira.mjs projects/_cleanroom --only=gate` → exit 1 with 'WORDS_ALIGNMENT_COMPLETE: the pinned alignment words.json is not there — the build stops before anything is placed'. The negative case is real and measured on the parent's code: the alignment file is not in the archive, and the run stops with the rule's own name instead of drawing anything. The positive case (the gate runs from a clean clone) still needs words.json in the extracted tree. Positive case measured the same way: with config.json and words.json in the extracted tree the gate RUNS on the parent's code and returns a verdict — 'gate: FAIL', film out/cleanroom.mp4 6fdcb916f867, 15,916,763 bytes, exit 1 is the verdict and not a crash. episode.json kept its sha256 9e1b2905… across the run."
+   "measured_note": "measured 2 Jan 2027: git archive c42b475^ bin engine config docs projects/_cleanroom into /tmp/before-P0_EP and `node bin/basira.mjs projects/_cleanroom --only=gate` → exit 1 with 'WORDS_ALIGNMENT_COMPLETE: the pinned alignment words.json is not there — the build stops before anything is placed'. The negative case is real and measured on the parent's code: the alignment file is not in the archive, and the run stops with the rule's own name instead of drawing anything. The positive case (the gate runs from a clean clone) still needs words.json in the extracted tree. Positive case measured the same way: with config.json and words.json in the extracted tree the gate RUNS on the parent's code and returns a verdict — 'gate: FAIL', film out/cleanroom.mp4 6fdcb916f867, 15,916,763 bytes, exit 1 is the verdict and not a crash. episode.json kept its sha256 9e1b2905… across the run. Adversarial attempt on a tampered words.json did not produce an attributable result: the run hung and was killed."
   },
   {
    "id": "P0_EPISODE_JSON_BYTES",

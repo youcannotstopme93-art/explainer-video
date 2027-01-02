@@ -65,7 +65,7 @@ export const STAGES = [
   /* delivery is both: the closure ledger must be honest AND the film must be
    * re-gated. Running the ledger check instead of the gate was a swap, not an
    * addition (independent review, 2 Jan 2027). */
-  { id: "delivery", rule: "DELIVERY", runs: (ep) => [["bin/closure_record_tests.mjs"], ["bin/basira.mjs", ep, "--only=gate"]], cwd: ROOT },
+  { id: "delivery", rule: "DELIVERY", runs: (ep) => [["bin/closure_record_tests.mjs"], ["bin/status_evidence_tests.mjs"], ["bin/basira.mjs", ep, "--only=gate"]], cwd: ROOT },
 ];
 
 /* The stage log is written by the cycle itself, not by hand (independent review,

@@ -144,17 +144,17 @@ for (const ph of ["0", "1", "2"]) {
   const REG = path.join(ROOT, "docs", "closure", "DEFECT_REGISTRY.json");
   if (fs.existsSync(REG)) {
     const reg = JSON.parse(fs.readFileSync(REG, "utf8"));
-    L.push(`| id | title | source | status | evidence |`);
-    L.push(`|---|---|---|---|---|`);
+    L.push(`| id | title | source | reviewer status | closure status (owner environment) | evidence |`);
+    L.push(`|---|---|---|---|---|---|`);
     for (const g of reg.groups || []) {
       if (!(g.items || []).length) {
-        L.push(`| ${g.id}-* | ${esc(g.name)} — no items recorded: ${esc(g.source || "")} | ${esc(g.source || "")} | NO SOURCE | the registry itself says this group has no items; no numbers are invented for it |`);
+        L.push(`| ${g.id}-* | ${esc(g.name)} — no items recorded | ${esc(g.source || "")} | NO SOURCE | NO SOURCE | the registry itself says this group has no items; no numbers are invented for it |`);
         continue;
       }
       for (const it of g.items) {
         const led = items.find((x) => x.id === it.id);
         const st = led ? statusOf(led) : (it.status || "OPEN");
-        L.push(`| ${it.id} | ${esc(it.title || "")} | ${esc(it.source || g.source || "")} | ${st} | ${esc(it.evidence || "")} |`);
+        L.push(`| ${it.id} | ${esc(it.title || "")} | ${esc(it.source || g.source || "")} | ${esc(it.status || "OPEN")} | ${st} | ${esc(it.evidence || "")} |`);
       }
     }
     L.push("");
