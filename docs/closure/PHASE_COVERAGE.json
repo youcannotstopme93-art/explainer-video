@@ -1,5 +1,5 @@
 {
- "head": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
+ "head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
  "note": "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
  "phases": {
   "phase-0": {
@@ -24,7 +24,8 @@
     "JOURNAL_NOT_REUSED",
     "AUDIT_LINE_SEALED",
     "BLACK_GAPS",
-    "CODE_DIGEST"
+    "CODE_DIGEST",
+    "GATE_TESTED"
    ],
    "closed_code_only": [
     "D-RENDER-STALE-01",
@@ -37,7 +38,6 @@
     "EPISODE_JSON_BYTES",
     "TITLE_HEIGHT_FIXTURE",
     "FIRST_RUN_PROOF",
-    "GATE_TESTED",
     "GATE_WIRING",
     "SYSTEM_READ",
     "THRESHOLDS",

@@ -1,6 +1,6 @@
 {
  "phase": "phase-1",
- "generated_at_head": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
+ "generated_at_head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
  "code_commit_tested": [
   {
    "id": "D-GLYPH-03",
@@ -10,14 +10,14 @@
  ],
  "evidence_commit": {
   "note": "the commit that stores this pack; it is a later commit than the code it describes",
-  "head_when_generated": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
-  "head_date": "2027-01-02T14:21:34+02:00"
+  "head_when_generated": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
+  "head_date": "2027-01-02T14:23:13+02:00"
  },
  "report_age": {
   "report": "docs/reports/PHASE1_REPORT.md",
   "last_report_commit": null,
   "last_report_date": null,
-  "head_date": "2027-01-02T14:21:34+02:00",
+  "head_date": "2027-01-02T14:23:13+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },
  "items": [

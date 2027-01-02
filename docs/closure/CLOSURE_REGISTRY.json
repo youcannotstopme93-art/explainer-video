@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
- "generated_at_head": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
- "code_commit_tested": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
- "generated_at": "2027-01-02T12:21:36.586Z",
+ "head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
+ "generated_at_head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
+ "code_commit_tested": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
+ "generated_at": "2027-01-02T12:23:14.894Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -508,32 +508,34 @@
   },
   {
    "id": "GATE_TESTED",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "1",
    "title": "the gate is tested on good and bad",
-   "root_cause": "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture — the commit that carries the fix",
+   "root_cause": "at ee3428c check_gate_selftest verified the seal only when the record carried one (if (r.__seal)), so a hand-written record with twelve plausible cases and no seal passed the rule: the gate could claim it had been tested on good and bad without ever being run",
    "fix_commit": "dabcd74",
    "files": [
-    "VERSIONS.lock",
     "bin/constitution_v2.mjs",
-    "bin/gate_wiring_tests.mjs",
-    "bin/selftest_record_tests.mjs",
-    "engine/gate_journal.mjs"
+    "bin/gate_tested_record_tests.mjs"
    ],
    "sha_file": "bin/constitution_v2.mjs",
-   "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+   "sha256": "32a533e76d8d7901c161069a79a80a4507794dc95ac28017bb31abf2d0c9ef8b",
    "sha_at_commit": {
     "commit": "dabcd74",
     "file": "bin/constitution_v2.mjs",
     "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
    },
-   "positive_test": "bin/gate_wiring_tests.mjs — run on the fix commit",
-   "negative_test": "",
-   "adversarial_test": "",
-   "exit_before": null,
-   "exit_after": null,
-   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-GATE_TESTED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+   "positive_test": "bin/gate_tested_record_tests.mjs at HEAD: exit 0 — no record fails, a hand-written record with no seal is not a pass, a record sealed for this film and this code passes, a sealed record from other code is refused, a record edited after sealing is refused (docs/evidence/GATE_TESTED/after.log)",
+   "negative_test": "the same test file against git archive ee3428c in /tmp/before-gt: exit 1 — the hand-written record with no seal is a PASS (docs/evidence/GATE_TESTED/before.log)",
+   "adversarial_test": "the same attack bound to the real film (projects/second_test/out/film.mp4, sha f5778bd43c96): a hand-written record passes the parent and is refused at HEAD with the selftest record carries no seal",
+   "exit_before": 1,
+   "exit_after": 0,
+   "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+   "fix_commit_match": "code — dabcd74 is the commit that makes the seal and the code digest required (git log -S carries no seal -- bin/constitution_v2.mjs); the parent verifies the seal only when present",
+   "impact_review": "on the real film projects/second_test/out/film.mp4 (832,880 bytes, sha f5778bd43c9649be): a hand-written selftest record bound to that film passes the parent rule and is refused at HEAD; the tree holds no out/gate_selftest.json for that film, and the rule refuses the film until a sealed record exists",
+   "evidence": [
+    "docs/evidence/GATE_TESTED/before.log",
+    "docs/evidence/GATE_TESTED/after.log"
+   ]
   },
   {
    "id": "GATE_WIRING",
