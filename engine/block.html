@@ -8,7 +8,13 @@ html,body{margin:0;background:#050b12;overflow:hidden}
 #c{position:absolute;left:0;top:0}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
 #stage svg{position:absolute;left:0;top:0;overflow:visible}
-#titles{position:absolute;left:0;right:0;bottom:238px;height:260px;pointer-events:none}
+#titles{position:absolute;left:0;right:0;bottom:238px;height:260px;pointer-events:none;
+ /* a title line wider than the frame used to widen the whole document, and in an
+  * RTL document the viewport then sits at the right edge of that wider page: the
+  * stage itself was shifted by (document width - 1920) and the film captured the
+  * picture off-frame (b27: a 2491 px title line, 571 px of the frame lost). The
+  * titles are clipped to their own band so a wide line can never move the stage. */
+ overflow:hidden}
 /* TITLE COLOUR (owner, 2027-01-01): the line is WHITE and only the important
  * word is gold. This replaces D15's gold-only title of 2026-12-31, which is
  * retired — there is no rule that forbids white ink in a title any more. The
