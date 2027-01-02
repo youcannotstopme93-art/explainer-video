@@ -1046,7 +1046,7 @@ async function gate(film) {
   let freshGaps = null;
   try { freshGaps = await remeasureGaps(film, { fps: EP.fps || 30, ymaxFloor: Number((blackRule2.threshold && blackRule2.threshold.ymax_floor) ?? 32) }); } catch { freshGaps = null; }
   log(`pass 2 measures again: ${freshFrames ?? "no"} frames, ${freshGaps == null ? "scan failed" : freshGaps.length + " black gaps"}`);
-  const pass2Ctx = { ...runCtx, filmFrames: freshFrames, blackGaps: freshGaps, blackGapsVouched: freshGaps != null };
+  const pass2Ctx = { ...runCtx, frames: freshFrames, blackGaps: freshGaps, blackGapsVouched: freshGaps != null };
   const items2 = (await runGate(doc, { ...pass2Ctx, auditEntry, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
     // pass 2 writes the verdict that is recorded: it must not replay answers
     // computed against inputs that have since changed either
