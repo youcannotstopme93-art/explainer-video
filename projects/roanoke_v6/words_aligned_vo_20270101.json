@@ -30,13 +30,22 @@
   },
   "counts": {
    "words": 2105,
-   "exact": 1386,
-   "similar": 687,
-   "MERGED_FROM_MEASURED_TOKEN": 8,
+   "exact": 1393,
+   "similar": 684,
+   "MERGED_FROM_MEASURED_TOKEN": 7,
    "FUNCTION_UNRESOLVED": 21,
    "unverified": 3,
    "estimated": 0,
-   "derived": "generated from tokens by bin/words_alignment_tests.mjs's rule; never hand-written"
+   "derived": "generated from tokens by bin/words_alignment_tests.mjs's rule; never hand-written",
+   "by_kind": {
+    "exact/function": 292,
+    "exact/content": 1101,
+    "similar/content": 630,
+    "FUNCTION_UNRESOLVED/function": 21,
+    "similar/function": 54,
+    "MERGED_FROM_MEASURED_TOKEN/function": 6,
+    "MERGED_FROM_MEASURED_TOKEN/content": 1
+   }
   },
   "pass2": {
    "settings": "small int8, beam_size=5, temperature=0, condition_on_previous_text=False, word_timestamps=True, vad_filter=False",
