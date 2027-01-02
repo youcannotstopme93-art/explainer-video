@@ -1,5 +1,5 @@
 {
-  "why": "Documented names, dates and figures that may be drawn by an element without being spoken in that block (owner, 2 Jan 2027 02:03). Nothing else is exempt: a label not in this file still fails NO_VALUE.",
+  "why": "Documented names, dates and figures that may be drawn by an element without being spoken in that block (owner, 2 Jan 2027 02:03). Nothing else is exempt: a label not in this file still fails NO_VALUE. Table headers are not exempt as a category (owner, 2 Jan 2027 02:08): «الفئة» and «العدد» are here as two named strings, each with the source that makes it a column heading, and any other header still fails.",
   "labels": {
     "رونوك": {"kind": "place", "source": "the Roanoke colony the episode is about; spoken in b12 and b27"},
     "كيب هاتيراس": {"kind": "place", "source": "the cape on the b01 map, named in the episode's geography"},
@@ -15,6 +15,8 @@
     "1590": {"kind": "date", "source": "the relief voyage, b04 timeline"},
     "1607": {"kind": "date", "source": "Jamestown's founding, b27 timeline"},
     "قبلها بـ3 سنين": {"kind": "figure", "source": "the three years between 1584 and 1587, b04 timeline"},
-    "1608": {"kind": "date", "source": "the map drawn in 1608, b27 timeline"}
+    "1608": {"kind": "date", "source": "the map drawn in 1608, b27 timeline"},
+    "الفئة": {"kind": "table_header", "source": "the first column heading of b28.table1 — projects/roanoke_v6/episode.json b28.table1.data.columns[0]. It names the column and carries no fact: the cells under it are empty"},
+    "العدد": {"kind": "table_header", "source": "the second column heading of b28.table1 — projects/roanoke_v6/episode.json b28.table1.data.columns[1]. It names the column above the count the narration gives there (7 · 4 · ولدان وست)"}
   }
 }
