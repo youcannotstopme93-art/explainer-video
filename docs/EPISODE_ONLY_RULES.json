@@ -35,23 +35,23 @@
    "why": "the binding of a shot to an asset is a record"
   },
   "TEMPLATE_NOT_REPEATED": {
-   "basis": "pixels",
+   "basis": "wired",
    "why": "the same template repeated is visible — wire it to element rectangles on the film — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "SAFE_AREA_10": {
-   "basis": "pixels",
+   "basis": "wired",
    "why": "safe area is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "MAP_FULL_BLEED": {
-   "basis": "pixels",
+   "basis": "wired",
    "why": "full bleed is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "TITLE_ELEMENT_NO_OVERLAP": {
-   "basis": "pixels",
+   "basis": "wired",
    "why": "overlap is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "NO_LINE_CROSSES_SPEECH": {
-   "basis": "pixels",
+   "basis": "wired",
    "why": "the line boxes are declared; the check should read the rendered frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
   },
   "ILLUSTRATION_REQUIRED": {
