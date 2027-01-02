@@ -1,18 +1,18 @@
 {
- "head": "16a6354173c2b793a54101a8bca4af3abe8b6847",
+ "head": "b4ea030e0aca53c99a6f0cb42456ef18a698ca9c",
  "note": "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
  "phases": {
   "phase-0": {
    "items": 5,
    "closed": [
     "P0_MASTER_AUDIO_FROM_STREAM",
+    "P0_CLEANROOM",
     "P0_EPISODE_JSON_BYTES",
     "P0_TITLE_HEIGHT_FIXTURE"
    ],
    "closed_code_only": [],
    "open": [
-    "P0_FIRST_RUN_PROOF",
-    "P0_CLEANROOM"
+    "P0_FIRST_RUN_PROOF"
    ],
    "reopened": []
   },

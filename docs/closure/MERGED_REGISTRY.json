@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "16a6354173c2b793a54101a8bca4af3abe8b6847",
- "generated_at_head": "16a6354173c2b793a54101a8bca4af3abe8b6847",
+ "head": "b4ea030e0aca53c99a6f0cb42456ef18a698ca9c",
+ "generated_at_head": "b4ea030e0aca53c99a6f0cb42456ef18a698ca9c",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -11,7 +11,7 @@
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 0,
-  "closure_says_closed": 8,
+  "closure_says_closed": 9,
   "both_closed": 0,
   "closed_one_side_only": [
    {
@@ -37,6 +37,11 @@
    {
     "id": "P0_MASTER_AUDIO_FROM_STREAM",
     "reviewer_status": "VERIFIED",
+    "closure_status": "CLOSED"
+   },
+   {
+    "id": "P0_CLEANROOM",
+    "reviewer_status": "UNVERIFIED",
     "closure_status": "CLOSED"
    },
    {
@@ -1480,7 +1485,7 @@
    },
    "maps_to": null,
    "kind": "defect",
-   "closure_status": "OPEN",
+   "closure_status": "CLOSED",
    "remaining": "المشروع موجود في الشجرة (episode.json + المواد + الفيلم + render_report) — ده متحقق. بس «البوابة بتشتغل من كلون نضيف» مش متحقق عندي: عند 86277e5 الرن بيموت على 'glyph check failed: Cannot find module playwright-core'. عند d0bb2b5 نفس الأمر خلص في 40.5s وطلع 101 بند",
    "run_log": []
   },
