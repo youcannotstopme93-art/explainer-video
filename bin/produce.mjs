@@ -50,6 +50,9 @@ export const STAGES = [
   { id: "render", rule: "RENDER", run: (ep) => ["bin/basira.mjs", ep, "--only=render"], cwd: ROOT },
   /* what the render produced, measured before anything is mixed: the audit found
    * both of these skipped by the cycle that claims to run it */
+  /* the render writes the title measurement; the gate reads it. A stage of its own so a
+   * project cannot have a film and no measurement (independent review, 2 Jan 2027) */
+  { id: "render_report", rule: "TITLE_IN_FILM", run: (ep) => ["bin/render_report.mjs", ep], cwd: ROOT },
   { id: "measure", rule: "RENDER_COMPLETE", run: (ep) => ["bin/measure_build.mjs", ep], cwd: ROOT },
   { id: "elements", rule: "ELEMENT_VISIBLE_IN_PIXELS", run: (ep) => ["bin/elements_gate.mjs", ep], cwd: ROOT },
   { id: "mix", rule: "MIX / MASTER", run: (ep) => ["bin/basira.mjs", ep, "--only=mix"], cwd: ROOT },
