@@ -1,0 +1,28 @@
+# GATE_TESTED — after the fix
+
+item: GATE_TESTED (phase 1) — the gate is tested on good and bad
+fix commit: dabcd74
+test file (identical on both sides): bin/gate_tested_record_tests.mjs sha256 0b0e458866f25fa1ef9c45fa1fc935f85e8957c20b54edab07a871dc3fcb518b
+command: cd <repo> && node bin/gate_tested_record_tests.mjs
+cwd: repo root · HEAD: 0180146f66f24d1888a2110fe74684b0d403bd53
+date: 2027-01-02T14:23:11+02:00
+
+```
+PASS no record at all fails — FAIL: no out/gate_selftest.json — the gate was never tested on a broken input
+PASS a hand-written record with no seal is not a pass — FAIL: the selftest record carries no seal — a record anyone can write is not evidence that the gate was tested
+PASS a sealed record for this film and this code passes — PASS: bound to film 54a985f39230 · 12 cases: 4 broken inputs that must fail, 8 healthy inputs that must pass, 0 that must not pass but are not failures (UNVERIFIED / EXEMPT / OWNER_ASSET / GENERATED) · all as expected
+PASS a sealed record from other code is not a pass — FAIL: the selftest record was made by other code (000000000000 vs 3ffffcee0c38) — run the selftest again
+PASS a record edited after it was sealed is not a pass — FAIL: the selftest record does not verify — it was edited after it was written
+
+all cases pass
+```
+exit code: 0
+
+## impact review on a real film
+
+film: projects/second_test/out/film.mp4, 832,880 bytes, sha256 f5778bd43c9649be…
+command: node gt_real.mjs (the same hand-written record, bound to this film, no seal)
+```
+film film.mp4 sha f5778bd43c96 · hand-written record, no seal → FAIL: the selftest record carries no seal — a record anyone can write is not evidence that the gate was tested
+```
+and the sealed record of a genuine run: a record sealed for this film and this code passes; one sealed for another build is refused ("was made by other code"); one edited after sealing is refused ("does not verify").

@@ -1,0 +1,27 @@
+# GATE_TESTED — before the fix
+
+item: GATE_TESTED (phase 1) — the gate is tested on good and bad
+tree: git archive ee3428ca11d0de0850c1705db6c49431c846cd65 (parent of the fix commit dabcd74) extracted to /tmp/before-gt
+fix commit under test: dabcd74 "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture"
+test file (identical on both sides): bin/gate_tested_record_tests.mjs sha256 0b0e458866f25fa1ef9c45fa1fc935f85e8957c20b54edab07a871dc3fcb518b
+command: cd /tmp/before-gt && node bin/gate_tested_record_tests.mjs
+cwd: /tmp/before-gt · HEAD: ee3428ca11d0de0850c1705db6c49431c846cd65
+date: 2027-01-02T14:23:11+02:00
+
+```
+PASS no record at all fails — FAIL: no out/gate_selftest.json — the gate was never tested on a broken input
+FAIL a hand-written record with no seal is not a pass — PASS: bound to film 54a985f39230 · 12 cases: 4 broken inputs that must fail, 8 healthy inputs that must pass, 0 that must not pass but are not failures (UNVERIFIED / EXEMPT / OWNER_ASSET / GENERATED) · all as expected
+PASS a sealed record for this film and this code passes — PASS: bound to film 54a985f39230 · 12 cases: 4 broken inputs that must fail, 8 healthy inputs that must pass, 0 that must not pass but are not failures (UNVERIFIED / EXEMPT / OWNER_ASSET / GENERATED) · all as expected
+PASS a sealed record from other code is not a pass — FAIL: the selftest record was made by other code (000000000000 vs 8a7397336671) — run the selftest again
+PASS a record edited after it was sealed is not a pass — FAIL: the selftest record does not verify — it was edited after it was written
+
+1 case(s) failed
+```
+exit code: 1
+
+the defect: check_gate_selftest verifies the seal only when one is present (if (r.__seal)), so a record written by hand — twelve plausible cases, no seal — passes the rule and the gate can claim it was tested without ever being run.
+
+on the real film, same attack, command: node gt_real.mjs (in the parent tree)
+```
+film film.mp4 sha f5778bd43c96 · hand-written record, no seal → PASS: bound to film f5778bd43c96 · 12 cases: 4 broken inputs that must fail, 8 healthy inputs that must pass, 0 that must not pass but are not failures (UNVERIFIED / EXEMPT / OWNER_ASSET / GENERATED) · all as expected
+```
