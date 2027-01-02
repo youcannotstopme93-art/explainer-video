@@ -15,12 +15,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, "..");
 const epDir = path.resolve(process.argv[2] || ".");
 const blockId = process.argv[3] || "t01";
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 const { TITLE_FONT } = await import(path.join(SYSTEM, "engine/title_font.js"));
 
 const { server, port } = await startServer({ systemRoot: SYSTEM, projectDir: epDir });

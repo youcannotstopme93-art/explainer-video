@@ -14,6 +14,7 @@
  */
 import fs from "node:fs";
 import { codeDigest } from "../engine/gate_journal.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 import { fixedAssetsPersisted } from "./fixed_assets.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -336,10 +337,10 @@ function readGeometry(ctx) {
   if (!sys) return { ok: false, why: "no systemDir — the renderer geometry cannot be read" };
   const out = { ok: true, map: null, titleBand: null };
   try {
-    const blockHtml = fs.readFileSync(path.join(sys, "engine", "block.html"), "utf8");
+    const blockHtml = systemReadSync({ systemDir: sys }, "engine/block.html") || "";
     const band = blockHtml.match(/#titles\{[^}]*bottom:(\d+(?:\.\d+)?)px[^}]*height:(\d+(?:\.\d+)?)px/);
     if (band) out.titleBand = { bottom: Number(band[1]), height: Number(band[2]) };
-    const mapJs = fs.readFileSync(path.join(sys, "engine", "map.js"), "utf8");
+    const mapJs = systemReadSync({ systemDir: sys }, "engine/map.js") || "";
     const panel = mapJs.match(/MAP_PANEL\s*=\s*\{([^}]*)\}/);
     if (panel) {
       const num = (k) => {
@@ -702,7 +703,7 @@ const CHECKS = {
     if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to look for the logo in" };
     let box = ctx.logoBox || null;
     if (!box) {
-      const css = fs.readFileSync(path.join(ctx.systemDir, "engine", "block.html"), "utf8");
+      const css = systemReadSync(ctx, "engine/block.html") || "";
       const g = (re, d) => { const m = css.match(re); return m ? Number(m[1]) : d; };
       box = { x: g(/#logo\{[^}]*left:\s*(\d+)px/, 56), y: g(/#logo\{[^}]*top:\s*(\d+)px/, 44), w: g(/#logo\{[^}]*width:\s*(\d+)px/, 130) };
     }
@@ -1005,7 +1006,7 @@ const CHECKS = {
     if (!g || !g.id) return { result: "FAIL", detail: "episode.json does not name the grade it was built with" };
     const known = (doc.grades || []).find((x) => x.id === g.id);
     if (!known) return { result: "FAIL", detail: `grade ${g.id} is not registered in config/grades.json` };
-    const html = fs.readFileSync(path.join(ctx.systemDir, "engine", "block.html"), "utf8");
+    const html = systemReadSync(ctx, "engine/block.html") || "";
     const applies = html.includes(known.constants.multiply) && html.includes(String(known.constants.alpha));
     if (!applies) return { result: "FAIL", detail: `grade ${g.id} is registered but the renderer does not apply its constants` };
     return { result: "PASS", detail: `grade ${g.id}: ${known.constants.multiply} at ${known.constants.alpha} applied by ${known.applied_by}` };
@@ -1298,7 +1299,7 @@ const CHECKS = {
      * which must not carry any one machine's path. */
     const isDir = (d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } };
     let machine = {};
-    try { machine = JSON.parse(fs.readFileSync(path.join(ctx.systemDir || ".", "config.json"), "utf8")); } catch {}
+    try { machine = JSON.parse(systemReadSync(ctx, "config.json") || "{}"); } catch {}
     /* The pool belongs to the episode. A machine-wide default made every project
      * account for the drop folder of another one: the clean-room project was judged
      * on Roanoke's clips (independent review, 2 Jan 2027). No declaration, no pool. */
@@ -1864,7 +1865,7 @@ const CHECKS = {
     if (titleCount && cues.length >= titleCount * 0.8)
       return { result: "FAIL", detail: `${cues.length} cues against ${titleCount} titles — auto-generation indicator, cues must follow events not every line of text` };
 
-    const man = JSON.parse(fs.readFileSync(path.join(ctx.systemDir, "assets", "sfx", "manifest.json"), "utf8"));
+    const man = JSON.parse(systemReadSync(ctx, "assets/sfx/manifest.json") || "{}");
     const byFile = new Map(man.items.map((i) => [i.file, i]));
     const noProv = cues.filter((c) => !c.provenance);
     if (noProv.length) return { result: "FAIL", detail: `${noProv.length} cue(s) without provenance` };
@@ -1912,7 +1913,7 @@ const CHECKS = {
     let lufsTarget = ctx.lufsTarget, tpCeiling = ctx.truePeakCeiling;
     if (lufsTarget === undefined || tpCeiling === undefined) {
       try {
-        const d = JSON.parse(fs.readFileSync(path.join(ctx.systemDir || SYSTEM_DIR, "config", "constitution.json"), "utf8"));
+        const d = JSON.parse(systemReadSync({ systemDir: ctx.systemDir || SYSTEM_DIR }, "config/constitution.json") || "{}");
         const L = (d.rules || []).find((r) => r.id === "MASTER_LUFS"), T = (d.rules || []).find((r) => r.id === "TRUE_PEAK");
         lufsTarget = L ? L.threshold : null; tpCeiling = T ? T.threshold : null;
       } catch { lufsTarget = null; tpCeiling = null; }
@@ -2740,7 +2741,7 @@ const CHECKS = {
     const derived = Math.pow(2, ups);
     if (Math.abs(ratio - derived) > 1e-9)
       return { result: "FAIL", detail: `the ceiling ${ratio}× is not derived from the tile resolution: ${ups} allowed upscales of a ${tile}px tile give ${derived}×` };
-    const mapJs = fs.readFileSync(path.join(ctx.systemDir, "engine", "map.js"), "utf8");
+    const mapJs = systemReadSync({ systemDir: ctx.systemDir }, "engine/map.js");
     if (!/MAP_ZOOM\.max_scale_ratio/.test(mapJs))
       return { result: "FAIL", detail: "engine/map.js does not read MAP_ZOOM.max_scale_ratio — the ceiling in the code is not the ceiling in the config" };
     const literals = [...mapJs.matchAll(/from\.scale\s*\*\s*(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1]));

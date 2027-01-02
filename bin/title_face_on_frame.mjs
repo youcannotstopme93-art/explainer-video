@@ -16,6 +16,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, "..");
@@ -23,7 +24,7 @@ const [epDirArg, blockId, filmPng, tArg] = process.argv.slice(2);
 const epDir = path.resolve(epDirArg || ".");
 const t = Number(tArg || 2);
 const BAND = { x: 0, y: 680, w: 1920, h: 320 };
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 const { TITLE_FONT } = await import(path.join(SYSTEM, "engine/title_font.js"));
 
 const grayBand = (png) => {

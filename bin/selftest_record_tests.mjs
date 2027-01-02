@@ -47,5 +47,13 @@ t("an edited record fails its seal", r.result === "FAIL", String(r.detail).slice
 { const src = fs.readFileSync(path.join(ROOT, "engine/gate_journal.mjs"), "utf8");
   t("the digest skips test files of every extension", /tests\?\\\.\(mjs\|js\|py\)/.test(src)); }
 
+/* the measurement digest covers the files that change the picture, and nothing else */
+{ const { measurementDigest, MEASUREMENT_FILES } = await import("../engine/gate_journal.mjs");
+  const before = measurementDigest(ROOT);
+  t("the measurement digest names the files that draw the picture", MEASUREMENT_FILES.includes("bin/titlecheck.mjs") && MEASUREMENT_FILES.includes("engine/block.html"), MEASUREMENT_FILES.length + " files");
+  t("it does not cover the rules or the tests", !MEASUREMENT_FILES.some((f) => /constitution|tests/.test(f)));
+  t("it is stable across calls", before === measurementDigest(ROOT));
+}
+
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fails ? 1 : 0);

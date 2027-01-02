@@ -5,9 +5,10 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 const outFile = path.resolve(process.argv[2] || "/tmp/map_test.mp4");
 const seconds = Number(process.argv[3] || 5);
 const FPS = 30;

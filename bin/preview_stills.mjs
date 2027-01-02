@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startServer } from '../engine/server.mjs';
 import { launch } from '../engine/browser.mjs';
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, '..');
@@ -24,7 +25,7 @@ const pairs = String(opt('at', '')).split(',').filter(Boolean).map((s) => {
 });
 fs.mkdirSync(OUT, { recursive: true });
 
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, 'config.json'), 'utf8'));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 const EP = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
 /* The page clamps a frame index to B.frameCount, and the renderer sets that from
  * the frames it actually extracted. A stale 750 in the file makes the page ask

@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
 import { elementBox } from "../engine/elements.js";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, "..");
@@ -100,7 +101,7 @@ const PROBE = (box) => {
 };
 
 const { server, port } = await startServer({ systemRoot: SYSTEM, projectDir: OUT });
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 const browser = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
 const page = await (await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 })).newPage();
 

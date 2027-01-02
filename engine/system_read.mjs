@@ -16,6 +16,7 @@ export const REVIEWED_SYSTEM_READS = {
   "config.json": "where the browser lives",
   "gov/reference_standards.json": "the named reference per element type",
   "docs/DECISIONS_LOCKED.json": "the owner's locked decisions",
+  "docs/OLD_EPISODE_SPECS.json": "the old episode specs a selftest fixture compares against",
   "docs/SFX_CUES_APPROVED.json": "the owner's approved cue sheet, only when an episode declares sfxCues: system",
   "data/materials_manifest.json": "the licence record of every asset the system holds",
   "assets/sfx/manifest.json": "the sound library's own manifest",

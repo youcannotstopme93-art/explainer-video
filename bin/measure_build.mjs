@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { elementBox } from "../engine/elements.js";
 import { startServer } from "../engine/server.mjs";
 import { launch } from "../engine/browser.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, "..");
@@ -37,7 +38,7 @@ const FORCE = has("force");
 const EP = path.join(epDir, "episode.json");
 if (!fs.existsSync(EP)) { console.error(`[measure] no episode.json in ${epDir}`); process.exit(2); }
 const ep = JSON.parse(fs.readFileSync(EP, "utf8"));
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 
 /* ---- 1 · element rects, from the engine's own geometry ------------------- */
 let elCount = 0;

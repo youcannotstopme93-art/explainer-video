@@ -14,6 +14,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { loadLibrary } from "./sfx.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const sha256 = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const run = (cmd, args) => new Promise((res, rej) => {
@@ -847,7 +848,7 @@ if (process.argv[1] && process.argv[1].endsWith("mix.mjs")) {
   fs.mkdirSync(OUT, { recursive: true });
   const cueSheet = path.join(epDir, "sfx-cues.json");
   if (!fs.existsSync(cueSheet)) { console.error(`no reviewed sfx-cues.json in ${epDir}`); process.exit(2); }
-  const consDoc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+  const consDoc = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config/constitution.json"));
   const bal = consDoc.rules.find((r) => r.id === "SFX_BALANCE");
   mix(ep, epDir, OUT, SYSTEM, { cueSheet, settings: (bal && bal.threshold) || {} })
     .then((r) => {

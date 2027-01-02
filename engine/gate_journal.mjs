@@ -50,3 +50,23 @@ export function codeDigest(root) {
   }
   return h.digest("hex").slice(0, 12);
 }
+
+/* The digest that decides whether a stored MEASUREMENT is still valid covers the files
+ * that change the picture, not every file in the tree: adding a rule or a test must not
+ * throw away a title measurement of an unchanged film (independent review, 2 Jan 2027). */
+export const MEASUREMENT_FILES = [
+  "engine/title_ink.mjs", "engine/title_font.js", "engine/block.html", "engine/templates.js",
+  "engine/motion.js", "engine/elements.js", "engine/map.js", "engine/gold_rule.js",
+  "engine/film_remeasure.mjs", "bin/titlecheck.mjs",
+];
+
+export function measurementDigest(root) {
+  const h = crypto.createHash("sha256");
+  for (const f of MEASUREMENT_FILES) {
+    h.update(f);
+    h.update("\u0000");
+    try { h.update(fs.readFileSync(path.join(root, f))); } catch { h.update("missing"); }
+    h.update("\u0000");
+  }
+  return h.digest("hex");
+}

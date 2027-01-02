@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { importSource, mergeInto, loadRegistry, saveRegistry, completeness, loadSources, cacheFrom, walk, sha256File, kindOf } from "../engine/asset_registry.js";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
@@ -33,7 +34,7 @@ for (const s of sources) {
   /* hashed in batches, and the registry is saved after each batch: a census larger
    * than one run window keeps every file it has already read */
   const stats = { excluded: 0 };
-  const cfgAll = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+  const cfgAll = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
   const excludes = Array.isArray(cfgAll.source_excludes && cfgAll.source_excludes.names) ? cfgAll.source_excludes.names : [];
   const list = st.isDirectory() ? walk(s.path, [], new Set(), excludes, stats) : [s.path];
   const BATCH = 25;

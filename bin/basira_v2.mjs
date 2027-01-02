@@ -28,7 +28,7 @@ import { filmAudioBitrateK, filmAudioArgs, prepareFilmAudio } from "../engine/en
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
-import { journalName, codeDigest, inputsDigest } from "../engine/gate_journal.mjs";
+import { journalName, codeDigest, inputsDigest, measurementDigest } from "../engine/gate_journal.mjs";
 import { seal, sealed, verifySeal, appendSealed } from "../engine/evidence_seal.mjs";
 import { downgradeFast } from "../engine/gate_mode.mjs";
 import path from "node:path";
@@ -145,7 +145,7 @@ const EP = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"))
     }
   }
 }
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 // the mix takes its numbers from the same rule file the gate reads
 const CONS_DOC = loadConstitution(path.join(SYSTEM, "config", "constitution.json"));
 const SFX_RULE = CONS_DOC.rules.find((r) => r.id === "SFX_BALANCE");
@@ -385,6 +385,7 @@ async function renderBlock(page, block, chunkSeconds, attempts = 3) {
 import { cleanStage } from "./stage_clean.mjs";
 import { assertChunkHasPicture, blockPlateOf } from "./chunk_guard.mjs";
 import { blockInputKey, keyFile, readKey, chunkPlan } from "../engine/chunk_key.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 /* ---- 3b. blocks only: concat each block's chunks, no audio, no master ----- */
 async function assembleBlocks(timing = {}, blocks = EP.blocks) {
@@ -636,7 +637,7 @@ async function assembleEncode() {
         input: audio, out: prepared,
         ceilingDb: (() => {
           try {
-            const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+            const doc = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config/constitution.json"));
             const r = (doc.rules || []).find((x) => x.id === "TRUE_PEAK");
             const v = r && (typeof r.threshold === "number" ? r.threshold : r.threshold && r.threshold.db);
             return Number.isFinite(Number(v)) ? Number(v) : -1.5;
@@ -665,7 +666,7 @@ async function assembleEncode() {
         truePeakCeilingDb: (() => {
           /* the ceiling is the constitution's number, not one typed in the encoder */
           try {
-            const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+            const doc = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config/constitution.json"));
             const r = (doc.rules || []).find((x) => x.id === "TRUE_PEAK");
             const v = r && (typeof r.threshold === "number" ? r.threshold : r.threshold && r.threshold.db);
             return Number.isFinite(Number(v)) ? Number(v) : -1.5;
@@ -884,7 +885,7 @@ async function gate(film) {
   // glyph report: measured here, in the same fonts the film renders with
   let renderReport = ctxCache.renderReport ?? null;
   /* bound to the code that measured it and the film it measured (engine/render_report_binding.mjs) */
-  { const u = renderReportUsable(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) });
+  { const u = renderReportUsable(renderReport, { code: measurementDigest(SYSTEM), film: sha256(film) });
     if (!u.ok && renderReport) { log(`render report discarded: ${u.why}`); renderReport = null; } }
   /* the measurement lives in the project as render_report.json; the gate reads it
    * from there, so a number a person can read is the number the gate uses
@@ -894,7 +895,7 @@ async function gate(film) {
     if (fs.existsSync(rf)) {
       try {
         const fromDisk = JSON.parse(fs.readFileSync(rf, "utf8"));
-        const u = renderReportUsable(fromDisk, { code: codeDigest(SYSTEM), film: sha256(film) });
+        const u = renderReportUsable(fromDisk, { code: measurementDigest(SYSTEM), film: sha256(film) });
         if (u.ok) { renderReport = fromDisk; log("render report read from the project: bound to this code and this film"); }
         else log(`render report in the project is not usable: ${u.why}`);
       } catch (e) { log(`render report in the project is unreadable: ${e.message}`); }
@@ -965,7 +966,7 @@ async function gate(film) {
   // only a complete measurement is cached: caching a failed or half-run title
   // layer would make the next window skip the check and report nothing
   if (renderReport && renderReport.in_film && Array.isArray(renderReport.in_film.titles) && renderReport.in_film.titles.length)
-    { const bound = bindReport(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) });
+    { const bound = bindReport(renderReport, { code: measurementDigest(SYSTEM), film: sha256(film) });
       ctxCache.renderReport = bound; saveCtxCache();
       /* the measurement lives in the project, not only in a cache: a number nobody
        * can read in the repository is not evidence (independent review, 2 Jan 2027) */

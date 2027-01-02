@@ -12,12 +12,13 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const EP = path.join(SYSTEM, "projects", "_fixtures", "roanoke_sample");
 const PUB = path.join(EP, "public");
 /* paths come from the machine config, never typed into the system code */
-const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"), "utf8"));
+const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
 const dirOf = (id) => (CFG.sources || []).find((x) => x.id === id).path;
 const STOCK = dirOf("stock-expansion");
 const MIX = process.env.BASIRA_FIXTURE_AUDIO || path.join(dirOf("delivered-film-out"), "out", "recording_audio.wav");
@@ -133,7 +134,7 @@ ff("-f", "lavfi", "-i", `color=c=0x0b1a2a:s=1920x1080:d=3.008:r=${FPS}`, "-f", "
   "-t", "3.008", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", card);
 
 /* ---- the episode ------------------------------------------------------- */
-const stockManifest = JSON.parse(fs.readFileSync(path.join(SYSTEM, "data", "materials_manifest.json"), "utf8"));
+const stockManifest = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "data/materials_manifest.json"));
 const licOf = (f) => { const s = sha(f); const m = (stockManifest.materials || []).find((x) => x.sha256 === s); return m || null; };
 const ep = {
   id: "roanoke_sample", fixture: true, fps: FPS, width: 1920, height: 1080,

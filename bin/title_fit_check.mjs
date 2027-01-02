@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startServer } from '../engine/server.mjs';
 import { launch } from '../engine/browser.mjs';
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SYSTEM = path.resolve(HERE, '..');
@@ -44,7 +45,7 @@ if (process.argv[1] && process.argv[1].endsWith('title_fit_check.mjs')) {
   const EP = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
   const blocks = EP.blocks.filter((b) => !only.length || only.includes(b.id));
   const { server, port } = await startServer({ systemRoot: SYSTEM, projectDir: epDir, port: 0 });
-  const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, 'config.json'), 'utf8'));
+  const CFG = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config.json"));
   const br = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
   const ctx = await br.newContext({ viewport: { width: EP.width || 1920, height: EP.height || 1080 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();

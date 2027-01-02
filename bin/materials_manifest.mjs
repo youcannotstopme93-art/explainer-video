@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadRegistry } from "../engine/asset_registry.js";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const args = process.argv.slice(2);
@@ -16,7 +17,7 @@ const reg = loadRegistry(path.join(SYSTEM, "data", "asset_registry.json"));
 
 /* licence records, keyed by the sha the import measured from the disk */
 const licences = new Map();
-const readReport = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(SYSTEM, rel), "utf8")); } catch { return null; } };
+const readReport = (rel) => { try { const t = systemReadSync({ systemDir: SYSTEM }, rel); return t ? JSON.parse(t) : null; } catch { return null; } };
 for (const rel of ["data/stock_expansion_import.json", "data/archive_import.json"]) {
   const rep = readReport(rel);
   if (!rep) continue;

@@ -18,6 +18,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { requiredSubscribeTimes, missingSubscribeTimes, shorterThanFirstAppearance } from "./subscribe_rule.mjs";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 export const sha256 = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const runOut = (cmd, a) => new Promise((res, rej) => {
@@ -447,7 +448,7 @@ const CHECKS = {
     if (!ctx.film || !fs.existsSync(ctx.film)) return { result: "FAIL", detail: "no film to look for the logo in" };
     let box = ctx.logoBox || null;
     if (!box) {
-      const css = fs.readFileSync(path.join(ctx.systemDir, "engine", "block.html"), "utf8");
+      const css = systemReadSync({ systemDir: ctx.systemDir }, "engine/block.html");
       const g = (re, d) => { const m = css.match(re); return m ? Number(m[1]) : d; };
       box = { x: g(/#logo\{[^}]*left:\s*(\d+)px/, 56), y: g(/#logo\{[^}]*top:\s*(\d+)px/, 44), w: g(/#logo\{[^}]*width:\s*(\d+)px/, 130) };
     }
@@ -717,7 +718,7 @@ const CHECKS = {
     if (!g || !g.id) return { result: "FAIL", detail: "episode.json does not name the grade it was built with" };
     const known = (doc.grades || []).find((x) => x.id === g.id);
     if (!known) return { result: "FAIL", detail: `grade ${g.id} is not registered in config/grades.json` };
-    const html = fs.readFileSync(path.join(ctx.systemDir, "engine", "block.html"), "utf8");
+    const html = systemReadSync({ systemDir: ctx.systemDir }, "engine/block.html");
     const applies = html.includes(known.constants.multiply) && html.includes(String(known.constants.alpha));
     if (!applies) return { result: "FAIL", detail: `grade ${g.id} is registered but the renderer does not apply its constants` };
     return { result: "PASS", detail: `grade ${g.id}: ${known.constants.multiply} at ${known.constants.alpha} applied by ${known.applied_by}` };
@@ -1060,7 +1061,7 @@ const CHECKS = {
     if (titleCount && cues.length >= titleCount * 0.8)
       return { result: "FAIL", detail: `${cues.length} cues against ${titleCount} titles — auto-generation indicator, cues must follow events not every line of text` };
 
-    const man = JSON.parse(fs.readFileSync(path.join(ctx.systemDir, "assets", "sfx", "manifest.json"), "utf8"));
+    const man = JSON.parse(systemReadSync({ systemDir: ctx.systemDir }, "assets/sfx/manifest.json"));
     const byFile = new Map(man.items.map((i) => [i.file, i]));
     const noProv = cues.filter((c) => !c.provenance);
     if (noProv.length) return { result: "FAIL", detail: `${noProv.length} cue(s) without provenance` };

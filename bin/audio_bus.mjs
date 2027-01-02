@@ -30,6 +30,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import os from "node:os";
+import { systemReadSync } from "../engine/system_read.mjs";
 
 const sha256 = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 const ff = (args) => spawnSync("ffmpeg", args, { encoding: "buffer", maxBuffer: 1 << 30 });
@@ -322,7 +323,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
   const film = path.resolve(opt("film", path.join(epDir, "out", "episode.mp4")));
   const SYSTEM = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-  const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "constitution.json"), "utf8"));
+  const doc = JSON.parse(systemReadSync({ systemDir: SYSTEM }, "config/constitution.json"));
   const limits = limitsFromConstitution(doc);
   try {
     const r = args.includes("--apply")
