@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
- "generated_at_head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
- "code_commit_tested": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
- "generated_at": "2027-01-02T12:23:14.894Z",
+ "head": "19fe5dfa4169ef5164e01f78292a9c8333c65695",
+ "generated_at_head": "19fe5dfa4169ef5164e01f78292a9c8333c65695",
+ "code_commit_tested": "19fe5dfa4169ef5164e01f78292a9c8333c65695",
+ "generated_at": "2027-01-02T12:23:59.190Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -539,33 +539,33 @@
   },
   {
    "id": "GATE_WIRING",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "1",
    "title": "every threshold is wired to a rule",
-   "root_cause": "the five rules are wired, and the false 'declared only' is reverted — the commit that carries the fix",
-   "fix_commit": "4232364",
+   "root_cause": "at ee3428c bin/gate_wiring_tests.mjs named its fixture by absolute path (/tmp/negfix, /tmp/gate_pos2/out/episode.mp4), so the suite ran only on the machine where those directories happened to exist and exited 2 with missing fixture anywhere else — the wiring of the gate to its tools was unproven outside one machine",
+   "fix_commit": "dabcd74",
    "files": [
-    "VERSIONS.lock",
-    "bin/closure_record_tests.mjs",
-    "bin/evidence_bundle.mjs",
-    "bin/measure_build.mjs",
-    "bin/measure_titles_on_film_tests.mjs",
-    "bin/phase_reports.mjs"
+    "bin/gate_wiring_tests.mjs"
    ],
-   "sha_file": "bin/evidence_bundle.mjs",
-   "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855",
+   "sha_file": "bin/gate_wiring_tests.mjs",
+   "sha256": "77a00ebdb92ad7956ba7f1e56ebe7e0987ded8c2eebdeb457c72a71bcb1e63e5",
    "sha_at_commit": {
-    "commit": "4232364",
-    "file": "bin/evidence_bundle.mjs",
-    "sha256": "7b1f17528461384cd03a5fae98a6a5acaacf4965bb9579ca28f072401aaff855"
+    "commit": "dabcd74",
+    "file": "bin/gate_wiring_tests.mjs",
+    "sha256": "77a00ebdb92ad7956ba7f1e56ebe7e0987ded8c2eebdeb457c72a71bcb1e63e5"
    },
-   "positive_test": "bin/closure_record_tests.mjs — run on the fix commit",
-   "negative_test": "",
-   "adversarial_test": "",
-   "exit_before": null,
-   "exit_after": null,
-   "next_step": "measured before/after with git archive 4232364^ into /tmp/before-GATE_WIRING, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+   "positive_test": "bin/gate_wiring_tests.mjs at HEAD: exit 0 — 3/3: mix_gate.mjs, check_button_only.mjs and frame_ink_boxes.mjs each replaced by a failing stub, the gate exits 1 and the dependent item stops being PASS (docs/evidence/GATE_WIRING/after.log)",
+   "negative_test": "the same file against git archive ee3428c in /tmp/before-gw with its hardcoded /tmp fixtures absent: exit 2, missing fixture /tmp/negfix or film /tmp/gate_pos2/out/episode.mp4 — the suite cannot run anywhere but its author machine (docs/evidence/GATE_WIRING/before.log)",
+   "adversarial_test": "a tool that silently stops producing output is exactly what the stubs simulate: with frame_ink_boxes.mjs failing, item 8 is UNVERIFIED and the gate exits 1; with check_button_only.mjs failing, item 6 is FAIL — a perfect tool nobody calls no longer passes",
+   "exit_before": 2,
+   "exit_after": 0,
+   "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+   "fix_commit_match": "code — dabcd74 is the commit whose message names gate_wiring building its own fixture, and the diff replaces the absolute /tmp paths with projects/_cleanroom; the parent carries the absolute paths",
+   "impact_review": "the fixture is a real film, projects/_cleanroom/out/cleanroom.mp4, and the stubs are injected into the real gate run: each one changes the verdict and the exit code. No threshold moved.",
+   "evidence": [
+    "docs/evidence/GATE_WIRING/before.log",
+    "docs/evidence/GATE_WIRING/after.log"
+   ]
   },
   {
    "id": "SYSTEM_READ",

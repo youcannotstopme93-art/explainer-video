@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
- "generated_at_head": "228a02e4811afccd9b775aa3fc7643cc5acd7772",
+ "head": "19fe5dfa4169ef5164e01f78292a9c8333c65695",
+ "generated_at_head": "19fe5dfa4169ef5164e01f78292a9c8333c65695",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -9,12 +9,12 @@
   "closed_by_reviewer": 64,
   "not_closed": 18,
   "current_closed": 64,
-  "closure_says_open": 16,
+  "closure_says_open": 15,
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
-  "closure_says_closed": 17,
-  "both_closed": 13,
+  "closure_says_closed": 18,
+  "both_closed": 14,
   "closed_one_side_only": [
    {
     "id": "C-01",
@@ -242,11 +242,6 @@
     "closure_status": "OPEN"
    },
    {
-    "id": "GATE_WIRING",
-    "reviewer_status": "VERIFIED",
-    "closure_status": "OPEN"
-   },
-   {
     "id": "SYSTEM_READ",
     "reviewer_status": "VERIFIED",
     "closure_status": "OPEN"
@@ -292,7 +287,7 @@
     "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 20,
+  "with_run_logs": 21,
   "no_source": 1
  },
  "rows": [
@@ -1702,7 +1697,7 @@
    "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
-   "evidence": "bin/closure_record_tests.mjs — run on the fix commit",
+   "evidence": "docs/evidence/GATE_WIRING/after.log",
    "evidence_historical": "الليدجر بيقول OPEN؛ المراجع تحقق: 3/3 في بيئة نضيفة.",
    "tests": {
     "positive": "gate_wiring_tests.mjs",
@@ -1711,9 +1706,12 @@
    },
    "maps_to": "RF-02",
    "kind": "defect",
-   "closure_status": "OPEN",
+   "closure_status": "CLOSED",
    "remaining": "القياس على جهاز المالك",
-   "run_log": []
+   "run_log": [
+    "docs/evidence/GATE_WIRING/before.log",
+    "docs/evidence/GATE_WIRING/after.log"
+   ]
   },
   {
    "id": "SYSTEM_READ",
