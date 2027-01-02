@@ -862,6 +862,30 @@
    "exit_before": 1,
    "exit_after": 0,
    "impact_review": "no threshold or approved setting changed; a missing record moves from FAIL to UNVERIFIED and delivery is still blocked."
+  },
+  {
+   "id": "CR-07",
+   "status": "CLOSED",
+   "phase": "2",
+   "title": "فحص الـSFX بيقرا مجلد المخرجات بدل ملف الحلقة",
+   "root_cause": "check_sfx_tracks and the balance check built the cue-sheet path from ctx.outDir, so a project whose sfx-cues.json sits beside its episode.json was read as having 0 cues or no sheet at all.",
+   "fix_commit": "74178b5",
+   "files": [
+    "bin/constitution_v2.mjs",
+    "bin/evidence/repro_CR-07.mjs"
+   ],
+   "sha256": "3b60b5268c5d151c10c05b2e05c70015d30a3db40a1563f43e0cdb3bbc3ec32f",
+   "sha_at_commit": {
+    "commit": "74178b5",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "3b60b5268c5d151c10c05b2e05c70015d30a3db40a1563f43e0cdb3bbc3ec32f"
+   },
+   "positive_test": "bin/evidence/repro_CR-07.mjs on the fix — 'cue sheet has 1 cues' (exit_after 0)",
+   "negative_test": "the same script on the old code — 'cue sheet has 0 cues', the empty sheet in out/ (exit_before 1)",
+   "adversarial_test": "the project's own sheet carries a cue while out/sfx-cues.json is empty: a check that reads the output folder cannot see it",
+   "exit_before": 1,
+   "exit_after": 0,
+   "impact_review": "no threshold changed; the check now judges the episode's own approved sheet, which is what the rule means. The mix path (out/mix.m4a) is untouched."
   }
  ],
  "constraints": [
