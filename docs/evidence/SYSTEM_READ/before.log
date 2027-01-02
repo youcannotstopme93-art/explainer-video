@@ -1,0 +1,17 @@
+# SYSTEM_READ — before the fix
+
+item: SYSTEM_READ (phase 1)
+tree: git archive c3b9512fbc6222ba173951577352525009112ad6 (parent of 2ff173a, the commit that builds the door) in /tmp/before-sr
+test file: bin/system_read_audit_tests.mjs sha256 cbf8447217f70f7090ce6ee41f13be215466d42120cf8ad8367bec9a07077cc8 (the audit script; it scans the tree it runs in, so it is the same file on both sides)
+command: cd /tmp/before-sr && node bin/system_read_audit_tests.mjs
+cwd: /tmp/before-sr · HEAD: c3b9512fbc6222ba173951577352525009112ad6
+date: 2027-01-02T14:25:22+02:00
+
+```
+FAIL no runtime file reads a system path with fs.readFileSync — bin/asset_registry.mjs:36 const cfgAll = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.js | bin/audio_bus.mjs:325 const doc = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config", "co | bin/basira_v2.mjs:148 const CFG = JSON.parse(fs.readFileSync(path.join(SYSTEM, "config.json"
+PASS a reviewed path is read
+PASS an unreviewed path is refused
+```
+exit code: 1
+
+the defect: rules read other system files with a direct fs.readFileSync on a joined system path — asset_registry.mjs:36, audio_bus.mjs:325, basira_v2.mjs:148 and more. Nothing refused a new read, and nothing recorded which system files a run had read.
