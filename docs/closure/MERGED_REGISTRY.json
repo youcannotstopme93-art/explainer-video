@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": null,
- "generated_at_head": null,
+ "head": "164d30f99697b91e27e31468d2d5fddb148c4a63",
+ "generated_at_head": "164d30f99697b91e27e31468d2d5fddb148c4a63",
  "summary": {
   "rows": 96,
   "defects": 82,
