@@ -699,6 +699,126 @@
    "exit_after": null,
    "next_step": "measured before/after with git archive 8537aab^ into /tmp/before-EPISODE_ONLY_RULES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
    "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+  },
+  {
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
+   "root_cause": "the master loudness was judged from a JSON record instead of the delivered stream, so a file that was not 320k could pass on a claim",
+   "fix_commit": "6b9844d",
+   "files": [
+    "bin/constitution_v2.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94",
+   "sha_at_commit": {
+    "commit": "6b9844d",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
+   },
+   "positive_test": "MASTER_AUDIO_320K on a real 320k master passes",
+   "negative_test": "a 128k file claiming 448k fails",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 6b9844d^ into /tmp/before-P0_MASTER_AUDIO_FROM_STREAM, run the suite there (exit_before), then on 6b9844d (exit_after)"
+  },
+  {
+   "id": "P0_FIRST_RUN_PROOF",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "إثبات أول رن من قياس خام مش من كاش",
+   "root_cause": "a first run could pass by reusing a sealed measurement cache instead of measuring the raw material",
+   "fix_commit": "4ad5fb2",
+   "files": [
+    "bin/constitution_v2.mjs"
+   ],
+   "sha_file": "bin/constitution_v2.mjs",
+   "sha256": "1a723abdd64deecbc57774c0dc0fbb9514157a584b7f94bd38a491ba57c3bb46",
+   "sha_at_commit": {
+    "commit": "4ad5fb2",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "1a723abdd64deecbc57774c0dc0fbb9514157a584b7f94bd38a491ba57c3bb46"
+   },
+   "positive_test": "a first run passes with two passes that both measure from the raw material",
+   "negative_test": "reusing a sealed cache is refused",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 4ad5fb2^ into /tmp/before-P0_FIRST_RUN_PROOF, run the suite there (exit_before), then on 4ad5fb2 (exit_after)"
+  },
+  {
+   "id": "P0_CLEANROOM",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "cleanroom قابل لإعادة الفحص من الريبو",
+   "root_cause": "the clean-room project was not in the tree, so the gate could not be reproduced from a clean clone",
+   "fix_commit": "9960dd9",
+   "files": [
+    "projects/_cleanroom/episode.json"
+   ],
+   "sha_file": "projects/_cleanroom/episode.json",
+   "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe",
+   "sha_at_commit": {
+    "commit": "9960dd9",
+    "file": "projects/_cleanroom/episode.json",
+    "sha256": "248029e2a37740efdfd8d25abe08d1e0c8f80ae910ccdb7a14e15275263da9fe"
+   },
+   "positive_test": "the gate runs from a clean clone",
+   "negative_test": "a missing words.json stops the run with a named message",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 9960dd9^ into /tmp/before-P0_CLEANROOM, run the suite there (exit_before), then on 9960dd9 (exit_after)"
+  },
+  {
+   "id": "P0_EPISODE_JSON_BYTES",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "البوابة مايكتبش فوق episode.json",
+   "root_cause": "the gate wrote into episode.json, so checking the episode changed it",
+   "fix_commit": "c42b475",
+   "files": [
+    "bin/basira_v2.mjs"
+   ],
+   "sha_file": "bin/basira_v2.mjs",
+   "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6",
+   "sha_at_commit": {
+    "commit": "c42b475",
+    "file": "bin/basira_v2.mjs",
+    "sha256": "95dbfc55ac84e8b52d12a45e3982844a251fa0cd61bc813c1df2796e2f0ea3f6"
+   },
+   "positive_test": "the episode keeps its digest after a gate run",
+   "negative_test": "any write by the gate is refused",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive c42b475^ into /tmp/before-P0_EPISODE_JSON_BYTES, run the suite there (exit_before), then on c42b475 (exit_after)"
+  },
+  {
+   "id": "P0_TITLE_HEIGHT_FIXTURE",
+   "status": "OPEN",
+   "phase": "0",
+   "title": "فيكستشر ارتفاع الحرف",
+   "root_cause": "the title height had no fixture of known height, so a measurement could not be told right from wrong",
+   "fix_commit": "396da8c",
+   "files": [
+    "bin/glyph_height_known_tests.mjs"
+   ],
+   "sha_file": "bin/glyph_height_known_tests.mjs",
+   "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1",
+   "sha_at_commit": {
+    "commit": "396da8c",
+    "file": "bin/glyph_height_known_tests.mjs",
+    "sha256": "f1feb5cd943c4502325bf9f5d93556d4cf6571c688a74c04ac7fbceb93d876c1"
+   },
+   "positive_test": "a 100 px glyph measures 100",
+   "negative_test": "a different height fails",
+   "adversarial_test": "",
+   "exit_before": null,
+   "exit_after": null,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 396da8c^ into /tmp/before-P0_TITLE_HEIGHT_FIXTURE, run the suite there (exit_before), then on 396da8c (exit_after)"
   }
  ],
  "constraints": [

@@ -89,7 +89,10 @@ for (const ph of ["0", "1", "2"]) {
     L.push("No item in the ledger carries a closure record for this phase. That is the finding: the work done in this phase was reported in prose, and none of it has a record with the owner's seven elements. It is listed OPEN in the coverage table below rather than closed by memory.");
     L.push("");
   }
-  const gaps = mine.map((it) => ({ id: it.id, miss: SEVEN(it) })).filter((g) => g.miss.length);
+  /* only a closure can be missing its proof: an OPEN item is not claiming
+   * anything, and the report prints its status and what it still owes */
+  const gaps = mine.filter((it) => it.status === "CLOSED" || it.status === "CLOSED_CODE_ONLY")
+    .map((it) => ({ id: it.id, miss: SEVEN(it) })).filter((g) => g.miss.length);
   if (gaps.length) {
     console.error(`${phaseName[ph]}: refusing to generate a report — ${gaps.length} item(s) are missing part of the seven`);
     for (const g of gaps) console.error(`  ${g.id}: missing ${g.miss.join(", ")}`);
@@ -117,7 +120,7 @@ for (const ph of ["0", "1", "2"]) {
     L.push(`- exit_before: ${Number.isInteger(it.exit_before) ? it.exit_before : "—"} · exit_after: ${Number.isInteger(it.exit_after) ? it.exit_after : "—"}`);
     L.push(`- Impact review: ${esc(it.impact_review || "—")}`);
     const miss = missing(it);
-    if (miss.length) L.push(`- **Missing for CLOSED:** ${miss.join("; ")}`);
+    if (miss.length) L.push(`- **Still owed (status ${statusOf(it)}):** ${miss.join("; ")}`);
     if (it.not_proven_why) L.push(`- Not proven because: ${esc(it.not_proven_why)}`);
     if (it.next_step) L.push(`- Next step: ${esc(it.next_step)}`);
     L.push("");
