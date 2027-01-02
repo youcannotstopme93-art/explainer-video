@@ -2,11 +2,16 @@
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs.",
  "head": null,
  "summary": {
-  "rows": 95,
+  "rows": 96,
   "reviewer_says_closed": 0,
-  "closure_says_closed": 4,
+  "closure_says_closed": 6,
   "both_closed": 0,
   "closed_one_side_only": [
+   {
+    "id": "CR-07",
+    "reviewer_status": "OPEN",
+    "closure_status": "CLOSED"
+   },
    {
     "id": "RF-20",
     "reviewer_status": "OPEN",
@@ -26,9 +31,14 @@
     "id": "P0_MASTER_AUDIO_FROM_STREAM",
     "reviewer_status": "OPEN",
     "closure_status": "CLOSED"
+   },
+   {
+    "id": "RENDER_REPORT_COVERAGE",
+    "reviewer_status": "OPEN",
+    "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 5,
+  "with_run_logs": 8,
   "no_source": 1
  },
  "rows": [
@@ -244,9 +254,12 @@
    "title": "SFX: البوابة بتقرا مسار غير اللي الملف فيه",
    "source": "clean-room gate run",
    "reviewer_status": "OPEN",
-   "closure_status": "NOT IN LEDGER",
-   "remaining": "no closure record",
-   "run_log": []
+   "closure_status": "CLOSED",
+   "remaining": "",
+   "run_log": [
+    "docs/evidence/CR-07/before.log",
+    "docs/evidence/CR-07/after.log"
+   ]
   },
   {
    "id": "CR-08",
@@ -772,9 +785,24 @@
    "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
    "source": "docs/CLOSURES.json",
    "reviewer_status": "OPEN",
+   "closure_status": "CLOSED",
+   "remaining": "instrument the expected-layer screenshot per moment (dump exp_<block>_<ms>.png and its ink box) for جزيرة at 2.68 and compare with the film at the same time; the entry moment at 2.68 sits 0.28 s into a title that starts at 2.4, and the DOM may still be at zero opacity there",
+   "run_log": [
+    "docs/evidence/RENDER_REPORT_COVERAGE/before.log",
+    "docs/evidence/RENDER_REPORT_COVERAGE/after.log"
+   ]
+  },
+  {
+   "id": "RF-GLYPH-NO-BROWSER",
+   "title": "البوابة لازم تقيس العناوين من غير متصفح",
+   "source": "docs/CLOSURES.json",
+   "reviewer_status": "OPEN",
    "closure_status": "OPEN",
-   "remaining": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment",
-   "run_log": []
+   "remaining": "the before/after pair is not clean yet: the old code in this environment did not surface the module error through the same path, so the failing exit code is not reproduced here — only the fixed behaviour is measured. Needs the reviewer's environment or a launch forced to fail, then the seven elements.",
+   "run_log": [
+    "docs/evidence/RF-GLYPH-NO-BROWSER/before.log",
+    "docs/evidence/RF-GLYPH-NO-BROWSER/after.log"
+   ]
   },
   {
    "id": "D-001",

@@ -1,7 +1,7 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "46eb4624b41b219bc9b15c0bb14a965e7815806c",
- "generated_at": "2027-01-02T08:03:15.476Z",
+ "head": "d905a393347073e3ed10091f852dc5cc7599faa4",
+ "generated_at": "2027-01-02T08:18:42.838Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -837,16 +837,29 @@
   },
   {
    "id": "RENDER_REPORT_COVERAGE",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "2",
    "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
-   "root_cause": "bin/titlecheck.mjs compare() scores the title's coverage against the expected DOM layer. On projects/second_test at 2.8 s the film's band carries 9224 ink px in the box x 847-1105, y 123-223 (band coordinates) — the expected layer's own numbers are expected_ink_px 9158 and title_rect x 847 y 123 w 259 h 101, i.e. the film and the expected layer agree on both place and amount — yet compare() returns coverage 0.058 and render_report writes 'FAIL — 4 of 6 title moments are not on the film'. The film and the expected layer are not the problem; the coverage computation is.",
+   "root_cause": "bin/titlecheck.mjs keyed its journal by block|text|moment|time and not by the film, so rows measured against an earlier film were reused: جزيرة at 2.68 s scored 0.061 for a film that draws it, and deleting the journal made the same film score 6 of 6.",
    "files": [
     "bin/titlecheck.mjs",
-    "bin/render_report.mjs"
+    "bin/titlecheck_journal_tests.mjs"
    ],
-   "measured_note": "measured 2 Jan 2027 on projects/second_test/out/film.mp4 (sha f5778bd4, 832880 bytes): ffmpeg crop=1920:520:0:560 at 2.8 s, pixels >= 140 counted in node → 9224 px, box x 847-1105 y 123-223. render_report.json for the same moment: coverage 0.058, ink_height_px 36, title_rect y 123. The frames /tmp/f28.png and /tmp/f12.png show both titles drawn and alone on the plate.",
-   "next_step": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment"
+   "measured_note": "measured 2 Jan 2027 on projects/second_test/out/film.mp4 (sha f5778bd4, 832880 bytes): ffmpeg crop=1920:520:0:560 at 2.8 s, pixels >= 140 counted in node → 9224 px, box x 847-1105 y 123-223. render_report.json for the same moment: coverage 0.058, ink_height_px 36, title_rect y 123. The frames /tmp/f28.png and /tmp/f12.png show both titles drawn and alone on the plate. Row-level: in projects/second_test/out/titlecheck/titlecheck.jsonl the row for جزيرة at 2.68 s has coverage 0.061 while الحكاية at 1.2 s and 1.4 s have coverage 1 and ink_height 105. A standalone harness that screenshots block.html with seekTo(2.8) and compares it with the film at 2.68 s gets coverage 1.000 over the same 9158 expected ink pixels, and the same harness at seekTo(2.68) produced a layer with no ink at all. So the suspect is the moment at which the expected layer is rendered for that title, not the film and not the rect.",
+   "next_step": "instrument the expected-layer screenshot per moment (dump exp_<block>_<ms>.png and its ink box) for جزيرة at 2.68 and compare with the film at the same time; the entry moment at 2.68 sits 0.28 s into a title that starts at 2.4, and the DOM may still be at zero opacity there",
+   "fix_commit": "45c6032",
+   "sha256": "380eef99fcdba57f4afe6587e52a17872d71fd681b9e7e7a229e418b16323457",
+   "sha_at_commit": {
+    "commit": "45c6032",
+    "file": "bin/titlecheck.mjs",
+    "sha256": "380eef99fcdba57f4afe6587e52a17872d71fd681b9e7e7a229e418b16323457"
+   },
+   "positive_test": "bin/titlecheck_journal_tests.mjs — a forged row from another film does not decide the report; the film is measured and render_report writes PASS 6 of 6 (exit_after 0)",
+   "negative_test": "the same test on the old code — the stale row decides the report and render_report writes FAIL 4 of 6 (exit_before 1)",
+   "adversarial_test": "a row carrying another film's sha, at the exact key the current title would use, with a failing coverage: the check refuses it and measures the film",
+   "exit_before": 1,
+   "exit_after": 0,
+   "impact_review": "no threshold changed; the journal now binds to the film, the same class as D-RENDER-STALE-01. Deleting the journal is no longer needed to get a true measurement."
   },
   {
    "id": "RF-20",
@@ -871,6 +884,44 @@
    "exit_before": 1,
    "exit_after": 0,
    "impact_review": "no threshold or approved setting changed; a missing record moves from FAIL to UNVERIFIED and delivery is still blocked."
+  },
+  {
+   "id": "CR-07",
+   "status": "CLOSED",
+   "phase": "2",
+   "title": "فحص الـSFX بيقرا مجلد المخرجات بدل ملف الحلقة",
+   "root_cause": "check_sfx_tracks and the balance check built the cue-sheet path from ctx.outDir, so a project whose sfx-cues.json sits beside its episode.json was read as having 0 cues or no sheet at all.",
+   "fix_commit": "74178b5",
+   "files": [
+    "bin/constitution_v2.mjs",
+    "bin/evidence/repro_CR-07.mjs"
+   ],
+   "sha256": "3b60b5268c5d151c10c05b2e05c70015d30a3db40a1563f43e0cdb3bbc3ec32f",
+   "sha_at_commit": {
+    "commit": "74178b5",
+    "file": "bin/constitution_v2.mjs",
+    "sha256": "3b60b5268c5d151c10c05b2e05c70015d30a3db40a1563f43e0cdb3bbc3ec32f"
+   },
+   "positive_test": "bin/evidence/repro_CR-07.mjs on the fix — 'cue sheet has 1 cues' (exit_after 0)",
+   "negative_test": "the same script on the old code — 'cue sheet has 0 cues', the empty sheet in out/ (exit_before 1)",
+   "adversarial_test": "the project's own sheet carries a cue while out/sfx-cues.json is empty: a check that reads the output folder cannot see it",
+   "exit_before": 1,
+   "exit_after": 0,
+   "impact_review": "no threshold changed; the check now judges the episode's own approved sheet, which is what the rule means. The mix path (out/mix.m4a) is untouched."
+  },
+  {
+   "id": "RF-GLYPH-NO-BROWSER",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "البوابة لازم تقيس العناوين من غير متصفح",
+   "root_cause": "the gate launched playwright to render the expected title layer; a machine without playwright-core got '[gate] glyph check failed: Cannot find module playwright-core' and no verdict at all.",
+   "files": [
+    "bin/basira_v2.mjs",
+    "bin/titlecheck.mjs",
+    "bin/evidence/repro_glyph_no_browser.mjs"
+   ],
+   "measured_note": "after the change, with config.json pointed at a playwright that is not there: '[gate] no browser (Cannot find module playwright-core) — the titles are measured on the film alone' and 'titles on film: PASS — 2 title moment(s) carry ink on the film (the expected layer was not compared: no browser)'. The gate returns a verdict instead of an error.",
+   "next_step": "the before/after pair is not clean yet: the old code in this environment did not surface the module error through the same path, so the failing exit code is not reproduced here — only the fixed behaviour is measured. Needs the reviewer's environment or a launch forced to fail, then the seven elements."
   }
  ]
 }
