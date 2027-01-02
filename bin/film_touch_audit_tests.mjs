@@ -27,9 +27,10 @@ while ((m = re.exec(src))) {
     else if (src[j] === "}") { depth--; if (!depth) { bodies.set(m[1], src.slice(start, j)); break; } }
   }
 }
-const TOUCH = [/ctx\.film/, /ctx\.video/, /ctx\.frames/, /ctx\.blackGaps/, /ctx\.loudness/, /ctx\.renderReport/,
-  /ffprobe/, /ffmpeg/, /ctx\.audio/, /ctx\.words/, /ctx\.titles/, /ctx\.sentences/, /ctx\.approvedAudioDuration/,
-  /ctx\.narrator/, /ctx\.outDir/, /ctx\.duration/, /ctx\.epDir/, /readFileSync|existsSync|statSync/, /measureInkAt/];
+/* strict: reading a path or an episode field is not touching the film. Only a
+ * measurement of the film, the frames or the render report counts. */
+const TOUCH = [/ctx\.film/, /ctx\.video\b/, /ctx\.frames/, /ctx\.blackGaps/, /ctx\.loudness/,
+  /ctx\.renderReport/, /ffprobe/, /ffmpeg/, /measureInkAt/];
 
 /* rules that judge the episode document and are mandatory for that reason */
 /* the register of rules that read neither the film nor a media file, with the reason

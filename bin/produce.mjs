@@ -25,6 +25,21 @@ const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const opt = (k) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : null; };
 
 /* the cycle. Each stage names the rule or the tool that refuses it. */
+/* A reviewer without a browser can still verify the artefacts; what they cannot do is
+ * render. Say that in one sentence with the exact command, instead of failing inside a
+ * stage with a stack trace (independent review, 2 Jan 2027). */
+export function browserProblem(root) {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(root, "config.json"), "utf8"));
+    const pw = cfg.playwrightPath ? path.resolve(root, cfg.playwrightPath) : null;
+    const chrome = cfg.chromePath ? path.resolve(root, cfg.chromePath) : null;
+    if (pw && !fs.existsSync(pw)) return `config.json names playwrightPath ${cfg.playwrightPath}, which is not on this machine`;
+    if (chrome && !fs.existsSync(chrome)) return `config.json names chromePath ${cfg.chromePath}, which is not on this machine`;
+    if (!pw && !chrome) return "config.json names no playwrightPath and no chromePath, so the renderer has no browser";
+    return null;
+  } catch (e) { return `config.json could not be read (${e.message})`; }
+}
+
 export const STAGES = [
   { id: "verify", rule: "VERSIONS / CONSTITUTION", run: (ep) => ["bin/verify_versions.mjs"], cwd: ROOT },
   /* the gate's own selftest is a stage, not a habit: an audit found the cycle
@@ -71,6 +86,18 @@ if (isMain) {
   const stages = plan(opt("from"), opt("to"));
   if (!stages) { console.error("produce: bad --from/--to"); process.exit(2); }
   const log = [];
+  /* the renderer needs a browser; a machine without one is BLOCKED, not broken */
+  const needsBrowser = stages.some((s) => s.id === "render" || s.id === "measure" || s.id === "elements");
+  const bp = needsBrowser ? browserProblem(ROOT) : null;
+  if (bp) {
+    const cmd = "npm i playwright-core && npx playwright-core install chromium";
+    console.error(`BLOCKED: ${bp}.`);
+    console.error(`  the artefacts in the project are still verifiable without a render. To render here: ${cmd}`);
+    console.error(`  then point config.json at it (playwrightPath is the folder that contains playwright-core, chromePath is the browser binary).`);
+    console.log(JSON.stringify({ stopped: "render", rule: "BROWSER", blocked: true, reason: bp, install: cmd, stages: [] }, null, 1));
+    process.exit(3);
+  }
+
   for (const s of stages) {
     const [cmd, ...rest] = s.run(epDir);
     const t0 = Date.now();

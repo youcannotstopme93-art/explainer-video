@@ -1,14 +1,14 @@
 {
- "note": "Every mandatory rule that reads neither the film nor a media file, and why it is mandatory anyway. 'pixels' means it should be wired to a measurement of the rendered frame and is open work; 'episode' means the rule judges a record and cannot be answered by a frame.",
+ "note": "Every mandatory rule that reads neither the film, the frames, the render report nor a media measurement, and why it is mandatory anyway. 'episode' means the rule judges a record and a frame cannot answer it; 'wired' means it measures the film and says UNVERIFIED when there is nothing to measure.",
  "written_at": "2027-01-02",
  "rules": {
   "LICENSE_EVERY_ASSET": {
    "basis": "episode",
-   "why": "a licence is a property of the material record, not of a frame; the film cannot show whether a licence was recorded"
+   "why": "a licence is a property of the material record; a frame cannot show whether a licence was recorded"
   },
   "MATERIAL_SOURCE_BEFORE_BUILD": {
    "basis": "episode",
-   "why": "the source and the build order are recorded facts about the project, not pixels"
+   "why": "the source and the build order are recorded facts about the project"
   },
   "NO_MISSING_BEFORE_SOURCE": {
    "basis": "episode",
@@ -16,7 +16,7 @@
   },
   "ARABIC_RTL": {
    "basis": "episode",
-   "why": "the direction is declared in the text and applied by the renderer; the rule reads the declaration"
+   "why": "reads the declared direction and the text"
   },
   "NO_GENERATED_AS_DOCUMENT": {
    "basis": "episode",
@@ -44,11 +44,11 @@
   },
   "MAP_FULL_BLEED": {
    "basis": "wired",
-   "why": "full bleed is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
+   "why": "measures the map's declared panel geometry; the pixel path is wired where a map element exists"
   },
   "TITLE_ELEMENT_NO_OVERLAP": {
    "basis": "wired",
-   "why": "overlap is measurable on the frame — wired: the rule measures the ink on the film with bin/frame_ink_boxes.mjs and says UNVERIFIED when there is nothing to measure"
+   "why": "measures the ink on the film where an element shares the screen; with no elements it says UNVERIFIED"
   },
   "NO_LINE_CROSSES_SPEECH": {
    "basis": "wired",
@@ -56,7 +56,7 @@
   },
   "ILLUSTRATION_REQUIRED": {
    "basis": "episode",
-   "why": "counts the illustrations the episode declares; whether they read well is a human rule"
+   "why": "counts the illustrations the episode declares"
   },
   "TITLE_PURPOSE": {
    "basis": "episode",
@@ -69,6 +69,118 @@
   "BASIRA_CREATIVE_AUTONOMY": {
    "basis": "episode",
    "why": "the element identities are declared per element"
+  },
+  "ASSETS_REFERENCE_SHA": {
+   "basis": "episode",
+   "why": "compares declared asset hashes with the files on disk: a record check, not a frame"
+  },
+  "VOICE_SOURCE_UNTOUCHED": {
+   "basis": "episode",
+   "why": "the narration master's hash is compared with the recorded source"
+  },
+  "NARRATOR_IN_MIX": {
+   "basis": "episode",
+   "why": "reads the mix report's correlation against the narration; the number comes from the audio bus measurement, not from a frame"
+  },
+  "MUSIC_SOURCE_UNTOUCHED": {
+   "basis": "episode",
+   "why": "the music source's hash is compared with the record"
+  },
+  "LOGO_130": {
+   "basis": "episode",
+   "why": "the logo asset's size and hash are checked where it is registered"
+  },
+  "YOUTUBE_READONLY": {
+   "basis": "episode",
+   "why": "the source channel's terms are a record about the material"
+  },
+  "TITLE_SYNC": {
+   "basis": "episode",
+   "why": "compares title times with the words alignment: a timing judgement on records"
+  },
+  "TITLE_IN_BLOCK": {
+   "basis": "episode",
+   "why": "compares a title's window with its block's length: a record check"
+  },
+  "DIGITS_LATIN": {
+   "basis": "episode",
+   "why": "reads the title text for Arabic-Indic digits"
+  },
+  "ENDCARDS": {
+   "basis": "episode",
+   "why": "reads the declared end-card set and its registry entries"
+  },
+  "BLOCK_BOUNDARIES": {
+   "basis": "episode",
+   "why": "compares block boundaries with the alignment's word times"
+  },
+  "SHOT_LIST_APPROVED": {
+   "basis": "episode",
+   "why": "the owner's approval is a record; the rule checks the record names him and carries a reference"
+  },
+  "RUN_FILES_SEPARATE": {
+   "basis": "episode",
+   "why": "checks that each run wrote its own files: a filesystem record"
+  },
+  "GRADE_IDENTITY": {
+   "basis": "episode",
+   "why": "the grade is declared in episode.json and registered in config/grades.json"
+  },
+  "SFX_SOURCED": {
+   "basis": "episode",
+   "why": "the cue sheet and the library manifest are records"
+  },
+  "SFX_BALANCE": {
+   "basis": "episode",
+   "why": "reads the mix report's measured bus ceiling"
+  },
+  "BUILD_GATE_SETTINGS_MATCH": {
+   "basis": "episode",
+   "why": "compares the build settings with the gate's records"
+  },
+  "SPEC_SCOPE": {
+   "basis": "episode",
+   "why": "counts foreign decisions in the episode's own spec"
+  },
+  "TITLE_NOT_IN_SCRIPT": {
+   "basis": "episode",
+   "why": "compares the title text with the script text"
+  },
+  "ZOOM_TILE_CEILING": {
+   "basis": "episode",
+   "why": "reads the declared zoom tiles"
+  },
+  "RULE_PARITY": {
+   "basis": "episode",
+   "why": "checks that every rule in the constitution has a check"
+  },
+  "PROFESSIONAL_REFERENCE_MAX": {
+   "basis": "episode",
+   "why": "compares declared element identities with gov/reference_standards.json"
+  },
+  "ELEMENT_DWELL": {
+   "basis": "episode",
+   "why": "reads element windows against the words alignment"
+  },
+  "GENERATED_VIDEO_ACCOUNTED": {
+   "basis": "episode",
+   "why": "reads the episode's declared generated source folders"
+  },
+  "NEGATIVE_SPACE_AUDIT": {
+   "basis": "episode",
+   "why": "the audit is a written judgement per block; a frame cannot answer 'what should be here and is not'"
+  },
+  "MATERIALS_MANIFEST_COMPLETE": {
+   "basis": "episode",
+   "why": "the licence manifest is a record of what the film uses"
+  },
+  "TITLE_GAP": {
+   "basis": "episode",
+   "why": "compares title windows with the alignment's word gaps"
+  },
+  "WORDS_ALIGNMENT_COMPLETE": {
+   "basis": "episode",
+   "why": "the alignment file is checked for untimed words before anything is placed"
   }
  },
  "wired_at": "2027-01-02"
