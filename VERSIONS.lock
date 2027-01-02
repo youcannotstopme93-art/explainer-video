@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T02:22:24.890Z",
+  "written_at": "2027-01-02T02:23:32.655Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
@@ -7,8 +7,8 @@
       "bytes": 93647
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "ade4c1d9027b508e27d4ecb89bf239b3276ef51d778424c51fb7118df09f40ca",
-      "bytes": 197208
+      "sha256": "76da7a426ff97acc1a98ad70cb03fc5f2510d3894589724275c083ee32c136d4",
+      "bytes": 197252
     },
     "bin/basira_v2.mjs": {
       "sha256": "f3aff6f6467b40c7f501b3e0bdc885c348fb7164543184eae9aa513e8a60dc1f",
@@ -253,7 +253,7 @@
   },
   "superseded": {
     "bin/constitution.mjs": {
-      "sha256": "60f818257c67bc5f0f7c984810bcaa7407dc024c274b538e4259d3aaeb49dc33",
+      "sha256": "b7e395166709e315a6cdfea894f0b90f8a160b9e8c409597df5c9ab42e6cbe2b",
       "bytes": 115186,
       "why": "first generation of the same program — kept on disk, not part of the live build"
     },

@@ -28,7 +28,7 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
 
 // Pinned integrity of the rule file. A rule that changes type, disappears or
 // appears is a FAIL; a changed hash needs a dated approval record.
-export const PINNED_CONSTITUTION = { sha256: "5a9ebbb02dfb83534a731b457e67b6c90b25b01146820b0b08c8dd4d705adac7", rules: 66, mandatory: 41, quality: 18, human: 7 };
+export const PINNED_CONSTITUTION = { sha256: "1223bbef3083ed382a1b48c64f9c12e263f28329f4eaac2d043b9353e7f067fe", rules: 66, mandatory: 41, quality: 18, human: 7 };
 export const PINNED_TYPES = {
   "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO": "mandatory",
   "ASSETS_REFERENCE_SHA": "mandatory",

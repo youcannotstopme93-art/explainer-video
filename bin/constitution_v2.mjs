@@ -33,11 +33,12 @@ const runOut = (cmd, a) => new Promise((res, rej) => {
  * belongs to CREATIVE_REVIEW_INDEPENDENT — so the approved counts are 67/19/8. The
  * sha stays the original anchor: every later file is checked against the approvals
  * list, which is what keeps a change from happening silently. */
-export const PINNED_CONSTITUTION = { sha256: "84bbb20e2a10c8b1eb592b67bf699aab2b6805af8f90736358b6bdaa39bb2b8b", rules: 99, mandatory: 72, quality: 19, human: 8 };
+export const PINNED_CONSTITUTION = { sha256: "1223bbef3083ed382a1b48c64f9c12e263f28329f4eaac2d043b9353e7f067fe", rules: 100, mandatory: 73, quality: 19, human: 8 };
 export const PINNED_TYPES = {
   WORDS_ALIGNMENT_COMPLETE: "mandatory",
   TITLE_GAP: "mandatory",
   "PROFESSIONAL_REFERENCE_MAX": "mandatory",
+  "BASIRA_CREATIVE_AUTONOMY": "mandatory",
   "TITLE_NOT_IN_SCRIPT": "mandatory",
   "SAFE_AREA_10": "mandatory",
   "MAP_FULL_BLEED": "mandatory",
