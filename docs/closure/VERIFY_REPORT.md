@@ -1,4 +1,4 @@
-# تقرير تحقق — DEFECT_REGISTRY v4 (نهائي عند `86277e5`)
+# تقرير تحقق — DEFECT_REGISTRY v5 (نهائي عند `86277e5`)
 
 **HEAD:** `86277e5cc02e` — «the gap table is generated from the reviewer's registry, one row per defect»
 **الملفات:** `docs/closure/DEFECT_REGISTRY.json` · `docs/closure/evidence/reviewer/runlog.json` · `docs/closure/tools/defect_registry_check.mjs` · التقرير ده
@@ -37,8 +37,8 @@
 
 ```
 $ node docs/closure/tools/defect_registry_check.mjs
-registry 86277e5cc02e · defects 81 · verified 60 · NOT verified 21
-(partial 6 · open 7 · doc-only 1 · code-only 3 · unverified 4) · decisions excluded 13 · closure CLOSED 0
+registry 86277e5cc02e · defects 81 · verified 61 · NOT verified 20
+(partial 7 · open 7 · doc-only 1 · code-only 3 · unverified 2) · decisions excluded 13 · closure CLOSED 0
 no contradictions
 rc=0
 ```
@@ -47,8 +47,8 @@ rc=0
 |---|---|
 | صفوف العيوب | **81** (فيهم 26 صف `P` مربوط بـ`maps_to` = أسماء تانية لنفس العيب) |
 | **عيوب متمايزة** | **55** |
-| متحققة عند المراجع | **60** |
-| **مش متحققة** | **21** = 6 PARTIAL · 7 OPEN · 1 DOC_ONLY · 3 CODE_ONLY · 4 UNVERIFIED |
+| متحققة عند المراجع | **61** |
+| **مش متحققة** | **20** = 7 PARTIAL · 7 OPEN · 1 DOC_ONLY · 3 CODE_ONLY · 2 UNVERIFIED |
 | قرارات مالك مستبعدة | **13** |
 | **إغلاق نهائي** | **0** (مقصود لحد اعتماد صاحب المشروع) |
 
@@ -76,8 +76,19 @@ FAIL  the real episode gets through verify, selftest, episode and frames
 
 ---
 
-## ٦) اللي مستني قرارك
+## ٦) التلاتة اللي في الليدجر — افحصوا واحد واحد
 
-1. **RF-20**: الكود يرجع UNVERIFIED بدل FAIL عند غياب سجل الماستر (`bin/constitution_v2.mjs:2701`) — أعتمده إصلاح مطلوب؟
-2. **CR-07 / RF-21**: السطرين 1757 و1895 يتحولوا لـ`ctx.epDir` — قرارك اتسجّل، مستني الباني ينفّذه.
-3. التلاتة اللي في الليدجر وملهاش مقابل عندي: `CLEANROOM` · `P0_CLEANROOM` · `GATE_SELFTEST` — أفحصهم واحد واحد؟
+| البند | الحالة | الدليل اللي شفته |
+|---|---|---|
+| **GATE_SELFTEST** | **VERIFIED** | `node bin/gate_selftest.mjs` عند `86277e5` → **`GATE SELFTEST PASS: 134/134`**، rc=0، والسجل مكتوب ومربوط بفيلم `b2ac982916c6` |
+| **CLEANROOM** («البناء بيمشي») | **PARTIAL** | `node bin/smoke_stages_tests.mjs` → **7 PASS** (measure · mix · encode · assemble …) وبعدها **rc=124** (timeout 100s) بدون أي FAIL — بيتعلّق على المتصفح مش على كود |
+| **P0_CLEANROOM** («البوابة من كلون نضيف») | **UNVERIFIED** | المشروع **موجود في الشجرة** (episode.json + المواد + الفيلم + render_report) ✔. بس الرن عند `86277e5` بيموت على `[gate] glyph check failed: Cannot find module 'playwright-core'`. عند `d0bb2b5` نفس الأمر خلص في 40.5s وطلع 101 بند — يعني الفرق في اعتماد المتصفح عند الـHEAD ده |
+
+## ٧) RF-20 — إصلاح معتمد
+
+قرارك اتسجّل جوه البند: **إصلاح معتمد ومطلوب** — غياب السجل = UNVERIFIED، والـUNVERIFIED بيوقف التسليم زي FAIL. البند فضل **OPEN** لحد ما يتصلح (`bin/constitution_v2.mjs:2701`) **ويتقاس**.
+
+## ٨) اللي مستني منك
+
+1. **للباني:** بعد ما الريجستري يستقر، لازم `node bin/verify_versions.mjs --write-lock` — الريجستري بقى في مكان الملف المتتبَّع (`docs/closure/DEFECT_REGISTRY.json`) فهو بيختلف عن القفل، والبوابة هترفض لحد ما يتثبّت.
+2. **CR-07 / RF-21**: السطرين 1757 و1895 يتحولوا لـ`ctx.epDir` — القرار متسجل، مستني التنفيذ والقياس.

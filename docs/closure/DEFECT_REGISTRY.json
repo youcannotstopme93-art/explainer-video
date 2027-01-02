@@ -4,7 +4,7 @@
  "head": "86277e5cc02edbbea84e4f031c85ce500711853a",
  "head_sha256_lock": "eb2c57d1604fbf55775909895541e725061e2084b016fce7eeccf192ba98327f",
  "branch": "fix/runner-and-records",
- "written_at": "2027-01-02T10:02:05+0200",
+ "written_at": "2027-01-02T10:06:54+0200",
  "written_by": "independent reviewer (task agent)",
  "method": "code read + own runs at this HEAD on a full (non-shallow) clone. Nothing transcribed from the builder's reports.",
  "fields": {
@@ -69,14 +69,14 @@
   },
   "P": {
    "total": 30,
-   "VERIFIED": 23,
-   "PARTIAL": 3,
+   "VERIFIED": 24,
+   "PARTIAL": 4,
    "OPEN": 0,
    "DOC_ONLY": 0,
    "CODE_ONLY": 0,
-   "UNVERIFIED": 4,
-   "closed_by_reviewer": 23,
-   "not_closed": 7
+   "UNVERIFIED": 2,
+   "closed_by_reviewer": 24,
+   "not_closed": 6
   },
   "DEC": {
    "total": 13,
@@ -106,10 +106,10 @@
  "defect_totals": {
   "defects": 81,
   "decisions_excluded": 13,
-  "closed_by_reviewer": 60,
-  "not_closed": 21,
+  "closed_by_reviewer": 61,
+  "not_closed": 20,
   "distinct_defects": 55,
-  "distinct_not_verified": 18
+  "distinct_not_verified": 17
  },
  "run_log_file": "docs/closure/evidence/reviewer/runlog.json",
  "groups": [
@@ -539,7 +539,7 @@
      "reviewer_status": "OPEN",
      "evidence_state": "NONE",
      "closure_status": "NOT_CLOSED",
-     "remaining": "قرار صاحب المشروع 2 يناير: غياب السجل ≠ FAIL — القاعدة ترجع UNVERIFIED لما مفيش قياس، وFAIL لما القياس غلط، والـUNVERIFIED بيوقف التسليم زي FAIL. الكود عند bin/constitution_v2.mjs:2701 بيرجع **FAIL** لما السجل غايب: 'records no requested audio bitrate'. لازم يتغيّر لـUNVERIFIED",
+     "remaining": "قرار صاحب المشروع 2 يناير (إصلاح معتمد ومطلوب): غياب السجل ≠ FAIL — القاعدة ترجع UNVERIFIED لما مفيش قياس، وFAIL لما القياس غلط، والـUNVERIFIED بيوقف التسليم زي FAIL. الكود عند bin/constitution_v2.mjs:2701 بيرجع **FAIL** لما السجل غايب: 'records no requested audio bitrate'. لازم يتغيّر لـUNVERIFIED",
      "evidence": "رن الكلينروم عند d0bb2b5 · master_audio_rule_tests 4/0/skipped 2",
      "tests": {
       "positive": "master_audio_rule_tests.mjs",
@@ -1050,7 +1050,7 @@
      "evidence_state": "NONE",
      "closure_status": "NOT_CLOSED",
      "remaining": "bin/constitution_v2.mjs:2701 لازم يرجع UNVERIFIED بدل FAIL؛ والـUNVERIFIED لازم يوقف التسليم زي FAIL",
-     "evidence": "الكود: if (asked === null) return { result: \"FAIL\", detail: ... records no requested audio bitrate }",
+     "evidence": "الكود: if (asked === null) return { result: \"FAIL\", detail: ... records no requested audio bitrate }. **قرار صاحب المشروع 2 يناير: إصلاح معتمد ومطلوب** — غياب السجل = UNVERIFIED، والـUNVERIFIED بيوقف التسليم زي FAIL.",
      "tests": {
       "positive": null,
       "negative": null,
@@ -1397,12 +1397,12 @@
      "ledger_status": "OPEN",
      "ledger_phase": "1",
      "closure_status": "NOT_CLOSED",
-     "reviewer_status": "UNVERIFIED",
-     "evidence_state": "NONE",
-     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
-     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "reviewer_status": "PARTIAL",
+     "evidence_state": "PARTIAL",
+     "remaining": "7 مراحل بتعدّي (verify · selftest · episode · frames · mix · encode · assemble) وبعدها بيتعلّق على المتصفح: smoke rc=124 عند 100s. مش عيب فرع، بس «البناء بيمشي» مش متحقق بالكامل على جهازي",
+     "evidence": "node bin/smoke_stages_tests.mjs عند 86277e5: 7 PASS وبعدها rc=124 (timeout) بدون أي FAIL",
      "tests": {
-      "positive": null,
+      "positive": "bin/smoke_stages_tests.mjs",
       "negative": null,
       "adversarial": null
      },
@@ -1744,12 +1744,12 @@
      "ledger_status": "OPEN",
      "ledger_phase": "1",
      "closure_status": "NOT_CLOSED",
-     "reviewer_status": "UNVERIFIED",
-     "evidence_state": "NONE",
-     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
-     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "reviewer_status": "VERIFIED",
+     "evidence_state": "PROVEN_BY_TEST",
+     "remaining": null,
+     "evidence": "node bin/gate_selftest.mjs عند 86277e5: 'GATE SELFTEST PASS: 134/134'، rc=0، والسجل مكتوب ومربوط بفيلم b2ac982916c6",
      "tests": {
-      "positive": null,
+      "positive": "bin/gate_selftest.mjs",
       "negative": null,
       "adversarial": null
      },
@@ -1847,8 +1847,8 @@
      "closure_status": "NOT_CLOSED",
      "reviewer_status": "UNVERIFIED",
      "evidence_state": "NONE",
-     "remaining": "المراجع مافحصش البند ده على الـHEAD ده",
-     "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
+     "remaining": "المشروع موجود في الشجرة (episode.json + المواد + الفيلم + render_report) — ده متحقق. بس «البوابة بتشتغل من كلون نضيف» مش متحقق عندي: عند 86277e5 الرن بيموت على 'glyph check failed: Cannot find module playwright-core'. عند d0bb2b5 نفس الأمر خلص في 40.5s وطلع 101 بند",
+     "evidence": "cp -a projects/_cleanroom /tmp/cr4 && node bin/basira.mjs /tmp/cr4 --only=gate → [gate] glyph check failed: Cannot find module 'playwright-core'",
      "tests": {
       "positive": null,
       "negative": null,
