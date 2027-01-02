@@ -6,8 +6,8 @@
  *
  * The order is the point: nothing is drawn before the versions are the reviewed
  * versions, nothing is rendered before the alignment is pinned and complete,
- * nothing is mixed before the frames exist, and no delivery is claimed before
- * the gates pass. A stage that fails stops the run: there is no flag that skips
+ * nothing is mixed before the blocks are rendered (the mix joins the rendered
+ * chunks and the narration), and no delivery is claimed before the gates pass. A stage that fails stops the run: there is no flag that skips
  * a stage and no exit code that means "warned".
  *
  * exit 0 — every stage up to --to passed. exit 1 — a stage failed, named.
@@ -29,8 +29,8 @@ export const STAGES = [
   { id: "verify", rule: "VERSIONS / CONSTITUTION", run: (ep) => ["bin/verify_versions.mjs"], cwd: ROOT },
   { id: "episode", rule: "EPISODE_PREFLIGHT / WORDS_ALIGNMENT_COMPLETE", run: (ep) => ["bin/basira.mjs", ep, "--only=frames", "--blocks=__none__"], cwd: ROOT },
   { id: "frames", rule: "PLATE_COVERS_BLOCK", run: (ep) => ["bin/basira.mjs", ep, "--only=frames"], cwd: ROOT },
-  { id: "mix", rule: "MIX / MASTER", run: (ep) => ["bin/basira.mjs", ep, "--only=mix"], cwd: ROOT },
   { id: "render", rule: "RENDER", run: (ep) => ["bin/basira.mjs", ep, "--only=render"], cwd: ROOT },
+  { id: "mix", rule: "MIX / MASTER", run: (ep) => ["bin/basira.mjs", ep, "--only=mix"], cwd: ROOT },
   { id: "encode", rule: "ENCODE", run: (ep) => ["bin/basira.mjs", ep, "--only=encode"], cwd: ROOT },
   { id: "assemble", rule: "ASSEMBLY", run: (ep) => ["bin/basira.mjs", ep, "--only=assemble"], cwd: ROOT },
   { id: "gate", rule: "CONSTITUTION", run: (ep) => ["bin/basira.mjs", ep, "--only=gate"], cwd: ROOT },

@@ -22,10 +22,10 @@ const run = (args, cwd = ROOT) => spawnSync("node", [path.join(ROOT, "bin", "pro
 
 /* 1 · the plan is the cycle, in order, and nothing is missing */
 const ids = STAGES.map((s) => s.id);
-ok("the cycle is verify, episode, frames, mix, render, encode, assemble, gate, delivery",
-  JSON.stringify(ids) === JSON.stringify(["verify", "episode", "frames", "mix", "render", "encode", "assemble", "gate", "delivery"]), ids.join(","));
-ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "render").map((s) => s.id)) === JSON.stringify(["frames", "mix", "render"]));
-ok("a plan that runs backwards is refused", plan("render", "frames") === null);
+ok("the cycle is verify, episode, frames, render, mix, encode, assemble, gate, delivery",
+  JSON.stringify(ids) === JSON.stringify(["verify", "episode", "frames", "render", "mix", "encode", "assemble", "gate", "delivery"]), ids.join(","));
+ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "mix").map((s) => s.id)) === JSON.stringify(["frames", "render", "mix"]));
+ok("a plan that runs backwards is refused", plan("mix", "frames") === null);
 
 /* 2 · positive: the real episode through verify, the preflight and the frames */
 {
