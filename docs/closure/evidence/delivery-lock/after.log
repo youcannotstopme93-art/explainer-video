@@ -1,9 +1,0 @@
-# AFTER — the tree restored, the lock checked against 64674c0
-cmd: node bin/check_delivery_lock.mjs
-ACCEPTED: 10 artifact(s) match 64674c0 and the working tree (code head 4b92bd1)
-exit=0
-
-# also: a lock naming a file that is not in the commit
-REFUSED 1 problem(s) against 64674c0:
-  docs/closure/NOT_IN_TREE.json: missing from 64674c0
-exit=1

@@ -1,0 +1,5 @@
+# RUN 3 — a sha256 inside the lock changed to a wrong value (temp copy of the lock, first artifact)
+cmd: node bin/check_delivery_lock.mjs --lock /tmp/lock_bad_hash.json
+REFUSED 1 problem(s) against delivery commit 64674c0:
+  docs/closure/CLOSURE_REGISTRY.json: sha256 recomputed from git a6045f25de07e53b5cc94367ea0d989d74625110861bbd183bd049572bfb7e32 · recorded in the lock 0000000000000000000000000000000000000000000000000000000000000000
+exit=1

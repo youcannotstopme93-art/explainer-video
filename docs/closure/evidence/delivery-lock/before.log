@@ -1,5 +1,0 @@
-# BEFORE — one byte appended to docs/reports/PHASE0_REPORT.md in the working tree
-cmd: node bin/check_delivery_lock.mjs
-REFUSED 1 problem(s) against 64674c0:
-  docs/reports/PHASE0_REPORT.md: on disk 5bdd051557dcd58e753f2817ef74f0f384aa3f270069dd4dbb67fa7a5a4a4a7f · in the lock 93091beed8311a10ebc26281331cd73d0b08525f5fb1503f73b81681e4e37bc9
-exit=1

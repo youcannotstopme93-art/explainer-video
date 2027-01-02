@@ -1,0 +1,4 @@
+# RUN 1 — healthy
+cmd: node bin/check_delivery_lock.mjs
+ACCEPTED: 10 artifact(s) recomputed from git at delivery commit 64674c0 and from the working tree (code_head 4b92bd1 · carrier_commit 4403a33 · delivery_commit 64674c0)
+exit=0

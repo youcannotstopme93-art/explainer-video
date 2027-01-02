@@ -1,0 +1,5 @@
+# RUN 5 — a path in the lock that is not in the delivery commit
+cmd: node bin/check_delivery_lock.mjs --lock /tmp/lock_missing.json
+REFUSED 1 problem(s) against delivery commit 64674c0:
+  docs/closure/NOT_IN_COMMIT.json: missing from 64674c0 — git has no such path in that commit
+exit=1

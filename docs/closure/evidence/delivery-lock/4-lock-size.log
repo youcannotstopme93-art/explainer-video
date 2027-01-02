@@ -1,0 +1,5 @@
+# RUN 4 — a bytes value inside the lock changed (temp copy of the lock, first artifact)
+cmd: node bin/check_delivery_lock.mjs --lock /tmp/lock_bad_size.json
+REFUSED 1 problem(s) against delivery commit 64674c0:
+  docs/closure/CLOSURE_REGISTRY.json: bytes recomputed from git 56506 · recorded in the lock 56507
+exit=1
