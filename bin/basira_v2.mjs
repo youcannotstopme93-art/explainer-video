@@ -26,6 +26,7 @@ import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
 import { journalName, codeDigest } from "../engine/gate_journal.mjs";
+import { sealed, verifySeal } from "../engine/evidence_seal.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -690,13 +691,20 @@ async function gate(film) {
   const ctxCacheFile = path.join(OUT, `gate_ctx_${filmSha.slice(0, 12)}.json`);
   let ctxCache = {};
   if (fs.existsSync(ctxCacheFile)) { try { ctxCache = JSON.parse(fs.readFileSync(ctxCacheFile, "utf8")); } catch { ctxCache = {}; } }
-  const saveCtxCache = () => { try { fs.writeFileSync(ctxCacheFile, JSON.stringify(ctxCache)); } catch {} };
+  /* A cached measurement is only read when its seal proves the tool produced it
+   * on this film with this code. An entry edited by hand — blackGaps: [] on a
+   * black film — fails the seal and is thrown away: the gate measures again. */
+  if (Object.keys(ctxCache).length && !verifySeal(ctxCache, filmSha, SYSTEM)) {
+    log("evidence cache: seal missing or not this film's — discarded, measuring again");
+    ctxCache = {};
+  }
+  const saveCtxCache = () => { try { fs.writeFileSync(ctxCacheFile, JSON.stringify(sealed(ctxCache, filmSha, SYSTEM))); } catch {} };
   log(`film sha256 ${filmSha.slice(0, 16)} · evidence cache ${fs.existsSync(ctxCacheFile) ? "present" : "new"}`);
   // the measured evidence step (bin/film_evidence.mjs) writes the film's own
   // numbers keyed by its hash; a gate run reads them instead of re-counting
   if (ctxCache.filmFrames == null) {
     const ev = path.join(OUT, "film_evidence", `${filmSha.slice(0, 16)}.json`);
-    try { if (fs.existsSync(ev)) { const e = JSON.parse(fs.readFileSync(ev, "utf8")); if (e.measured && e.film_sha256 === filmSha) { ctxCache.filmFrames = e.frames; saveCtxCache(); } } } catch {}
+    try { if (fs.existsSync(ev)) { const e = JSON.parse(fs.readFileSync(ev, "utf8")); if (e.measured && e.film_sha256 === filmSha && verifySeal(e, filmSha, SYSTEM)) { ctxCache.filmFrames = e.frames; saveCtxCache(); } } } catch {}
   }
   let filmFrames = ctxCache.filmFrames ?? null;
   if (filmFrames != null) log(`frames counted on film: ${filmFrames} (cached)`);
@@ -717,7 +725,7 @@ async function gate(film) {
   // logo is always there and is not content.
   if (ctxCache.blackGaps == null) {
     const ev = path.join(OUT, "film_evidence", `${filmSha.slice(0, 16)}.json`);
-    try { if (fs.existsSync(ev)) { const e = JSON.parse(fs.readFileSync(ev, "utf8")); if (e.gapsMeasured && e.film_sha256 === filmSha) { ctxCache.blackGaps = e.blackGaps; saveCtxCache(); } } } catch {}
+    try { if (fs.existsSync(ev)) { const e = JSON.parse(fs.readFileSync(ev, "utf8")); if (e.gapsMeasured && e.film_sha256 === filmSha && verifySeal(e, filmSha, SYSTEM)) { ctxCache.blackGaps = e.blackGaps; saveCtxCache(); } } } catch {}
   }
   let blackGaps = ctxCache.blackGaps ?? null;
   if (blackGaps != null) log(`black gaps: ${blackGaps.length} (cached for this film)`);
