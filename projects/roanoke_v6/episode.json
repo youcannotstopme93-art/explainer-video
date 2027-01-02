@@ -2119,7 +2119,24 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 750,
-   "plateMaterial": "b05_plate"
+   "plateMaterial": "b05_plate",
+   "shots": [
+    {
+     "path": "media/downloads/video-2f14468a.mp4",
+     "sha256": "2f14468af225656ad645e0f0136cf493f5ae655046656f7dd28601b36fbf462d",
+     "seconds": 5.0,
+     "in": 0,
+     "why": "an empty fenced settlement in sea fog, no people (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__close-up-shot-of-a-lantern__pexels-4180679.mp4",
+     "sha256": "52787a0a41307af82d667d41d82a3ed23edd39ecdff35aa34c18f1223d933ba3",
+     "seconds": 25.0,
+     "in": 0,
+     "why": "this block's own approved plate"
+    }
+   ]
   },
   {
    "id": "b06",
@@ -2839,7 +2856,24 @@
     "by": "task agent, frame by frame"
    },
    "frameCount": 1253,
-   "plateMaterial": "b09_plate"
+   "plateMaterial": "b09_plate",
+   "shots": [
+    {
+     "path": "media/downloads/video-c222e780.mp4",
+     "sha256": "c222e780fcd29f9576a3acfc442678dc4f1d58ba3fbbd6f5b370e3a497ab615e",
+     "seconds": 5.0,
+     "in": 0,
+     "why": "a hand and forearm carving a mark into a wooden post with a knife, wool sleeve, no face (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
+    },
+    {
+     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__flames-in-darkness__pexels-14090582.mp4",
+     "sha256": "7f66b57cd0f258f95c52474863d5525c083b6e262fe25ee781c0321f054bccb1",
+     "seconds": 25.0,
+     "in": 0,
+     "why": "this block's own approved plate"
+    }
+   ]
   },
   {
    "id": "b10",
@@ -3384,8 +3418,8 @@
    "seconds": 30,
    "audioStart": 360,
    "audioEnd": 390,
-   "plate": "media/downloads/video-a8877011.mp4",
-   "plateSha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
+   "plate": "media/downloads/video-a8877011_graded.mp4",
+   "plateSha256": "90d6c47a33882a828a286e6bab6808f4453568e20215ffbeff78b2cf5ec994be",
    "srcFps": 25,
    "titles": [
     {
@@ -3565,12 +3599,14 @@
    "plateMotionNote": "night search among the trees, firelight ahead",
    "shots": [
     {
-     "path": "media/downloads/video-a8877011.mp4",
-     "sha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
+     "path": "media/downloads/video-a8877011_graded.mp4",
+     "sha256": "90d6c47a33882a828a286e6bab6808f4453568e20215ffbeff78b2cf5ec994be",
      "seconds": 5,
      "in": 0,
      "why": "the night in the trees: a big fire between the trees and three men seen from behind, walking toward it (owner-generated 2027-01-02)",
-     "owner_supplied": "2027-01-02"
+     "owner_supplied": "2027-01-02",
+     "derived_from": "media/downloads/video-a8877011.mp4",
+     "derivation": "eq brightness 0.04 gamma 1.12: the source is a night scene at YAVG 36.5-41.7 and the grade plus the title scrim took it to 13.1-15.1 on the frame; this lift puts the source at 55.5-60.9 so the frame reads above 35 without turning night into day"
     },
     {
      "path": "media/downloads/stock_expansion/04_fire_light/fire_light__mesmerizing-torch-flame-in-dark-night__pexels-30493717.mp4",
@@ -6805,37 +6841,25 @@
    "plateMaterial": "b31_plate",
    "shots": [
     {
-     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
-     "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
-     "seconds": 20,
+     "path": "media/downloads/video-22b7cd1e.mp4",
+     "sha256": "22b7cd1e7dce6093171ff77ea8a943de7522db4aa079f82344d320e446e2d743",
+     "seconds": 5.0,
      "in": 0,
-     "why": "this block's own approved plate"
+     "why": "an archive table: old maps, pins and red thread, a lens, and a hand holding it (owner-generated 2027-01-02)",
+     "owner_supplied": "2027-01-02"
     },
     {
-     "path": "media/downloads/stock_expansion/04_fire_light/fire_light__a-fire-is-burning-in-the-dark-with-some-branches__pexels-16318779.mp4",
-     "sha256": "e39171c00a662bf4c4213bcdd110f3f69780ce64799f7f0e502cf5b56ebc5510",
-     "seconds": 0.8,
-     "in": 47.527,
-     "why": "owner fallback pool material 19"
+     "path": "media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4",
+     "sha256": "3a9e755f5dcaaf43f0ae10ded4ff2297812595828bab92518b33fa9f6e1c6769",
+     "seconds": 15.8,
+     "in": 0,
+     "why": "this block's own approved plate"
     }
    ],
    "frameCount": 520
   }
  ],
- "unusedGenerated": [
-  {
-   "name": "video-37130f7f.mp4",
-   "sha256": "b4222fa5b79a1df027d4b621df018cfde81e55dcdf2e88ea6bc4a4f4c9472393",
-   "bytes": 9780897,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  },
-  {
-   "name": "video-d0565560.mp4",
-   "sha256": "0c75781ff515c1beaa5191570c6557d8825498ef439ad00faadd1b26d027a0ee",
-   "bytes": 6191852,
-   "reason": "generated clip in the drop folder, not used in this cut: every block's picture is the archival plate or the stock clip named in that block's own materials"
-  }
- ],
+ "unusedGenerated": [],
  "endcards": {
   "seconds": 3.008,
   "note": "the end card is the delivered card: BASIRA lockup, the episode tagline, the subscribe button"
@@ -7034,11 +7058,13 @@
   },
   {
    "block": "b13",
-   "clip": "video-a8877011.mp4",
-   "sha256": "b69a9baaea8ff3ebd1b9a8be995ea54991ebcfa943a6da160e5d8e8c89e014ff",
-   "bytes": 2866011,
+   "clip": "video-a8877011_graded.mp4",
+   "sha256": "90d6c47a33882a828a286e6bab6808f4453568e20215ffbeff78b2cf5ec994be",
+   "bytes": 2889375,
    "owner_supplied": "2027-01-02",
-   "reason": "the night in the trees: a big fire between the trees and three men seen from behind, walking toward it (owner-generated 2027-01-02)"
+   "reason": "the night in the trees: a big fire between the trees and three men seen from behind, walking toward it (owner-generated 2027-01-02)",
+   "derived_from": "video-a8877011.mp4",
+   "derivation": "brightness 0.04, gamma 1.12"
   },
   {
    "block": "b28",
@@ -7055,6 +7081,33 @@
    "bytes": 2715460,
    "owner_supplied": "2027-01-02",
    "reason": "the abandoned settlement: collapsing wooden houses, open doors, no people at all (owner-generated 2027-01-02)"
+  },
+  {
+   "block": "b05",
+   "clip": "video-2f14468a.mp4",
+   "sha256": "2f14468af225656ad645e0f0136cf493f5ae655046656f7dd28601b36fbf462d",
+   "bytes": 4614252,
+   "owner_supplied": "2027-01-02",
+   "origin": "internal generation (Flow, Veo 3.1 Lite, 16:9, 720p, 8.000 s, 24 fps, h264, no audio track)",
+   "reason": "an empty fenced settlement in sea fog, no people (owner-generated 2027-01-02)"
+  },
+  {
+   "block": "b09",
+   "clip": "video-c222e780.mp4",
+   "sha256": "c222e780fcd29f9576a3acfc442678dc4f1d58ba3fbbd6f5b370e3a497ab615e",
+   "bytes": 1968367,
+   "owner_supplied": "2027-01-02",
+   "origin": "internal generation (Flow, Veo 3.1 Lite, 16:9, 720p, 8.000 s, 24 fps, h264, no audio track)",
+   "reason": "a hand and forearm carving a mark into a wooden post with a knife, wool sleeve, no face (owner-generated 2027-01-02)"
+  },
+  {
+   "block": "b31",
+   "clip": "video-22b7cd1e.mp4",
+   "sha256": "22b7cd1e7dce6093171ff77ea8a943de7522db4aa079f82344d320e446e2d743",
+   "bytes": 2263477,
+   "owner_supplied": "2027-01-02",
+   "origin": "internal generation (Flow, Veo 3.1 Lite, 16:9, 720p, 8.000 s, 24 fps, h264, no audio track)",
+   "reason": "an archive table: old maps, pins and red thread, a lens, and a hand holding it (owner-generated 2027-01-02)"
   }
  ],
  "subject": "history.ayutthaya",
