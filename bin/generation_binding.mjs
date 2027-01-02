@@ -14,6 +14,7 @@ const ROOT = process.cwd();
 const BINDING = "docs/closure/GENERATION_BINDING.json";
 const LIVE = [
   "docs/closure/CLOSURE_REGISTRY.json",
+  "docs/closure/MERGED_REGISTRY.json",
   "docs/closure/PHASE_COVERAGE.json",
   "docs/reports/PHASE0_REPORT.md",
   "docs/reports/STATUS.md",

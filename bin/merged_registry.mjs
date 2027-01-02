@@ -91,5 +91,5 @@ const summary = {
   with_run_logs: count((r) => r.run_log.length === 2),
   no_source: count((r) => r.reviewer_status === "NO SOURCE"),
 };
-fs.writeFileSync(OUT, JSON.stringify({ note: "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs.", head: null, summary, rows }, null, 1));
+fs.writeFileSync(OUT, JSON.stringify({ note: "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs.", head: process.env.BASIRA_HEAD || null, generated_at_head: process.env.BASIRA_HEAD || null, summary, rows }, null, 1));
 console.log(`merged ${rows.length} row(s) · both closed ${summary.both_closed} · one side only ${summary.closed_one_side_only.length} · with logs ${summary.with_run_logs}`);
