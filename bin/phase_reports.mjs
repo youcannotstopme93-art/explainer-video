@@ -161,6 +161,33 @@ for (const ph of ["0", "1", "2"]) {
       }
     }
     L.push("");
+    /* a row whose evidence was recorded on another commit must say so, and the
+     * command it cites is re-run here so the row carries a measurement at C */
+    const stale = [];
+    for (const g of reg.groups || []) {
+      for (const it of g.items || []) {
+        const text = `${it.evidence || ""} ${it.remaining || ""}`;
+        const m = text.match(/\b([0-9a-f]{7})\b/g);
+        const sha = m ? m.find((x) => !head.startsWith(x) && x !== head.slice(0, 7)) : null;
+        if (sha) stale.push({ id: it.id, sha, evidence: it.evidence || "" });
+      }
+    }
+    if (stale.length) {
+      L.push(`### Evidence recorded on another generation`);
+      L.push("");
+      L.push(`These rows carry evidence written on a commit that is not C (\`${head}\`). The commit it was recorded on is named, and the command the row cites is re-run at C here.`);
+      L.push("");
+      L.push(`| id | evidence recorded at | command cited | measured at C |`);
+      L.push(`|---|---|---|---|`);
+      const vv = spawnSync("node", ["bin/verify_versions.mjs"], { cwd: ROOT, encoding: "utf8" });
+      const vvLast = ((vv.stdout || "") + (vv.stderr || "")).trim().split("\n").filter(Boolean).pop() || "";
+      for (const r of stale) {
+        const cmd = /verify_versions/.test(r.evidence) ? "node bin/verify_versions.mjs" : "";
+        const measured = cmd ? `${esc(vvLast)} (exit ${vv.status})` : "no command cited — nothing to re-run";
+        L.push(`| ${r.id} | \`${r.sha}\` | ${cmd ? `\`${cmd}\`` : "—"} | ${measured} |`);
+      }
+      L.push("");
+    }
     L.push(`The '7 additional' the owner names are group X in the registry and carry no items: the table says NO SOURCE for them rather than inventing seven rows. The nine candidates the reviewer listed stay candidates.`);
   } else {
     L.push(`The registry is not in the tree: no gap table is printed rather than a table made up from the ledger.`);
