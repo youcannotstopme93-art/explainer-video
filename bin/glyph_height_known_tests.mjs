@@ -8,7 +8,11 @@
  * brightness over a bright plate — which is how a real title's cluster grew — and 100
  * when it is measured against the same frame with no title.
  */
+import fs from "node:fs";
+import path from "node:path";
 import { inkHeightFromGray, inkHeightFromDelta } from "../engine/title_ink.mjs";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
 const W = 1920, H = 520;
 let fails = 0;
@@ -31,6 +35,21 @@ const absolute = inkHeightFromGray(inkFrame([...plateBand, bar(100, 100)], { gol
 t("absolute brightness over a bright plate inflates the glyph (the 125 px shape)", absolute.height > 100, String(absolute.height));
 const delta = inkHeightFromDelta(inkFrame([...plateBand, bar(100, 100)], { gold: 210 }), inkFrame(plateBand, { gold: 210 }), W, H);
 t("measured against the same plate, the same glyph reads 100", delta.height === 100, String(delta.height));
+
+/* Owner, 2 Jan 2027: a case that describes the defect is not a guard against it.
+ * The absolute measure returning 171 is the defect happening; the suite has to
+ * fail when the build measures that way. Two guards: the production path in
+ * bin/titlecheck.mjs must call the plate-cancelling measure, and the number the
+ * absolute path produces must not be the number the production path accepts. */
+{
+  const src = fs.readFileSync(path.join(ROOT, "bin", "titlecheck.mjs"), "utf8");
+  t("the build measures with the plate-cancelling delta, not the absolute threshold",
+    /inkHeightFromDelta/.test(src) && !/inkHeightFromGray/.test(src),
+    /inkHeightFromGray/.test(src) ? "titlecheck calls inkHeightFromGray" : "titlecheck does not call inkHeightFromDelta");
+  t("the absolute path's number is not the number the build accepts",
+    absolute.height !== delta.height && delta.height === 100,
+    `absolute ${absolute.height} · delta ${delta.height}`);
+}
 
 /* a frame with no title reads nothing */
 t("an empty band reads no height", inkHeightFromDelta(inkFrame(plateBand, { gold: 210 }), inkFrame(plateBand, { gold: 210 }), W, H).height === null);
