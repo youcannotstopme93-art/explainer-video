@@ -818,7 +818,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 396da8c^ into /tmp/before-P0_TITLE_HEIGHT_FIXTURE, run the suite there (exit_before), then on 396da8c (exit_after)"
+   "next_step": "decide whether the fixture is a test (it passes and guards the instrument) or a proof of a defect (it is not); if a proof is wanted, reproduce the parent's measurement path on a known-height glyph the way D-GLYPH-03 does",
+   "measured_note": "measured 2 Jan 2027: git archive 396da8c^ bin engine config docs into /tmp/before-P0_TH, the current bin/glyph_height_known_tests.mjs copied in and run there → exit_before 0 (4/4 pass). The fixture passes on the parent as well, so it does not reproduce a defect: it was added with the fix. This item cannot be closed by a before/after pair; it stays OPEN and the available evidence says the fixture works, not that it caught anything."
   }
  ],
  "constraints": [
