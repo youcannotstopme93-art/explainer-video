@@ -399,8 +399,11 @@ add("NO_EPISODE_ABSOLUTE_PATHS", "the system tree as delivered", {}, "PASS");
   add("SPEC_SCOPE", "every spec in scope, none of the old wording present",
     { systemDir: clean, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "PASS");
   const foreign = scopeSys("scope_foreign", ({ dec }) => { dec.decisions.push({ id: "D_FOREIGN", scope: ["another_episode"], approved_at: "2026-12-29", source: "fixture" }); });
-  add("SPEC_SCOPE", "a decision scoped to a different episode",
-    { systemDir: foreign, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "FAIL", "does not cover roanoke_episode");
+  /* a decision made for another episode is correctly not applied here: it is
+   * counted, not failed (independent review, 2 Jan 2027 — failing it is what broke
+   * the clean-room project). The defect case is the record with no scope below. */
+  add("SPEC_SCOPE", "a decision scoped to a different episode is counted, not failed",
+    { systemDir: foreign, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "PASS", "scoped to another episode");
   const unscoped = scopeSys("scope_missing", ({ dec }) => { dec.decisions.push({ id: "D_NOSCOPE", approved_at: "2026-12-29", source: "fixture" }); });
   add("SPEC_SCOPE", "a decision with no scope at all",
     { systemDir: unscoped, epDir: cleanEp, ep: { ...ep, id: "roanoke_episode" } }, "FAIL", "no scope recorded");
