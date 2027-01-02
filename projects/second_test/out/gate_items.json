@@ -1,0 +1,616 @@
+{
+ "run_id": "5a703337fd697879d56615d2",
+ "at": "2027-01-02T06:30:02.170Z",
+ "film": "film.mp4",
+ "film_sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6",
+ "decision": "FAIL",
+ "gate_mode": "delivery",
+ "items": [
+  {
+   "id": "CONSTITUTION_INTEGRITY",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "100 rules, types and counts as approved · sha 1223bbef3083"
+  },
+  {
+   "id": "ASSETS_REFERENCE_SHA",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "episode.json carries no referenceAssets manifest — nothing to verify"
+  },
+  {
+   "id": "VOICE_SOURCE_UNTOUCHED",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "narrator source unchanged"
+  },
+  {
+   "id": "NARRATOR_IN_MIX",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.214 — the film does not carry this recording"
+  },
+  {
+   "id": "MUSIC_SOURCE_UNTOUCHED",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "music source not listed or missing"
+  },
+  {
+   "id": "LOGO_130",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "logo path not listed or missing"
+  },
+  {
+   "id": "LOGO_IN_FILM",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "logo 130px at 56,44 · 0.8s 0.762 · 4s 0.765 · 7.2s 0.765 · floor 0.45"
+  },
+  {
+   "id": "LICENSE_EVERY_ASSET",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "1 material(s) carry missing information — undefined: generated material missing tool + terms link + date"
+  },
+  {
+   "id": "NO_SUCCESS_WITHOUT_PROOF",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "first run on film 9e5299e7ce51: the verdict FAIL was reached by both passes of this run, measured separately (307429f4, 89f237b9; 0 earlier run(s) on disk)"
+  },
+  {
+   "id": "YOUTUBE_READONLY",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "no upload or channel-mutation path in 2 code roots"
+  },
+  {
+   "id": "NO_MISSING_BEFORE_SOURCE",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "no material is reported missing"
+  },
+  {
+   "id": "DELIVERY_1080P",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "1920x1080"
+  },
+  {
+   "id": "NO_BLACK_FRAMES",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "3 sudden black cut(s) — not a fade, rejected at any length — 0.00–0.03s, 0.70–0.83s, 3.60–10.97s (total 7.53s of 3 gaps)"
+  },
+  {
+   "id": "FILM_LENGTH_MATCHES_AUDIO",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "recording 8.000s (240 frames) + end card 3.000s (90 frames) = 330 frames at 30 fps (11.000s) — film 330 frames = 11.000s, exact"
+  },
+  {
+   "id": "MASTER_LUFS",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "-22.05 LUFS vs target -16 ±1.0"
+  },
+  {
+   "id": "TRUE_PEAK",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "-20.16 dBTP vs ceiling -1.5"
+  },
+  {
+   "id": "TITLE_SYNC",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "no word alignment — the titles' timing cannot be checked against speech"
+  },
+  {
+   "id": "TITLE_IN_BLOCK",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "2 titles inside their blocks, every duration positive"
+  },
+  {
+   "id": "TITLE_IN_FILM",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "6 scored title moments of 6 across 1 block(s) · worst coverage 1 (\"جزيرة\" @ 0.24s) · most stray ink 0"
+  },
+  {
+   "id": "DIGITS_LATIN",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "2 titles use Latin digits only"
+  },
+  {
+   "id": "ARABIC_RTL",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "renderer dir=rtl"
+  },
+  {
+   "id": "ARABIC_SHAPING",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "renderer produced no glyph report"
+  },
+  {
+   "id": "ENDCARDS",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "episode.json lists no end-card set"
+  },
+  {
+   "id": "SUBSCRIBE_BUTTON",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "episode.json declares no subscribe asset — the rule requires the button at 05:00 on every episode"
+  },
+  {
+   "id": "BLOCK_BOUNDARIES",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "no word alignment file for this episode"
+  },
+  {
+   "id": "VIDEO_SHARE_60_40",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "100% video of 1 materials (target 60%)"
+  },
+  {
+   "id": "MOTION_PER_MINUTE",
+   "type": "quality",
+   "result": "FAIL",
+   "detail": "2 title(s) name no word from the sentence: b01/جزيرة, b01/الحكاية"
+  },
+  {
+   "id": "MUSIC_MINUS_19DB",
+   "type": "quality",
+   "result": "FAIL",
+   "detail": "no out/audio_report.json — nothing measured the mix"
+  },
+  {
+   "id": "TITLE_SIZE_NUMERIC",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "numeric 96px = 8.89% of frame height (target 16.0–17.0%) — outside target (size from engine/title_font.js)"
+  },
+  {
+   "id": "TITLE_SIZE_TEXT",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "text 96px = 8.89% of frame height (target 7.0–8.0%) — outside target (size from engine/title_font.js)"
+  },
+  {
+   "id": "TITLE_SIZE_GOLD",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "gold 36px = 3.33% of frame height (target 2.5–3.0%) — outside target (size from the stylesheet)"
+  },
+  {
+   "id": "NO_TEXT_BOX",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "2 title rules, no background plate, no inset box"
+  },
+  {
+   "id": "VIDEO_MIN_1080P",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "1 plates probed, 0 under 1080p"
+  },
+  {
+   "id": "ARCHIVE_FRAME",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "0 archival inserts across 1 elements"
+  },
+  {
+   "id": "SHOT_LIST_APPROVED",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "no approved shot list in the project — the plan was never approved"
+  },
+  {
+   "id": "NO_GENERATED_AS_DOCUMENT",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "1 materials · no generated item is presented as a document"
+  },
+  {
+   "id": "NO_WEAK_VIDEO_FOR_RATIO",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "1 video materials, none below 1080p"
+  },
+  {
+   "id": "TEMPLATE_NOT_REPEATED",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "no templates used in this episode"
+  },
+  {
+   "id": "GATE_TESTED_ON_GOOD_AND_BAD",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "no out/gate_selftest.json — the gate was never tested on a broken input"
+  },
+  {
+   "id": "BLOCK_TIMING_LOG",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "1 block(s) rendered a different length than declared: b01 10s vs 8s"
+  },
+  {
+   "id": "RUN_FILES_SEPARATE",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "run output and reference assets are in separate trees"
+  },
+  {
+   "id": "MAP_SELF_DRAWING",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "the episode carries no map element — the map rule has nothing to measure"
+  },
+  {
+   "id": "GRADE_IDENTITY",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "episode.json does not name the grade it was built with"
+  },
+  {
+   "id": "VISIBLE_GLYPH_HEIGHT",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "median visible glyph height 105px over 6 titles (window 93–112px at 1080)"
+  },
+  {
+   "id": "NO_MODERN_ELEMENTS",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "12 svg assets, 0 modern-looking"
+  },
+  {
+   "id": "TEMPLATE_AS_LAYER",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "3 painters (dossier, spotlight, corkboard) · block.html applies them as layers"
+  },
+  {
+   "id": "MAP_NO_MODERN_BORDERS",
+   "type": "quality",
+   "result": "UNVERIFIED",
+   "detail": "no map project in this episode"
+  },
+  {
+   "id": "MAP_GOLD_OVERLAY",
+   "type": "quality",
+   "result": "UNVERIFIED",
+   "detail": "no map project in this episode"
+  },
+  {
+   "id": "MOTION_VARIETY",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "0 distinct svg types, 0 templates, 1 elements"
+  },
+  {
+   "id": "SFX_SEPARATE_TRACKS",
+   "type": "quality",
+   "result": "FAIL",
+   "detail": "cue sheet has 0 cues but out/mix.m4a does not exist — nothing was mixed"
+  },
+  {
+   "id": "MIX_IS_NEW_FILE",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "film audio 80d7def21e37 vs recording 6ebcff77a2cd (both decoded to 48k stereo PCM) — the film's audio is a new file"
+  },
+  {
+   "id": "QUALITY_TITLE_SCALE_BY_DENSITY",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "engine baseline: title nullpx var, gold 36px, numeric nullpx — per-scene density scaling not declared for this episode"
+  },
+  {
+   "id": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "1 input material(s) carry missing information — undefined: generated material missing tool + terms link + date"
+  },
+  {
+   "id": "SFX_SOURCED",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "out/sfx-cues.json is empty"
+  },
+  {
+   "id": "SFX_BALANCE",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "no out/audio_report.json — the mix stage produced no measured report"
+  },
+  {
+   "id": "AUDIO_BUS_MEASURED",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "the measurement could not run: no out/audio_report.json — the mix stage recorded no stems, so the film's sound cannot be split into narrator and bus"
+  },
+  {
+   "id": "RENDER_COMPLETE",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "1 blocks rendered clean, every declared block present"
+  },
+  {
+   "id": "BUILD_GATE_SETTINGS_MATCH",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "video 3a6359333e50 match · audio_gate 585f7ff35aa1 match · film_inputs 8310feae5f63 match · carried_video_build 3a6359333e50 (2027-01-02T06:28:53.912Z) · gate code changed since the build (6 file(s): file bin/constitution_v2.mjs: build 25abacc81483 ≠ gate undefined; file bin/settings_v2.mjs: build 80fd0e3c8eb8 ≠ gate undefined) — recorded, not a picture change"
+  },
+  {
+   "id": "FILM_MATCHES_BUILD",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "film 9e5299e7ce51 matches the build that wrote it · 1265752 bytes"
+  },
+  {
+   "id": "HUMAN_MOTION_BEAUTY",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "HUMAN_COMPOSITION",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "HUMAN_MAP_STORY",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "HUMAN_MATERIAL_FIT",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "HUMAN_ARABIC",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "HUMAN_LEVEL_ABOVE_B01",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "HUMAN_FILM_APPROVAL",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "the end card's last 3.00s carry no readable audio — the end-card sound is missing"
+  },
+  {
+   "id": "SPEC_SCOPE",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "117 specs and decisions each carry scope, approved_at and source; 4 scoped to another episode and correctly not applied here, the rest cover second_test; 2 old-episode spec(s) absent from this build"
+  },
+  {
+   "id": "NO_EPISODE_ABSOLUTE_PATHS",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "no /workspace or /downloads path in bin, engine, scripts, config, registry, gov — the system carries no episode's location"
+  },
+  {
+   "id": "DUPLICATE_MATERIAL",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "no repeated moment in 6 sampled frames at 0.5 fps · closest pair 23.274082938146243 dB at 0s / 6s"
+  },
+  {
+   "id": "MIX_GATE",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "the mix gate produced no measurement (exit 2): mix_gate: no voice at /workspace/merged_basira/basira/projects/second_test/out/audio/stems/voice.wav\n"
+  },
+  {
+   "id": "TITLE_NOT_IN_SCRIPT",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "no script file in the episode folder (script*.md / script*.txt) — a title cannot be checked against words that are not on disk"
+  },
+  {
+   "id": "SAFE_AREA_10",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "inside the 192×108 safe area: title band y 582–842 · map panel 1440×720 at (960,560) · 4 ink box(es) measured on the film"
+  },
+  {
+   "id": "GRAPHIC_MOTION_NO_STUTTER",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "1 element windows, 62 frames measured, 0 repeated frames"
+  },
+  {
+   "id": "MAP_FULL_BLEED",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "this episode declares no map element — full bleed has nothing to measure, so this is not a pass"
+  },
+  {
+   "id": "ZOOM_TILE_CEILING",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "ceiling 4× from a 256px tile at zoom 6 with 2 upscales; the renderer reads it and no declared camera exceeds it"
+  },
+  {
+   "id": "TITLE_ELEMENT_NO_OVERLAP",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "1 of 1 blocks declare an element without a rect (x,y,w,h) — the title rectangle cannot be intersected with a rectangle that does not exist: b01"
+  },
+  {
+   "id": "NO_LINE_CROSSES_SPEECH",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "1 of 1 blocks have titles without line boxes (lines: [{x,y,w,h}]) — a line cannot be checked against speech when the line boxes are not declared"
+  },
+  {
+   "id": "ELEMENT_VISIBLE_IN_PIXELS",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "1 of 1 elements have no rect — the frame cannot be searched for something with no declared position (b01)"
+  },
+  {
+   "id": "RULE_PARITY",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "100 rules and 90 checks line up in both directions"
+  },
+  {
+   "id": "PROFESSIONAL_REFERENCE_MAX",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "7 element type(s) carry a named reference with source and date; nothing in use is drawn from a working version"
+  },
+  {
+   "id": "MASTER_AUDIO_320K",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "227 kbps aac in the file, 320k requested — a 320k master measures about 315 kbps, and this master does not"
+  },
+  {
+   "id": "ILLUSTRATION_REQUIRED",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "0 illustrations in the episode — the requirement is not met by their absence"
+  },
+  {
+   "id": "ELEMENT_DWELL",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "1 elements · 0 shorter than their reading time · 0 leave before their spoken sentence ends · 1 sentence(s) not found in the alignment"
+  },
+  {
+   "id": "SUBSCRIBE_AUDIO_CUE",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "300s UNVERIFIED (the film's audio could not be read at this point)"
+  },
+  {
+   "id": "GENERATED_VIDEO_ACCOUNTED",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "episode.json declares no generatedVideoSourceDirs — this episode has no generated-clip pool, and no other project's folder is scanned in its place"
+  },
+  {
+   "id": "GENERATED_CLIP_REGISTERED_ON_ARRIVAL",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "the asset registry holds no entries — run bin/asset_registry.mjs before a build"
+  },
+  {
+   "id": "GENERATED_NATIVE_AUDIO",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "no generated clip in the registry — no native audio to inspect"
+  },
+  {
+   "id": "DELIVERY_HASH_LOCK",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "no delivery lock beside film.mp4 — the file that passed is not recorded"
+  },
+  {
+   "id": "GATE_AUDIT_LOG",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "this run's audit entry records exit 1 — a gate that did not exit clean did not let this film through"
+  },
+  {
+   "id": "VISUAL_RHYTHM",
+   "type": "quality",
+   "result": "MEASURED",
+   "detail": "0 pieces over 11.0s = 0/min · first minute 0 · measured from scene cuts on the picture (threshold 0.15) · SIGNAL for CREATIVE_REVIEW_INDEPENDENT: 0/min is below the reference pace of about 16 — a reference, not a rejection"
+  },
+  {
+   "id": "NEGATIVE_SPACE_AUDIT",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "no negative_space_audit.json — the question «what should be there and is not» was never asked, block by block"
+  },
+  {
+   "id": "CREATIVE_REVIEW_INDEPENDENT",
+   "type": "human",
+   "result": "PENDING_REVIEW",
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+  },
+  {
+   "id": "SHOT_MATERIAL_BOUND",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "1 shot(s) name an asset that is not in the registry (903559353255)"
+  },
+  {
+   "id": "MATERIALS_MANIFEST_COMPLETE",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "1 asset(s) this film uses are absent from the materials manifest (903559353255) — an asset that is not in the manifest has no licence record"
+  },
+  {
+   "id": "GOLD_RULE",
+   "type": "mandatory",
+   "result": "UNVERIFIED",
+   "detail": "the gold rule was not measured on a frame — no gap, thickness or length to check"
+  },
+  {
+   "id": "TITLE_PURPOSE",
+   "type": "mandatory",
+   "result": "FAIL",
+   "detail": "2 of 2 titles have no purpose: b01/جزيرة (no purpose declared and none evident), b01/الحكاية (no purpose declared and none evident)"
+  },
+  {
+   "id": "TITLE_USEFUL",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "2 titles, none repeats an element on screen at the same moment"
+  },
+  {
+   "id": "TITLE_GAP",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "2 titles, longest gap 0.10s (limit 5s), no overlap"
+  },
+  {
+   "id": "WORDS_ALIGNMENT_COMPLETE",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "words.json (sha 850a361c177f): 8 words, every content word measured"
+  },
+  {
+   "id": "BASIRA_CREATIVE_AUTONOMY",
+   "type": "mandatory",
+   "result": "PASS",
+   "detail": "0 element(s) declare their own identity, 1 element type(s) in use, no element borrows the titles' white or gold"
+  }
+ ]
+}
