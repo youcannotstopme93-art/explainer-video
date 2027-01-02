@@ -1,9 +1,11 @@
-# HEALTHY — the project itself, in place
+# HEALTHY — the committed film, on a 34 MB copy of projects/_cleanroom without out/audio
 cwd=/workspace/merged_basira/basira
-cmd: node bin/basira.mjs projects/_cleanroom --only=gate
-film sha256 e1ab552b… · words.json pinned 419460756364b8e7
-[basira] film sha256 e1ab552bf57bda6f · evidence cache present
-[basira] frames counted on film: 330
+cmd: node bin/basira.mjs /tmp/cr-gate --only=gate
+film: out/cleanroom.mp4 = git show HEAD:projects/_cleanroom/out/cleanroom.mp4, sha256 307eaa405bbd…, 15918312 bytes
 [basira] titles on film: PASS — 6 scored title moments of 6 across 1 block(s) · worst coverage 1 ("مرحبا بالعالم" @ 1.1s) 
-[basira] narrator in film: FAIL — film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.318
-gate_items.json: 101 items, decision FAIL (the gate ran and judged)
+[basira] narrator in film: FAIL — film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.162
+[basira] gate: FAIL
+[basira] film: out/cleanroom.mp4 307eaa405bbd 15918312 bytes
+[basira] gate verdict FAIL — the run exits non-zero
+gate_items.json: 101 items, decision FAIL
+exit=1   (wall clock 1m10s)
