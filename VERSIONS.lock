@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T11:56:47.778Z",
+  "written_at": "2027-01-02T11:59:32.013Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -103,8 +103,8 @@
       "bytes": 2162
     },
     "bin/check_delivery_lock.mjs": {
-      "sha256": "f6517b37c2ce7ab3992fd823bcdbba0cac4fba48ed7118f05c720f2764800d74",
-      "bytes": 3722
+      "sha256": "d397028103a566b38219ed62280cf2a7470f771e347d18ffd9eef4b24160de11",
+      "bytes": 4380
     },
     "bin/chunk_black.mjs": {
       "sha256": "b53e0a7142d83b1100d135cc0ca855b0b7356ad988eecde7bb31ab35b9547b2a",
@@ -127,8 +127,8 @@
       "bytes": 1944
     },
     "bin/closure_pack.mjs": {
-      "sha256": "dced59948239504f65882edaa2570ada5a024606d7bc639eb2f0482141d59cac",
-      "bytes": 9330
+      "sha256": "e67168aa1344eb977fafeeaf08bea3cea28e32d50b071f97bd0e0bfefc4ddc2f",
+      "bytes": 9755
     },
     "bin/closure_record_tests.mjs": {
       "sha256": "570a87a2f5bef75bf862fd1b402e8db5f70b6b813743576f517a8b64b4031911",
@@ -619,8 +619,8 @@
       "bytes": 3988
     },
     "bin/phase_reports.mjs": {
-      "sha256": "493cbc30d331979d2a4b90077d1ceae427e8b6501371a3c5fa6ba2a3e5472ec4",
-      "bytes": 13710
+      "sha256": "548b07739b508d873e132f5f68527d400116b775048210c36c2966ee1186ec94",
+      "bytes": 14000
     },
     "bin/pixel_rules_tests.mjs": {
       "sha256": "ea52fcba95676eda7313abb4da0f7eb653e6bdd74b148b01d31ac56b0e8b7d5c",
