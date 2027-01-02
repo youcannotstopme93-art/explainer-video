@@ -1,0 +1,19 @@
+# GATE_WIRING — after the fix
+
+item: GATE_WIRING (phase 1)
+fix commit: dabcd74
+test file: bin/gate_wiring_tests.mjs sha256 77a00ebdb92ad7956ba7f1e56ebe7e0987ded8c2eebdeb457c72a71bcb1e63e5
+command: cd <repo> && node bin/gate_wiring_tests.mjs
+cwd: repo root · HEAD: ddc314793e9402e3365dc6ab38d5c3cf13e9c22c
+date: 2027-01-02T14:23:48+02:00
+
+```
+PASS  mix_gate.mjs failing changes item 5 — exit 1 · item 5 UNVERIFIED · the mix gate produced no measurement — measured: none
+PASS  check_button_only.mjs failing changes item 6 — exit 1 · item 6 FAIL · no verdict
+PASS  frame_ink_boxes.mjs failing changes item 8 — exit 1 · item 8 UNVERIFIED · the ink tool produced no rows: no output
+
+3/3 passed
+```
+exit code: 0
+
+the fixture is built by the suite itself (projects/_cleanroom), and each external tool the gate calls is replaced, one at a time, by a failing stub: the gate must exit non-zero and the item that depends on that tool must stop being PASS. 3/3.

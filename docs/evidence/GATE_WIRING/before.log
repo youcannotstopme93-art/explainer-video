@@ -1,0 +1,22 @@
+# GATE_WIRING — before the fix
+
+item: GATE_WIRING (phase 1)
+tree: git archive ee3428ca11d0de0850c1705db6c49431c846cd65 (parent of the fix commit dabcd74) extracted to /tmp/before-gw
+test file (identical on both sides): bin/gate_wiring_tests.mjs sha256 77a00ebdb92ad7956ba7f1e56ebe7e0987ded8c2eebdeb457c72a71bcb1e63e5 (the tree own file; it is the suite under test)
+command: cd /tmp/before-gw && node bin/gate_wiring_tests.mjs
+cwd: /tmp/before-gw · HEAD: ee3428ca11d0de0850c1705db6c49431c846cd65
+date: 2027-01-02T14:23:48+02:00
+
+the tree names its fixture by absolute path (bin/gate_wiring_tests.mjs at this commit):
+```
+const FIXTURE = "/tmp/negfix";
+const FILM = "/tmp/gate_pos2/out/episode.mp4";
+```
+on the machine it was written on it passes only because those two directories happen to exist there. With them absent — /tmp/negfix and /tmp/gate_pos2 moved aside for the run and restored immediately after, both verified present again — the suite cannot run at all:
+
+```
+missing fixture /tmp/negfix or film /tmp/gate_pos2/out/episode.mp4
+```
+exit code: 2
+
+a wiring test that only runs on one machine leaves the wiring unproven everywhere else.
