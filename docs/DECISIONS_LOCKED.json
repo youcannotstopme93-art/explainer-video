@@ -207,7 +207,11 @@
    "date": "2026-12-31",
    "governs": "engine/block.html (title shape), bin/title_policy.mjs (count and spacing), engine/title_rules.js",
    "supersedes": "D01_TITLE_SHAPE",
-   "status": "approved"
+   "status": "approved",
+   "scope": [
+    "*"
+   ],
+   "approved_at": "2026-12-31"
   }
  ],
  "reference_frames": [

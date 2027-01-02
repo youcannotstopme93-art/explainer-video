@@ -2111,10 +2111,10 @@ const CHECKS = {
       : { result: "PASS", detail: `no upload or channel-mutation path in ${roots.length} code roots` };
   },
 
-  async check_fixed_assets_persisted(ctx) {
-    const sys = ctx.systemDir || path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-    return fixedAssetsPersisted({ sys });
-  },
+  /* check_fixed_assets_persisted was removed from the gate: it had no rule in the
+   * constitution, and RULE_PARITY refuses a check nothing asked for. The tool that
+   * does the work (bin/fixed_assets.mjs) stays; if the owner wants it enforced, it
+   * comes back with a rule beside it. (Independent review, 2 Jan 2027.) */
 
   async check_endcards(ctx) {
     const c = ctx.ep.endcards;
@@ -2206,12 +2206,18 @@ const CHECKS = {
       if (!e.approved_at) problems.push(`${e.file} · ${e.id}: no approved_at recorded`);
       if (!e.source) problems.push(`${e.file} · ${e.id}: no source recorded`);
     }
+    /* A decision made for one episode does not have to cover another one: that is
+     * what a scope is for. The defect is a record with no scope, or one that claims
+     * this episode without the fields that make it checkable. Decisions scoped to
+     * another episode are counted and named, not failed (independent review,
+     * 2 Jan 2027 — the clean-room project was failed for decisions that correctly
+     * do not cover it). */
+    let foreign = 0;
     if (!epId) problems.push("the episode declares no id, so no spec's scope can be matched against it");
     else for (const e of entries) {
       if (e.old) continue;
       if (!Array.isArray(e.scope) || !e.scope.length) continue;
-      if (!e.scope.includes("*") && !e.scope.includes(epId))
-        problems.push(`${e.file} · ${e.id} is scoped to ${e.scope.join(", ")} — it does not cover ${epId}`);
+      if (!e.scope.includes("*") && !e.scope.includes(epId)) foreign++;
     }
 
     // the wording of an old episode's spec must not be inside this episode
@@ -2233,7 +2239,7 @@ const CHECKS = {
     }
     if (problems.length)
       return { result: "FAIL", detail: problems.slice(0, 4).join(" | ") + (problems.length > 4 ? ` (+${problems.length - 4})` : "") };
-    return { result: "PASS", detail: `${entries.length} specs and decisions each carry scope, approved_at and source; all cover ${epId}; ${oldSpecs.length} old-episode spec(s) absent from ${scanned} episode file(s)` };
+    return { result: "PASS", detail: `${entries.length} specs and decisions each carry scope, approved_at and source; ${foreign ? `${foreign} scoped to another episode and correctly not applied here, the rest` : "all"} cover ${epId}; ${oldSpecs.length} old-episode spec(s) absent from this build` };
   },
 
   // The subscribe button has to be on the film's own pixels for the whole of
