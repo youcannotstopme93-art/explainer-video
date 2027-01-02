@@ -1,22 +1,22 @@
 {
-  "written_at": "2026-12-31T14:15:35.292Z",
+  "written_at": "2027-01-02T02:20:33.781Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "config/constitution.json": {
-      "sha256": "6588b34baaa96291b7d63c1db0e4a85ec9d969e0613f9292712be023c869d845",
-      "bytes": 84765
+      "sha256": "84bbb20e2a10c8b1eb592b67bf699aab2b6805af8f90736358b6bdaa39bb2b8b",
+      "bytes": 92153
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "98f4c3bc8507f9455b94373ac7883ea3d817e706389a697b0adbc2aa01d5d5ec",
-      "bytes": 181960
+      "sha256": "99031dc9db68a50622e95ce880d6d2da1ba7c3d723e89b61c68959dd3244781c",
+      "bytes": 195344
     },
     "bin/basira_v2.mjs": {
-      "sha256": "dc371d3f28780a9b7861d020b0f6e545a702c6ae66f9aac5a72a76e467547bb1",
-      "bytes": 59293
+      "sha256": "f3aff6f6467b40c7f501b3e0bdc885c348fb7164543184eae9aa513e8a60dc1f",
+      "bytes": 71711
     },
     "bin/mix.mjs": {
-      "sha256": "8691d9461e5be73cf7b9788309eb450fc1d4e31e7721bdf3f0419bdd37f9af27",
-      "bytes": 39759
+      "sha256": "04d1e44bd7bac28f318a0be6e5fd776c79fbcbf2bc98c56a033e7b4439de8c81",
+      "bytes": 50564
     },
     "bin/settings_v2.mjs": {
       "sha256": "80fd0e3c8eb8877e202d5d4c542487a1346442e9ae9c93c64e0df72d4eefb4be",
@@ -27,8 +27,8 @@
       "bytes": 6680
     },
     "bin/titlecheck.mjs": {
-      "sha256": "cb4cd8690adc7d215f50f03cbfa523dab3c09e1fc7d9ba7c869276e85147ce61",
-      "bytes": 15017
+      "sha256": "bf825d25a1de4b6bf8b511a22e39402bd9b198adfb5a3e636254c42e32901c86",
+      "bytes": 16309
     },
     "bin/asset_chain.mjs": {
       "sha256": "009b4aa0edd3995ad818f468d2db4220ed24a7a2e63b5a8e58b7619f5c172b82",
@@ -47,12 +47,12 @@
       "bytes": 14095
     },
     "engine/block.html": {
-      "sha256": "b643360c11b9734934d5df7689d2a323c6449cf2e24915d17561e32a3621a95f",
-      "bytes": 14258
+      "sha256": "9045a3656262bdceab165985ffc177df90ffb1fa84913145dd48ce6c25cc0dce",
+      "bytes": 25594
     },
     "registry/ASSET_REGISTRY.json": {
-      "sha256": "58e70ea407aa9f1a1f5f8c8b561a43a3879f27cc040628648aaab80ca7cc3ebd",
-      "bytes": 56500
+      "sha256": "ad4b270dfd50eeb4068c81ecda32d7f18e7519317034a9523be57695c693a120",
+      "bytes": 75504
     },
     "basira-gfx/mk.py": {
       "sha256": "4d9a0b0b7740a36778d03ecd1885e0fc8e31d470c9b5c482802a24cde6ca4bf5",
@@ -67,8 +67,8 @@
       "bytes": 4168
     },
     "bin/title_regression.mjs": {
-      "sha256": "3f4eb3c1453bd95d4923d4ee495fd84f9efc707dc80c56fa126854d5202cbd51",
-      "bytes": 4380
+      "sha256": "c71d125c793725688b374086dd8cc21f7862b07e8be768392f778d64459d9906",
+      "bytes": 4760
     },
     "bin/sfx_level_tests.mjs": {
       "sha256": "db6a163a3b52ca24809994b47edbb00c1c05153ac797dbf154cd1ea81b8cb235",
@@ -99,16 +99,16 @@
       "bytes": 3699
     },
     "bin/mix_gate_tests.mjs": {
-      "sha256": "d7ce9a764a5140abcd5e78766025aa0390bd10344f7f438ea3504293cae75d97",
-      "bytes": 3722
+      "sha256": "3aef184e02b52832276c5bbd34142663b0d6d4148baed9c833851118fb761343",
+      "bytes": 6348
     },
     "bin/mix_gate.mjs": {
-      "sha256": "71c820150e336b477349539b527c45af153db5bcac43fb609bd456e86c2f83ed",
-      "bytes": 14769
+      "sha256": "23a09bab22712a557c2070cb0c538b3f0342ca79c1c68e35cbc9990ab0c09b08",
+      "bytes": 15599
     },
     "real_test.sh": {
-      "sha256": "03e3bf0a413c12b9e3f5c7b6b2ce2b5db2a649244e421bfe2530286a7ddaca3e",
-      "bytes": 7410
+      "sha256": "2e90a548a7c8c4ddaf082ea694e7169f872bb7b28cfe2eb3049903b03246bd92",
+      "bytes": 7575
     },
     "bin/make_episode.mjs": {
       "sha256": "2190ed7ce2bfd56662cf16d642eaeafe2bb44eaef3f56bc808c622b90ababe5e",
@@ -119,8 +119,8 @@
       "bytes": 2447
     },
     "bin/quality_rules_tests.mjs": {
-      "sha256": "634a0e73cfbe9dcb8d7abb1a2246811dbd5f7795da3100b0a57bd6e6b58119e6",
-      "bytes": 9685
+      "sha256": "13b65378c1a542d4875fa81cc048ab801c7c7285a2a72eea608798654153f3ff",
+      "bytes": 10264
     },
     "bin/audio_bus_tests.mjs": {
       "sha256": "70d5cadf1cbca1a31595c8f7468523d48e524bd1e65db9331aaa85f221d549aa",
@@ -143,8 +143,8 @@
       "bytes": 2292
     },
     "config/constitution.approvals.json": {
-      "sha256": "af94d944b11db81659c4b05e24f61e59290f657793345ab34581142ae718e892",
-      "bytes": 10346
+      "sha256": "0bbad4e32d89695da1a1f5f5f2ee201e4ecc75251760cb9a116a77751124639b",
+      "bytes": 19861
     },
     "config/map_zoom.json": {
       "sha256": "7f061ec8673b6d8488ab05cec130b38a1955e877dfc3e5802326aa239b56b3d6",
@@ -159,12 +159,12 @@
       "bytes": 2821
     },
     "engine/elements.js": {
-      "sha256": "a5b0ac292869d05b1f7471ae2018fdb42234bf7f76e4e4396abd6cfda5295aa6",
-      "bytes": 55746
+      "sha256": "b73a86ee7301d39b31172b54399c5a1af446ea52f5352192af54231c012f1b53",
+      "bytes": 65984
     },
     "engine/map.js": {
-      "sha256": "1e9a350520112293980030746ac22126be8608737bbfd50b1e3dbc81a87805bc",
-      "bytes": 15952
+      "sha256": "099fb0d4776426654f0ab1fb9e5872d11a13c923c1e55b318927a4732da927b8",
+      "bytes": 19390
     },
     "engine/shapes.js": {
       "sha256": "b5e0b2cbe604c71e1a4bae65e982a2abd65e36a0ef7926388b10448c97980d26",
@@ -187,8 +187,8 @@
       "bytes": 1766
     },
     "bin/elements_gate.mjs": {
-      "sha256": "9ddc0231f178f479a6c00b801e34872efd9ca59f8488e12b5fb511e6eccf411c",
-      "bytes": 13895
+      "sha256": "f7bb57033f6a34776491eb9b521f90094bc3719014f2103349cc1873e3ccae1c",
+      "bytes": 23931
     },
     "bin/elements_align.mjs": {
       "sha256": "42263b6242ad7fa0edb3df9cb1924b54db5b451f34f38dd936a909ff2b879b86",
@@ -203,8 +203,8 @@
       "bytes": 9465
     },
     "bin/elements_tests.mjs": {
-      "sha256": "7e5c6f0b649b2c024e9ec21d87fa31bb6be14e2fcbd8b659ebd221b8ed37d1bd",
-      "bytes": 18169
+      "sha256": "1a0b43ecf0496f96ba1653b436475e8c1f54a4b1faa111a7a1ecb0cd2823bb2c",
+      "bytes": 49512
     },
     "bin/measure_build.mjs": {
       "sha256": "075e41866bffe0ef6389ad8f0888df21fdc097b80268735b2b5768cdf2d67c27",
@@ -247,19 +247,19 @@
       "bytes": 7158
     },
     "data/roanoke_elements/episode_with_elements.json": {
-      "sha256": "d5bf7abc8ffedca0030f5d234204ae9455006d0baf6855665a312930a5a2c466",
-      "bytes": 95936
+      "sha256": "f5f3f57f9a6a0fcc345c32a39c137d1b00514b52bdde4a844c5b9e5c168bba5f",
+      "bytes": 96042
     }
   },
   "superseded": {
     "bin/constitution.mjs": {
-      "sha256": "580262712c32b601e2258d4e67cd11b88ac6a8f892fb0af072666f8936008076",
-      "bytes": 113394,
+      "sha256": "60f818257c67bc5f0f7c984810bcaa7407dc024c274b538e4259d3aaeb49dc33",
+      "bytes": 115186,
       "why": "first generation of the same program — kept on disk, not part of the live build"
     },
     "bin/basira.mjs": {
-      "sha256": "825c5889db797e82306186862cea146ba55b04fb537aecfd9fbbd859be028243",
-      "bytes": 45930,
+      "sha256": "ad636b569ca214e3d8eda6eff656dc2669b400926d90c02e252a815357125ef5",
+      "bytes": 200,
       "why": "first generation of the same program — kept on disk, not part of the live build"
     }
   }

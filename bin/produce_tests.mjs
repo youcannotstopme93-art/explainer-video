@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+/* produce_tests — the entrypoint stops where it must, and says where.
+ *
+ * Positive: the plan is the cycle in order, and the real episode gets through
+ * verify, the episode preflight and the frames stage.
+ * Negative: an episode with no pinned alignment stops at the episode stage and
+ * names WORDS_ALIGNMENT_COMPLETE; a tree whose reviewed code changed stops at
+ * verify and says REFUSED. A stage that fails is never skipped.
+ */
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { STAGES, plan } from "./produce.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "..");
+let pass = 0, fail = 0;
+const ok = (n, c, e = "") => { if (c) { pass++; console.log(`PASS  ${n}`); } else { fail++; console.log(`FAIL  ${n} ${e}`); } };
+const run = (args, cwd = ROOT) => spawnSync("node", [path.join(ROOT, "bin", "produce.mjs"), ...args], { cwd, encoding: "utf8", timeout: 110000 });
+
+/* 1 · the plan is the cycle, in order, and nothing is missing */
+const ids = STAGES.map((s) => s.id);
+ok("the cycle is verify, episode, frames, mix, render, encode, assemble, gate, delivery",
+  JSON.stringify(ids) === JSON.stringify(["verify", "episode", "frames", "mix", "render", "encode", "assemble", "gate", "delivery"]), ids.join(","));
+ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "render").map((s) => s.id)) === JSON.stringify(["frames", "mix", "render"]));
+ok("a plan that runs backwards is refused", plan("render", "frames") === null);
+
+/* 2 · positive: the real episode through verify, the preflight and the frames */
+{
+  const r = run(["projects/roanoke_v6", "--to=frames"]);
+  const doc = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
+  ok("the real episode gets through verify, episode and frames", r.status === 0 && doc.stopped === null && doc.stages.length === 3, r.stdout.slice(-200));
+}
+
+/* 3 · negative: no pinned alignment — the run must stop at the episode stage */
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "produce-ep-"));
+  fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({ id: "x", fps: 30, width: 320, height: 180, blocks: [] }, null, 1));
+  const r = run([dir, "--to=frames"]);
+  const doc = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
+  ok("an unpinned episode stops at the episode stage", r.status === 1 && doc.stopped === "episode", JSON.stringify(doc).slice(0, 200));
+  ok("the stop names the rule that refused it", /WORDS_ALIGNMENT_COMPLETE/.test(doc.rule) || /WORDS_ALIGNMENT_COMPLETE/.test(JSON.stringify(doc)), doc.rule);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
+/* 4 · negative: reviewed code changed — the run must stop at verify */
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "produce-tree-"));
+  const tree = path.join(dir, "tree");
+  fs.mkdirSync(tree);
+  const ar = spawnSync("git", ["archive", "HEAD", "scripts", "bin", "config", "engine", "registry", "package.json", "VERSIONS.lock"], { cwd: ROOT, maxBuffer: 1 << 28 });
+  spawnSync("tar", ["-x", "-C", tree], { input: ar.stdout, maxBuffer: 1 << 28 });
+  /* produce.mjs may be newer than the commit under test: carry it into the copy */
+  fs.copyFileSync(path.join(ROOT, "bin", "produce.mjs"), path.join(tree, "bin", "produce.mjs"));
+  fs.appendFileSync(path.join(tree, "config", "constitution.json"), "\n");
+  const r = spawnSync("node", [path.join(tree, "bin", "produce.mjs"), path.join(ROOT, "projects/roanoke_v6"), "--to=frames"], { cwd: tree, encoding: "utf8", timeout: 110000 });
+  const doc = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
+  ok("a changed reviewed file stops the run at verify", r.status === 1 && doc.stopped === "verify", JSON.stringify(doc).slice(0, 200));
+  ok("the stop says REFUSED", /REFUSED/.test(doc.stages[0].last), doc.stages[0].last);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
