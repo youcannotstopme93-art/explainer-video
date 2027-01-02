@@ -19,6 +19,7 @@
  */
 import fs from "node:fs";
 import { persistEpisode } from "../engine/episode_persist.mjs";
+import { countFrames as remeasureFrames, scanBlackGaps as remeasureGaps } from "../engine/film_remeasure.mjs";
 import { spawnSync } from "node:child_process";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
 import { resolveEndCardStrict, readRegistry, assertAuthoritativeSet, endcardCacheState } from "../engine/endcard.mjs";
@@ -1037,7 +1038,16 @@ async function gate(film) {
     items: (report && report.items) || [], decision: report.decision, fast: FAST,
     command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
   });
-  const items2 = (await runGate(doc, { ...runCtx, auditEntry, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
+  /* pass 2 measures the film again instead of reading pass 1's sealed numbers: a
+   * second pass over the same cache proves the cache agrees with itself, not that
+   * the verdict is reproducible (independent review, 2 Jan 2027) */
+  const freshFrames = await remeasureFrames(film);
+  const blackRule2 = (CONS_DOC.rules.find((r) => r.id === "NO_BLACK_FRAMES") || {});
+  let freshGaps = null;
+  try { freshGaps = await remeasureGaps(film, { fps: EP.fps || 30, ymaxFloor: Number((blackRule2.threshold && blackRule2.threshold.ymax_floor) ?? 32) }); } catch { freshGaps = null; }
+  log(`pass 2 measures again: ${freshFrames ?? "no"} frames, ${freshGaps == null ? "scan failed" : freshGaps.length + " black gaps"}`);
+  const pass2Ctx = { ...runCtx, filmFrames: freshFrames, blackGaps: freshGaps, blackGapsVouched: freshGaps != null };
+  const items2 = (await runGate(doc, { ...pass2Ctx, auditEntry, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
     // pass 2 writes the verdict that is recorded: it must not replay answers
     // computed against inputs that have since changed either
     gateJournal: path.join(OUT, `${journalBase}_pass2.jsonl`),
