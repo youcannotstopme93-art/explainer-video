@@ -1,9 +1,11 @@
-# TAMPERED — one byte flipped in the film
+# TAMPERED — one byte flipped in the tree's own film
 cwd=/workspace/merged_basira/basira
 fixture: /tmp/cr-gate = projects/_cleanroom without out/audio (34 MB)
 cmd: node bin/basira.mjs /tmp/cr-gate --only=gate
-film sha256: e1ab552bf57b… -> d2f37bc16ff2…
+film: out/cleanroom.mp4 sha256 307eaa405bbd… (15918312 bytes, the tree version) -> aa9323c3e08f… after flipping one byte at -1000
+[basira] titles on film: PASS — 6 scored title moments of 6 across 1 block(s) · worst coverage 1 ("مرحبا بالعالم" @ 1.1s) 
+[basira] narrator in film: FAIL — film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.162
 [basira] gate: FAIL
-[basira] film: out/cleanroom.mp4 d2f37bc16ff2 15920024 bytes
+[basira] film: out/cleanroom.mp4 aa9323c3e08f 15918312 bytes
 [basira] gate verdict FAIL — the run exits non-zero
 exit=1
