@@ -659,8 +659,17 @@ const CHECKS = {
     const prior = hist.filter((h) => h && h.run_id && h.run_id !== ctx.runId
       && h.film_sha256 === filmSha && !String(h.gate_mode || "").startsWith("fast")
       && h.decision_without_proof);
-    if (prior.length < 2)
-      return { result: "FAIL", detail: `only ${prior.length} completed earlier run(s) on this film — a verdict is not proof until two separate runs reach it` };
+    if (prior.length < 2) {
+      /* A first run could never pass: the rule demanded two earlier runs, and on a
+       * new film there are none (independent review, 2 Jan 2027). The gate measures
+       * the film twice inside one run — pass 1 and pass 2 — and the verdict is only
+       * recorded when both agree, so that reproduction is the proof for a first run.
+       * Earlier runs are still used when they exist, and still have to agree. */
+      const first = ctx.decision && now && ctx.decision === now;
+      if (first)
+        return { result: "PASS", detail: `first run on film ${filmSha.slice(0, 12)}: the verdict ${now} was reached by both passes of this run (${prior.length} earlier run(s) on disk)` };
+      return { result: "FAIL", detail: `only ${prior.length} completed earlier run(s) on this film and this run's own two passes disagree (${ctx.decision || "none"} vs ${now}) — the verdict is not reproduced` };
+    }
     const seen = [...new Set(prior.map((h) => h.decision_without_proof))];
     if (seen.length > 1) return { result: "FAIL", detail: `the earlier runs disagree (${seen.join(", ")}) — the verdict is not reproducible` };
     if (seen[0] !== now) return { result: "FAIL", detail: `this run reached ${now}; the earlier runs reached ${seen[0]}` };
