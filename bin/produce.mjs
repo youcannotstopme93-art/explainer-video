@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -62,6 +63,64 @@ export const STAGES = [
   { id: "delivery", rule: "DELIVERY", run: (ep) => ["bin/basira.mjs", ep, "--only=gate"], cwd: ROOT },
 ];
 
+/* The stage log is written by the cycle itself, not by hand (independent review,
+ * 2 Jan 2027). A hand-written log is a claim: it says thirteen stages ran on a
+ * HEAD nobody can check. This one carries the exit code of every stage, the
+ * seconds it took, the HEAD it ran on and the digest of the code that ran, so a
+ * reader can tell a real run from a paragraph. Every one of the cycle's stages
+ * appears in it: the ones this run did not reach say so instead of vanishing. */
+const sha256File = (p) => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return null; } };
+
+export function codeDigest(root = ROOT) {
+  return {
+    produce: sha256File(path.join(root, "bin", "produce.mjs")),
+    basira_v2: sha256File(path.join(root, "bin", "basira_v2.mjs")),
+    gate_selftest: sha256File(path.join(root, "bin", "gate_selftest.mjs")),
+  };
+}
+
+export function stageLogDoc({ epDir, log, inPlan, from = null, to = null, stopped = null, blocked = null, root = ROOT }) {
+  const head = (() => {
+    const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" });
+    return r.status === 0 ? r.stdout.trim() : null;
+  })();
+  let film = null;
+  try {
+    const ep = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"));
+    const f = path.join(epDir, "out", ep.fileName || "episode.mp4");
+    if (fs.existsSync(f)) film = { path: path.relative(epDir, f), sha256: sha256File(f), bytes: fs.statSync(f).size };
+  } catch {}
+  const rows = STAGES.map((s) => {
+    const hit = (log || []).find((l) => l.stage === s.id);
+    const planned = (inPlan || []).includes(s.id);
+    if (hit) return { stage: s.id, rule: s.rule, status: hit.exit === 0 ? "pass" : "fail", exit: hit.exit, seconds: hit.seconds, last: hit.last, in_plan: true };
+    return { stage: s.id, rule: s.rule, status: "not_run", exit: null, seconds: null, in_plan: planned };
+  });
+  const ran = rows.filter((r) => r.status !== "not_run");
+  return {
+    project: path.basename(epDir),
+    at: new Date().toISOString(),
+    head,
+    code: codeDigest(root),
+    from, to,
+    plan: STAGES.map((s) => s.id),
+    ran: ran.map((r) => r.stage),
+    stages: rows,
+    stopped: stopped || null,
+    blocked: blocked || null,
+    note: blocked
+      ? "blocked before any stage ran: the machine has no browser, so nothing was rendered and nothing is claimed"
+      : `written by bin/produce.mjs: ${ran.length} of ${STAGES.length} stages ran in this invocation; the rest say not_run`,
+  };
+}
+
+export function writeStageLog(doc, epDir) {
+  if (process.env.BASIRA_NO_STAGE_LOG === "1") return null;
+  const f = path.join(epDir, "STAGE_LOG.json");
+  fs.writeFileSync(f, JSON.stringify(doc, null, 1));
+  return f;
+}
+
 export function plan(from, to) {
   const ids = STAGES.map((s) => s.id);
   const a = from ? ids.indexOf(from) : 0;
@@ -97,6 +156,8 @@ if (isMain) {
     console.error(`BLOCKED: ${bp}.`);
     console.error(`  the artefacts in the project are still verifiable without a render. To render here: ${cmd}`);
     console.error(`  then point config.json at it (playwrightPath is the folder that contains playwright-core, chromePath is the browser binary).`);
+    const doc = stageLogDoc({ epDir, log: [], inPlan: [], from: opt("from"), to: opt("to"), blocked: bp });
+    writeStageLog(doc, epDir);
     console.log(JSON.stringify({ stopped: "render", rule: "BROWSER", blocked: true, reason: bp, install: cmd, stages: [] }, null, 1));
     process.exit(3);
   }
@@ -111,9 +172,15 @@ if (isMain) {
     log.push({ stage: s.id, rule: s.rule, exit: r.status, seconds: +((Date.now() - t0) / 1000).toFixed(1), last: line.slice(0, 200) });
     if (r.status !== 0) {
       console.error(`STOPPED at ${s.id} — ${s.rule}\n${line}`);
+      const doc = stageLogDoc({ epDir, log, inPlan: stages.map((x) => x.id), from: opt("from"), to: opt("to"), stopped: s.id });
+      const f = writeStageLog(doc, epDir);
+      if (f) console.log(`stage log: ${path.relative(ROOT, f)} (stopped at ${s.id})`);
       console.log(JSON.stringify({ stopped: s.id, rule: s.rule, exit: r.status, stages: log }, null, 1));
       process.exit(1);
     }
   }
+  const doc = stageLogDoc({ epDir, log, inPlan: stages.map((s) => s.id), from: opt("from"), to: opt("to") });
+  const f = writeStageLog(doc, epDir);
+  if (f) console.log(`stage log: ${path.relative(ROOT, f)} (${doc.ran.length}/${doc.plan.length} stages ran)`);
   console.log(JSON.stringify({ stopped: null, stages: log }, null, 1));
 }

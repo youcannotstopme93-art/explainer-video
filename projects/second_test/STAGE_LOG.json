@@ -1,64 +1,154 @@
 {
  "project": "second_test",
- "run": "empty folder /tmp/second_run",
- "at": "2027-01-02T08:18Z",
+ "at": "2027-01-02T06:41:30.780Z",
+ "head": "e91b712345fd71afd40217c852e1cc2b11e74198",
+ "code": {
+  "produce": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087",
+  "basira_v2": "8b4c1084864c6873c7de964f549f360d2434508e4022f766f0f2c2b41d5c279f",
+  "gate_selftest": "a5365f566cafaca0f060d44ddb666248e92bacf36bd062796fd8d3564abc2e38"
+ },
+ "from": null,
+ "to": null,
+ "plan": [
+  "verify",
+  "selftest",
+  "episode",
+  "frames",
+  "render",
+  "render_report",
+  "measure",
+  "elements",
+  "mix",
+  "encode",
+  "assemble",
+  "gate",
+  "delivery"
+ ],
+ "ran": [
+  "verify",
+  "selftest",
+  "episode",
+  "frames",
+  "render",
+  "render_report",
+  "measure",
+  "elements"
+ ],
  "stages": [
   {
    "stage": "verify",
+   "rule": "VERSIONS / CONSTITUTION",
+   "status": "pass",
    "exit": 0,
-   "seconds": 1.8
+   "seconds": 0.1,
+   "last": "ACCEPTED: all 290 files match VERSIONS.lock",
+   "in_plan": true
   },
   {
    "stage": "selftest",
+   "rule": "GATE_TESTED_ON_GOOD_AND_BAD",
+   "status": "pass",
    "exit": 0,
-   "seconds": 3.8
+   "seconds": 3.7,
+   "last": "GATE SELFTEST PASS: 134/134",
+   "in_plan": true
   },
   {
    "stage": "episode",
+   "rule": "EPISODE_PREFLIGHT / WORDS_ALIGNMENT_COMPLETE",
+   "status": "pass",
    "exit": 0,
-   "seconds": 0.1
+   "seconds": 0.4,
+   "last": "[basira] code: basira 8b4c1084864c6873 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38",
+   "in_plan": true
   },
   {
    "stage": "frames",
+   "rule": "PLATE_COVERS_BLOCK",
+   "status": "pass",
    "exit": 0,
-   "seconds": 1.5
+   "seconds": 1.9,
+   "last": "[basira] code: basira 8b4c1084864c6873 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38",
+   "in_plan": true
   },
   {
    "stage": "render",
+   "rule": "RENDER",
+   "status": "pass",
    "exit": 0,
-   "seconds": 19.3
+   "seconds": 55.7,
+   "last": "[basira] code: basira 8b4c1084864c6873 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38",
+   "in_plan": true
+  },
+  {
+   "stage": "render_report",
+   "rule": "TITLE_IN_FILM",
+   "status": "pass",
+   "exit": 0,
+   "seconds": 3.5,
+   "last": "render report written: PASS — 6 scored title moments of 6 across 1 block(s) · worst coverage 1 (\"جزيرة\" @ 0.24s) · most",
+   "in_plan": true
   },
   {
    "stage": "measure",
+   "rule": "RENDER_COMPLETE",
+   "status": "pass",
    "exit": 0,
-   "seconds": 3.6
+   "seconds": 2.3,
+   "last": "[measure] b01 title 1 drew nothing",
+   "in_plan": true
   },
   {
    "stage": "elements",
-   "exit": 0,
-   "seconds": 0
+   "rule": "ELEMENT_VISIBLE_IN_PIXELS",
+   "status": "fail",
+   "exit": 1,
+   "seconds": 0.5,
+   "last": "{\"episode\":\"second_test\",\"alignment\":{\"file\":\"words.json\",\"tokens\":8},\"blocks\":1,\"typed_elements\":1,\"by_type\":{\"map\":0,\"table\":0,\"comparison\":0,\"timeline\":0,\"counter\":1,\"illustration\":0},\"max_gap\":20,",
+   "in_plan": true
   },
   {
    "stage": "mix",
-   "exit": 0,
-   "seconds": 0.1
+   "rule": "MIX / MASTER",
+   "status": "not_run",
+   "exit": null,
+   "seconds": null,
+   "in_plan": true
   },
   {
    "stage": "encode",
-   "exit": 0,
-   "seconds": 5.8
+   "rule": "ENCODE",
+   "status": "not_run",
+   "exit": null,
+   "seconds": null,
+   "in_plan": true
   },
   {
    "stage": "assemble",
-   "exit": 0,
-   "seconds": 5.7
+   "rule": "ASSEMBLY",
+   "status": "not_run",
+   "exit": null,
+   "seconds": null,
+   "in_plan": true
   },
   {
    "stage": "gate",
-   "exit": 1,
-   "seconds": 23.2,
-   "note": "a verdict of FAIL: the fixture fails rules that need the owner's approval"
+   "rule": "CONSTITUTION",
+   "status": "not_run",
+   "exit": null,
+   "seconds": null,
+   "in_plan": true
+  },
+  {
+   "stage": "delivery",
+   "rule": "DELIVERY",
+   "status": "not_run",
+   "exit": null,
+   "seconds": null,
+   "in_plan": true
   }
  ],
- "note": "every stage ran; the gate's exit 1 is its verdict on the film, not a crash"
+ "stopped": "elements",
+ "blocked": null,
+ "note": "written by bin/produce.mjs: 8 of 13 stages ran in this invocation; the rest say not_run"
 }

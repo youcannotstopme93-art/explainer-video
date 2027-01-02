@@ -12,7 +12,8 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { STAGES, plan, unknownFlags } from "./produce.mjs";
+import crypto from "node:crypto";
+import { STAGES, plan, unknownFlags, stageLogDoc } from "./produce.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -22,8 +23,9 @@ const run = (args, cwd = ROOT) => spawnSync("node", [path.join(ROOT, "bin", "pro
 
 /* 1 · the plan is the cycle, in order, and nothing is missing */
 const ids = STAGES.map((s) => s.id);
-ok("the cycle is verify, selftest, episode, frames, render, measure, elements, mix, encode, assemble, gate, delivery", ids.join(",") === "verify,selftest,episode,frames,render,measure,elements,mix,encode,assemble,gate,delivery", ids.join(","));
-ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "mix").map((s) => s.id)) === JSON.stringify(["verify", "frames", "render", "measure", "elements", "mix"]));
+ok("the cycle is verify, selftest, episode, frames, render, render_report, measure, elements, mix, encode, assemble, gate, delivery", ids.join(",") === "verify,selftest,episode,frames,render,render_report,measure,elements,mix,encode,assemble,gate,delivery", ids.join(","));
+ok("the cycle is thirteen stages", ids.length === 13, String(ids.length));
+ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "mix").map((s) => s.id)) === JSON.stringify(["verify", "frames", "render", "render_report", "measure", "elements", "mix"]), plan("frames", "mix").map((s) => s.id).join(","));
 ok("a plan that resumes never skips the version check", plan("mix").map((s) => s.id)[0] === "verify", plan("mix").map((s) => s.id).join(","));
 ok("the cycle runs the gate selftest", STAGES.some((s) => s.id === "selftest"));
 ok("the cycle measures the build before the mix", STAGES.findIndex((s) => s.id === "measure") < STAGES.findIndex((s) => s.id === "mix"));
@@ -52,6 +54,24 @@ ok("a plan that runs backwards is refused", plan("mix", "frames") === null);
   const doc = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
   ok("an unpinned episode stops at the episode stage", r.status === 1 && doc.stopped === "episode", JSON.stringify(doc).slice(0, 200));
   ok("the stop names the rule that refused it", /WORDS_ALIGNMENT_COMPLETE/.test(doc.rule) || /WORDS_ALIGNMENT_COMPLETE/.test(JSON.stringify(doc)), doc.rule);
+  /* the cycle writes its own stage log: a stopped run must still show all thirteen
+   * stages, the one that failed, and the code that ran */
+  const lf = path.join(dir, "STAGE_LOG.json");
+  const slog = fs.existsSync(lf) ? JSON.parse(fs.readFileSync(lf, "utf8")) : null;
+  ok("a stopped run still writes STAGE_LOG.json", !!slog, "no STAGE_LOG.json in the project");
+  ok("the stage log carries all thirteen stages", slog && slog.stages.length === 13, slog ? String(slog.stages.length) : "-");
+  ok("the stage log marks the stage that failed as fail with its exit code",
+    slog && slog.stages.find((x) => x.stage === "episode")?.status === "fail" && slog.stages.find((x) => x.stage === "episode")?.exit === 1,
+    slog ? JSON.stringify(slog.stages.find((x) => x.stage === "episode")) : "-");
+  ok("the stage log says the stages after the stop did not run",
+    slog && slog.stages.filter((x) => ["frames", "render", "gate"].includes(x.stage)).every((x) => x.status === "not_run"),
+    slog ? JSON.stringify(slog.stages.filter((x) => x.status !== "not_run").map((x) => x.stage)) : "-");
+  ok("the stage log carries the digest of the code that ran",
+    slog && slog.code.produce === crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "bin", "produce.mjs"))).digest("hex"),
+    slog ? String(slog.code.produce).slice(0, 12) : "-");
+  ok("the stage log carries the HEAD it ran on",
+    slog && slog.head === spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim(),
+    slog ? String(slog.head).slice(0, 12) : "-");
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
