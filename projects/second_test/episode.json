@@ -21,16 +21,18 @@
    "audioEnd": 8,
    "titles": [
     {
-     "text": "1590",
+     "text": "هنا تبدأ",
      "gold": "",
-     "in": 0.5,
-     "out": 2.8
+     "in": 0.0,
+     "out": 0.7,
+     "source": "second_test"
     },
     {
-     "text": "حكاية جزيرة",
+     "text": "الحكاية",
      "gold": "",
-     "in": 3.2,
-     "out": 5.6
+     "in": 0.8,
+     "out": 2.0,
+     "source": "second_test"
     }
    ],
    "shots": [
@@ -46,17 +48,28 @@
    "elements": [
     {
      "block": "b01",
-     "type": "number",
+     "type": "counter",
      "text": "1590",
+     "in": 1.6,
+     "out": 3.6,
      "anchor": {
       "word": "1590",
       "at": 1.6
      },
      "status": "proposal",
-     "reason": "the narration says this number",
-     "source": "derived:number"
+     "source": {
+      "text": "هنا تبدأ الحكايه سنة 1590 على جزيرة صغيرة"
+     },
+     "data": {
+      "value": "1590",
+      "label": "سنة"
+     }
     }
-   ]
+   ],
+   "plateReview": {
+    "verdict": "clean",
+    "note": "a flat synthetic colour field with one cut; checked for modern elements: none"
+   }
   }
  ],
  "materials": [

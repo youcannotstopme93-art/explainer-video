@@ -46,8 +46,13 @@ export function deriveElements({ titles = [], words = [], block = null, limit = 
        * is placed by the voice and not by a guess at the timing */
       const anchor = words.find((w) => String(w.text || "").replace(/[^\d]/g, "") === raw.replace(/[^\d]/g, "") && raw.replace(/[^\d]/g, ""));
       seen.add(raw);
+      /* a derived element carries a type the engine can draw and the times its anchor
+       * gives it: "number" is not an element type, and an element with no in/out enters
+       * at undefined (found by running the second project through the gate) */
+      const at = anchor ? anchor.start : t.in;
       out.push({
-        block, type: "number", text: raw,
+        block, type: "counter", text: raw,
+        in: +Number(at).toFixed(3), out: +(Number(at) + 2).toFixed(3),
         anchor: anchor ? { word: anchor.text, at: anchor.start } : { word: null, at: t.in },
         status: "proposal",
         reason: anchor ? "the narration says this number" : "the title says this number; no spoken word matched it",

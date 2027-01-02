@@ -15,6 +15,7 @@
  * four rules, and the clean copy must pass.
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -76,8 +77,16 @@ const alignment = { kind: "fixture", counts: { tokens: tokens.length }, tokens }
 
 function writeProject(dir, elements) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({ id: "fx", fps: 30, width: 1920, height: 1080, grade: false, motionPerMinute: 0, blocks: [{ ...block, elements }] }, null, 1));
-  fs.writeFileSync(path.join(dir, "words_aligned_forced_seq2.json"), JSON.stringify(alignment));
+  const wordsFile = path.join(dir, "words_aligned_forced_seq2.json");
+  fs.writeFileSync(wordsFile, JSON.stringify(alignment));
+  /* the project pins the alignment it was built on: an unpinned episode is refused by the
+   * preflight, and the proof's own clean copy was failing ALIGNMENT_PIN because of it */
+  const sha = crypto.createHash("sha256").update(fs.readFileSync(wordsFile)).digest("hex");
+  fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify({
+    id: "fx", fps: 30, width: 1920, height: 1080, grade: false, motionPerMinute: 0,
+    wordsAlignment: { file: path.basename(wordsFile), sha256: sha, note: "elements proof fixture" },
+    blocks: [{ ...block, plateReview: { verdict: "clean", note: "the proof's plate is a flat synthetic field, checked for modern elements: none" }, elements }],
+  }, null, 1));
 }
 
 /* the ink probe: count lit pixels inside the element's box, and report the
