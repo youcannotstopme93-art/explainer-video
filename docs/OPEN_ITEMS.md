@@ -39,3 +39,19 @@ Written so the next session continues from the numbers, not from a diagnosis.
 
 No final render. `out/master.mp4` and `out/episode.mp4` do not exist; the gate cannot run without the
 film. b30's four gap titles are `main_proposal` + `needs_owner_review` and are not approved text.
+
+## Plate coverage — the three short plates (measured, not yet fixed)
+
+The frames stage decodes what the file holds and the build refuses a plate that does not cover its
+block. Measured after the frames run:
+
+| block | plate | block | frames needed | frames in the file | slow-down that would be needed |
+|---|---|---|---|---|---|
+| b12 | `media/downloads/stock_expansion/02_ships_boats/ships_boats__drone-footage-of-a-ship-sailing-on-the-sea__pexels-5702263.mp4` | 30 s | 750 | 554 | 1.354× |
+| b21 | `media/downloads/stock_expansion/13_extra_marsh_river/marsh_river__rope-in-forest__pexels-7645657.mp4` | 30 s | 750 | 581 | 1.291× |
+| b31 | `media/downloads/stock_expansion/06_paper_maps_ink/paper_maps_ink__elegant-brass-compasses-in-a-classic-room__pexels-41916126.mp4` | 20.8 s | 520 at 25 fps, 750 at 30 | 520 | 1.442× |
+
+A 1.29–1.44× slow-down is visible on a moving shot, so the rule for these three is: take a longer
+shot from the same approved set that covers the block, or re-time the shot with a ramp no bigger than
+about 1.1× and only on a shot with little camera movement. A still, a freeze or a repeat with a visible
+seam is not allowed. The choice per block is a creative decision inside the approved sets.
