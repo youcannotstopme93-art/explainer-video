@@ -38,7 +38,7 @@ if (isMain) {
   let pass = 0, fail = 0;
   const ok = (n, c, e = "") => { if (c) { pass++; console.log(`PASS  ${n}`); } else { fail++; console.log(`FAIL  ${n} ${e}`); } };
   const doc = JSON.parse(fs.readFileSync(REG, "utf8"));
-  const missing = missingPaths(doc, ROOT, (p) => inHead(ROOT, p));
+  const missing = missingPaths(doc, ROOT, (abs) => inHead(ROOT, path.relative(ROOT, abs)));
   ok("every evidence path the registry names exists in the committed tree", missing.length === 0, missing.join(" · "));
   const all = [...pathsIn(doc)];
   ok("the registry names at least one path", all.length > 0, String(all.length));
