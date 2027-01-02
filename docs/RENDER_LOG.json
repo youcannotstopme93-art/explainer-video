@@ -1,0 +1,258 @@
+{
+ "at": "2027-01-02T02:35:48.073Z",
+ "head": "07140cbe60c37bf2ea390cabb5614e4b08a0b0b2",
+ "counts": {
+  "rendered": 7,
+  "frames-only": 24
+ },
+ "blocks": [
+  {
+   "block": "b01",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 1,
+   "state": "rendered"
+  },
+  {
+   "block": "b02",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 2,
+   "state": "rendered"
+  },
+  {
+   "block": "b03",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b04",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b05",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b06",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 2,
+   "state": "rendered"
+  },
+  {
+   "block": "b07",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 3,
+   "state": "rendered"
+  },
+  {
+   "block": "b08",
+   "seconds": 30.16,
+   "framesNeeded": 754,
+   "framesOnDisk": 754,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b09",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b10",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b11",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b12",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b13",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 3,
+   "state": "rendered"
+  },
+  {
+   "block": "b14",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b15",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b16",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b17",
+   "seconds": 30,
+   "framesNeeded": 900,
+   "framesOnDisk": 900,
+   "chunks": 3,
+   "state": "rendered"
+  },
+  {
+   "block": "b18",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b19",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b20",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b21",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b22",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b23",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b24",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b25",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b26",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b27",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b28",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b29",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b30",
+   "seconds": 30,
+   "framesNeeded": 750,
+   "framesOnDisk": 750,
+   "chunks": 0,
+   "state": "frames-only"
+  },
+  {
+   "block": "b31",
+   "seconds": 20.8,
+   "framesNeeded": 520,
+   "framesOnDisk": 520,
+   "chunks": 1,
+   "state": "rendered"
+  }
+ ]
+}
