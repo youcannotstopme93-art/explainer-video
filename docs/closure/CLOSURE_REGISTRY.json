@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "a641fd3ce5addbd9220da05fefdbd90ba9a21746",
- "generated_at_head": "a641fd3ce5addbd9220da05fefdbd90ba9a21746",
- "code_commit_tested": "a641fd3ce5addbd9220da05fefdbd90ba9a21746",
- "generated_at": "2027-01-02T09:05:36.777Z",
+ "head": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
+ "generated_at_head": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
+ "code_commit_tested": "ea339a88f9351b55266c35ed1dfa8af89e4b8551",
+ "generated_at": "2027-01-02T09:06:56.444Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -764,7 +764,7 @@
   },
   {
    "id": "P0_CLEANROOM",
-   "status": "PARTIAL",
+   "status": "UNVERIFIED",
    "phase": "0",
    "title": "cleanroom قابل لإعادة الفحص من الريبو",
    "root_cause": "the clean-room project was not in the tree, so the gate could not be reproduced from a clean clone",
@@ -791,7 +791,7 @@
     "docs/evidence/P0_CLEANROOM/before.log",
     "docs/evidence/P0_CLEANROOM/after.log"
    ],
-   "not_proven_why": "the files are in the tree and the gate runs and measures, but the healthy/tampered pair cannot be distinguished because the clean-room project itself fails the gate. The 120 s per-command limit also stops the full two-pass run here."
+   "not_proven_why": "the ledger's vocabulary has no PARTIAL; the item is not closed. The files are in the tree and the gate runs and measures (330 frames, 6/6 title moments, narrator envelope on a 34 MB copy), but the project's own verdict is FAIL (narrator r = -0.318), so a tamper cannot be told apart from the failure it already has."
   },
   {
    "id": "P0_EPISODE_JSON_BYTES",
