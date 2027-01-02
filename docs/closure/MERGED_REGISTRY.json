@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "3320549b4289b6b88724f805ae5603ae41257763",
- "generated_at_head": "3320549b4289b6b88724f805ae5603ae41257763",
+ "head": "2b2ecba5f5db8ea21a074cc27369ad7510b01e31",
+ "generated_at_head": "2b2ecba5f5db8ea21a074cc27369ad7510b01e31",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -9,12 +9,12 @@
   "closed_by_reviewer": 64,
   "not_closed": 18,
   "current_closed": 64,
-  "closure_says_open": 21,
+  "closure_says_open": 20,
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
-  "closure_says_closed": 12,
-  "both_closed": 8,
+  "closure_says_closed": 13,
+  "both_closed": 9,
   "closed_one_side_only": [
    {
     "id": "C-01",
@@ -237,11 +237,6 @@
     "closure_status": "OPEN"
    },
    {
-    "id": "JOURNAL_NOT_REUSED",
-    "reviewer_status": "VERIFIED",
-    "closure_status": "OPEN"
-   },
-   {
     "id": "AUDIT_LINE_SEALED",
     "reviewer_status": "VERIFIED",
     "closure_status": "OPEN"
@@ -317,7 +312,7 @@
     "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 15,
+  "with_run_logs": 16,
   "no_source": 1
  },
  "rows": [
@@ -1589,7 +1584,7 @@
    "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الثلاثة اتشغّلوا عند 3da0dbc: rc=0",
-   "evidence": "bin/glyph_rect_tests.mjs — run on the fix commit",
+   "evidence": "docs/evidence/JOURNAL_NOT_REUSED/after.log",
    "evidence_historical": "الليدجر بيقول OPEN؛ المراجع تحقق: engine/gate_journal.mjs: المفتاح فيه بصمة الكود وكل المدخلات؛ إعادة الاستخدام تحت journalReuse في FAST بس؛ downgradeFast بيرفض. هجومي: شيلت دليل وأعدت الرن → الحكم اتغيّر.",
    "tests": {
     "positive": "journal_no_reuse_tests.mjs",
@@ -1598,9 +1593,12 @@
    },
    "maps_to": "C-01",
    "kind": "defect",
-   "closure_status": "OPEN",
+   "closure_status": "CLOSED",
    "remaining": "القياس على جهاز المالك (الليدجر: JOURNAL_NOT_REUSED لسه OPEN)",
-   "run_log": []
+   "run_log": [
+    "docs/evidence/JOURNAL_NOT_REUSED/before.log",
+    "docs/evidence/JOURNAL_NOT_REUSED/after.log"
+   ]
   },
   {
    "id": "AUDIT_LINE_SEALED",

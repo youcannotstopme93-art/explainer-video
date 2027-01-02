@@ -1,5 +1,5 @@
 {
- "head": "3320549b4289b6b88724f805ae5603ae41257763",
+ "head": "2b2ecba5f5db8ea21a074cc27369ad7510b01e31",
  "note": "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
  "phases": {
   "phase-0": {
@@ -20,7 +20,8 @@
    "items": 22,
    "closed": [
     "D-GLYPH-03",
-    "REMEASURE_FROM_FILM"
+    "REMEASURE_FROM_FILM",
+    "JOURNAL_NOT_REUSED"
    ],
    "closed_code_only": [
     "D-RENDER-STALE-01",
@@ -32,7 +33,6 @@
     "CLEANROOM",
     "EPISODE_JSON_BYTES",
     "TITLE_HEIGHT_FIXTURE",
-    "JOURNAL_NOT_REUSED",
     "AUDIT_LINE_SEALED",
     "FIRST_RUN_PROOF",
     "BLACK_GAPS",

@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "3320549b4289b6b88724f805ae5603ae41257763",
- "generated_at_head": "3320549b4289b6b88724f805ae5603ae41257763",
- "code_commit_tested": "3320549b4289b6b88724f805ae5603ae41257763",
- "generated_at": "2027-01-02T11:59:48.304Z",
+ "head": "2b2ecba5f5db8ea21a074cc27369ad7510b01e31",
+ "generated_at_head": "2b2ecba5f5db8ea21a074cc27369ad7510b01e31",
+ "code_commit_tested": "2b2ecba5f5db8ea21a074cc27369ad7510b01e31",
+ "generated_at": "2027-01-02T12:14:19.641Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -346,33 +346,39 @@
   },
   {
    "id": "JOURNAL_NOT_REUSED",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "1",
    "title": "a journal row from another measure is not reused",
-   "root_cause": "D-GLYPH-03: the title's ink is measured inside the title's own box — the commit that carries the fix",
-   "fix_commit": "308face",
+   "root_cause": "at 8a9c564^ the gate journal was named gate_pass1_${filmSha.slice(0,12)} (bin/basira_v2.mjs:755-756) — the film alone — while a verdict also depends on the episode, the constitution, the settings and the code that produced it; 8a9c564 keys the name on an inputs digest and e84dc18 adds the code digest and the mode, so neither a changed input nor changed code can replay an old row",
+   "fix_commit": "8a9c564",
    "files": [
-    "VERSIONS.lock",
-    "bin/glyph_rect_tests.mjs",
-    "bin/titlecheck.mjs",
-    "engine/title_ink.mjs",
-    "projects/second_test/episode.json",
-    "projects/second_test/render_report.json"
+    "bin/basira_v2.mjs",
+    "bin/journal_key_tests.mjs",
+    "engine/gate_journal.mjs"
    ],
-   "sha_file": "bin/titlecheck.mjs",
-   "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e",
+   "sha_file": "engine/gate_journal.mjs",
+   "sha256": "fb5d1a91fdec747ea62a17d3fbc5194acebc43bb1481e845cf28d2d869382523",
    "sha_at_commit": {
-    "commit": "308face",
-    "file": "bin/titlecheck.mjs",
-    "sha256": "24468022d7c3d9584a69e373c28eb5cdf32cd2d2322c6d0915644216c809694e"
+    "commit": "2ff173a",
+    "file": "engine/gate_journal.mjs",
+    "sha256": "fb5d1a91fdec747ea62a17d3fbc5194acebc43bb1481e845cf28d2d869382523"
    },
-   "positive_test": "bin/glyph_rect_tests.mjs — run on the fix commit",
-   "negative_test": "",
-   "adversarial_test": "",
-   "exit_before": null,
-   "exit_after": null,
-   "next_step": "measured before/after with git archive 308face^ into /tmp/before-JOURNAL_NOT_REUSED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+   "positive_test": "bin/journal_key_tests.mjs at HEAD, four cases on a copy of projects/second_test through the real gate in --gate-fast: two runs with the same inputs reuse one journal name; the same episode rewritten with different bytes writes gate_pass1_f5778bd43c96_5682c73f8b22.jsonl instead of the earlier _f05a8958c1b0; the old journal is left at its 17922 bytes, not extended; codeDigest 3ffffcee0c38 becomes 6abb9e3046f1 when one engine file is added and the journal name follows it (d8798cfd3e4f → d740de4e780c) — exit 0 (docs/evidence/JOURNAL_NOT_REUSED/after.log)",
+   "negative_test": "the same test file, unchanged, against git archive b870e1a (8a9c564^) in /tmp/before-8a9c564: the episode rewrite writes no new journal at all — the film-only name gate_pass1_f5778bd43c96.jsonl is reused — and there is no code digest in the key — exit 1, two cases failed (docs/evidence/JOURNAL_NOT_REUSED/before.log)",
+   "adversarial_test": "a changed input is not carried over: after the episode rewrite the old journal is byte-identical in size (16934 bytes before and after at the parent, 17922 at HEAD) and the run’s rows land in a new file; a changed code digest is a different key, so a verdict computed by other code cannot be replayed",
+   "exit_before": 1,
+   "exit_after": 0,
+   "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+   "fix_commit_match": "code — engine/gate_journal.mjs does not exist at 8a9c564^ and the parent’s journal key is the film alone at bin/basira_v2.mjs:755-756; the item is carried by 8a9c564 (inputs digest) and e84dc18 (code digest and mode), and the file’s current bytes are at 2ff173a. The earlier 308face was a keyword match (it carries the glyph fix) and is replaced",
+   "impact_review": "on a real film — projects/second_test/out/film.mp4, 832,880 bytes, sha256 f5778bd43c9649be… — three gate runs were made on copies of that project with its real inputs; no threshold moved, no approved text changed, and the delivery path (--gate-fast absent) keeps a per-run journal name so it never resumes from another run",
+   "evidence": [
+    "docs/evidence/JOURNAL_NOT_REUSED/before.log",
+    "docs/evidence/JOURNAL_NOT_REUSED/after.log"
+   ],
+   "fix_commits": [
+    "8a9c564",
+    "e84dc18"
+   ]
   },
   {
    "id": "AUDIT_LINE_SEALED",
