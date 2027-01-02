@@ -995,6 +995,11 @@ const CHECKS = {
   async check_no_black_frames(ctx) {
     if (!Array.isArray(ctx.blackGaps))
       return { result: "FAIL", detail: "no black-frame scan on the film — the black-frame test did not run" };
+    /* An empty list is what a clean film and a forged cache both look like. The
+     * list counts only when the run vouches for it: measured now, or read from a
+     * cache whose seal verified. Without that, an empty array is not a pass. */
+    if (ctx.blackGapsVouched !== true)
+      return { result: "UNVERIFIED", detail: `the gap list (${ctx.blackGaps.length} entries) is not vouched for by this run — a list nobody measured is not evidence` };
     const th = ctx.rule.threshold || {};
     // the owner's decision: one deliberate fade between two sections, at most
     // 15 frames (0.5s at 30 fps). Anything longer, or sudden, or on a block edge
@@ -2903,9 +2908,15 @@ export async function runGate(doc, ctx) {
    * audit (2 Jan 2027) wrote PASS for every rule into a journal and the gate took
    * them all; an entry that cannot name the key it was written under is not read. */
   const key = ctx.journalKey || null;
+  /* Delivery computes every verdict in this run. A journal is a historical record
+   * of what an earlier run decided, and the key is a digest of readable inputs, not
+   * a secret: anyone can compute it and write PASS for every rule. So the only
+   * mode that may resume from a journal is the one that says so explicitly, and a
+   * delivery run never does. (Independent review, 2 Jan 2027.) */
+  const mayResume = ctx.journalReuse === true;
   const done = new Map();
   let ignored = 0;
-  if (journalPath && fs.existsSync(journalPath)) {
+  if (mayResume && journalPath && fs.existsSync(journalPath)) {
     for (const line of fs.readFileSync(journalPath, "utf8").split("\n")) {
       if (!line.trim()) continue;
       try {

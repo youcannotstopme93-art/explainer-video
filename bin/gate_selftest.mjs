@@ -78,10 +78,10 @@ const add = (id, name, mutate, expect, detailHas) => {
 
 add("DELIVERY_1080P", "a 720p film", { video: { width: 1280, height: 720 } }, "FAIL");
 add("DELIVERY_1080P", "a 1080p film", {}, "PASS");
-add("NO_BLACK_FRAMES", "a real one-second gap", { blackGaps: [{ start: 1, end: 2, seconds: 1 }] }, "FAIL");
-add("NO_BLACK_FRAMES", "a dark scene with a candle (no gap)", { blackGaps: [] }, "PASS");
-add("NO_BLACK_FRAMES", "a deliberate 15-frame fade (0.5s)", { blackGaps: [{ start: 30, end: 30.5, seconds: 0.5 }] }, "PASS");
-add("NO_BLACK_FRAMES", "a 16-frame gap (0.533s)", { blackGaps: [{ start: 30, end: 30.533, seconds: 0.533 }] }, "FAIL", "longer than 0.5s");
+add("NO_BLACK_FRAMES", "a real one-second gap", { blackGapsVouched: true, blackGaps: [{ start: 1, end: 2, seconds: 1 }] }, "FAIL");
+add("NO_BLACK_FRAMES", "a dark scene with a candle (no gap)", { blackGapsVouched: true, blackGaps: [] }, "PASS");
+add("NO_BLACK_FRAMES", "a deliberate 15-frame fade (0.5s)", { blackGapsVouched: true, blackGaps: [{ start: 30, end: 30.5, seconds: 0.5 }] }, "PASS");
+add("NO_BLACK_FRAMES", "a 16-frame gap (0.533s)", { blackGapsVouched: true, blackGaps: [{ start: 30, end: 30.533, seconds: 0.533 }] }, "FAIL", "longer than 0.5s");
 add("NO_BLACK_FRAMES", "no scan at all", { blackGaps: null }, "FAIL");
 // the expected film is the recording plus the approved end card, so a film that
 // ends with the recording is short by the whole card — and says so
@@ -463,17 +463,17 @@ add("NO_EPISODE_ABSOLUTE_PATHS", "the system tree as delivered", {}, "PASS");
     if (r.status !== 0) console.error("gap fixture failed");
     return f;
   })();
-  add("NO_BLACK_FRAMES", "a one-second real gap", { blackGaps: gapsOf(withGap) }, "FAIL", "black gap(s) longer than");
-  add("NO_BLACK_FRAMES", "a candle in a black room", { blackGaps: gapsOf(darkCandle) }, "PASS");
-  add("NO_BLACK_FRAMES", "a lantern room darker than the threshold", { blackGaps: gapsOf(darkLantern) }, "PASS");
+  add("NO_BLACK_FRAMES", "a one-second real gap", { blackGapsVouched: true, blackGaps: gapsOf(withGap) }, "FAIL", "black gap(s) longer than");
+  add("NO_BLACK_FRAMES", "a candle in a black room", { blackGapsVouched: true, blackGaps: gapsOf(darkCandle) }, "PASS");
+  add("NO_BLACK_FRAMES", "a lantern room darker than the threshold", { blackGapsVouched: true, blackGaps: gapsOf(darkLantern) }, "PASS");
   // a cut to black is not a fade. Forty half-second cuts passed a duration-only
   // test; they are forty defects, and length is not what tells them apart.
   add("NO_BLACK_FRAMES", "forty sudden half-second cuts",
-    { blackGaps: Array.from({ length: 40 }, (_, i) => ({ start: i * 2, end: i * 2 + 0.5, seconds: 0.5, sudden: true })) },
+    { blackGapsVouched: true, blackGaps: Array.from({ length: 40 }, (_, i) => ({ start: i * 2, end: i * 2 + 0.5, seconds: 0.5, sudden: true })) },
     "FAIL", "sudden black cut");
   add("NO_BLACK_FRAMES", "one sudden half-second cut",
-    { blackGaps: [{ start: 10, end: 10.5, seconds: 0.5, sudden: true }] }, "FAIL", "sudden black cut");
-  add("NO_BLACK_FRAMES", "a deliberate fade, ramp measured", { blackGaps: [{ start: 30, end: 30.5, seconds: 0.5, sudden: false }] }, "PASS");
+    { blackGapsVouched: true, blackGaps: [{ start: 10, end: 10.5, seconds: 0.5, sudden: true }] }, "FAIL", "sudden black cut");
+  add("NO_BLACK_FRAMES", "a deliberate fade, ramp measured", { blackGapsVouched: true, blackGaps: [{ start: 30, end: 30.5, seconds: 0.5, sudden: false }] }, "PASS");
 }
 
 // every case runs here, after every case is declared: a case that is declared

@@ -730,7 +730,10 @@ async function gate(film) {
     try { if (fs.existsSync(ev)) { const e = JSON.parse(fs.readFileSync(ev, "utf8")); if (e.gapsMeasured && e.film_sha256 === filmSha && verifySeal(e, filmSha, SYSTEM)) { ctxCache.blackGaps = e.blackGaps; saveCtxCache(); } } } catch {}
   }
   let blackGaps = ctxCache.blackGaps ?? null;
-  if (blackGaps != null) log(`black gaps: ${blackGaps.length} (cached for this film)`);
+  /* the cache was only kept if its seal verified above; a fresh scan vouches for
+   * itself. An empty list with no vouching is what a forged cache looks like. */
+  let blackGapsVouched = blackGaps != null;
+  if (blackGaps != null) log(`black gaps: ${blackGaps.length} (cached for this film, seal verified)`);
   if (blackGaps == null) try {
     const out = await new Promise((res, rej) => {
       const p = spawn("ffmpeg", ["-v", "error", "-i", film, "-vf",
@@ -771,7 +774,8 @@ async function gate(film) {
     if (start != null) blackGaps.push({ start, end: lastT, seconds: +(lastT - start).toFixed(3), sudden: rampBefore(startIdx) < 3 });
     log(`black gaps: ${blackGaps.length} (${blackGaps.reduce((x, g) => x + g.seconds, 0).toFixed(2)}s total, ${blackGaps.filter((g) => g.sudden).length} sudden, YMAX floor ${YMAX_FLOOR}, logo masked)`);
     ctxCache.blackGaps = blackGaps; saveCtxCache();
-  } catch { blackGaps = null; }
+    blackGapsVouched = true;
+  } catch { blackGaps = null; blackGapsVouched = false; }
 
   // A title's `in` is a time inside its block; spoken words are timed in the
   // film. The block's absolute start has to travel with the title, or the gate
@@ -937,7 +941,7 @@ async function gate(film) {
     return loud;
   };
 
-  const ctx = { epDir, ep: EP, film, video, duration: dur, frames: filmFrames, blackGaps, approvedAudioDuration, narrator,
+  const ctx = { epDir, ep: EP, film, video, duration: dur, frames: filmFrames, blackGaps, blackGapsVouched, approvedAudioDuration, narrator,
     loudness, titles, words, rtlDeclared, systemDir: SYSTEM, outDir: OUT, sentences, renderReport };
 
   const settingsFile = path.join(OUT, "build_settings.json");
@@ -945,7 +949,7 @@ async function gate(film) {
   if (fs.existsSync(settingsFile)) { try { const b = JSON.parse(fs.readFileSync(settingsFile, "utf8")); settingsSha = b.film_inputs ? b.film_inputs.fingerprint : (b.video ? b.video.fingerprint : null); } catch {} }
   /* every journal line carries this key, and a line without it is not read */
   const journalKey = inputsDigest({ film: filmSha, ...journalParts });
-  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha, journalKey,
+  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha, journalKey, journalReuse: FAST,
     // an owner approval is only ever about one film, by hash
     ownerApproval: (() => { const f = path.join(OUT, "owner_approval.json"); try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch { return null; } })() };
   /* A verdict belongs to the film, the episode, the constitution, the settings,
