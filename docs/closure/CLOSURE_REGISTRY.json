@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
- "generated_at_head": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
- "code_commit_tested": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
- "generated_at": "2027-01-02T12:39:47.300Z",
+ "head": "759248efbcd70e6485f1de61af3d50d07bafc6aa",
+ "generated_at_head": "759248efbcd70e6485f1de61af3d50d07bafc6aa",
+ "code_commit_tested": "759248efbcd70e6485f1de61af3d50d07bafc6aa",
+ "generated_at": "2027-01-02T12:40:00.268Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -602,7 +602,7 @@
     "docs/evidence/SYSTEM_READ/before.log",
     "docs/evidence/SYSTEM_READ/after.log"
    ],
-   "reopened_reason": "outside_source_audit_tests is red at 7b4fc22: a rule reads path.join(ctx.systemDir || SYSTEM_DIR, \"bin\", \"frame_ink_boxes.mjs\") — a system read that system_read_audit_tests does not see, because its pattern matches path.join(SYSTEM, ...) and path.join(ctx.systemDir, ...) but not the || SYSTEM_DIR form. The audit passed while a form of the defect was in the tree."
+   "reopen_reason": "outside_source_audit_tests is red at 7b4fc22: a rule reads path.join(ctx.systemDir || SYSTEM_DIR, \"bin\", \"frame_ink_boxes.mjs\") — a system read that system_read_audit_tests does not see, because its pattern matches path.join(SYSTEM, ...) and path.join(ctx.systemDir, ...) but not the || SYSTEM_DIR form. The audit passed while a form of the defect was in the tree."
   },
   {
    "id": "THRESHOLDS",
