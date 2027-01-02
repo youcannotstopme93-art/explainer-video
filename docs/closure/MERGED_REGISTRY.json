@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "95558744b2a0bc1e8ed7c3ed54a661e8227a14c3",
- "generated_at_head": "95558744b2a0bc1e8ed7c3ed54a661e8227a14c3",
+ "head": "16a1bd4e2ca9400d59ab283050c2730ef2b9bed9",
+ "generated_at_head": "16a1bd4e2ca9400d59ab283050c2730ef2b9bed9",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -11,7 +11,7 @@
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
-  "closure_says_closed": 9,
+  "closure_says_closed": 11,
   "both_closed": 7,
   "closed_one_side_only": [
    {
@@ -68,6 +68,11 @@
     "id": "C-14",
     "reviewer_status": "VERIFIED",
     "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-15",
+    "reviewer_status": "OPEN",
+    "closure_status": "CLOSED"
    },
    {
     "id": "C-16",
@@ -300,6 +305,11 @@
     "closure_status": "OPEN"
    },
    {
+    "id": "P0_CLEANROOM",
+    "reviewer_status": "UNVERIFIED",
+    "closure_status": "CLOSED"
+   },
+   {
     "id": "P0_EPISODE_JSON_BYTES",
     "reviewer_status": "PARTIAL",
     "closure_status": "CLOSED"
@@ -310,7 +320,7 @@
     "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 12,
+  "with_run_logs": 14,
   "no_source": 1
  },
  "rows": [
@@ -580,9 +590,12 @@
    },
    "maps_to": null,
    "kind": "defect",
-   "closure_status": "NOT IN LEDGER",
+   "closure_status": "CLOSED",
    "remaining": "**رجع مفتوح عند 3da0dbc**: verify_versions بيرجع REFUSED — '1 of 301 files do not match VERSIONS.lock'، والملف هو bin/closure_pack.mjs (على القرص fe81a9ea… والقفل 17e94330…) — والملف على القرص = نسخة الـHEAD بالحرف، يعني القفل نفسه بايت",
-   "run_log": []
+   "run_log": [
+    "docs/evidence/C-15/before.log",
+    "docs/evidence/C-15/after.log"
+   ]
   },
   {
    "id": "C-16",
@@ -1719,7 +1732,10 @@
    "kind": "defect",
    "closure_status": "CLOSED",
    "remaining": "القياس على جهاز المالك",
-   "run_log": []
+   "run_log": [
+    "docs/evidence/P0_FIRST_RUN_PROOF/before.log",
+    "docs/evidence/P0_FIRST_RUN_PROOF/after.log"
+   ]
   },
   {
    "id": "P0_CLEANROOM",
@@ -1735,7 +1751,7 @@
    },
    "maps_to": null,
    "kind": "defect",
-   "closure_status": "OPEN",
+   "closure_status": "CLOSED",
    "remaining": "المشروع موجود في الشجرة (episode.json + المواد + الفيلم + render_report) — ده متحقق. بس «البوابة بتشتغل من كلون نضيف» مش متحقق عندي: عند 86277e5 الرن بيموت على 'glyph check failed: Cannot find module playwright-core'. عند d0bb2b5 نفس الأمر خلص في 40.5s وطلع 101 بند",
    "run_log": [
     "docs/evidence/P0_CLEANROOM/before.log",
