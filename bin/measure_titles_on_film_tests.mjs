@@ -23,7 +23,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 let pass = 0, fail = 0;
 const ok = (n, c, e = "") => { if (c) { pass++; console.log(`PASS  ${n}`); } else { fail++; console.log(`FAIL  ${n} ${e}`); } };
-const run = (ep) => spawnSync("node", [path.join(ROOT, "bin", "measure_build.mjs"), ep], { cwd: ROOT, encoding: "utf8", timeout: 110000 });
+const run = (ep) => spawnSync("node", [path.join(ROOT, "bin", "measure_build.mjs"), ep, "--force"], { cwd: ROOT, encoding: "utf8", timeout: 110000 });
 
 /* 1 · positive: the second project's two titles are measured on its film */
 const epDir = path.join(ROOT, "projects", "second_test");
@@ -43,9 +43,15 @@ fs.writeFileSync(epFile, before);
 
 /* 2 · negative + adversarial: the same project, a black film, the same declared titles */
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "measure-black-"));
-const film = path.join(dir, "out", "episode.mp4");
+/* the film's name is the episode's own, and the copied episode must not carry a
+ * measurement from another film: a stale line box is exactly the defect the
+ * measurement exists to catch */
+const epCopy = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"));
+const filmName = epCopy.fileName || "episode.mp4";
+for (const b of epCopy.blocks || []) for (const t of b.titles || []) { delete t.lines; delete t.rect; delete t.measured_on; delete t.measured_at; }
 fs.mkdirSync(path.join(dir, "out"), { recursive: true });
-fs.copyFileSync(path.join(epDir, "episode.json"), path.join(dir, "episode.json"));
+fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify(epCopy, null, 1));
+const film = path.join(dir, "out", filmName);
 const mk = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=c=black:s=1920x1080:d=11", "-pix_fmt", "yuv420p", "-y", film], { encoding: "utf8" });
 ok("a black film was built for the negative case", mk.status === 0 && fs.existsSync(film), (mk.stderr || "").slice(-160));
 const r2 = run(dir);

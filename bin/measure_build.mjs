@@ -33,9 +33,10 @@ const epDir = path.resolve(args.find((a) => !a.startsWith("--")) || ".");
 const has = (k) => args.includes(`--${k}`);
 const only = (() => { const a = args.find((x) => x.startsWith("--blocks=")); return a ? a.split("=")[1].split(",").filter(Boolean) : null; })();
 const FORCE = has("force");
-/* bin/frame_ink_boxes.mjs analyses at half resolution and reports boxes in that
- * scale, so a box doubled is a frame pixel */
-const SCALE_INK = 2;
+/* bin/frame_ink_boxes.mjs analyses at half resolution but reports its boxes
+ * already multiplied back into frame pixels, so they are used as they come:
+ * doubling them again put every title at y=1368 in a 1080 frame */
+const SCALE_INK = 1;
 const EP = path.join(epDir, "episode.json");
 if (!fs.existsSync(EP)) { console.error(`[measure] no episode.json in ${epDir}`); process.exit(2); }
 const ep = JSON.parse(fs.readFileSync(EP, "utf8"));
