@@ -18,6 +18,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -58,6 +60,17 @@ export function closureProblems(doc) {
     }
     if (!/^[0-9a-f]{7,40}$/.test(String(it.fix_commit || ""))) out.push({ id, why: `fix_commit is not a commit id: "${it.fix_commit}"` });
     if (!/^[0-9a-f]{64}$/.test(String(it.sha256 || ""))) out.push({ id, why: `sha256 is not a sha256: "${it.sha256}"` });
+    /* a digest that is not tied to a commit drifts: it must name the commit it
+     * was taken at, and it is checked there, not at HEAD */
+    const sc = it.sha_at_commit;
+    if (!sc || !/^[0-9a-f]{7,40}$/.test(String(sc.commit || "")) || !sc.file) {
+      out.push({ id, why: "no sha_at_commit {commit, file, sha256}" });
+    } else {
+      const r = spawnSync("git", ["show", `${sc.commit}:${sc.file}`], { cwd: ROOT, maxBuffer: 1 << 28 });
+      const want = r.status === 0 ? crypto.createHash("sha256").update(r.stdout).digest("hex") : null;
+      if (!want) out.push({ id, why: `${sc.file} is not in commit ${sc.commit}` });
+      else if (want !== sc.sha256) out.push({ id, why: `sha_at_commit does not match ${sc.file} at ${sc.commit}` });
+    }
     if (!Number.isInteger(it.exit_before) || !Number.isInteger(it.exit_after)) {
       out.push({ id, why: "exit_before and exit_after must both be integers" });
     } else if (it.exit_before === it.exit_after) {
@@ -83,6 +96,8 @@ if (isMain) {
       id: "X", status: "CLOSED", root_cause: "r", fix_commit: "8537aab",
       positive_test: "p", negative_test: "n", adversarial_test: "a",
       exit_before: 1, exit_after: 0, sha256: "a".repeat(64), impact_review: "i",
+      sha_at_commit: { commit: spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim(), file: "bin/produce.mjs",
+        sha256: crypto.createHash("sha256").update(spawnSync("git", ["show", "HEAD:bin/produce.mjs"], { cwd: ROOT, maxBuffer: 1 << 28 }).stdout).digest("hex") },
     }],
   };
   ok("a complete record passes", closureProblems(good).length === 0, JSON.stringify(closureProblems(good)));
@@ -105,6 +120,12 @@ if (isMain) {
   ok("an empty value is refused", closureProblems(empty).length === 1, JSON.stringify(closureProblems(empty)));
 
   /* adversarial: a forged digest, a forged commit, a duplicate id, a fake status */
+  const noPin = JSON.parse(JSON.stringify(good));
+  delete noPin.items[0].sha_at_commit;
+  ok("a record with no sha_at_commit is refused", closureProblems(noPin).length === 1, JSON.stringify(closureProblems(noPin)));
+  const wrongPin = JSON.parse(JSON.stringify(good));
+  wrongPin.items[0].sha_at_commit.sha256 = "b".repeat(64);
+  ok("a sha_at_commit that does not match its commit is refused", closureProblems(wrongPin).length === 1, JSON.stringify(closureProblems(wrongPin)));
   const forged = JSON.parse(JSON.stringify(good));
   forged.items[0].sha256 = "not-a-digest";
   ok("a forged sha256 is refused", closureProblems(forged).length === 1, JSON.stringify(closureProblems(forged)));

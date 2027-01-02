@@ -19,7 +19,12 @@
     "bin/produce_tests.mjs"
    ],
    "phase": "2",
-   "title": "STAGE_LOG يكتبه produce نفسه"
+   "title": "STAGE_LOG يكتبه produce نفسه",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "bin/produce.mjs",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+   }
   },
   {
    "id": "RULE_BASIS_NO_FALSE_WIRED",
@@ -39,7 +44,12 @@
    ],
    "phase": "2",
    "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
-   "reopen_reason": "the premise was wrong. The five rules are wired: config/constitution.json names a check for each (check_safe_area_10, check_map_full_bleed, check_title_element_no_overlap, check_no_line_crosses_speech, check_template_repetition) and all five are in bin/constitution_v2.mjs's CHECKS, which the gate dispatches by rule.check. I searched for the rule ids in capitals and concluded no code existed; the functions are named check_<rule> and the gate returned SAFE_AREA_10: PASS on a real measurement. The 'declared only' label was mine and it was false; it is reverted."
+   "reopen_reason": "the premise was wrong. The five rules are wired: config/constitution.json names a check for each (check_safe_area_10, check_map_full_bleed, check_title_element_no_overlap, check_no_line_crosses_speech, check_template_repetition) and all five are in bin/constitution_v2.mjs's CHECKS, which the gate dispatches by rule.check. I searched for the rule ids in capitals and concluded no code existed; the functions are named check_<rule> and the gate returned SAFE_AREA_10: PASS on a real measurement. The 'declared only' label was mine and it was false; it is reverted.",
+   "sha_at_commit": {
+    "commit": "8537aab",
+    "file": "docs/EPISODE_ONLY_RULES.json",
+    "sha256": "ff399b54e613b4a4ed83877b0a6c226357328c16ce85f245ce2faca739fa842d"
+   }
   },
   {
    "id": "D-RENDER-STALE-01",
@@ -52,7 +62,12 @@
     "bin/chunk_key_tests.mjs"
    ],
    "phase": "1",
-   "title": "الشنك بيتعمل من إدخال قديم"
+   "title": "الشنك بيتعمل من إدخال قديم",
+   "sha_at_commit": {
+    "commit": "6779adc",
+    "file": "engine/chunk_key.mjs",
+    "sha256": "bebf45ea189cb435c87fbc580101cd4d9b4aa00d1161bf27db581f34a7a1e50c"
+   }
   },
   {
    "id": "D-GLYPH-02",
@@ -65,7 +80,12 @@
     "bin/glyph_rect_tests.mjs"
    ],
    "phase": "1",
-   "title": "ارتفاع العنوان بيتقاس من الباند"
+   "title": "ارتفاع العنوان بيتقاس من الباند",
+   "sha_at_commit": {
+    "commit": "a2a9cd5",
+    "file": "bin/titlecheck.mjs",
+    "sha256": "b299c4442fb6c8754e25ed4d456f6e3299eee1a2f4f151948d79f99c63bb8ccc"
+   }
   },
   {
    "id": "D-GLYPH-03",
@@ -78,7 +98,12 @@
     "bin/glyph_rect_tests.mjs"
    ],
    "phase": "1",
-   "title": "حبر الباند بيتحسب حبر عنوان"
+   "title": "حبر الباند بيتحسب حبر عنوان",
+   "sha_at_commit": {
+    "commit": "308face",
+    "file": "engine/title_ink.mjs",
+    "sha256": "1133903adc8318420dcb3d50ef9fd8e9a31b705995d88e43efe19c64701369dc"
+   }
   },
   {
    "id": "D-SMOKE-01",
@@ -90,7 +115,12 @@
     "bin/smoke_stages_tests.mjs"
    ],
    "phase": "1",
-   "title": "ثابت بيتقرا قبل تهيئته فكل بناء بيموت"
+   "title": "ثابت بيتقرا قبل تهيئته فكل بناء بيموت",
+   "sha_at_commit": {
+    "commit": "3e2cd56",
+    "file": "bin/smoke_stages_tests.mjs",
+    "sha256": "225905ce4eabe03d8368d993c00ca4e0df1e7ff3bf65d5df98a6b2d37cd609c3"
+   }
   },
   {
    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
@@ -103,7 +133,12 @@
     "projects/second_test/out/gate_items.json"
    ],
    "phase": "2",
-   "title": "فيلم المشروع التاني مش متتبَّع"
+   "title": "فيلم المشروع التاني مش متتبَّع",
+   "sha_at_commit": {
+    "commit": "e91b712",
+    "file": "projects/second_test/out/film.mp4",
+    "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
+   }
   },
   {
    "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
@@ -130,6 +165,25 @@
     "config/constitution.json"
    ],
    "next_step": "the five are wired again with wired_by {file: config/constitution.json, symbol: check_<rule>} and the basis test refuses any wired claim whose symbol is not a real entry in CHECKS; still owed: a positive test per rule (a crafted bad input returns FAIL) and an adversarial one (disabling the check makes the suite fail)."
+  },
+  {
+   "id": "SHOT_LIST_APPROVED",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
+   "root_cause": "the rule passes by reading a shot list file that a person wrote; nothing binds that file to the material or to a measurement, so the rule can be satisfied by typing.",
+   "files": [
+    "bin/constitution_v2.mjs"
+   ],
+   "next_step": "either bind it to evidence (the shots derived from the plate by engine/derive.mjs, with the plate's digest) or record it as a rule that judges a record and can never read a frame — the owner decides which; until then it is OPEN and does not count as measured."
+  }
+ ],
+ "constraints": [
+  {
+   "id": "MEASURE_BOX_CEILING",
+   "constraint": "The ink measurement is bounded by the box it measures inside. A title measured inside a 100 px box returns 100 even when its ink is 180 px tall: the box is a ceiling, not a floor. Every number this instrument reports is therefore 'the ink inside the declared box', never 'the ink on the frame'.",
+   "consequence": "A rule that needs the true ink height must measure on the film (bin/frame_ink_boxes.mjs reads the frame's own pixels) or widen the box first. Reading a height that equals the box height means the box clipped the ink, not that the title is that tall.",
+   "where": "bin/measure_build.mjs (title rects), bin/titlecheck.mjs (glyph height), engine/title_ink.mjs"
   }
  ]
 }
