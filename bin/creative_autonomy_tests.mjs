@@ -29,7 +29,7 @@ const el = (id, shapes, extra = {}) => ({ id, type: "illustration", data: Object
 {
   const e = ep([{ id: "b01", elements: [el("a", [{ kind: "text", text: "x", fill: "#D2691E" }], { palette: "ember" })] }]);
   const r = await CHECKS[rule.check]({ ep: e, rule, systemDir: ROOT, epDir: ROOT });
-  ok("an element with its own ink passes", r.result === "MEASURED", JSON.stringify(r));
+  ok("an element with its own ink passes", r.result === "PASS", JSON.stringify(r));
 }
 
 /* 2 · negative: an element painting in the titles' gold */
@@ -58,7 +58,7 @@ const el = (id, shapes, extra = {}) => ({ id, type: "illustration", data: Object
 {
   const real = JSON.parse(fs.readFileSync(path.join(ROOT, "projects", "roanoke_v6", "episode.json"), "utf8"));
   const r = await CHECKS[rule.check]({ ep: real, rule, systemDir: ROOT, epDir: path.join(ROOT, "projects", "roanoke_v6") });
-  ok("the real episode passes the rule", r.result === "MEASURED", JSON.stringify(r));
+  ok("the real episode passes the rule", r.result === "PASS", JSON.stringify(r));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

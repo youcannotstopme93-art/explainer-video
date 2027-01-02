@@ -13,6 +13,7 @@
  *   human     → PENDING_REVIEW             (never blocks the gate; blocks approval)
  */
 import fs from "node:fs";
+import { codeDigest } from "../engine/gate_journal.mjs";
 import { fixedAssetsPersisted } from "./fixed_assets.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -848,6 +849,12 @@ const CHECKS = {
     let r;
     try { r = JSON.parse(fs.readFileSync(f, "utf8")); }
     catch (e) { return { result: "FAIL", detail: `gate selftest record unreadable: ${e.message}` }; }
+    /* a record anyone can edit is a claim: it carries the seal of the run that made it */
+    if (r.__seal) {
+      const { verifySeal } = await import("../engine/evidence_seal.mjs");
+      if (!verifySeal(r, r.film_sha256, ctx.systemDir || "."))
+        return { result: "FAIL", detail: "the selftest record does not verify — it was edited after it was written" };
+    }
     if (!Array.isArray(r.cases) || r.cases.length < 10)
       return { result: "FAIL", detail: `only ${(r.cases || []).length} test cases recorded — the gate was not exercised` };
     // a case that expects UNVERIFIED or "not a pass" is a broken input, not a
@@ -866,10 +873,11 @@ const CHECKS = {
       const filmSha = sha256(ctx.film);
       if (r.film_sha256 !== filmSha)
         return { result: "FAIL", detail: `the selftest record was made against a different film (${String(r.film_sha256).slice(0, 12)} vs ${filmSha.slice(0, 12)})` };
-      const filmTime = fs.statSync(ctx.film).mtimeMs;
-      const recTime = Date.parse(r.at || 0);
-      if (!(recTime >= filmTime))
-        return { result: "FAIL", detail: `the selftest record (${r.at}) is older than the film — run the selftest again on this film` };
+      /* the record is judged by the film's sha256 and the code digest, never by a
+       * clock: a fresh clone rewrites every mtime, and a time comparison would fail
+       * a valid record forever (independent review, 2 Jan 2027) */
+      if (r.code_digest && codeDigest(ctx.systemDir || ".") !== r.code_digest)
+        return { result: "FAIL", detail: `the selftest record was made by other code (${String(r.code_digest).slice(0, 12)} vs ${codeDigest(ctx.systemDir || ".").slice(0, 12)}) — run the selftest again` };
     }
     return { result: "PASS", detail: `bound to film ${String(r.film_sha256).slice(0, 12)} · ${r.cases.length} cases: ${fails} broken inputs that must fail, ${passes} healthy inputs that must pass, ${others} that must not pass but are not failures (UNVERIFIED / EXEMPT / OWNER_ASSET / GENERATED) · all as expected` };
   },

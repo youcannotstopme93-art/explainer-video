@@ -28,7 +28,7 @@ spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=128
 const sha = "a".repeat(64);
 const media = { w: 1280, h: 720, fps: 24, duration_s: 5.0, creation_time: "2026-12-27T18:01:20Z" };
 const base = { sha256: sha, bytes: 1, kind: "video", names: ["video-abc123.mp4"], paths: [clip], sources: ["downloads"], media };
-const write = (entry) => saveRegistry(path.join(sys, "data", "asset_registry.json"), { entries: { [sha]: { ...base, ...entry } }, sources: [] });
+const write = (entry) => saveRegistry(path.join(sys, "asset_registry.json"), { entries: { [sha]: { ...base, ...entry } }, sources: [] });
 const ctx = (ep) => ({ systemDir: sys, epDir: sys, ep: ep || { blocks: [] } });
 
 /* --- registration and shot binding ------------------------------------- */

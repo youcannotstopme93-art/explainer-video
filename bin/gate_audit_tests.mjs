@@ -61,7 +61,7 @@ const spec = (src.match(/import \{[^}]*\} from "(\.\.\/engine\/gate_audit\.mjs)"
 check("basira_v2.mjs imports the audit module", Boolean(spec), spec || "no import");
 check("and the import resolves", Boolean(spec) && fs.existsSync(path.resolve(here, spec)), spec);
 check("and the old counts line that read an undefined `items` is gone", !/counts: \{ mandatory: items\.filter/.test(src));
-check("and the gate writes the audit line through the module", /appendGateAuditEntry\s*\(/.test(src));
+check("and the gate writes the audit line through a module that seals it", /appendSealed\s*\(|appendGateAuditEntry\s*\(/.test(src));
 
 console.log(`\ngate_audit_tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

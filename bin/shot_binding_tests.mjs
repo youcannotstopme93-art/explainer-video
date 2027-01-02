@@ -15,7 +15,7 @@ let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok) { pass++; console.log(`  ok   ${n}`); } else { fail++; console.log(`  FAIL ${n}${d ? ` — ${d}` : ""}`); } };
 const sys = fs.mkdtempSync(path.join(os.tmpdir(), "shotbind-"));
 const A = "a".repeat(64), B = "b".repeat(64);
-saveRegistry(path.join(sys, "data", "asset_registry.json"), {
+saveRegistry(path.join(sys, "asset_registry.json"), {
   entries: { [A]: { sha256: A, bytes: 1, kind: "video", names: ["a.mp4"], paths: ["/x/a.mp4"], sources: ["s"], media: null } }, sources: [] });
 const ctx = (blocks) => ({ systemDir: sys, epDir: sys, ep: { blocks } });
 

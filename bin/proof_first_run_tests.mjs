@@ -13,7 +13,8 @@ const film = path.join(dir, "episode.mp4");
 fs.writeFileSync(film, "the film");
 const filmSha = crypto.createHash("sha256").update(fs.readFileSync(film)).digest("hex");
 
-const ctx = (extra) => ({ film, outDir: dir, runId: "run-1", decisionNow: "PASS", ...extra });
+const ctx = (extra) => ({ film, outDir: dir, runId: "run-1", decisionNow: "PASS", decision: "PASS",
+  passMeasurements: [{ pass: 1, id: "m1" }, { pass: 2, id: "m2" }], ...extra });
 
 t("no film is a FAIL", (await CHECKS.check_gate_rerun({ film: path.join(dir, "nope.mp4"), outDir: dir, decisionNow: "PASS" })).result === "FAIL");
 

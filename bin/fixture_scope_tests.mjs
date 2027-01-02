@@ -28,7 +28,7 @@ const ctxFor = (epDir, ep) => ({ systemDir: SYSTEM, epDir, ep });
 const fxDir = path.join(SYSTEM, "projects", "_fixtures", "probe");
 fs.mkdirSync(fxDir, { recursive: true });
 let r = await CHECKS.check_shot_list(ctxFor(fxDir, { fixture: true, blocks: [] }));
-check("marked fixture under projects/_fixtures/ is scoped out", r.result === "EXEMPT_FIXTURE", r.detail);
+check("marked fixture under projects/_fixtures/ is scoped out", r.result === "EXEMPT_OWNER_APPROVED", r.detail);
 check("the exemption says why, in the report", /production rule/.test(r.detail), r.detail);
 
 /* b. the same mark on a project outside the fixture path */

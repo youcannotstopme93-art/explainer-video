@@ -11,14 +11,15 @@ npm run produce      # verify → selftest → episode → frames → render →
 `node bin/produce.mjs <episodeDir>` is the entrypoint. `--from=<stage>` resumes at a
 stage and still runs the version check; an unknown flag is refused.
 
-## What has to be on the machine
+## Requirements
 
 | need | why | how |
 | --- | --- | --- |
-| Node ≥ 18 | everything | — |
+| Node 22 | everything | — |
 | `ffmpeg` + `ffprobe` on PATH | every frame, every measurement | `apt-get install ffmpeg` |
-| a Chromium for the renderer | the frames are drawn in a real browser | `npx playwright-core install chromium`, or a system Chrome |
-| `python3` | the asset selftest and the plate-lettering test | — |
+| `libx264` in that ffmpeg | every encoded chunk and the film | `ffmpeg -encoders \| grep libx264` |
+| Playwright Chromium (`playwright-core`) | the frames are drawn in a real browser | `npm i playwright-core` then `npx playwright-core install chromium`, or a system Chrome |
+| Python 3 | the asset selftest and the plate-lettering test | — |
 
 `config.json` names where the browser lives:
 

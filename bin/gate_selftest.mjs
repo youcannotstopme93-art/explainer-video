@@ -641,8 +641,11 @@ const boundFilm = (() => {
   }
   return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 })();
-const record = { at: new Date().toISOString(), film_sha256: boundFilm, cases: cases.map((c) => ({ rule: c.id, name: c.name, expect: c.expect })),
+const { codeDigest } = await import("../engine/gate_journal.mjs");
+const { seal } = await import("../engine/evidence_seal.mjs");
+const record = { at: new Date().toISOString(), film_sha256: boundFilm, code_digest: codeDigest(SYSTEM), cases: cases.map((c) => ({ rule: c.id, name: c.name, expect: c.expect })),
   passed: checks - bad, failed: bad, total: checks, summary: bad ? "FAILED" : "PASS" };
+record.__seal = boundFilm ? seal(record, boundFilm, SYSTEM) : null;
 fs.mkdirSync(recordDir, { recursive: true });
 fs.writeFileSync(path.join(recordDir, "gate_selftest.json"), JSON.stringify(record, null, 1));
 console.log(`record written to ${path.join(recordDir, "gate_selftest.json")}${boundFilm ? ` · bound to film ${boundFilm.slice(0, 12)}` : " · NOT bound to a film"}`);

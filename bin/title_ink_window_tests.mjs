@@ -14,7 +14,7 @@ let pass = 0, fail = 0;
 const ok = (n, c, d) => { if (c) { pass++; console.log(`  ok   ${n}`); } else { fail++; console.log(`  FAIL ${n} — ${JSON.stringify(d)}`); } };
 const run = (heights) => CHECKS[rule.check]({
   systemDir: SYSTEM, epDir: process.cwd(), outDir: path.join(process.cwd(), "out"), rule,
-  renderReport: { in_film: { titles: heights.map((h) => ({ ink_height_px: h })) } },
+  renderReport: { in_film: { titles: heights.map((h) => ({ ink_height_px: h, ink_measure: "plate_delta" })) } },
 });
 
 const th = rule.threshold || {};

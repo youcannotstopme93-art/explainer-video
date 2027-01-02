@@ -29,6 +29,8 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reject-"));
 
 /* the film as built */
 const goodDur = probeDur(good);
+/* the rule compares the file with the request the build recorded */
+fs.writeFileSync(path.join(path.dirname(good), "build_settings.json"), JSON.stringify({ audio: { bitrate_k: 320 } }));
 const rGood = await CHECKS.check_master_audio_320k({ film: good, outDir: path.dirname(good), episode: { fileName: "episode.mp4" }, rule: {} });
 check("the film as built carries a 320k-class audio stream", rGood.result === "PASS", `${rGood.result}: ${rGood.detail}`);
 
