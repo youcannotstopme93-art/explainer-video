@@ -512,6 +512,37 @@ ok("a rule is only drawn over a label", /if \(label\) rule\(/.test(ENG));
   ok("negative: the absolute time written as out is refused", mk("units-bad", 113).includes("TITLE_END_UNMEASURED"));
 }
 
+
+// NO_VALUE: a documented label is exempt, an undocumented one is not
+{
+  const d = path.join(dir, "documented");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "al.json"), JSON.stringify({ tokens: [{ text: "وايت", status: "exact", kind: "content", start: 2, end: 2.4 }] }));
+  fs.writeFileSync(path.join(d, "documented_labels.json"), JSON.stringify({ labels: {
+    "رونوك": { kind: "place", source: "the colony the episode is about" },
+    "بلا مصدر": { kind: "place" },
+  } }));
+  const sha = createHash("sha256").update(fs.readFileSync(path.join(d, "al.json"))).digest("hex");
+  const mk = (name, caption) => {
+    const dd = path.join(d, name);
+    fs.mkdirSync(dd, { recursive: true });
+    fs.copyFileSync(path.join(d, "al.json"), path.join(dd, "al.json"));
+    fs.copyFileSync(path.join(d, "documented_labels.json"), path.join(dd, "documented_labels.json"));
+    fs.writeFileSync(path.join(dd, "episode.json"), JSON.stringify({
+      id: name, fps: 30, wordsAlignment: { file: "al.json", sha256: sha },
+      blocks: [{ id: "b01", seconds: 24, audioStart: 0, titles: [],
+        elements: [{ ...good.illustration, in: 2, out: 5, anchor: { word: "وايت", at: 2 }, data: { shapes: [{ kind: "text", x: 1, y: 2, text: caption }] } }],
+        plateReview: { verdict: "clean", note: "fixture", reviewed: "2027-01-01", by: "fixture" } }],
+    }));
+    const r = spawnSync(process.execPath, [path.join(HERE, "elements_gate.mjs"), dd, "--json"], { encoding: "utf8" });
+    let rules = []; try { rules = JSON.parse(r.stdout).failures.map((f) => f.rule); } catch {}
+    return rules;
+  };
+  ok("positive: a documented place name is not refused for being unspoken", !mk("doc-ok", "رونوك").includes("NO_VALUE"));
+  ok("negative: an undocumented label is still refused", mk("doc-bad", "اختراع").includes("NO_VALUE"));
+  ok("negative: a label in the file without a source is refused", mk("doc-nosrc", "بلا مصدر").includes("NO_VALUE"));
+}
+
 console.log(JSON.stringify({ pass, fail, dir }));
 fs.rmSync(dir, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,20 @@
+{
+  "why": "Documented names, dates and figures that may be drawn by an element without being spoken in that block (owner, 2 Jan 2027 02:03). Nothing else is exempt: a label not in this file still fails NO_VALUE.",
+  "labels": {
+    "رونوك": {"kind": "place", "source": "the Roanoke colony the episode is about; spoken in b12 and b27"},
+    "كيب هاتيراس": {"kind": "place", "source": "the cape on the b01 map, named in the episode's geography"},
+    "لندن": {"kind": "place", "source": "the destination of the 1587 supply run, named in the narration"},
+    "فرجينيا": {"kind": "place", "source": "the colony's territory, named in the narration"},
+    "جيمستاون": {"kind": "place", "source": "spoken at 777.5 s (b26) and drawn on the b27 timeline"},
+    "الأرمادا": {"kind": "event", "source": "the Spanish Armada, the b04 timeline's 1588 entry"},
+    "أكتوبر — جون وايت": {"kind": "person+month", "source": "John White's return voyage, the b17 timeline entry"},
+    "1584": {"kind": "date", "source": "the first Roanoke expedition, b04 timeline"},
+    "1587": {"kind": "date", "source": "the colony's arrival, b04 timeline"},
+    "1588": {"kind": "date", "source": "the Armada year, b04 timeline"},
+    "1589": {"kind": "date", "source": "b04 timeline"},
+    "1590": {"kind": "date", "source": "the relief voyage, b04 timeline"},
+    "1607": {"kind": "date", "source": "Jamestown's founding, b27 timeline"},
+    "قبلها بـ3 سنين": {"kind": "figure", "source": "the three years between 1584 and 1587, b04 timeline"},
+    "1608": {"kind": "date", "source": "the map drawn in 1608, b27 timeline"}
+  }
+}

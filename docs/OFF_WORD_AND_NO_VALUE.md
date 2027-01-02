@@ -219,3 +219,29 @@ These are the ones that read as written-for-the-frame rather than drawn from the
    timing question) or is new wording (then it needs approval or removal).
 
 Nothing in this section has been applied.
+
+## NO_VALUE after the owner's decision (2 Jan 2027 02:03)
+
+The fifteen documented names, dates and figures are exempt — through a list, not a category:
+`projects/roanoke_v6/documented_labels.json` names each one with its kind and its source, and the gate
+reads only that file. A label that is not in it, or is in it without a source, still fails (three tests
+in elements_tests: documented passes, invented fails, source-less fails). **NO_VALUE 24 -> 9.**
+
+The nine left, each with what the alignment says:
+
+| block | string | spoken? | where | what it needs |
+|---|---|---|---|---|
+| b04 | الفكرة اتغيّرت | yes | 136.16 s (inside b05) | its element's entry, or the label, has to follow the words — a cross-block move, so a decision |
+| b04 | مفيش سفن | yes | 310.58 s (inside b11) | same |
+| b04 | أسطول أكبر | yes | 314.36 s (inside b11) | same |
+| b17 | بعث يدوّر عليهم | partly | «يدوّر» 488.1 s, «عليهم» 488.3 s | the tokens carry it split; the label can be anchored there |
+| b28 | اللى نجوا | no | — | not spoken anywhere: new wording or removal |
+| b28 | منهم رجالة | no | — | not spoken anywhere: new wording or removal |
+| b28 | الباقى | no | — | not spoken anywhere: new wording or removal |
+| b28 | الفئة | no | — | a table column header; structural, not information |
+| b28 | العدد | yes | 141.92 s (inside b03) | a table column header that is also spoken much earlier |
+
+Three of the nine are spoken in a different block; two are spoken words used as a table header; four are
+not spoken anywhere. Nothing has been moved or removed: the first three need the owner's word because
+the fix is a cross-block move, and the four unspoken ones need either his wording or his permission to
+remove them.

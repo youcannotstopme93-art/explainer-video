@@ -96,7 +96,19 @@ for (const b of EP.blocks || []) {
       if (!String(s).trim()) continue;
       const inScript = src ? stringInSource(s, src) : false;
       const inSpoken = stringInSource(s, spoken);
-      if (!inScript && !inSpoken) {
+      /* Owner decision (2 Jan 2027 02:03): a documented name, date or figure may
+       * be drawn without being spoken in that block. The exemption is a list, not
+       * a category: a label that is not in documented_labels.json still fails. */
+      const documented = (() => {
+        const f = path.join(epDir, "documented_labels.json");
+        if (!fs.existsSync(f)) return false;
+        try {
+          const doc = JSON.parse(fs.readFileSync(f, "utf8"));
+          const hit = (doc.labels || {})[s];
+          return !!hit && !!hit.source && !!hit.kind;
+        } catch { return false; }
+      })();
+      if (!inScript && !inSpoken && !documented) {
         fail("NO_VALUE", b.id, el.id || "?", `on screen "${s}" is in neither the script line nor the block's spoken words: "${src || ""}"`, s);
       }
     }
