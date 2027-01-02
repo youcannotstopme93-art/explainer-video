@@ -1346,6 +1346,12 @@ const CHECKS = {
     if (missing.length) return { result: "FAIL", detail: `the newest audit entry is missing ${missing.join(", ")} — an entry that cannot be checked is not a record` };
     if (filmSha && last.film_sha256 !== filmSha)
       return { result: "FAIL", detail: `the newest audit entry is for ${last.film_sha256.slice(0, 12)}, not the film being judged (${filmSha.slice(0, 12)})` };
+    /* the entry must be this run's: a hand-written line with the right fields is not
+     * a record that a gate let this film through (independent audit, 2 Jan 2027) */
+    if (ctx.runId && last.run_id !== ctx.runId)
+      return { result: "FAIL", detail: `the newest audit entry belongs to run ${String(last.run_id).slice(0, 12) || "(none)"}, not this run (${String(ctx.runId).slice(0, 12)}) — a record of another run is not a record of this one` };
+    if (last.exit_code !== undefined && Number(last.exit_code) !== 0)
+      return { result: "FAIL", detail: `the newest audit entry records exit ${last.exit_code} — a gate that did not exit clean did not let this film through` };
     return { result: "PASS", detail: `${rows.length} audit entries · newest: ${path.basename(last.film)} ${last.film_sha256.slice(0, 12)} · ${last.command} · exit ${last.exit_code} · ${last.result} · allowed by ${last.allowed_by}` };
   },
 
