@@ -1,8 +1,9 @@
-# HEALTHY fixture — the gate measures
+# HEALTHY — the same copy, the film restored
 cwd=/workspace/merged_basira/basira
-cmd: node bin/basira.mjs /tmp/cr-small --only=frames
-words.json sha256 = 850a361c177f9b95…
-[basira] gate: -
-[basira] film: out/film.mp4 f5778bd43c96 832880 bytes
-[basira] code: basira d0ccb6564a440dc2 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38
-exit=0
+cmd: node bin/basira.mjs /tmp/cr-gate --only=gate
+[basira] frames counted on film: 330
+[basira] narrator in film: cached (FAIL)
+[basira] gate: FAIL
+[basira] film: out/cleanroom.mp4 e1ab552bf57b 15920024 bytes
+[basira] gate verdict FAIL — the run exits non-zero
+exit=1  (this project's own verdict is FAIL: narrator r = -0.318 — the gate runs and measures, it does not pass)

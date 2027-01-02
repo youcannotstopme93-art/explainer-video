@@ -83,10 +83,10 @@ const summary = {
   not_closed: defectRows.filter((r) => r.reviewer_status !== "VERIFIED").length,
   distinct_defects: distinctIds.size,
   distinct_not_verified: distinctOpen.size,
-  reviewer_says_closed: count((r) => r.reviewer_status === "CLOSED"),
+  reviewer_says_closed: count((r) => r.reviewer_status === "VERIFIED"),
   closure_says_closed: count((r) => r.closure_status === "CLOSED"),
-  both_closed: count((r) => r.reviewer_status === "CLOSED" && r.closure_status === "CLOSED"),
-  closed_one_side_only: rows.filter((r) => (r.reviewer_status === "CLOSED") !== (r.closure_status === "CLOSED"))
+  both_closed: count((r) => r.reviewer_status === "VERIFIED" && r.closure_status === "CLOSED"),
+  closed_one_side_only: rows.filter((r) => (r.reviewer_status === "VERIFIED") !== (r.closure_status === "CLOSED"))
     .map((r) => ({ id: r.id, reviewer_status: r.reviewer_status, closure_status: r.closure_status })),
   with_run_logs: count((r) => r.run_log.length === 2),
   no_source: count((r) => r.reviewer_status === "NO SOURCE"),

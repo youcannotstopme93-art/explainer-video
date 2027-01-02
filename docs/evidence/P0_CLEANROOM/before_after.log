@@ -1,4 +1,5 @@
-# P0_CLEANROOM — a small dedicated fixture, healthy and tampered
+# SUPPORTING ONLY — the words-alignment rule fires on a small fixture (--only=frames, NOT the gate)
+# The item's own evidence is before.log / after.log, which run --only=gate on a copy of projects/_cleanroom.
 
 fixture: /tmp/cr-small (a copy of projects/second_test, 19 MB — the full projects/_cleanroom copy was 3.4 GB and hit the disk cap, so it is not used)
 
@@ -9,7 +10,7 @@ words.json sha256 = 850a361c177f9b95…
 [basira] gate: -
 [basira] film: out/film.mp4 f5778bd43c96 832880 bytes
 [basira] code: basira d0ccb6564a440dc2 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38
-exit=0  (the gate measured the film: 832880 bytes, sha f5778bd43c96)
+exit=0  (frames were measured on the film: 832880 bytes, sha f5778bd43c96 — this is --only=frames, the log prints "gate: -")
 
 ## TAMPERED
 the same fixture with the first token of words.json changed
