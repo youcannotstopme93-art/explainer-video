@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "4b92bd1ced7a6db83e744c1ec145c78796115966",
- "generated_at_head": "4b92bd1ced7a6db83e744c1ec145c78796115966",
- "code_commit_tested": "4b92bd1ced7a6db83e744c1ec145c78796115966",
- "generated_at": "2027-01-02T09:43:06.571Z",
+ "head": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
+ "generated_at_head": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
+ "code_commit_tested": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
+ "generated_at": "2027-01-02T11:56:26.869Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -230,15 +230,15 @@
   },
   {
    "id": "REMEASURE_FROM_FILM",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "1",
    "title": "the film re-measured from the render",
-   "root_cause": "pass 2 measures the film instead of re-reading pass 1's cache — the commit that carries the fix",
+   "root_cause": "at 71fc704^ the second gate pass ran with the same runCtx that pass 1 had already built from its sealed measurements (bin/basira_v2.mjs: `const items2 = (await runGate(doc, { ...runCtx, ... }))`), and nothing re-read the film; the agreement between the two passes was the cache agreeing with itself",
    "fix_commit": "71fc704",
    "files": [
     "bin/basira_v2.mjs",
-    "bin/film_remeasure_tests.mjs",
-    "engine/film_remeasure.mjs"
+    "engine/film_remeasure.mjs",
+    "bin/film_remeasure_gate_tests.mjs"
    ],
    "sha_file": "bin/basira_v2.mjs",
    "sha256": "e8960329f0b42dc090f8f93ce6eabac21f6e830351acff0e387f742a9295fddf",
@@ -247,13 +247,18 @@
     "file": "bin/basira_v2.mjs",
     "sha256": "e8960329f0b42dc090f8f93ce6eabac21f6e830351acff0e387f742a9295fddf"
    },
-   "positive_test": "bin/film_remeasure_tests.mjs — run on the fix commit",
-   "negative_test": "",
-   "adversarial_test": "",
-   "exit_before": null,
-   "exit_after": null,
-   "next_step": "measured before/after with git archive 71fc704^ into /tmp/before-REMEASURE_FROM_FILM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+   "positive_test": "bin/film_remeasure_gate_tests.mjs at HEAD: exit 0 — the gate prints 'pass 2 measures again: 330 frames, 4 black gaps', the count equals ffprobe's count of the film on disk, and a film replaced with a 60-frame one is measured again as 60 (docs/evidence/REMEASURE_FROM_FILM/after.log)",
+   "negative_test": "the same test against the parent's pass-2 block (`const pass2Ctx = runCtx`, everything else current): exit 1 — no 'pass 2 measures again' line at all, and the gate on that tree prints only pass 1's 'frames counted on film: 330' before its verdict (docs/evidence/REMEASURE_FROM_FILM/before.log)",
+   "adversarial_test": "a film replaced after it was measured: at HEAD pass 2 reports the new film's 60 frames (ffprobe 60) while the earlier run had measured 330; under the parent's block there is no second measurement, so the stale 330 would stand",
+   "exit_before": 1,
+   "exit_after": 0,
+   "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof",
+   "impact_review": "on a real film — projects/_cleanroom's film, 15,918,312 bytes, sha 307eaa405bbd — the gate's second pass measured it again: 'pass 2 measures again: 330 frames, 0 black gaps' before its verdict. No threshold moved and no approved text changed.",
+   "evidence": [
+    "docs/evidence/REMEASURE_FROM_FILM/before.log",
+    "docs/evidence/REMEASURE_FROM_FILM/after.log"
+   ]
   },
   {
    "id": "CLEANROOM",

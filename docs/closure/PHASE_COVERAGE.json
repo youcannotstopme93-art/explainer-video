@@ -1,5 +1,5 @@
 {
- "head": "4b92bd1ced7a6db83e744c1ec145c78796115966",
+ "head": "fe7d9290d786dbb803fa815706d077f4ba26b9de",
  "note": "A previous generation: generated at the head named here; the commit carrying these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
  "phases": {
   "phase-0": {
@@ -19,7 +19,8 @@
   "phase-1": {
    "items": 22,
    "closed": [
-    "D-GLYPH-03"
+    "D-GLYPH-03",
+    "REMEASURE_FROM_FILM"
    ],
    "closed_code_only": [
     "D-RENDER-STALE-01",
@@ -28,7 +29,6 @@
    ],
    "open": [
     "MASTER_AUDIO_FROM_STREAM",
-    "REMEASURE_FROM_FILM",
     "CLEANROOM",
     "EPISODE_JSON_BYTES",
     "TITLE_HEIGHT_FIXTURE",
