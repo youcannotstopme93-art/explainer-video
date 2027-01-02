@@ -172,3 +172,50 @@ Frame evidence: before `/tmp/b30before/b30_875p5.png`, after `/tmp/b30after/b30_
 moment, the caption under the title is gone and the title with its gold word and rule is unchanged.
 Observation worth naming: the illustration's two circles are not visible in that frame either way, so
 what the element contributes visually at 875.5 s is nothing but the caption that was removed.
+
+## NO_VALUE — element-by-element review (read-only, nothing applied)
+
+All 24 are element strings that appear neither in the block's script line nor in its spoken words. They
+fall into four kinds, and only one kind looks invented.
+
+### Place and proper names — 8 (documented history, on a map or a timeline)
+
+| block | element | string |
+|---|---|---|
+| b01 | b01.mp | رونوك · كيب هاتيراس |
+| b11 | b11.mp | لندن |
+| b24 | b24.mp | رونوك · فرجينيا |
+| b27 | b27.timeline1 | جيمستاون |
+| b04 | b04.timeline1 | الأرمادا |
+| b17 | b17.timeline1 | أكتوبر — جون وايت |
+
+A map that cannot name the place it shows is not a map. These are the documented names of the places
+and people the narration is about; the rule as written would forbid every label on every map.
+
+### Dates and figures — 7
+
+1584 · 1587 · 1588 · 1589 · 1590 (b04.timeline1) · 1607 (b27.timeline1) · «قبلها بـ3 سنين» (b04).
+
+Same shape: a timeline's job is to put years on screen. The years are the historical record the episode
+is built on, not claims invented for the frame.
+
+### Table structure — 2
+
+b28.table1: «الفئة» · «العدد». Column headers, not information.
+
+### Narrative fragments that are not spoken — 7
+
+b04: «الفكرة اتغيّرت» · «مفيش سفن» · «أسطول أكبر»
+b17: «بعث يدوّر عليهم»
+b28: «اللى نجوا» · «منهم رجالة» · «الباقى»
+
+These are the ones that read as written-for-the-frame rather than drawn from the narration.
+
+### What this needs from the owner
+
+1. Whether the rule should exempt documented names, dates and table headers on maps, timelines and
+   tables — or whether every one of those must also be spoken. That is a design decision, not a fix.
+2. For the seven narrative fragments: whether each is spoken elsewhere in the episode (then it is a
+   timing question) or is new wording (then it needs approval or removal).
+
+Nothing in this section has been applied.
