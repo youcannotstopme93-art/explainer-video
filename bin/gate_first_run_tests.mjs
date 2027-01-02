@@ -16,7 +16,13 @@ const base = { film, outDir: dir, runId: "run-1", decision: "FAIL", decisionNow:
 t("no gate_history.json is not a failure by itself", (await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }, { pass: 2, id: "b" }] })).result === "PASS",
   (await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }, { pass: 2, id: "b" }] })).detail);
 
-let r = await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }, { pass: 2, id: "a" }] });
+let r = await CHECKS.check_gate_rerun({ ...base });
+t("a run that records no measurement ids is refused", r.result === "FAIL" && /records 0 measurement id/.test(r.detail), r.detail);
+
+r = await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }] });
+t("one measurement id is not two", r.result === "FAIL" && /records 1 measurement id/.test(r.detail), r.detail);
+
+r = await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }, { pass: 2, id: "a" }] });
 t("two passes with one measurement id are refused", r.result === "FAIL" && /same measurement id/.test(r.detail), r.detail);
 
 r = await CHECKS.check_gate_rerun({ ...base, decision: "PASS", decisionNow: "FAIL", passMeasurements: [{ pass: 1, id: "a" }, { pass: 2, id: "b" }] });

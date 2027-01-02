@@ -69,6 +69,23 @@ const rec = (name, pass, detail) => { results.push({ name, pass, detail }); cons
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "gate-"));
   fs.mkdirSync(path.join(d, "out"), { recursive: true });
   fs.copyFileSync(EPISODE, path.join(d, "episode.json"));
+  /* The encode gate can only be tested by a run that reaches it. The episode's
+   * materials live beside it, and a copy without them dies in coverage before the
+   * gate: that is why these two cases never proved anything. Symlink them — the
+   * test needs the paths to resolve, not a second copy of 4 GB of stock. */
+  { const src = path.dirname(EPISODE);
+    for (const sub of ["media", "assets"]) {
+      const from = path.join(src, sub);
+      if (fs.existsSync(from)) { try { fs.symlinkSync(from, path.join(d, sub)); } catch {} }
+    }
+    for (const f of ["sfx-cues.json", "plate_letters.json", "documented_labels.json"]) {
+      const from = path.join(src, f);
+      if (fs.existsSync(from)) { try { fs.copyFileSync(from, path.join(d, f)); } catch {} }
+    }
+    for (const f of fs.readdirSync(src).filter((x) => /^words_aligned.*\.json$/i.test(x))) {
+      try { fs.copyFileSync(path.join(src, f), path.join(d, f)); } catch {}
+    }
+  }
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=640x360:r=30:d=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", path.join(d, "out/master.mp4")]);
   spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-c:a", "aac", path.join(d, "out/mix.m4a")]);
   const mixSha = sha256(path.join(d, "out/mix.m4a"));

@@ -672,7 +672,11 @@ const CHECKS = {
       const first = ctx.decision && now && ctx.decision === now;
       /* the two passes must be two measurements, not one measurement read twice */
       const ids = Array.isArray(ctx.passMeasurements) ? ctx.passMeasurements.map((m) => m && m.id).filter(Boolean) : [];
-      if (first && ids.length >= 2 && new Set(ids).size < 2)
+      /* no ids at all is not "fine": a run that does not record two measurements
+       * has not shown that its verdict was reproduced (independent review, 2 Jan 2027) */
+      if (first && ids.length < 2)
+        return { result: "FAIL", detail: `this run records ${ids.length} measurement id(s); a first run is proven by two separate measurements, and this run does not show two` };
+      if (first && new Set(ids).size < 2)
         return { result: "FAIL", detail: "both passes report the same measurement id — the second pass did not measure again" };
       if (first)
         return { result: "PASS", detail: `first run on film ${filmSha.slice(0, 12)}: the verdict ${now} was reached by both passes of this run, measured separately (${ids.length ? ids.map((x) => String(x).slice(0, 8)).join(", ") : "ids not recorded"}; ${prior.length} earlier run(s) on disk)` };
