@@ -798,7 +798,8 @@
    "adversarial_test": "",
    "exit_before": null,
    "exit_after": null,
-   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive c42b475^ into /tmp/before-P0_EPISODE_JSON_BYTES, run the suite there (exit_before), then on c42b475 (exit_after)"
+   "next_step": "find the path that wrote episode.json during a gate run before c42b475 (a gate that calls the measure or the frames step), or restate the item as 'the frames and render paths write episode.json through one function' and measure that",
+   "measured_note": "measured 2 Jan 2027 on c42b475^: the gate on the clean-room project (extracted with git archive) left episode.json byte-identical — sha256 9e1b2905… before and after the run. In that tree the only writes to episode.json are in the frames path (line 1112) and the render path (line 1179), not in --only=gate. So the item as stated is not reproducible at that commit: either the write the fix removed lived in another path, or the premise needs restating."
   },
   {
    "id": "P0_TITLE_HEIGHT_FIXTURE",
