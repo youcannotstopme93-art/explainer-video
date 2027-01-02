@@ -1799,6 +1799,13 @@ const CHECKS = {
     if (t.context === "map" && t.title_px && !inRange(t.title_px, th.map_title_px_at_1080)) bad.push(`map title ${t.title_px}px`);
     if (t.gold_px && !inRange(t.gold_px, th.gold_line_px)) bad.push(`gold ${t.gold_px}px`);
     if (t.place_px && !inRange(t.place_px, th.place_name_px)) bad.push(`place ${t.place_px}px`);
+    /* the four numbers the rule states for a map scene, read from the rule itself */
+    if (t.navy_outline_px != null && !inRange(t.navy_outline_px, th.navy_outline_px)) bad.push(`navy outline ${t.navy_outline_px}px`);
+    if (t.clearance_px != null) {
+      const floor = t.context === "map" ? th.min_clearance_px_route : th.min_clearance_px_window;
+      if (Number.isFinite(Number(floor)) && t.clearance_px < Number(floor)) bad.push(`clearance ${t.clearance_px}px under ${floor}px`);
+    }
+    if (t.density_scale != null && !inRange(t.density_scale, th.density_scale_range)) bad.push(`density scale ${t.density_scale} outside ${JSON.stringify(th.density_scale_range)}`);
     return bad.length ? { result: "MEASURED", detail: `outside range: ${bad.join(", ")}` }
                       : { result: "MEASURED", detail: `title ${t.title_px}px · gold ${t.gold_px}px · place ${t.place_px}px · scale ${t.density_scale ?? "-"}` };
   },

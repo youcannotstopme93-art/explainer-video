@@ -7,32 +7,6 @@
    "state": "documentation",
    "why": "null means no allowance; the code treats it as zero"
   },
-  "QUALITY_TITLE_SCALE_BY_DENSITY.navy_outline_px": {
-   "value": [
-    2.5,
-    3
-   ],
-   "state": "wire",
-   "why": "a quality rule that measures the frame; the range is not read"
-  },
-  "QUALITY_TITLE_SCALE_BY_DENSITY.min_clearance_px_route": {
-   "value": 40,
-   "state": "wire",
-   "why": "same rule, clearance not read"
-  },
-  "QUALITY_TITLE_SCALE_BY_DENSITY.min_clearance_px_window": {
-   "value": 40,
-   "state": "wire",
-   "why": "same rule, clearance not read"
-  },
-  "QUALITY_TITLE_SCALE_BY_DENSITY.density_scale_range": {
-   "value": [
-    0.94,
-    1.04
-   ],
-   "state": "wire",
-   "why": "the formula is a string in the rule; the range is not read"
-  },
   "SFX_SOURCED.must_clear": {
    "value": "monetized YouTube",
    "state": "documentation",
@@ -46,6 +20,10 @@
   "SAFE_AREA_10.margin_pct": "the rule's number is read by the code that uses it",
   "MIX_GATE.instant_ms": "the rule's number is read by the code that uses it",
   "WORDS_ALIGNMENT_COMPLETE.max_untimed_content_words": "the rule's number is read by the code that uses it",
-  "TITLE_PURPOSE.purposes": "engine/title_purpose.js reads the constitution's list"
+  "TITLE_PURPOSE.purposes": "engine/title_purpose.js reads the constitution's list",
+  "QUALITY_TITLE_SCALE_BY_DENSITY.navy_outline_px": "check_title_scale_density reads it from the rule",
+  "QUALITY_TITLE_SCALE_BY_DENSITY.min_clearance_px_route": "check_title_scale_density reads it from the rule",
+  "QUALITY_TITLE_SCALE_BY_DENSITY.min_clearance_px_window": "check_title_scale_density reads it from the rule",
+  "QUALITY_TITLE_SCALE_BY_DENSITY.density_scale_range": "check_title_scale_density reads it from the rule"
  }
 }
