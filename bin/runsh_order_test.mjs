@@ -21,7 +21,12 @@ const ok = (n, c, e) => { if (c) pass++; else { fail++; console.log(`RED  ${n}${
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "runsh-order-"));
 const tree = path.join(dir, "tree");
 fs.mkdirSync(tree);
-const ar = spawnSync("git", ["archive", "HEAD"], { cwd: ROOT, maxBuffer: 1 << 28 });
+/* only what run.sh reads. The whole tree is hundreds of megabytes of tracked
+ * media under projects/, and exporting it for every case is what made this test
+ * run past its own limit; the code, the config, the engine and the registry are
+ * all the lock and the measure/gate steps touch. */
+const PATHS = ["scripts", "bin", "config", "engine", "registry", "package.json", "VERSIONS.lock"];
+const ar = spawnSync("git", ["archive", "HEAD", ...PATHS], { cwd: ROOT, maxBuffer: 1 << 28 });
 ok("the tree was exported", ar.status === 0, String(ar.status));
 const un = spawnSync("tar", ["-x", "-C", tree], { input: ar.stdout, maxBuffer: 1 << 28 });
 ok("the tree was extracted", un.status === 0, String(un.status));
