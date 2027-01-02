@@ -72,6 +72,13 @@ const cardFor = (dir, name, body) => {
   fs.writeFileSync(p, body);
   return p;
 };
+/* the build runs on one pinned, complete alignment before it renders; the
+ * fixtures carry one so these cases measure coverage and not a missing pin */
+const pinFor = (dir) => {
+  const body = JSON.stringify({ tokens: [{ text: "نار", start: 0.5, end: 1.0, status: "exact", kind: "content" }] });
+  fs.writeFileSync(path.join(dir, "words.json"), body);
+  return { file: "words.json", sha256: crypto.createHash("sha256").update(body).digest("hex") };
+};
 const registryFor = (dir, cardPath) => {
   const reg = { assets: [{ id: "fixture.card", filename: path.basename(cardPath), sha256: crypto.createHash("sha256").update(fs.readFileSync(cardPath)).digest("hex"), authoritative: true, status: "approved" }] };
   fs.writeFileSync(path.join(dir, "fixture_registry.json"), JSON.stringify(reg, null, 1));
@@ -84,7 +91,7 @@ const registryFor = (dir, cardPath) => {
   fs.mkdirSync(dir, { recursive: true });
   const card = cardFor(dir, "fixture_card.mp4", "synthetic fixture card, not an asset");
   const reg = registryFor(dir, card);
-  const bad = { id: "fixture_uncovered", registry: reg, endCard: "fixture_card.mp4", fps: 30, blocks: [{ id: "zz_fixture", seconds: 30, srcFps: 25, plate: short, titles: [], elements: [] }], materials: [] };
+  const bad = { id: "fixture_uncovered", wordsAlignment: pinFor(dir), registry: reg, endCard: "fixture_card.mp4", fps: 30, blocks: [{ id: "zz_fixture", seconds: 30, srcFps: 25, plate: short, titles: [], elements: [] }], materials: [] };
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify(bad, null, 1));
   const r = spawnSync("node", ["bin/basira.mjs", dir, "--only=render", "--blocks=zz_fixture"], { encoding: "utf8", timeout: 120000 });
   const out = `${r.stdout || ""}${r.stderr || ""}`;
@@ -105,7 +112,7 @@ const registryFor = (dir, cardPath) => {
   const one = mk("one1.mp4", 1);
   const card2 = cardFor(dir, "fixture_card.mp4", "synthetic fixture card, not an asset");
   const reg2 = registryFor(dir, card2);
-  const ep2 = { id: "fixture_stub", registry: reg2, endCard: "fixture_card.mp4", fps: 30, blocks: [{ id: "zz_stub", seconds: 2, srcFps: 25, plate: one, titles: [], elements: [] }], materials: [] };
+  const ep2 = { id: "fixture_stub", wordsAlignment: pinFor(dir), registry: reg2, endCard: "fixture_card.mp4", fps: 30, blocks: [{ id: "zz_stub", seconds: 2, srcFps: 25, plate: one, titles: [], elements: [] }], materials: [] };
   fs.writeFileSync(path.join(dir, "episode.json"), JSON.stringify(ep2, null, 1));
   const plain = spawnSync("node", ["bin/basira.mjs", dir, "--only=render", "--blocks=zz_stub"], { encoding: "utf8", timeout: 120000 });
   const plainOut = `${plain.stdout || ""}${plain.stderr || ""}`;
