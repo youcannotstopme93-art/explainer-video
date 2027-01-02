@@ -990,8 +990,11 @@ const CHECKS = {
     const r = ctx.renderReport && ctx.renderReport.in_film;
     if (!r || !Array.isArray(r.titles) || !r.titles.length)
       return { result: "FAIL", detail: "the title layer was never measured — no glyph height to check" };
-    const heights = r.titles.map((t) => t.ink_height_px).filter((v) => v != null && v > 0);
-    if (!heights.length) return { result: "FAIL", detail: "no title carried a measured ink height" };
+    /* only rows the plate-cancelling measure produced: an absolute threshold on the
+     * expected layer counts a bright plate as glyph (100 px read 171 in the fixture) */
+    const heights = r.titles.filter((t) => t.ink_measure === "plate_delta")
+      .map((t) => t.ink_height_px).filter((v) => v != null && v > 0);
+    if (!heights.length) return { result: "UNVERIFIED", detail: "no title carried a plate-cancelling ink measurement — nothing here measures the letters" };
     heights.sort((a, b) => a - b);
     const median = heights[Math.floor(heights.length / 2)];
     const th = ctx.rule.threshold || {};

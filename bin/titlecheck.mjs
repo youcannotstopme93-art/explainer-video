@@ -226,13 +226,15 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
            * on the frame at 1.1 s, 2 Jan 2027). The plate-cancelling measure is the
            * one that answers "how tall are the letters"; the absolute one is kept
            * only for a frame with no plate reference to subtract. */
-          const inkHeight = goldMeasure.height != null ? goldMeasure.height : (whiteHeight || null);
+          const inkHeight = goldMeasure.height != null ? goldMeasure.height : null;
+          /* no plate frame to subtract means no measurement, not an absolute guess */
+          const inkMeasure = goldMeasure.height != null ? "plate_delta" : "none";
           const blockHeight = bTop >= 0 ? bBottom - bTop + 1 : null;
           const row = { block: blockId, text: t.text, gold: t.gold || null, moment: m.name, at: +abs.toFixed(2),
             expected_ink_px: c.ink, coverage: c.ink ? +c.coverage.toFixed(3) : null, extra: +c.extra.toFixed(3),
             gold_coverage: c.gold_coverage == null ? null : +c.gold_coverage.toFixed(3),
             glyph_runs: c.glyph_runs ?? null, glyph_runs_widest_px: c.glyph_runs_widest_px ?? null,
-            ink_height_px: inkHeight, block_height_px: blockHeight };
+            ink_height_px: inkHeight, ink_measure: inkMeasure, block_height_px: blockHeight };
           out.push(row);
           try { fs.appendFileSync(journalPath, JSON.stringify(row) + "\n"); } catch {}
         }

@@ -853,6 +853,9 @@ async function gate(film) {
 
   // glyph report: measured here, in the same fonts the film renders with
   let renderReport = ctxCache.renderReport ?? null;
+  /* bound to the code that measured it and the film it measured (engine/render_report_binding.mjs) */
+  { const u = renderReportUsable(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) });
+    if (!u.ok && renderReport) { log(`render report discarded: ${u.why}`); renderReport = null; } }
   if (renderReport) log(`title layer: cached for this film (${renderReport.in_film ? renderReport.in_film.result : "no in_film"})`);
   if (!renderReport && titles.length) {
     let srv = null, br = null;
@@ -918,7 +921,7 @@ async function gate(film) {
   // only a complete measurement is cached: caching a failed or half-run title
   // layer would make the next window skip the check and report nothing
   if (renderReport && renderReport.in_film && Array.isArray(renderReport.in_film.titles) && renderReport.in_film.titles.length)
-    { ctxCache.renderReport = renderReport; saveCtxCache(); }
+    { ctxCache.renderReport = bindReport(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) }); saveCtxCache(); }
   // is the narrator actually in the film's sound?
   let narrator = ctxCache.narrator ?? null;
   if (narrator) log(`narrator in film: cached (${narrator.result})`);
