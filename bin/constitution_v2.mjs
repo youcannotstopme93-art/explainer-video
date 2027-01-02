@@ -2459,12 +2459,25 @@ const CHECKS = {
       gold: pick(/\.tt \.g\{[^}]*font-size:\s*(\d+)px/),
     };
     const which = /NUMERIC/.test(ctx.rule.id) ? "numeric" : /GOLD/.test(ctx.rule.id) ? "gold" : "text";
-    const v = px[which];
-    if (!v) return { result: "UNVERIFIED", detail: `no ${which} size found in the stylesheet` };
+    /* the stylesheet carries no font-size on purpose: the drawn size is defined
+     * once in engine/title_font.js and the canvas draws at that size. The rule
+     * asks what the title is set at, so it reads the one place that decides it,
+     * and says where the number came from. A tree with neither is still
+     * UNVERIFIED — the rule never invents a size. */
+    let v = px[which];
+    let from = "the stylesheet";
+    if (!v) {
+      const tf = path.join(ctx.systemDir, "engine", "title_font.js");
+      if (fs.existsSync(tf)) {
+        const m = fs.readFileSync(tf, "utf8").match(/size:\s*(\d+)/);
+        if (m) { v = Number(m[1]); from = "engine/title_font.js"; }
+      }
+    }
+    if (!v) return { result: "UNVERIFIED", detail: `no ${which} size found in the stylesheet or in engine/title_font.js` };
     const share = v / 1080;
     const th = ctx.rule.threshold;
     const ok = Array.isArray(th) && share >= th[0] && share <= th[1];
-    return { result: "MEASURED", detail: `${which} ${v}px = ${(share * 100).toFixed(2)}% of frame height (target ${(th[0] * 100).toFixed(1)}–${(th[1] * 100).toFixed(1)}%)${ok ? "" : " — outside target"}` };
+    return { result: "MEASURED", detail: `${which} ${v}px = ${(share * 100).toFixed(2)}% of frame height (target ${(th[0] * 100).toFixed(1)}–${(th[1] * 100).toFixed(1)}%)${ok ? "" : " — outside target"} (size from ${from})` };
   },
 
   // ---- rules added 2026-12-30 (owner's channel) ----
