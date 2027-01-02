@@ -51,6 +51,28 @@ export function plateMismatches(ep, epDir) {
   return out;
 }
 
+/* A block built from shots renders those shots, in order. The plate record alone
+ * says nothing about them, so a shot could carry any file at all and every plate
+ * check would still pass. Each shot must be a material the episode records, with
+ * the hash the record names. */
+export function shotMismatches(ep, epDir) {
+  const byPath = new Map((ep.materials || []).map((m) => [path.basename(m.path || ""), m]));
+  const out = [];
+  for (const b of ep.blocks || []) {
+    const shots = Array.isArray(b.shots) ? b.shots.filter(Boolean) : [];
+    for (const s of shots) {
+      const base = path.basename(s.path || "");
+      const m = byPath.get(base);
+      if (!m) { out.push({ block: b.id, why: `shot ${base} is not a material the episode records` }); continue; }
+      const f = path.isAbsolute(s.path) ? s.path : path.resolve(epDir, s.path);
+      if (!fs.existsSync(f)) { out.push({ block: b.id, why: `shot ${base} is not on disk` }); continue; }
+      if (s.sha256 && sha256(f) !== s.sha256) { out.push({ block: b.id, why: `shot ${base} on disk is not the hash the block records` }); continue; }
+      if (m.sha256 && s.sha256 && m.sha256 !== s.sha256) { out.push({ block: b.id, why: `shot ${base}: the block records ${String(s.sha256).slice(0, 12)} but the material record says ${String(m.sha256).slice(0, 12)}` }); continue; }
+    }
+  }
+  return out;
+}
+
 let fails = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`); if (!ok) fails++; };
 
@@ -58,6 +80,8 @@ const epDir = process.argv[2] || "projects/roanoke_v6";
 const ep = JSON.parse(fs.readFileSync(path.join(epDir, "episode.json"), "utf8"));
 const real = plateMismatches(ep, epDir);
 check("the episode's plates are the materials it records", real.length === 0, real.slice(0, 3).map((x) => `${x.block}: ${x.why}`).join("; "));
+const realShots = shotMismatches(ep, epDir);
+check("every shot a block renders is a material it records", realShots.length === 0, realShots.slice(0, 3).map((x) => `${x.block}: ${x.why}`).join("; "));
 
 // a deliberately broken copy must fail, or the test proves nothing
 const broken = JSON.parse(JSON.stringify(ep));
@@ -74,6 +98,12 @@ if (b2) { b2.plateMaterial = "no_such_material"; check("a block that names a mat
 const supBroken = JSON.parse(JSON.stringify(ep));
 const b3 = (supBroken.blocks || []).find((b) => b.plateMaterial);
 if (b3) { const m = (supBroken.materials || []).find((x) => x.id === b3.plateMaterial); if (m) { m.superseded = true; check("a block that names a superseded record is caught", plateMismatches(supBroken, epDir).length > 0); } }
+const shotBroken = JSON.parse(JSON.stringify(ep));
+const bs = (shotBroken.blocks || []).find((b) => Array.isArray(b.shots) && b.shots.length);
+if (bs) { bs.shots[0].path = bs.shots[0].path.replace(/\.[a-z0-9]+$/i, "__unrecorded.mp4"); check("a shot that is not a recorded material is caught", shotMismatches(shotBroken, epDir).length > 0); }
+const shotShaBroken = JSON.parse(JSON.stringify(ep));
+const bs2 = (shotShaBroken.blocks || []).find((b) => Array.isArray(b.shots) && b.shots.length && b.shots[0].sha256);
+if (bs2) { bs2.shots[0].sha256 = "0".repeat(64); check("a shot whose hash disagrees with the material record is caught", shotMismatches(shotShaBroken, epDir).length > 0); }
 const shaBroken = JSON.parse(JSON.stringify(ep));
 const b1 = (shaBroken.blocks || []).find((b) => b.plateSha256);
 if (b1) { b1.plateSha256 = "0".repeat(64); check("a plate hash that disagrees with the record is caught", plateMismatches(shaBroken, epDir).length > 0); }
