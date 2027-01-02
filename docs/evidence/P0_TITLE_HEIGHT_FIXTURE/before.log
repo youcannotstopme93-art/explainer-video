@@ -1,0 +1,9 @@
+# BEFORE — tree = git archive 94ddd6d^ (no plate_delta filter), test from HEAD
+$ (cd /tmp/th-before && node bin/title_height_fixture_tests.mjs)
+  ok   a report measured by absolute brightness is not a title height
+  ok   the same film measured against the plate is a title height
+  ok   and the plate measurement is the one that is printed
+  FAIL the inflated absolute rows do not enter the median — {"result":"FAIL","detail":"median visible glyph height 160px over 3 titles (window 93–112px at 1080) — the letters are not the size the identity calls for"}
+
+3 passed, 1 failed
+exit=1

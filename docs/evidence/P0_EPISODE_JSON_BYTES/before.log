@@ -1,0 +1,9 @@
+# BEFORE — tree = git archive c42b475^ (the gate writes the resolved episode over the input)
+project: a copy of projects/second_test with blocks[0].shots removed, so the run derives state
+sha256 episode.json before: 643779791c6ee91d…
+$ (cd /tmp/ep-before && node bin/basira.mjs /tmp/epA --only=frames)
+[basira] film: out/film.mp4 f5778bd43c96 832880 bytes
+[basira] code: basira 5ebaac02959a8b88 · constitution.mjs b7e395166709e315 · gate_selftest b08ff26430f23ff0 · constitution.json 1223bbef3083ed38
+exit=0
+sha256 episode.json after:  0518d8cf07eed59c…  (the input was rewritten)
+out/episode.resolved.json also written: /tmp/epA/out/episode.resolved.json

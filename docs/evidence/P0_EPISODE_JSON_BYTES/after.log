@@ -1,0 +1,21 @@
+# AFTER — HEAD 74958cf working tree, same project and same command
+sha256 episode.json before: 643779791c6ee91d…
+$ node bin/basira.mjs /tmp/epB --only=frames
+[basira] film: out/film.mp4 f5778bd43c96 832880 bytes
+[basira] code: basira d0ccb6564a440dc2 · constitution.mjs 79873cbaaf23d435 · gate_selftest a5365f566cafaca0 · constitution.json 1223bbef3083ed38
+exit=0
+sha256 episode.json after:  643779791c6ee91d…  (byte-identical)
+out/episode.resolved.json: /tmp/epB/out/episode.resolved.json
+
+$ node bin/episode_input_immutable_tests.mjs
+PASS a project with no episode gets one
+PASS an unchanged episode is not rewritten — nothing
+PASS a changed episode goes to out/, not over the input — derived
+PASS the input is byte-identical afterwards
+PASS the derived copy carries the new state
+exit=0
+
+# ADVERSARIAL — engine/episode_persist.mjs patched to write over the input
+$ (cd /tmp/imm-adv && node bin/episode_input_immutable_tests.mjs)
+FAIL the input is byte-identical afterwards
+exit=1

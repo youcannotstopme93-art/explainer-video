@@ -1,0 +1,9 @@
+# AFTER — HEAD 74958cf working tree, same test
+$ node bin/title_height_fixture_tests.mjs
+  ok   a report measured by absolute brightness is not a title height
+  ok   the same film measured against the plate is a title height
+  ok   and the plate measurement is the one that is printed
+  ok   the inflated absolute rows do not enter the median
+
+4 passed, 0 failed
+exit=0
