@@ -434,31 +434,35 @@
     },
     {
       "id": "BLACK_GAPS",
-      "status": "OPEN",
+      "status": "CLOSED",
       "phase": "1",
       "title": "blackGaps measured",
-      "root_cause": "measure_build measures the title's ink on the film, not in the renderer's DOM — the commit that carries the fix",
-      "fix_commit": "e14f053",
+      "root_cause": "at 5dfbba6^ check_no_black_frames accepted any array as a measurement: an empty blackGaps list — what a clean film and a forged cache both look like — was a PASS, with nothing in the run vouching that it had measured the film (bin/constitution_v2.mjs check_no_black_frames)",
+      "fix_commit": "5dfbba6",
       "files": [
-        "VERSIONS.lock",
-        "bin/measure_build.mjs",
-        "bin/measure_titles_on_film_tests.mjs",
-        "projects/second_test/episode.json"
+        "bin/black_gaps_vouched_tests.mjs",
+        "bin/basira_v2.mjs",
+        "bin/constitution_v2.mjs"
       ],
-      "sha_file": "bin/measure_build.mjs",
-      "sha256": "71f3d8ec7878262bf8bc9aae63fc564edc624aa4cd8d619a7d4bedbba11fc73b",
+      "sha_file": "bin/constitution_v2.mjs",
+      "sha256": "32a533e76d8d7901c161069a79a80a4507794dc95ac28017bb31abf2d0c9ef8b",
       "sha_at_commit": {
-        "commit": "e14f053",
-        "file": "bin/measure_build.mjs",
-        "sha256": "71f3d8ec7878262bf8bc9aae63fc564edc624aa4cd8d619a7d4bedbba11fc73b"
+        "commit": "5dfbba6",
+        "file": "bin/constitution_v2.mjs",
+        "sha256": "cbde687ac37cddd622c65912df764d61cbe87ce9b57813ca446cd669cc4a9cd2"
       },
-      "positive_test": "bin/measure_titles_on_film_tests.mjs — run on the fix commit",
-      "negative_test": "",
-      "adversarial_test": "",
-      "exit_before": null,
-      "exit_after": null,
-      "next_step": "measured before/after with git archive e14f053^ into /tmp/before-BLACK_GAPS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-      "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+      "positive_test": "bin/black_gaps_vouched_tests.mjs at HEAD: exit 0 — an empty list with no vouch is UNVERIFIED, a vouched empty list passes, no scan fails, a sudden cut fails at any length, a gap over 0.5s fails (docs/evidence/BLACK_GAPS/after.log)",
+      "negative_test": "the same test file against git archive 0978d54e (5dfbba6^) in /tmp/before-bg: exit 1 — the empty list is a PASS with no vouch (docs/evidence/BLACK_GAPS/before.log)",
+      "adversarial_test": "on a real film: the gate wrote a sealed cache with 4 gaps; blackGaps rewritten to [] with the old seal left in place was not believed — the seal did not verify, the film was measured again and the four gaps stood",
+      "exit_before": 1,
+      "exit_after": 0,
+      "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+      "fix_commit_match": "code — 5dfbba6 is the commit that adds the vouch (git log -S blackGaps -- bin/constitution_v2.mjs); the parent has no blackGapsVouched at all. The earlier e14f053 was a keyword match (measure_build) and is replaced",
+      "impact_review": "on a real film — projects/second_test/out/film.mp4, 832,880 bytes, sha f5778bd43c9649be… — two gate runs: the measured line reads 4 gaps (8.87s total, 4 sudden, YMAX floor 32, logo masked), and a tampered cache with an empty list and a stale seal re-measures the same four gaps. The parent tree could not gate this project end to end (it dies in bin/material_coverage.mjs before the gate), so the film-level evidence is at HEAD and the defect is reproduced at the rule.",
+      "evidence": [
+        "docs/evidence/BLACK_GAPS/before.log",
+        "docs/evidence/BLACK_GAPS/after.log"
+      ]
     },
     {
       "id": "CODE_DIGEST",

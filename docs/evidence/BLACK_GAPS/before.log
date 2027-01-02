@@ -1,0 +1,24 @@
+# BLACK_GAPS — before the fix
+
+item: BLACK_GAPS (phase 1)
+tree: git archive 0978d54e83900f7c4abb38cc20106b7be4c14593 (parent of the fix commit 5dfbba6) extracted to /tmp/before-bg
+fix commit under test: 5dfbba6 "fix(gate): delivery never takes a verdict from a journal, and an empty gap list is not evidence"
+test file (identical on both sides): bin/black_gaps_vouched_tests.mjs sha256 6c4063a3c83e84cef0598d3104b84cee4aa32f42ca9523a6770d029d88f1b9c0
+command: cd /tmp/before-bg && node bin/black_gaps_vouched_tests.mjs
+cwd: /tmp/before-bg · HEAD: 0978d54e83900f7c4abb38cc20106b7be4c14593
+date: 2027-01-02T14:19:59+02:00
+
+```
+FAIL an empty gap list with no vouch from this run is not a pass — PASS: no black gap longer than 0.5s — 0 short gap(s), 0.00s total, at full resolution
+PASS a vouched empty list passes — PASS: no black gap longer than 0.5s — 0 short gap(s), 0.00s total, at full resolution
+PASS no scan at all fails — FAIL: no black-frame scan on the film — the black-frame test did not run
+PASS a vouched sudden cut fails at any length — FAIL: 1 sudden black cut(s) — not a fade, rejected at any length — 0.00–40.00s (total 40.00s of 1 gaps)
+PASS a vouched gap longer than 0.5s fails — FAIL: 1 black gap(s) longer than 0.5s — 3.00–4.20s (total 1.20s of 1 gaps)
+
+1 case(s) failed
+```
+exit code: 1
+
+the defect: check_no_black_frames takes any array as measured. An empty list — what a clean film and a forged cache both look like — is a PASS, and nothing in the run has to vouch that it measured it.
+
+note on the end-to-end parent run: this older tree cannot gate projects/second_test any more — it dies in bin/material_coverage.mjs (path undefined) before the gate. The film-level evidence is therefore taken at HEAD only; the defect is reproduced at the rule, which is the code that changed.

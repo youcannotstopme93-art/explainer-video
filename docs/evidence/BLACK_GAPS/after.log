@@ -1,0 +1,38 @@
+# BLACK_GAPS — after the fix
+
+item: BLACK_GAPS (phase 1)
+fix commit: 5dfbba6
+test file (identical on both sides): bin/black_gaps_vouched_tests.mjs sha256 6c4063a3c83e84cef0598d3104b84cee4aa32f42ca9523a6770d029d88f1b9c0
+command: cd <repo> && node bin/black_gaps_vouched_tests.mjs
+cwd: repo root · HEAD: 29776e991ce896bf658c21ae66fa8d25e9e631e2
+date: 2027-01-02T14:19:59+02:00
+
+```
+PASS an empty gap list with no vouch from this run is not a pass — UNVERIFIED: the gap list (0 entries) is not vouched for by this run — a list nobody measured is not evidence
+PASS a vouched empty list passes — PASS: no black gap longer than 0.5s — 0 short gap(s), 0.00s total, at full resolution
+PASS no scan at all fails — FAIL: no black-frame scan on the film — the black-frame test did not run
+PASS a vouched sudden cut fails at any length — FAIL: 1 sudden black cut(s) — not a fade, rejected at any length — 0.00–40.00s (total 40.00s of 1 gaps)
+PASS a vouched gap longer than 0.5s fails — FAIL: 1 black gap(s) longer than 0.5s — 3.00–4.20s (total 1.20s of 1 gaps)
+
+all cases pass
+```
+exit code: 0
+
+## impact review and adversarial case on a real film
+
+film: projects/second_test/out/film.mp4 — 832,880 bytes, sha256 f5778bd43c9649be… (copied to /tmp/bg-real)
+
+run 1, command: node bin/basira_v2.mjs /tmp/bg-real --only=gate --gate-fast   (exit 1, gate verdict FAIL)
+```
+[basira] black gaps: 4 (8.87s total, 4 sudden, YMAX floor 32, logo masked)
+[basira] pass 2 measures again: 330 frames, 4 black gaps
+```
+the cache this run wrote is sealed (gate_ctx_f5778bd43c96.json, __seal 13de41667ddb, 4 gaps).
+
+attack: blackGaps rewritten to [] in that file, the old seal left in place.
+run 2, same command (exit 1, gate verdict FAIL)
+```
+[basira] black gaps: 4 (8.87s total, 4 sudden, YMAX floor 32, logo masked)
+[basira] pass 2 measures again: 330 frames, 4 black gaps
+```
+the seal did not verify, the cache was not believed, and the film was measured again: the four gaps stand.
