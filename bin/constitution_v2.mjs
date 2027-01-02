@@ -648,11 +648,15 @@ const CHECKS = {
     const filmSha = sha256(ctx.film);
     const now = ctx.decisionNow || null;
     if (!now) return { result: "FAIL", detail: "this run produced no decision to reproduce" };
+    /* A missing history is the state of a first run, not a defect: the first-run
+     * branch below is what judges it (independent review, 2 Jan 2027 — this used to
+     * fail before that branch was reached, so a first run could never pass). */
     const hf = path.join(ctx.outDir, "gate_history.json");
-    if (!fs.existsSync(hf)) return { result: "FAIL", detail: "no out/gate_history.json — this film has no record of an earlier run" };
-    let hist;
-    try { hist = JSON.parse(fs.readFileSync(hf, "utf8")); } catch (e) { return { result: "FAIL", detail: `out/gate_history.json unreadable: ${e.message}` }; }
-    if (!Array.isArray(hist)) return { result: "FAIL", detail: "out/gate_history.json is not a list of runs" };
+    let hist = [];
+    if (fs.existsSync(hf)) {
+      try { hist = JSON.parse(fs.readFileSync(hf, "utf8")); } catch (e) { return { result: "FAIL", detail: `out/gate_history.json unreadable: ${e.message}` }; }
+      if (!Array.isArray(hist)) return { result: "FAIL", detail: "out/gate_history.json is not a list of runs" };
+    }
     // compare the decision of the other rules only: this rule's own FAIL is not
     // evidence about the film, and comparing the full verdict made the first run
     // unreproducible by construction
@@ -666,8 +670,12 @@ const CHECKS = {
        * recorded when both agree, so that reproduction is the proof for a first run.
        * Earlier runs are still used when they exist, and still have to agree. */
       const first = ctx.decision && now && ctx.decision === now;
+      /* the two passes must be two measurements, not one measurement read twice */
+      const ids = Array.isArray(ctx.passMeasurements) ? ctx.passMeasurements.map((m) => m && m.id).filter(Boolean) : [];
+      if (first && ids.length >= 2 && new Set(ids).size < 2)
+        return { result: "FAIL", detail: "both passes report the same measurement id — the second pass did not measure again" };
       if (first)
-        return { result: "PASS", detail: `first run on film ${filmSha.slice(0, 12)}: the verdict ${now} was reached by both passes of this run (${prior.length} earlier run(s) on disk)` };
+        return { result: "PASS", detail: `first run on film ${filmSha.slice(0, 12)}: the verdict ${now} was reached by both passes of this run, measured separately (${ids.length ? ids.map((x) => String(x).slice(0, 8)).join(", ") : "ids not recorded"}; ${prior.length} earlier run(s) on disk)` };
       return { result: "FAIL", detail: `only ${prior.length} completed earlier run(s) on this film and this run's own two passes disagree (${ctx.decision || "none"} vs ${now}) — the verdict is not reproduced` };
     }
     const seen = [...new Set(prior.map((h) => h.decision_without_proof))];

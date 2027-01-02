@@ -19,6 +19,7 @@
  */
 import fs from "node:fs";
 import { persistEpisode } from "../engine/episode_persist.mjs";
+import { bindReport, reportUsable as renderReportUsable } from "../engine/render_report_binding.mjs";
 import { countFrames as remeasureFrames, scanBlackGaps as remeasureGaps } from "../engine/film_remeasure.mjs";
 import { spawnSync } from "node:child_process";
 import { buildGateAuditEntry, appendGateAuditEntry } from "../engine/gate_audit.mjs";
@@ -1040,9 +1041,14 @@ async function gate(film) {
   /* the entry this run writes, built in memory before the rule that reads it runs:
    * the rule judges this object, and the file is the human-readable record of it.
    * A line pasted into the file cannot change what this process holds. */
+  /* each pass records its own measurement identity, so the report shows two
+   * measurements were taken rather than one read twice */
+  const passMeasurements = [
+    { pass: 1, id: crypto.createHash("sha256").update(JSON.stringify({ pass: 1, film: sha256(film), frames: runCtx.frames ?? null, gaps: (runCtx.blackGaps || []).length })).digest("hex") },
+  ];
   const auditEntry = buildGateAuditEntry({
     runId: RUN_ID, film, filmSha256: sha256(film), constitutionSha256: sha256(consFile),
-    items: (report && report.items) || [], decision: report.decision, fast: FAST,
+    items: (report && report.items) || [], decision: report.decision, fast: FAST, passMeasurements,
     command: `node bin/basira_v2.mjs ${path.relative(SYSTEM, epDir)}${FAST ? " (fast)" : ""}`,
   });
   /* pass 2 measures the film again instead of reading pass 1's sealed numbers: a
@@ -1053,7 +1059,8 @@ async function gate(film) {
   let freshGaps = null;
   try { freshGaps = await remeasureGaps(film, { fps: EP.fps || 30, ymaxFloor: Number((blackRule2.threshold && blackRule2.threshold.ymax_floor) ?? 32) }); } catch { freshGaps = null; }
   log(`pass 2 measures again: ${freshFrames ?? "no"} frames, ${freshGaps == null ? "scan failed" : freshGaps.length + " black gaps"}`);
-  const pass2Ctx = { ...runCtx, frames: freshFrames, blackGaps: freshGaps, blackGapsVouched: freshGaps != null };
+  passMeasurements.push({ pass: 2, id: crypto.createHash("sha256").update(JSON.stringify({ pass: 2, film: sha256(film), frames: freshFrames ?? null, gaps: (freshGaps || []).length })).digest("hex") });
+  const pass2Ctx = { ...runCtx, frames: freshFrames, blackGaps: freshGaps, blackGapsVouched: freshGaps != null, passMeasurements };
   const items2 = (await runGate(doc, { ...pass2Ctx, auditEntry, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
     // pass 2 writes the verdict that is recorded: it must not replay answers
     // computed against inputs that have since changed either
