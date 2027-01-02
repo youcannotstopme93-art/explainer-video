@@ -966,7 +966,10 @@ async function gate(film) {
       ctxCache.renderReport = bound; saveCtxCache();
       /* the measurement lives in the project, not only in a cache: a number nobody
        * can read in the repository is not evidence (independent review, 2 Jan 2027) */
-      try { fs.writeFileSync(path.join(epDir, "render_report.json"), JSON.stringify(bound, null, 1)); } catch {} }
+      /* the render writes the report; the gate only reads it. A gate run used to
+       * write its own (with blocks: []) over a good one and then fail
+       * BLOCK_TIMING_LOG against it (independent review, 2 Jan 2027). */
+      if (only !== "gate") { try { fs.writeFileSync(path.join(epDir, "render_report.json"), JSON.stringify(bound, null, 1)); } catch {} } }
   // is the narrator actually in the film's sound?
   let narrator = ctxCache.narrator ?? null;
   if (narrator) log(`narrator in film: cached (${narrator.result})`);

@@ -226,7 +226,10 @@ export function loadConstitution(file) {
 /** Every check receives one context object and returns {result, detail}. */
 
 function mapProjectFile(ctx) {
-  const cands = [ctx.ep.mapProject, path.join(ctx.epDir, "map"), path.join(ctx.systemDir, "projects", "map1591")].filter(Boolean);
+  /* no fallback to another project: map1591 was the map of one episode, and every
+   * project without its own map was being judged against it (independent review,
+   * 2 Jan 2027). A project declares mapProject or carries map/. */
+  const cands = [ctx.ep.mapProject, path.join(ctx.epDir, "map")].filter(Boolean);
   for (const c of cands) {
     const f = path.join(c, "index.html");
     if (fs.existsSync(f)) return f;
@@ -769,7 +772,7 @@ const CHECKS = {
     if (marked && !underFixtures)
       return { result: "FAIL", detail: `episode declares "fixture": true but sits outside projects/_fixtures/ (${path.relative(ctx.systemDir || ".", path.resolve(ctx.epDir || "."))}) — the fixture exemption covers the fixture path only, so this project needs the owner's recorded approval` };
     if (marked && underFixtures)
-      return { result: "EXEMPT_FIXTURE", detail: `reference fixture under projects/_fixtures/ — SHOT_LIST_APPROVED is a production rule and no owner approval exists for a film the owner did not produce; the rule is scoped out, and this exemption is printed in the gate report` };
+      return { result: "EXEMPT_OWNER_APPROVED", detail: `reference fixture under projects/_fixtures/ (owner decision 2026-12-31) — SHOT_LIST_APPROVED is a production rule and no owner approval exists for a film the owner did not produce; the rule is scoped out, and this exemption is printed in the gate report` };
     const f = ctx.ep.shotList ? path.resolve(ctx.epDir, ctx.ep.shotList) : path.join(ctx.epDir, "shot_list.json");
     if (!fs.existsSync(f)) return { result: "FAIL", detail: "no approved shot list in the project — the plan was never approved" };
     let d;
@@ -1310,8 +1313,9 @@ const CHECKS = {
    * generated, is not use. */
   async check_generated_clip_registered(ctx) {
     const { GEN_VID_PROFILE } = await import("../engine/generated_video_rule.js");
-    const { loadRegistry } = await import("../engine/asset_registry.js");
-    const reg = loadRegistry(path.join(ctx.systemDir || ".", "data", "asset_registry.json"));
+    const pr = await projectRegistry(ctx);
+    if (!pr.reg) return { result: "UNVERIFIED", detail: `this project has no asset registry (${path.relative(ctx.systemDir || ".", pr.path)}) — another project's registry does not answer for it` };
+    const reg = pr.reg;
     const entries = Object.values(reg.entries || {});
     if (!entries.length) return { result: "UNVERIFIED", detail: "the asset registry holds no entries — run bin/asset_registry.mjs before a build" };
     const gen = entries.filter((e) => e.kind === "video" && e.media && e.media.h
@@ -1344,8 +1348,9 @@ const CHECKS = {
    * failure this rule exists to catch. */
   async check_generated_native_audio(ctx) {
     const { GEN_VID_PROFILE } = await import("../engine/generated_video_rule.js");
-    const { loadRegistry } = await import("../engine/asset_registry.js");
-    const reg = loadRegistry(path.join(ctx.systemDir || ".", "data", "asset_registry.json"));
+    const pr = await projectRegistry(ctx);
+    if (!pr.reg) return { result: "UNVERIFIED", detail: `this project has no asset registry (${path.relative(ctx.systemDir || ".", pr.path)}) — another project's registry does not answer for it` };
+    const reg = pr.reg;
     const gen = Object.values(reg.entries || {}).filter((e) => e.kind === "video" && e.media && e.media.h
       && GEN_VID_PROFILE.fps[0] <= e.media.fps && e.media.fps <= GEN_VID_PROFILE.fps[1]
       && GEN_VID_PROFILE.heights.includes(e.media.h));
@@ -1477,9 +1482,9 @@ const CHECKS = {
 
   /* Owner decision 2026-12-31: no shot without a known asset, bound at the shot. */
   async check_shot_material_bound(ctx) {
-    const { loadRegistry } = await import("../engine/asset_registry.js");
-    const reg = loadRegistry(path.join(ctx.systemDir || ".", "data", "asset_registry.json"));
-    const known = new Set(Object.keys(reg.entries || {}));
+    const pr = await projectRegistry(ctx);
+    if (!pr.reg) return { result: "UNVERIFIED", detail: `this project has no asset registry (${path.relative(ctx.systemDir || ".", pr.path)}) — another project's registry does not answer for it` };
+    const known = new Set(Object.keys(pr.reg.entries || {}));
     const blocks = (ctx.ep && ctx.ep.blocks) || [];
     const shots = blocks.flatMap((b) => (b.shots || []).map((sh) => ({ b: b.id, sh })));
     if (!shots.length) return { result: "UNVERIFIED", detail: "the episode declares no shots — there is nothing to bind" };
@@ -1497,17 +1502,18 @@ const CHECKS = {
   /* Owner decision 2026-12-31: the system's materials manifest covers every asset,
    * and nothing used in the film is left without a licence record. */
   async check_materials_manifest_complete(ctx) {
-    const { loadRegistry } = await import("../engine/asset_registry.js");
     const sys = ctx.systemDir || ".";
     const mf = path.join(sys, "data", "materials_manifest.json");
     if (!fs.existsSync(mf)) return { result: "FAIL", detail: "no data/materials_manifest.json — the system carries no licence record for what it holds (run bin/materials_manifest.mjs)" };
     let man;
     try { man = JSON.parse(fs.readFileSync(mf, "utf8")); } catch (e) { return { result: "FAIL", detail: `materials_manifest.json unreadable: ${e.message}` }; }
     const bySha = new Map((man.materials || []).map((m) => [m.sha256, m]));
-    const reg = loadRegistry(path.join(sys, "data", "asset_registry.json"));
-    const missing = Object.keys(reg.entries || {}).filter((sha) => !bySha.has(sha));
-    if (missing.length) return { result: "FAIL", detail: `${missing.length} indexed asset(s) are absent from the materials manifest (${missing.slice(0, 3).map((s) => s.slice(0, 12)).join(", ")}) — an asset that is not in the manifest has no licence record` };
+    /* The project answers for the assets IT uses. Another project's indexed assets
+     * are not this film's licence problem (independent review, 2 Jan 2027). */
     const shots = ((ctx.ep && ctx.ep.blocks) || []).flatMap((b) => b.shots || []);
+    const mine = [...new Set([...((ctx.ep && ctx.ep.materials) || []).map((m) => String(m.sha256 || "").toLowerCase()), ...shots.map((x) => String(x.materialSha256 || "").toLowerCase())].filter(Boolean))];
+    const missing = mine.filter((sha) => !bySha.has(sha));
+    if (missing.length) return { result: "FAIL", detail: `${missing.length} asset(s) this film uses are absent from the materials manifest (${missing.slice(0, 3).map((s) => s.slice(0, 12)).join(", ")}) — an asset that is not in the manifest has no licence record` };
     const used = [...new Set(shots.map((s) => String(s.materialSha256 || "").toLowerCase()).filter(Boolean))];
     const unverified = used.filter((sha) => { const m = bySha.get(sha); return !m || !["STATED", "OWN_OR_DERIVED"].includes(m.licence_status); });
     if (unverified.length) return { result: "FAIL", detail: `${unverified.length} of ${used.length} asset(s) used in the film have no licence record (${unverified.slice(0, 3).map((s) => s.slice(0, 12)).join(", ")}) — UNVERIFIED is not cleared` };
@@ -1798,7 +1804,7 @@ const CHECKS = {
       const rel = path.relative(fixturesRoot, path.resolve(ctx.epDir || "."));
       const underFixtures = Boolean(rel) && !rel.startsWith("..") && !path.isAbsolute(rel);
       if (ctx.ep && ctx.ep.fixture === true && underFixtures)
-        return { result: "EXEMPT_FIXTURE", detail: "reference fixture under projects/_fixtures/ — the approved cue sheet belongs to the production film, and no owner-approved sheet exists for a fixture" };
+        return { result: "EXEMPT_OWNER_APPROVED", detail: "reference fixture under projects/_fixtures/ (owner decision 2026-12-31) — the approved cue sheet belongs to the production film, and no owner-approved sheet exists for a fixture" };
       if (ctx.ep && ctx.ep.fixture === true && !underFixtures)
         return { result: "FAIL", detail: "episode declares \"fixture\": true outside projects/_fixtures/ — the fixture exemption covers the fixture path only" };
     }
@@ -2067,8 +2073,8 @@ const CHECKS = {
     if (ownerAsset.length) parts.push(`${ownerAsset.length} owner asset (${ownerAsset.join(", ")})`);
     if (generated.length) parts.push(`${generated.length} generated (${generated.join(", ")})`);
     if (exempt.length) return { result: "EXEMPT_OWNER_APPROVED", detail: parts.join(" · ") };
-    if (ownerAsset.length) return { result: "OWNER_ASSET", detail: parts.join(" · ") };
-    if (generated.length) return { result: "GENERATED", detail: parts.join(" · ") };
+    if (ownerAsset.length) return { result: "PASS", detail: `the owner's own asset: ${parts.join(" · ")}` };
+    if (generated.length) return { result: "PASS", detail: `generated for this film: ${parts.join(" · ")}` };
     return { result: "PASS", detail: `${ok.length} materials carry source, link and licence` };
   },
 
@@ -2115,8 +2121,8 @@ const CHECKS = {
     if (ownerAsset.length) parts.push(`${ownerAsset.length} owner asset (${ownerAsset.join(", ")})`);
     if (generated.length) parts.push(`${generated.length} generated (${generated.join(", ")})`);
     if (exempt.length) return { result: "EXEMPT_OWNER_APPROVED", detail: parts.join(" · ") };
-    if (ownerAsset.length) return { result: "OWNER_ASSET", detail: parts.join(" · ") };
-    if (generated.length) return { result: "GENERATED", detail: parts.join(" · ") };
+    if (ownerAsset.length) return { result: "PASS", detail: `the owner's own asset: ${parts.join(" · ")}` };
+    if (generated.length) return { result: "PASS", detail: `generated for this film: ${parts.join(" · ")}` };
     return { result: "PASS", detail: `${ok.length} input materials carry source, link and licence` };
   },
 
@@ -2842,7 +2848,9 @@ const CHECKS = {
     if (borrowed.length) return { result: "FAIL", detail: `an element paints with the titles' white or gold: ${borrowed.slice(0, 6).join(", ")}${borrowed.length > 6 ? ` (+${borrowed.length - 6})` : ""}` };
     const vals = [...identities.values()];
     if (vals.length >= 3 && new Set(vals).size === 1) return { result: "FAIL", detail: `every element declares the same visual identity (${vals[0]}) — one template for the whole episode` };
-    return { result: "MEASURED", detail: `${identities.size} element(s) declare their own identity, ${types.size} element type(s) in use, no element borrows the titles' white or gold` };
+    /* a mandatory rule answers PASS or FAIL. MEASURED is not a verdict, and a rule
+     * that returns it has decided nothing (independent review, 2 Jan 2027). */
+    return { result: "PASS", detail: `${identities.size} element(s) declare their own identity, ${types.size} element type(s) in use, no element borrows the titles' white or gold` };
   },
 
   async check_professional_reference_max(ctx) {
@@ -2961,13 +2969,23 @@ export const EXPECTED_MANDATORY = [
 
 // Anything a check returns that is not in this list is a defect, not a pass.
 const ALLOWED = {
-  mandatory: ["PASS", "FAIL", "UNVERIFIED", "EXEMPT_OWNER_APPROVED", "OWNER_ASSET", "GENERATED", "EXEMPT_FIXTURE"],
+  mandatory: ["PASS", "FAIL", "UNVERIFIED", "EXEMPT_OWNER_APPROVED"],
   // NOT_APPLICABLE is a recorded owner decision for one episode, never a pass:
   // it is counted on its own and it never turns a quality rule green.
   quality: ["MEASURED", "UNVERIFIED", "FAIL", "NOT_APPLICABLE"],
   // APPROVED exists only with an owner approval bound to the film's sha256
   human: ["PENDING_REVIEW", "APPROVED"],
 };
+
+/* A rule may not read another project's registry or a machine-wide one: the Roanoke
+ * registry answered three rules for every project (independent review, 2 Jan 2027).
+ * The registry is the project's own file, or the rule has nothing to read. */
+async function projectRegistry(ctx) {
+  const { loadRegistry } = await import("../engine/asset_registry.js");
+  const p = ctx.ep && ctx.ep.assetRegistry ? path.resolve(ctx.epDir, ctx.ep.assetRegistry) : path.join(ctx.epDir || ".", "asset_registry.json");
+  if (!fs.existsSync(p)) return { reg: null, path: p };
+  try { return { reg: loadRegistry(p), path: p }; } catch (e) { return { reg: null, path: p, error: e.message }; }
+}
 
 export async function runGate(doc, ctx) {
   const items = [];
