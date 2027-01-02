@@ -34,22 +34,27 @@ const ok = (name, cond, detail = "") => {
   else { fail++; console.log(`  FAIL  ${name}  ${detail}`); }
 };
 
-/* 1. b02: "ارسموا صليب" — the keyword is spoken second, so it is drawn second. */
+/* 1. b02: the gold word is a word INSIDE the line, so the line is drawn as
+ * written and the keyword is marked where it sits. The old model put the whole
+ * line inside the gold span and then wrote the keyword again after it. */
 {
   const t = title("b02", 0), r = draw("b02", 0);
-  ok("b02 keyword spoken second is drawn second",
-    r.ordered && r.html.indexOf("ارسموا") < r.html.indexOf("صليب"),
+  ok("b02 the keyword is drawn in its place in the sentence",
+    r.ordered && r.html.indexOf("لو") < r.html.indexOf('<span class="k"') && r.html.indexOf('<span class="k"') < r.html.indexOf("المكان اكتبوا"),
     `ordered=${r.ordered} why=${r.why} html=${r.html}`);
-  ok("b02 keyword keeps the gold span", r.html.includes(`<span class="k">${t.text}</span>`), r.html);
-  ok("b02 rest keeps the white span", r.html.includes(`<span class="w">${t.gold}</span>`), r.html);
-  ok("b02 line is one run of text", (r.html.match(/<\/span>/g) || []).length === 2, r.html);
+  ok("b02 the gold span carries the keyword and nothing else", r.html.includes(`<span class="k">${t.gold}</span>`), r.html);
+  ok("b02 the keyword is written once", (r.html.match(new RegExp(t.gold, "g")) || []).length === 1, r.html);
+  /* the defect itself, as a negative case: the whole line must never sit in one
+   * gold span, and the keyword must never follow it a second time */
+  ok("b02 the old shape (whole line in gold, keyword repeated) is refused",
+    !r.html.includes(`<span class="k">${t.text}</span>`), r.html);
 }
 
-/* 2. b03: the keyword opens the sentence, so it is drawn first (rightmost). */
+/* 2. b03: the keyword opens the sentence, so its gold span is the first thing
+ * drawn — rightmost in Arabic, first in DOM order. */
 {
-  const r = draw("b03", 0);
-  ok("b03 keyword spoken first is drawn first",
-    r.ordered && r.html.indexOf("<span class=\"k\"") === 0,
+  const t = title("b03", 0), r = draw("b03", 0);
+  ok("b03 the keyword opens the line", r.ordered && r.html.indexOf('<span class="k"') === 0 && r.html.includes(`<span class="k">${t.gold}</span>`),
     `ordered=${r.ordered} why=${r.why} html=${r.html}`);
 }
 

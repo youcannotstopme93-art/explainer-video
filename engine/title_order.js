@@ -146,6 +146,19 @@ export function titleParts(t, words, opts = {}) {
   const key = String(t.text ?? "");
   const rest = String(t.gold ?? "");
   if (!rest) return { parts: [{ text: key, keyword: true }], ordered: true, why: "keyword only" };
+  /* THE MODEL. A title is one line, and the gold word is a word inside it. When
+   * the keyword is part of the line there is nothing to order: the line is drawn
+   * as written and the keyword is marked where it sits. Ordering only means
+   * something when the two are separate phrases (a title whose keyword is not in
+   * its own line), which is the older shape and is still handled below.
+   *
+   * The two-part path used to be applied to every title. On a title whose gold
+   * word is inside its line it put the whole line inside the gold span and then
+   * wrote the keyword again in white — b02 drew «لو سبتوا المكان اكتبوا اسم
+   * المكان سبتوا», all of it gold. */
+  if (key.includes(rest)) {
+    return { parts: [{ text: key, keyword: true, inline: rest }], ordered: true, why: "the keyword is a word inside the line", source: "substring", a: null, b: null, conflict: null };
+  }
   /* the order the sentence speaks the two parts is data when the alignment
    * cannot place them: two short words said inside one breath have no timing
    * gap to sort by, and the fallback put the keyword first, which reads as the
@@ -212,6 +225,16 @@ export function titleParts(t, words, opts = {}) {
 /* The line as HTML: one run of text in sentence order, the keyword wrapped. */
 export function titleHTML(t, words, opts = {}) {
   const r = titleParts(t, words, opts);
+  /* one line with the keyword marked in place: the words before it, the keyword
+   * in its gold span, the words after it. The word is written once. */
+  const one = r.parts.length === 1 ? r.parts[0] : null;
+  if (one && one.inline) {
+    const line = one.text, gold = one.inline, i = line.indexOf(gold);
+    const pre = line.slice(0, i).trim(), post = line.slice(i + gold.length).trim();
+    const html = [pre ? `<span class="w">${esc(pre)}</span>` : "", `<span class="k">${esc(gold)}</span>`, post ? `<span class="w">${esc(post)}</span>` : ""]
+      .filter(Boolean).join(" ");
+    return { html, ordered: true, why: r.why, parts: r.parts, source: r.source, conflict: null, a: null, b: null };
+  }
   const html = r.parts
     .map((p) => (p.keyword ? `<span class="k">${esc(p.text)}</span>` : `<span class="w">${esc(p.text)}</span>`))
     .join(" ");
