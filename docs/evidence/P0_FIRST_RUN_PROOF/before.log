@@ -1,0 +1,8 @@
+cwd=/tmp/fr1-before
+HEAD=4ad5fb2^ (94ddd6d779b4a126eb3b5cc7e35ff0298047882c)
+cmd: node bin/gate_first_run_tests.mjs
+FAIL no gate_history.json is not a failure by itself — no out/gate_history.json — this film has no record of an earlier run
+FAIL two passes with one measurement id are refused — no out/gate_history.json — this film has no record of an earlier run
+FAIL passes that disagree are refused — no out/gate_history.json — this film has no record of an earlier run
+PASS a history of other films does not count as earlier runs — first run on film 563cabd05793: the verdict FAIL was reached by both passes of this run (0 earlier run(s) on disk)
+exit=1
