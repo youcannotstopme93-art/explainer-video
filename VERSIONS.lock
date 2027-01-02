@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T04:57:08.340Z",
+  "written_at": "2027-01-02T05:00:35.966Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -47,8 +47,8 @@
       "bytes": 3355
     },
     "bin/basira_v2.mjs": {
-      "sha256": "5ebaac02959a8b88d02bbbe4617525088c613786c0b68b5886bf72a46cb65aab",
-      "bytes": 75709
+      "sha256": "61d99ebdae17d0e92b5cc0f3c80188eb5f29ad3bb7c29209302727474a558da6",
+      "bytes": 76676
     },
     "bin/bindings_consistency_tests.mjs": {
       "sha256": "16038cc972ccd2b004ead8849a534f6b51381685d3c10b1ed933748cee6d61a1",
@@ -123,8 +123,8 @@
       "bytes": 2278
     },
     "bin/constitution_v2.mjs": {
-      "sha256": "d8d6697ddb70caa61b79e739a9ce2b178abbd40a6b6ed9f78d46563133535fed",
-      "bytes": 206107
+      "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94",
+      "bytes": 206159
     },
     "bin/content_matrix.mjs": {
       "sha256": "13c243d3510fc71a4f316c73be602f609b0d4c8b1e190b22906af53cfd33491c",
@@ -234,6 +234,10 @@
       "sha256": "a2047d00301e4658e98174087a98ccfe1658307654c39eb46c29a91bfac71984",
       "bytes": 3406
     },
+    "bin/episode_input_immutable_tests.mjs": {
+      "sha256": "0e3fe878e4f2f5568d2e44cf5a74518070c3a0eb591f909642806c9872c0b0b5",
+      "bytes": 1852
+    },
     "bin/evidence_seal_tests.mjs": {
       "sha256": "25adbcecea4cd48225ce3264dedc84ee0c3f698698c5460caf555b522b3a418c",
       "bytes": 2910
@@ -245,6 +249,10 @@
     "bin/film_evidence.mjs": {
       "sha256": "9ed4d8057220fd0a2e068e9150ea91ab37301046950bff5272164aa9dd602623",
       "bytes": 6680
+    },
+    "bin/film_remeasure_tests.mjs": {
+      "sha256": "ee096a2533ad659159461483a49e8324dedb9b245d4180476bbb7a78715b5282",
+      "bytes": 2072
     },
     "bin/fixed_assets.mjs": {
       "sha256": "1944286d3349b9386e6cd7a91168c1653e0eebccbd4978e08ae814e6119d1e72",
@@ -399,8 +407,8 @@
       "bytes": 2361
     },
     "bin/master_audio_rule_tests.mjs": {
-      "sha256": "57546f6dfddc11fbcc614705e9c6324bf930c5f889ff1d11701b6ab2243dda71",
-      "bytes": 1840
+      "sha256": "5230504e7c100b29881be370abd8d57c7c7f9607e4da10a2a7169cc0c407f723",
+      "bytes": 2638
     },
     "bin/master_audio_tests.mjs": {
       "sha256": "d3015ead5b15f7f0e52c6ef2a3ad0656b0ffd3c12526eb2b840963b4ea3b7d29",
@@ -755,8 +763,8 @@
       "bytes": 2316
     },
     "bin/titlecheck.mjs": {
-      "sha256": "bf825d25a1de4b6bf8b511a22e39402bd9b198adfb5a3e636254c42e32901c86",
-      "bytes": 16309
+      "sha256": "66a35eb3c82d68963a7248bc30ea964c18becb4797b5a1d8e9cc9fba9accd728",
+      "bytes": 16107
     },
     "bin/titles_anchor_report.mjs": {
       "sha256": "86bf63dc8e3a8ad442a066f5769bd7e5934acc41b8dfd554ad564e67a6af49ed",
@@ -926,9 +934,17 @@
       "sha256": "f7915479c0ae630833f4f0c82883bcfeb8e000e990764016309b05d65570c45f",
       "bytes": 11693
     },
+    "engine/episode_persist.mjs": {
+      "sha256": "afd8a9e1a98aa731651ac14285c87f09499c6a5e0747311efb287b7cb65bb21d",
+      "bytes": 1164
+    },
     "engine/evidence_seal.mjs": {
       "sha256": "3ecb83b34c61ebf8a9d3eca58caf7430cefd00f90e09e4ad6080f2d398df2438",
       "bytes": 1568
+    },
+    "engine/film_remeasure.mjs": {
+      "sha256": "62fe391d9c3fc5177528ea2f291c70178fc7502bff57e55fc18ebdd9f08b4663",
+      "bytes": 2688
     },
     "engine/gate_audit.mjs": {
       "sha256": "236eb25f22311dc2bf75bd91aeb9ab3b1d9785f989d01153b64a2157211507e2",
@@ -1005,6 +1021,10 @@
     "engine/title_font.js": {
       "sha256": "cd2ddad3221ffd78e5732685ac8836f31f40451fb7b1d4c6f42f56ea17b63b36",
       "bytes": 1071
+    },
+    "engine/title_ink.mjs": {
+      "sha256": "a8a10c2440bb638bb9ab1acb7db3a2abe51c30a441b25f88f26be047300bb7c5",
+      "bytes": 3066
     },
     "engine/title_order.js": {
       "sha256": "d10856b49275ff9d4cda338cfcc97fa82f2ddafddd02b218e400eca0562633f8",
