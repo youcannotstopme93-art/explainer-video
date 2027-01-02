@@ -836,8 +836,8 @@
     "bin/titlecheck.mjs",
     "bin/render_report.mjs"
    ],
-   "measured_note": "measured 2 Jan 2027 on projects/second_test/out/film.mp4 (sha f5778bd4, 832880 bytes): ffmpeg crop=1920:520:0:560 at 2.8 s, pixels >= 140 counted in node → 9224 px, box x 847-1105 y 123-223. render_report.json for the same moment: coverage 0.058, ink_height_px 36, title_rect y 123. The frames /tmp/f28.png and /tmp/f12.png show both titles drawn and alone on the plate.",
-   "next_step": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment"
+   "measured_note": "measured 2 Jan 2027 on projects/second_test/out/film.mp4 (sha f5778bd4, 832880 bytes): ffmpeg crop=1920:520:0:560 at 2.8 s, pixels >= 140 counted in node → 9224 px, box x 847-1105 y 123-223. render_report.json for the same moment: coverage 0.058, ink_height_px 36, title_rect y 123. The frames /tmp/f28.png and /tmp/f12.png show both titles drawn and alone on the plate. Row-level: in projects/second_test/out/titlecheck/titlecheck.jsonl the row for جزيرة at 2.68 s has coverage 0.061 while الحكاية at 1.2 s and 1.4 s have coverage 1 and ink_height 105. A standalone harness that screenshots block.html with seekTo(2.8) and compares it with the film at 2.68 s gets coverage 1.000 over the same 9158 expected ink pixels, and the same harness at seekTo(2.68) produced a layer with no ink at all. So the suspect is the moment at which the expected layer is rendered for that title, not the film and not the rect.",
+   "next_step": "instrument the expected-layer screenshot per moment (dump exp_<block>_<ms>.png and its ink box) for جزيرة at 2.68 and compare with the film at the same time; the entry moment at 2.68 sits 0.28 s into a title that starts at 2.4, and the DOM may still be at zero opacity there"
   },
   {
    "id": "RF-20",
