@@ -34,7 +34,7 @@
    "similar": 684,
    "MERGED_FROM_MEASURED_TOKEN": 7,
    "FUNCTION_UNRESOLVED": 21,
-   "unverified": 3,
+   "unverified": 0,
    "estimated": 0,
    "derived": "generated from tokens by bin/words_alignment_tests.mjs's rule; never hand-written",
    "by_kind": {
