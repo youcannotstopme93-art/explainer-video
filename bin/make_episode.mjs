@@ -87,6 +87,28 @@ const ep = {
   wordsAlignment: { file: path.basename(wordsFile), sha256: wordsSha,
     note: wordsDecl && wordsDecl.note ? wordsDecl.note : "the alignment this episode is built on; the build refuses any other file or a changed one" },
 };
+/* Shots and elements are derived from the source when the descriptor does not carry
+ * them: shots from the plate's own cuts, elements from the numbers the narration says.
+ * A derived element is a proposal — the owner approves on-screen wording in batches. */
+{
+  const { deriveShotsSync, deriveElements } = await import("../engine/derive.mjs");
+  let words = [];
+  try { const w = JSON.parse(fs.readFileSync(wordsFile, "utf8")); const arr = Array.isArray(w) ? w : (w.words || w.tokens || []);
+    words = arr.map((x) => ({ text: x.word ?? x.text ?? x.w, start: x.start ?? x.s ?? 0 })).filter((x) => x.text); } catch {}
+  let derivedShots = 0, derivedElements = 0;
+  for (const b of blocks) {
+    const src = D.blocks.find((x) => x.block === b.id) || {};
+    if (!Array.isArray(b.shots)) {
+      const plateAbs = path.resolve(path.dirname(path.resolve(descPath)), src.plate || b.plate);
+      try { const shots = deriveShotsSync(plateAbs, { seconds: b.seconds }); if (shots.length) { b.shots = shots; derivedShots++; } } catch (e) { console.error(`[make_episode] ${b.id}: shots not derived — ${e.message}`); }
+    }
+    if (!Array.isArray(b.elements)) {
+      const els = deriveElements({ block: b.id, titles: b.titles, words });
+      if (els.length) { b.elements = els; derivedElements++; }
+    }
+  }
+  console.log(`[make_episode] derived ${derivedShots} block(s) of shots, ${derivedElements} block(s) of element proposals`);
+}
 fs.mkdirSync(outDir, { recursive: true });
 fs.copyFileSync(wordsFile, path.join(outDir, path.basename(wordsFile)));
 fs.writeFileSync(path.join(outDir, "episode.json"), JSON.stringify(ep, null, 1));

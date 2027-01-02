@@ -64,5 +64,28 @@ const mk = (settings, { words = true } = {}) => {
   const r = run(d);
   ok("an alignment that is not the one the descriptor names is refused", r.status === 2 && /not the one the descriptor names/.test(r.stderr), r.stderr.trim().split("\n")[0].slice(0, 90));
 }
+{
+  /* a descriptor that carries no shots and no elements: the converter derives them
+   * from the plate and the narration (independent review, 2 Jan 2027) */
+  const d = mk({ id: "ep", fps: 25, width: 1920, height: 1080, endCard: "c.mp4", endCardSeconds: 3, motionPerMinute: 4, videoBitrateK: 16000, fileName: "ep.mp4" });
+  const plate = path.join(d, "public", "cut.mp4");
+  fs.mkdirSync(path.dirname(plate), { recursive: true });
+  spawnSync("ffmpeg", ["-v", "error", "-y",
+    "-f", "lavfi", "-i", "color=c=black:s=320x180:r=25:d=2",
+    "-f", "lavfi", "-i", "color=c=white:s=320x180:r=25:d=2",
+    "-filter_complex", "[0][1]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-pix_fmt", "yuv420p", plate]);
+  const desc = JSON.parse(fs.readFileSync(path.join(d, "desc.json"), "utf8"));
+  desc.blocks = [{ block: "b01", plate, plate_sha256: "a".repeat(64), plate_seconds: 4, audio_start_s: 0, audio_end_s: 4 }];
+  fs.writeFileSync(path.join(d, "desc.json"), JSON.stringify(desc));
+  const titles = JSON.parse(fs.readFileSync(path.join(d, "titles.json"), "utf8"));
+  titles["b01"] = [{ text: "1590", enter_local: 0.3, exit_local: 2.8 }];
+  fs.writeFileSync(path.join(d, "titles.json"), JSON.stringify(titles));
+  const r = run(d);
+  const ep = (() => { try { return JSON.parse(fs.readFileSync(path.join(d, "out", "episode.json"), "utf8")); } catch { return null; } })();
+  const b = ep && ep.blocks && ep.blocks[0];
+  ok("the converter derives shots from the plate", b && Array.isArray(b.shots) && b.shots.length === 2, b ? JSON.stringify((b.shots || []).map((x) => [x.start, x.end])) : `exit ${r.status} · ${(r.stdout + r.stderr).slice(0, 160)}`);
+  ok("it derives element proposals from the narration", b && Array.isArray(b.elements) && b.elements.some((e) => e.status === "proposal"), b ? JSON.stringify((b.elements || []).map((e) => e.text)) : "");
+  ok("the derived shot says where it came from", b && (b.shots || []).every((x) => x.source === "derived:scene"));
+}
 console.log(`\nMAKE EPISODE TESTS ${fail ? "FAILED" : "PASS"}: ${pass}/${pass + fail} — an episode declares its own numbers, its alignment and its materials, or it is refused`);
 process.exit(fail ? 1 : 0);
