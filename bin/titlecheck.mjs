@@ -99,6 +99,40 @@ function compare(expected, filmNow, filmGap) {
 /**
  * @returns {{result:"PASS"|"FAIL", detail:string, titles:Array}}
  */
+/* No browser, no expected layer: the film is still measurable.
+ *
+ * Independent review, 2 Jan 2027: a reviewer without playwright-core could not
+ * run the gate at all — "[gate] glyph check failed: Cannot find module
+ * 'playwright-core'". The browser is how the EXPECTED layer is rendered; the
+ * film's own ink does not need it. This path measures the ink on the frame at
+ * each title's own moment and says plainly that the expected layer was not
+ * compared, so a machine without a browser gets a verdict instead of an error. */
+async function filmOnlyTitles({ film, ep, onlyBlocks, thresholds }) {
+  const { titleBoxFromGray } = await import("../engine/title_ink.mjs");
+  const INK = Number(thresholds.ink_luminance ?? 140);
+  const rows = [];
+  for (const b of ep.blocks || []) {
+    if (onlyBlocks && !onlyBlocks.includes(b.id)) continue;
+    for (const t of b.titles || []) {
+      const at = (Number(t.in) + Number(t.out)) / 2;
+      const g = await grayFromFilm(film, at);
+      const box = titleBoxFromGray(g, BAND.w, BAND.h, INK);
+      rows.push({ block: b.id, text: t.text, moment: "middle", at: +at.toFixed(2),
+        ink_height_px: box ? box.h : null, ink_measure: "film_only", title_rect: box, present: !!box && box.h >= 20 });
+    }
+  }
+  if (!rows.length) return { result: "FAIL", measure: "film_only", detail: "the episode declares no titles — nothing to find on the film", titles: [] };
+  const missing = rows.filter((r) => !r.present);
+  return {
+    result: missing.length ? "FAIL" : "PASS",
+    measure: "film_only",
+    detail: missing.length
+      ? `${missing.length} of ${rows.length} title moment(s) carry no ink on the film (the expected layer was not compared: no browser)`
+      : `${rows.length} title moment(s) carry ink on the film (the expected layer was not compared: no browser)`,
+    titles: rows,
+  };
+}
+
 export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, tmpDir, thresholds = {}, onlyBlocks = null }) {
   /* one import, at the top of the function: these are used inside the loop below, and a
    * dynamic import there left them in the temporal dead zone (2 Jan 2027) */
@@ -127,6 +161,7 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
         done.set(r.block + "|" + r.text + "|" + r.moment + "|" + r.at, r); } catch {}
     }
   } catch {}
+  if (!browser) return await filmOnlyTitles({ film, ep, onlyBlocks, thresholds });
   let page = null;
   try {
     page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });

@@ -919,12 +919,24 @@ async function gate(film) {
     try {
       srv = await startServer({ systemRoot: SYSTEM, projectDir: epDir, port: 0 });
       const port = srv.port;
-      br = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
-      const page = await br.newPage({ viewport: { width: 1920, height: 400 } });
-      await page.goto(`http://127.0.0.1:${port}/engine/glyphcheck.html`, { waitUntil: "load" });
-      await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
-      const list = titles.map((t) => ({ text: t.text, numeric: /^[0-9][0-9,.:%\s]*$/.test(String(t.text).trim()) }));
-      renderReport = { titles: await page.evaluate((l) => window.checkTitles(l), list) };
+      /* A machine without a browser still gets a verdict on the film: the expected
+       * layer needs playwright, the film's own ink does not (independent review,
+       * 2 Jan 2027 — the gate died with "Cannot find module 'playwright-core'"). */
+      try {
+        br = await launch({ playwrightPath: CFG.playwrightPath, chromePath: CFG.chromePath });
+      } catch (e) {
+        br = null;
+        console.error(`[gate] no browser (${String(e.message).split("\n")[0]}) — the titles are measured on the film alone`);
+      }
+      if (br) {
+        const page = await br.newPage({ viewport: { width: 1920, height: 400 } });
+        await page.goto(`http://127.0.0.1:${port}/engine/glyphcheck.html`, { waitUntil: "load" });
+        await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
+        const list = titles.map((t) => ({ text: t.text, numeric: /^[0-9][0-9,.:%\s]*$/.test(String(t.text).trim()) }));
+        renderReport = { titles: await page.evaluate((l) => window.checkTitles(l), list) };
+      } else {
+        renderReport = { titles: null, note: "no browser: the title list was not rendered, the film was measured alone" };
+      }
       // titles, measured on the film itself: the expected layer is drawn by the
       // same page and compared with the film's own pixels at three moments
       try {

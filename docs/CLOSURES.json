@@ -886,6 +886,20 @@
    "exit_before": 1,
    "exit_after": 0,
    "impact_review": "no threshold changed; the check now judges the episode's own approved sheet, which is what the rule means. The mix path (out/mix.m4a) is untouched."
+  },
+  {
+   "id": "RF-GLYPH-NO-BROWSER",
+   "status": "OPEN",
+   "phase": "2",
+   "title": "البوابة لازم تقيس العناوين من غير متصفح",
+   "root_cause": "the gate launched playwright to render the expected title layer; a machine without playwright-core got '[gate] glyph check failed: Cannot find module playwright-core' and no verdict at all.",
+   "files": [
+    "bin/basira_v2.mjs",
+    "bin/titlecheck.mjs",
+    "bin/evidence/repro_glyph_no_browser.mjs"
+   ],
+   "measured_note": "after the change, with config.json pointed at a playwright that is not there: '[gate] no browser (Cannot find module playwright-core) — the titles are measured on the film alone' and 'titles on film: PASS — 2 title moment(s) carry ink on the film (the expected layer was not compared: no browser)'. The gate returns a verdict instead of an error.",
+   "next_step": "the before/after pair is not clean yet: the old code in this environment did not surface the module error through the same path, so the failing exit code is not reproduced here — only the fixed behaviour is measured. Needs the reviewer's environment or a launch forced to fail, then the seven elements."
   }
  ],
  "constraints": [
