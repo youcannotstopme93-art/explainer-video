@@ -693,7 +693,11 @@ const CHECKS = {
        * Earlier runs are still used when they exist, and still have to agree. */
       const first = ctx.decision && now && ctx.decision === now;
       /* the two passes must be two measurements, not one measurement read twice */
-      const ids = Array.isArray(ctx.passMeasurements) ? ctx.passMeasurements.map((m) => m && m.id).filter(Boolean) : [];
+      /* an id is compared as text: the same measurement recorded as 1 and as "1",
+       * or with stray whitespace, is one measurement, not two (adversarial, 2 Jan 2027) */
+      const ids = Array.isArray(ctx.passMeasurements)
+        ? ctx.passMeasurements.map((m) => (m && m.id != null ? String(m.id).trim() : "")).filter(Boolean)
+        : [];
       /* no ids at all is not "fine": a run that does not record two measurements
        * has not shown that its verdict was reproduced (independent review, 2 Jan 2027) */
       if (first && ids.length < 2)

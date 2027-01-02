@@ -22,6 +22,14 @@ t("a run that records no measurement ids is refused", r.result === "FAIL" && /re
 r = await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }] });
 t("one measurement id is not two", r.result === "FAIL" && /records 1 measurement id/.test(r.detail), r.detail);
 
+for (const [name, pm] of [
+  ["the same measurement recorded as 1 and as \"1\"", [{ pass: 1, id: 1 }, { pass: 2, id: "1" }]],
+  ["the same measurement with stray whitespace", [{ pass: 1, id: "a" }, { pass: 2, id: " a " }]],
+]) {
+  const ra = await CHECKS.check_gate_rerun({ ...base, passMeasurements: pm });
+  t(`adversarial: ${name} is refused`, ra.result === "FAIL" && /same measurement id/.test(ra.detail), ra.detail);
+}
+
 r = await CHECKS.check_gate_rerun({ ...base, passMeasurements: [{ pass: 1, id: "a" }, { pass: 2, id: "a" }] });
 t("two passes with one measurement id are refused", r.result === "FAIL" && /same measurement id/.test(r.detail), r.detail);
 
