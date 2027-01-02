@@ -1,0 +1,1023 @@
+{
+ "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs.",
+ "head": null,
+ "summary": {
+  "rows": 90,
+  "reviewer_says_closed": 36,
+  "closure_says_closed": 3,
+  "both_closed": 1,
+  "closed_one_side_only": [
+   {
+    "id": "C-01",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-02",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-03",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-04",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-05",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-06",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-07",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-08",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-09",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-10",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-13",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-14",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-15",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-16",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-01",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-02",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-03",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-05",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-06",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-08",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-09",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-01",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-02",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-03",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-04",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-05",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-06",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-07",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-08",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-09",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-10",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-11",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-12",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-13",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-14",
+    "reviewer_status": "CLOSED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+    "reviewer_status": "NOT IN REVIEWER REGISTRY",
+    "closure_status": "CLOSED"
+   },
+   {
+    "id": "P0_MASTER_AUDIO_FROM_STREAM",
+    "reviewer_status": "NOT IN REVIEWER REGISTRY",
+    "closure_status": "CLOSED"
+   }
+  ],
+  "with_run_logs": 4,
+  "no_source": 1
+ },
+ "rows": [
+  {
+   "id": "C-01",
+   "title": "the gate journal reuses old verdicts (key not bound to code or side files)",
+   "source": "Claude review, priority 1",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-02",
+   "title": "check_gate_rerun counts reruns as independent proof",
+   "source": "Claude review, priority 1",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-03",
+   "title": "a forged journal is accepted",
+   "source": "Claude review, priority 1",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-04",
+   "title": "fast mode contaminates the delivery verdict",
+   "source": "Claude review, priority 1",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-05",
+   "title": "evidence caches accepted without verification (blackGaps: [] passed a black film)",
+   "source": "Claude review, priority 1",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-06",
+   "title": "delivery_lock --lock locks any file, even a black film",
+   "source": "Claude review, priority 2",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-07",
+   "title": "make_episode emits no wordsAlignment/elements/shots/materials, so produce stops at the episode stage",
+   "source": "Claude review, priority 3",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-08",
+   "title": "the first run is impossible (NO_SUCCESS_WITHOUT_PROOF needs two prior runs)",
+   "source": "Claude review, priority 3",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-09",
+   "title": "produce skips measure_build, elements_gate and gate_selftest; --from= skips the version check",
+   "source": "Claude review, priority 3",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-10",
+   "title": "eight human rules sit at PENDING_REVIEW and never block",
+   "source": "Claude review, priority 4",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-11",
+   "title": "four rules trust hand-written JSON (NEGATIVE_SPACE_AUDIT, SHOT_LIST_APPROVED, GATE_TESTED, GATE_AUDIT_LOG)",
+   "source": "Claude review, priority 4",
+   "reviewer_status": "PARTIAL",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-12",
+   "title": "43 mandatory checks never touch the film and 12 thresholds are never read",
+   "source": "Claude review, priority 4",
+   "reviewer_status": "CLOSED_DOC",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-13",
+   "title": "a quality FAIL does not affect the decision",
+   "source": "Claude review, priority 5",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-14",
+   "title": "the constitution can be emptied and still pass the integrity check",
+   "source": "Claude review, priority 5",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-15",
+   "title": "22 of 32 modules are not pinned by version",
+   "source": "Claude review, priority 5",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-16",
+   "title": "'banana' or an empty list counts as PASS",
+   "source": "Claude review, priority 5",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "C-17",
+   "title": "the six small misleading defects (--only=gaet · run log writes the old constitution hash · the build overwrites episode.json · alignment pin optional · check_title_sync reads window_s · validation dead in loadConstitution)",
+   "source": "Claude review, priority 6 (the seventeenth bullet)",
+   "reviewer_status": "PARTIAL",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-01",
+   "title": "NO_SUCCESS_WITHOUT_PROOF: the first run can never pass",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-02",
+   "title": "GENERATED_VIDEO_ACCOUNTED judges a standalone project against Roanoke's clip pool",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-03",
+   "title": "RULE_PARITY: a check with no rule (check_fixed_assets_persisted)",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-04",
+   "title": "MASTER_AUDIO_320K can never pass: the master is encoded at 240k but the rule demands 315k",
+   "source": "clean-room gate run",
+   "reviewer_status": "PARTIAL",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-05",
+   "title": "MIX_GATE crashes with no measurement (stack trace)",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-06",
+   "title": "SPEC_SCOPE: D15_TITLE_GOLD_ONLY carries no scope",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-07",
+   "title": "SFX_SOURCED contradicts SFX_SEPARATE_TRACKS on the same file",
+   "source": "clean-room gate run",
+   "reviewer_status": "PARTIAL",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-08",
+   "title": "VISIBLE_GLYPH_HEIGHT measures 125px for a 93-112px window",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "CR-09",
+   "title": "LOGO_IN_FILM fails because the end card covers the logo at 9.9s",
+   "source": "clean-room gate run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-01",
+   "title": "systemRead was dead code while eight direct reads of the constitution bypassed it",
+   "source": "reviewer code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-02",
+   "title": "gate_wiring depended on /tmp state from a previous run",
+   "source": "reviewer code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-03",
+   "title": "codeDigest excluded the tests",
+   "source": "reviewer code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-04",
+   "title": "GATE_TESTED_ON_GOOD_AND_BAD accepted a hand-written record",
+   "source": "reviewer attack",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-05",
+   "title": "the gate_audit_log line was forgeable with the public seal()",
+   "source": "reviewer attack",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-06",
+   "title": "passMeasurements failed open (zero ids -> PASS)",
+   "source": "reviewer attack",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-07",
+   "title": "render_report was written and never read by the gate",
+   "source": "reviewer code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-08",
+   "title": "a failed audit-log append did not stop the run",
+   "source": "reviewer attack",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-09",
+   "title": "chunk key was block id + index, so a re-render could reuse an old chunk",
+   "source": "reviewer code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-10",
+   "title": "mix_atomic",
+   "source": "reviewer test run",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-11",
+   "title": "elements_proof did not pin the alignment it was built on",
+   "source": "reviewer code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-12",
+   "title": "MASTER_AUDIO_320K judged the claim, not the stream",
+   "source": "reviewer measurement",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-13",
+   "title": "ten constitution thresholds were never read by any code",
+   "source": "reviewer measurement",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-14",
+   "title": "EPISODE_ONLY_RULES described five rules as 'declared only: no code performs the comparison' while the code computes them",
+   "source": "reviewer gate run + code read",
+   "reviewer_status": "CLOSED",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-15",
+   "title": "the title-height measure is capped by the expected-layer box, so it cannot report an oversized glyph",
+   "source": "reviewer instrument probe",
+   "reviewer_status": "OPEN",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "RF-16",
+   "title": "the second project's title 'جزيرة' is drawn at 0.0s while its anchor word is spoken at 2.40s",
+   "source": "reviewer run: node bin/elements_gate.mjs on a copy of projects/second_test at 3da0dbc",
+   "reviewer_status": "OPEN",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-001",
+   "title": "the mix is measured before delivery and the measurement is a gate",
+   "source": "docs/DECISIONS.md:9",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-002",
+   "title": "minimum bus distance 10 LU",
+   "source": "docs/DECISIONS.md:16",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-003",
+   "title": "maximum 15 LU",
+   "source": "docs/DECISIONS.md:23",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-004",
+   "title": "sfx numbers",
+   "source": "docs/DECISIONS.md:30",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-005",
+   "title": "no code default may change an approved sfx level",
+   "source": "docs/DECISIONS.md:37",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-006",
+   "title": "AUDIO_BUS_MEASURED returns to its pre-171903a definition",
+   "source": "docs/DECISIONS.md:45",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-007",
+   "title": "no 'owner decision' tag without a message id, date and text",
+   "source": "docs/DECISIONS.md:52",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-008",
+   "title": "the approved plates are cand.*",
+   "source": "docs/DECISIONS.md:59",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-009",
+   "title": "a missing or cancelled plate is an explicit FAIL, not a silent skip",
+   "source": "docs/DECISIONS.md:65",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-010",
+   "title": "one source for material: block.plateMaterial",
+   "source": "docs/DECISIONS.md:70",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-011",
+   "title": "the plate gate runs at the assembly stage only",
+   "source": "docs/DECISIONS.md:76",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-012",
+   "title": "the three received plates bind to b08/b15/b20",
+   "source": "docs/DECISIONS.md:82",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-013",
+   "title": "the operating protocol is mandatory and loads at session start",
+   "source": "docs/DECISIONS.md:88",
+   "reviewer_status": "DECISION",
+   "closure_status": "NOT IN LEDGER",
+   "remaining": "no closure record",
+   "run_log": []
+  },
+  {
+   "id": "D-RENDER-STALE-01",
+   "title": "a chunk was keyed on block id and index, so a re-render could reuse a stale chunk",
+   "source": "docs/CLOSURES.json",
+   "reviewer_status": "CLOSED_CODE_ONLY",
+   "closure_status": "CLOSED_CODE_ONLY",
+   "remaining": "the fix is covered by bin/chunk_key_tests.mjs (12/12) and the key is content-addressed, but the failing exit code before the fix was not recorded at the time, so the record cannot show that this suite caught the defect.",
+   "run_log": []
+  },
+  {
+   "id": "D-GLYPH-02",
+   "title": "the title height was measured from the band, not the title's own rectangle",
+   "source": "docs/CLOSURES.json",
+   "reviewer_status": "CLOSED_CODE_ONLY",
+   "closure_status": "CLOSED_CODE_ONLY",
+   "remaining": "covered by bin/glyph_rect_tests.mjs and bin/glyph_height_known_tests.mjs, but no exit code before the fix was recorded.",
+   "run_log": []
+  },
+  {
+   "id": "D-GLYPH-03",
+   "title": "band ink was counted as title ink (a counter sharing the band)",
+   "source": "docs/CLOSURES.json",
+   "reviewer_status": "CLOSED",
+   "closure_status": "CLOSED",
+   "remaining": "",
+   "run_log": [
+    "docs/evidence/D-GLYPH-03/before.log",
+    "docs/evidence/D-GLYPH-03/after.log"
+   ]
+  },
+  {
+   "id": "D-SMOKE-01",
+   "title": "a constant was read before it was initialised, so every real build died while the unit suite passed",
+   "source": "docs/CLOSURES.json",
+   "reviewer_status": "CLOSED_CODE_ONLY",
+   "closure_status": "CLOSED_CODE_ONLY",
+   "remaining": "covered by bin/smoke_stages_tests.mjs, which runs each stage of the real entrypoint, but no exit code before the fix was recorded.",
+   "run_log": []
+  },
+  {
+   "id": "X-*",
+   "title": "the '7 additional' defects the owner names — no items recorded",
+   "source": "owner instruction, 2027-01-02 09:55",
+   "reviewer_status": "NO SOURCE",
+   "closure_status": "NO SOURCE",
+   "remaining": "the registry itself records no items for this group; no numbers are invented",
+   "run_log": []
+  },
+  {
+   "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+   "title": "STAGE_LOG يكتبه produce نفسه",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "CLOSED",
+   "remaining": "",
+   "run_log": [
+    "docs/evidence/STAGE_LOG_WRITTEN_BY_PRODUCE/before.log",
+    "docs/evidence/STAGE_LOG_WRITTEN_BY_PRODUCE/after.log"
+   ]
+  },
+  {
+   "id": "RULE_BASIS_NO_FALSE_WIRED",
+   "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "REOPENED",
+   "remaining": "",
+   "run_log": []
+  },
+  {
+   "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+   "title": "فيلم المشروع التاني مش متتبَّع",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "CLOSED_CODE_ONLY",
+   "remaining": "the proof is the tracked file itself (git ls-files shows both, film sha256 9e5299e7ce51d65e, 1,265,752 bytes), not a test with a before and after.",
+   "run_log": [
+    "docs/evidence/SECOND_TEST_ARTEFACTS_TRACKED/before.log",
+    "docs/evidence/SECOND_TEST_ARTEFACTS_TRACKED/after.log"
+   ]
+  },
+  {
+   "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
+   "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "read engine/block.html's title markup against the selectors measure_build uses, prove which side is wrong with a frame and a DOM dump, then fix the instrument — not the film. Until then the elements stage stops the second project's cycle and the 13-stage run cannot complete.",
+   "run_log": []
+  },
+  {
+   "id": "RULE_BASIS_FALSE_DECLARED",
+   "title": "وسم declared only على قواعد موصولة فعلًا",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "the five are wired again with wired_by {file: config/constitution.json, symbol: check_<rule>} and the basis test refuses any wired claim whose symbol is not a real entry in CHECKS; still owed: a positive test per rule (a crafted bad input returns FAIL) and an adversarial one (disabling the check makes the suite fail).",
+   "run_log": []
+  },
+  {
+   "id": "SHOT_LIST_APPROVED",
+   "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "either bind it to evidence (the shots derived from the plate by engine/derive.mjs, with the plate's digest) or record it as a rule that judges a record and can never read a frame — the owner decides which; until then it is OPEN and does not count as measured.",
+   "run_log": []
+  },
+  {
+   "id": "MASTER_AUDIO_FROM_STREAM",
+   "title": "master audio measured from the stream",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 6b9844d^ into /tmp/before-MASTER_AUDIO_FROM_STREAM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "REMEASURE_FROM_FILM",
+   "title": "the film re-measured from the render",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 71fc704^ into /tmp/before-REMEASURE_FROM_FILM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "CLEANROOM",
+   "title": "the clean-room project",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 3e2cd56^ into /tmp/before-CLEANROOM, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "EPISODE_JSON_BYTES",
+   "title": "episode.json written byte for byte",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive c42b475^ into /tmp/before-EPISODE_JSON_BYTES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "TITLE_HEIGHT_FIXTURE",
+   "title": "the title height fixture",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 8537aab^ into /tmp/before-TITLE_HEIGHT_FIXTURE, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "JOURNAL_NOT_REUSED",
+   "title": "a journal row from another measure is not reused",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 308face^ into /tmp/before-JOURNAL_NOT_REUSED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "AUDIT_LINE_SEALED",
+   "title": "the audit line is sealed",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive dabcd74^ into /tmp/before-AUDIT_LINE_SEALED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "FIRST_RUN_PROOF",
+   "title": "the first run proves itself",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 638d968^ into /tmp/before-FIRST_RUN_PROOF, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "BLACK_GAPS",
+   "title": "blackGaps measured",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive e14f053^ into /tmp/before-BLACK_GAPS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "CODE_DIGEST",
+   "title": "codeDigest names the code that ran",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive dabcd74^ into /tmp/before-CODE_DIGEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "GATE_TESTED",
+   "title": "the gate is tested on good and bad",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive dabcd74^ into /tmp/before-GATE_TESTED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "GATE_WIRING",
+   "title": "every threshold is wired to a rule",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 4232364^ into /tmp/before-GATE_WIRING, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "SYSTEM_READ",
+   "title": "system reads go through one door",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 2ff173a^ into /tmp/before-SYSTEM_READ, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "THRESHOLDS",
+   "title": "the ten thresholds are read",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 2bc4210^ into /tmp/before-THRESHOLDS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "FIVE_RULES_PIXELS",
+   "title": "the pixel rules measure the film",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 9ed2654^ into /tmp/before-FIVE_RULES_PIXELS, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "MIX_ATOMIC",
+   "title": "the mix is written atomically",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 638d968^ into /tmp/before-MIX_ATOMIC, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "GATE_SELFTEST",
+   "title": "the gate selftest",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive a13410f^ into /tmp/before-GATE_SELFTEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "EPISODE_ONLY_RULES",
+   "title": "the episode-only rules register",
+   "source": "docs/CLOSURES.json (phase 1)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "measured before/after with git archive 8537aab^ into /tmp/before-EPISODE_ONLY_RULES, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
+   "run_log": []
+  },
+  {
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
+   "source": "docs/CLOSURES.json (phase 0)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "CLOSED",
+   "remaining": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 6b9844d^ into /tmp/before-P0_MASTER_AUDIO_FROM_STREAM, run the suite there (exit_before), then on 6b9844d (exit_after)",
+   "run_log": [
+    "docs/evidence/P0_MASTER_AUDIO_FROM_STREAM/before.log",
+    "docs/evidence/P0_MASTER_AUDIO_FROM_STREAM/after.log"
+   ]
+  },
+  {
+   "id": "P0_FIRST_RUN_PROOF",
+   "title": "إثبات أول رن من قياس خام مش من كاش",
+   "source": "docs/CLOSURES.json (phase 0)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 4ad5fb2^ into /tmp/before-P0_FIRST_RUN_PROOF, run the suite there (exit_before), then on 4ad5fb2 (exit_after)",
+   "run_log": []
+  },
+  {
+   "id": "P0_CLEANROOM",
+   "title": "cleanroom قابل لإعادة الفحص من الريبو",
+   "source": "docs/CLOSURES.json (phase 0)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 9960dd9^ into /tmp/before-P0_CLEANROOM, run the suite there (exit_before), then on 9960dd9 (exit_after)",
+   "run_log": []
+  },
+  {
+   "id": "P0_EPISODE_JSON_BYTES",
+   "title": "البوابة مايكتبش فوق episode.json",
+   "source": "docs/CLOSURES.json (phase 0)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "find the path that wrote episode.json during a gate run before c42b475 (a gate that calls the measure or the frames step), or restate the item as 'the frames and render paths write episode.json through one function' and measure that",
+   "run_log": []
+  },
+  {
+   "id": "P0_TITLE_HEIGHT_FIXTURE",
+   "title": "فيكستشر ارتفاع الحرف",
+   "source": "docs/CLOSURES.json (phase 0)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "write the reproduction against 6b9844d^'s own inline measure in bin/titlecheck.mjs on a bright-plate frame, the way repro_D-GLYPH-03.mjs loads the parent's module; the clean-room film does not carry the defect",
+   "run_log": []
+  },
+  {
+   "id": "RENDER_REPORT_COVERAGE",
+   "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
+   "source": "docs/CLOSURES.json (phase 2)",
+   "reviewer_status": "NOT IN REVIEWER REGISTRY",
+   "closure_status": "OPEN",
+   "remaining": "read compare()'s hit rule against the two buffers: the expected layer's white is 250 and the film's is ~248, FADE_K 0.65, so a drawn pixel should count; find where the buffers disagree (indexing, band height, or the gap frame) and fix the instrument, then prove it on the same moment",
+   "run_log": []
+  }
+ ]
+}
