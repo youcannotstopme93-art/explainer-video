@@ -45,7 +45,11 @@ t("a 192k request fails on its own", r.result === "FAIL" && /asked for 192k/.tes
 
 settings(null);
 r = await CHECKS.check_master_audio_320k(ctx(good));
-t("an unrecorded request fails", r.result === "FAIL" && /unproven/.test(r.detail), r.detail);
+/* RF-20 (owner, 2 Jan 2027): a missing record is not a measurement that failed —
+ * the rule cannot answer, so it says UNVERIFIED. UNVERIFIED still blocks delivery:
+ * a mandatory rule that is not PASS is not approved. */
+t("an unrecorded request is UNVERIFIED, not FAIL", r.result === "UNVERIFIED", r.detail);
+t("and the UNVERIFIED names what is missing", /no requested audio bitrate|unproven/i.test(r.detail), r.detail);
 
 fs.writeFileSync(path.join(dir, "empty.mp4"), "");
 r = await CHECKS.check_master_audio_320k({ film: path.join(dir, "empty.mp4"), outDir: dir });

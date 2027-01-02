@@ -2698,7 +2698,10 @@ const CHECKS = {
       const bs = JSON.parse(fs.readFileSync(path.join(ctx.outDir || ".", "build_settings.json"), "utf8"));
       asked = Number(bs.audio && (bs.audio.bitrate_k || bs.audio.bitrateK)) || null;
     } catch {}
-    if (asked === null) return { result: "FAIL", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} measured, and out/build_settings.json records no requested audio bitrate — the master's quality is unproven` };
+    /* RF-20 (owner, 2 Jan 2027): a missing record is not a measurement that failed.
+     * The rule cannot answer what was asked for, so it says UNVERIFIED — and a
+     * mandatory rule that is not PASS blocks delivery exactly as FAIL does. */
+    if (asked === null) return { result: "UNVERIFIED", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} measured, and out/build_settings.json records no requested audio bitrate — the rule cannot say whether the master meets the 320k floor` };
     if (asked < 310) return { result: "FAIL", detail: `the build asked for ${asked}k — the master floor is 320k` };
     if (bps < 310000) return { result: "FAIL", detail: `${Math.round(bps / 1000)} kbps ${st.codec_name} in the file, ${asked}k requested — a 320k master measures about 315 kbps, and this master does not` };
     /* the claim may not exceed the bytes: a lossless master measures above its

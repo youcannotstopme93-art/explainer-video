@@ -25,7 +25,11 @@ export function statusProblems(doc, { hasLog = () => false, registry = null } = 
   const items = (doc && doc.items) || [];
   for (const it of items) {
     const id = it.id || "-";
-    const ev = `${it.positive_test || ""} ${it.negative_test || ""} ${it.adversarial_test || ""} ${it.impact_review || ""} ${it.measured_note || ""}`;
+    /* only the fields that record a RESULT are read here: a test's description may
+     * legitimately contain the word UNVERIFIED ("an unrecorded request is
+     * UNVERIFIED"), and reading that as a failed evidence is the same kind of
+     * false claim in the other direction */
+    const ev = `${it.measured_note || ""} ${it.not_proven_why || ""}`;
     if (it.status === "CLOSED") {
       /* a closure whose own words say it was not verified is a contradiction */
       if (BAD_EVIDENCE.test(ev)) out.push({ id, why: "CLOSED while its evidence says UNVERIFIED, PARTIAL or MISSING" });
