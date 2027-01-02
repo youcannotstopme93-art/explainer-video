@@ -23,8 +23,8 @@
     {
      "text": "جزيرة",
      "gold": "",
-     "in": 0,
-     "out": 0.7,
+     "in": 2.4,
+     "out": 3.2,
      "source": "second_test",
      "lines": [
       {
@@ -59,7 +59,7 @@
      "text": "الحكاية",
      "gold": "",
      "in": 0.8,
-     "out": 2,
+     "out": 1.6,
      "source": "second_test",
      "lines": [
       {
@@ -91,7 +91,7 @@
      "type": "counter",
      "text": "1590",
      "in": 1.6,
-     "out": 3.6,
+     "out": 2.2,
      "anchor": {
       "word": "1590",
       "at": 1.6

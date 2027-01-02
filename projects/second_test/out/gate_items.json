@@ -1,8 +1,8 @@
 {
- "run_id": "5a703337fd697879d56615d2",
- "at": "2027-01-02T06:30:02.170Z",
+ "run_id": "848ac867367435d6e3c9a8b9",
+ "at": "2027-01-02T07:47:23.627Z",
  "film": "film.mp4",
- "film_sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6",
+ "film_sha256": "f5778bd43c9649bef29d7dfa1115b1d3a1889204bf71e6cfdb2aaec45f61ec94",
  "decision": "FAIL",
  "gate_mode": "delivery",
  "items": [
@@ -46,7 +46,7 @@
    "id": "LOGO_IN_FILM",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "logo 130px at 56,44 · 0.8s 0.762 · 4s 0.765 · 7.2s 0.765 · floor 0.45"
+   "detail": "logo 130px at 56,44 · 0.8s 0.761 · 4s 0.765 · 7.2s 0.765 · floor 0.45"
   },
   {
    "id": "LICENSE_EVERY_ASSET",
@@ -58,7 +58,7 @@
    "id": "NO_SUCCESS_WITHOUT_PROOF",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "first run on film 9e5299e7ce51: the verdict FAIL was reached by both passes of this run, measured separately (307429f4, 89f237b9; 0 earlier run(s) on disk)"
+   "detail": "first run on film f5778bd43c96: the verdict FAIL was reached by both passes of this run, measured separately (ce4c5e65, 138754be; 0 earlier run(s) on disk)"
   },
   {
    "id": "YOUTUBE_READONLY",
@@ -82,7 +82,7 @@
    "id": "NO_BLACK_FRAMES",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "3 sudden black cut(s) — not a fade, rejected at any length — 0.00–0.03s, 0.70–0.83s, 3.60–10.97s (total 7.53s of 3 gaps)"
+   "detail": "4 sudden black cut(s) — not a fade, rejected at any length — 0.00–0.83s, 1.60–1.63s, 2.20–2.43s, 3.20–10.97s (total 8.87s of 4 gaps)"
   },
   {
    "id": "FILM_LENGTH_MATCHES_AUDIO",
@@ -117,8 +117,8 @@
   {
    "id": "TITLE_IN_FILM",
    "type": "mandatory",
-   "result": "PASS",
-   "detail": "6 scored title moments of 6 across 1 block(s) · worst coverage 1 (\"جزيرة\" @ 0.24s) · most stray ink 0"
+   "result": "FAIL",
+   "detail": "4 of 6 title moments are not on the film: \"جزيرة\" at 2.68s (entry) coverage 0.061 < 0.55; \"جزيرة\" at 2.8s (middle) coverage 0.058 < 0.55; \"جزيرة\" at 3s (late) coverage 0.056 < 0.55 · worst 0 (الحكاية @ 1.08s) · most stray ink 0"
   },
   {
    "id": "DIGITS_LATIN",
@@ -135,8 +135,8 @@
   {
    "id": "ARABIC_SHAPING",
    "type": "mandatory",
-   "result": "UNVERIFIED",
-   "detail": "renderer produced no glyph report"
+   "result": "PASS",
+   "detail": "2 titles: every glyph present and letters connected"
   },
   {
    "id": "ENDCARDS",
@@ -268,7 +268,7 @@
    "id": "VISIBLE_GLYPH_HEIGHT",
    "type": "quality",
    "result": "MEASURED",
-   "detail": "median visible glyph height 105px over 6 titles (window 93–112px at 1080)"
+   "detail": "median visible glyph height 103px over 6 titles (window 93–112px at 1080)"
   },
   {
    "id": "NO_MODERN_ELEMENTS",
@@ -352,55 +352,55 @@
    "id": "BUILD_GATE_SETTINGS_MATCH",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "video 3a6359333e50 match · audio_gate 585f7ff35aa1 match · film_inputs 8310feae5f63 match · carried_video_build 3a6359333e50 (2027-01-02T06:28:53.912Z) · gate code changed since the build (6 file(s): file bin/constitution_v2.mjs: build 25abacc81483 ≠ gate undefined; file bin/settings_v2.mjs: build 80fd0e3c8eb8 ≠ gate undefined) — recorded, not a picture change"
+   "detail": "video 3a6359333e50 match · audio_gate 585f7ff35aa1 match · film_inputs fa56c8480c0b match · carried_video_build 3a6359333e50 (2027-01-02T07:46:47.449Z) · gate code changed since the build (6 file(s): file bin/constitution_v2.mjs: build 25abacc81483 ≠ gate undefined; file bin/settings_v2.mjs: build 80fd0e3c8eb8 ≠ gate undefined) — recorded, not a picture change"
   },
   {
    "id": "FILM_MATCHES_BUILD",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "film 9e5299e7ce51 matches the build that wrote it · 1265752 bytes"
+   "detail": "film f5778bd43c96 matches the build that wrote it · 832880 bytes"
   },
   {
    "id": "HUMAN_MOTION_BEAUTY",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "HUMAN_COMPOSITION",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "HUMAN_MAP_STORY",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "HUMAN_MATERIAL_FIT",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "HUMAN_ARABIC",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "HUMAN_LEVEL_ABOVE_B01",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "HUMAN_FILM_APPROVAL",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
@@ -424,7 +424,7 @@
    "id": "DUPLICATE_MATERIAL",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "no repeated moment in 6 sampled frames at 0.5 fps · closest pair 23.274082938146243 dB at 0s / 6s"
+   "detail": "no repeated moment in 6 sampled frames at 0.5 fps · closest pair 23.27981424873319 dB at 0s / 6s"
   },
   {
    "id": "MIX_GATE",
@@ -448,7 +448,7 @@
    "id": "GRAPHIC_MOTION_NO_STUTTER",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "1 element windows, 62 frames measured, 0 repeated frames"
+   "detail": "1 element windows, 20 frames measured, 0 repeated frames"
   },
   {
    "id": "MAP_FULL_BLEED",
@@ -465,20 +465,20 @@
   {
    "id": "TITLE_ELEMENT_NO_OVERLAP",
    "type": "mandatory",
-   "result": "UNVERIFIED",
-   "detail": "1 of 1 blocks declare an element without a rect (x,y,w,h) — the title rectangle cannot be intersected with a rectangle that does not exist: b01"
+   "result": "PASS",
+   "detail": "no title rectangle intersects an element rectangle"
   },
   {
    "id": "NO_LINE_CROSSES_SPEECH",
    "type": "mandatory",
-   "result": "UNVERIFIED",
-   "detail": "1 of 1 blocks have titles without line boxes (lines: [{x,y,w,h}]) — a line cannot be checked against speech when the line boxes are not declared"
+   "result": "PASS",
+   "detail": "no text line crosses an element"
   },
   {
    "id": "ELEMENT_VISIBLE_IN_PIXELS",
    "type": "mandatory",
    "result": "UNVERIFIED",
-   "detail": "1 of 1 elements have no rect — the frame cannot be searched for something with no declared position (b01)"
+   "detail": "element rectangles are declared but no pixel comparison is wired for them yet — the title comparison in bin/titlecheck.mjs is the pattern to follow"
   },
   {
    "id": "RULE_PARITY",
@@ -507,8 +507,8 @@
   {
    "id": "ELEMENT_DWELL",
    "type": "mandatory",
-   "result": "PASS",
-   "detail": "1 elements · 0 shorter than their reading time · 0 leave before their spoken sentence ends · 1 sentence(s) not found in the alignment"
+   "result": "FAIL",
+   "detail": "1 elements · 1 shorter than their reading time · 0 leave before their spoken sentence ends · 1 sentence(s) not found in the alignment — undefined: 0.60 s on screen, 1.13 s needed to read its own text"
   },
   {
    "id": "SUBSCRIBE_AUDIO_CUE",
@@ -562,13 +562,13 @@
    "id": "CREATIVE_REVIEW_INDEPENDENT",
    "type": "human",
    "result": "PENDING_REVIEW",
-   "detail": "قرار صاحب القناة — لا موافقة على الفيلم 9e5299e7ce51"
+   "detail": "قرار صاحب القناة — لا موافقة على الفيلم f5778bd43c96"
   },
   {
    "id": "SHOT_MATERIAL_BOUND",
    "type": "mandatory",
    "result": "FAIL",
-   "detail": "1 shot(s) name an asset that is not in the registry (903559353255)"
+   "detail": "1 of 1 shot(s) carry no asset sha (b01)"
   },
   {
    "id": "MATERIALS_MANIFEST_COMPLETE",
@@ -598,7 +598,7 @@
    "id": "TITLE_GAP",
    "type": "mandatory",
    "result": "PASS",
-   "detail": "2 titles, longest gap 0.10s (limit 5s), no overlap"
+   "detail": "2 titles, longest gap 0.80s (limit 5s), no overlap"
   },
   {
    "id": "WORDS_ALIGNMENT_COMPLETE",
