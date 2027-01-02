@@ -15,8 +15,8 @@
  },
  "report_age": {
   "report": "docs/reports/PHASE0_REPORT.md",
-  "last_report_commit": "dd8214353b58054a2621521f7728fa240c32f43f",
-  "last_report_date": "2027-01-02T11:31:37+02:00",
+  "last_report_commit": "dd296df0f1b4defa2c082efd61c2281f12bf0745",
+  "last_report_date": "2027-01-02T11:38:46+02:00",
   "head_date": "2027-01-02T11:36:44+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },

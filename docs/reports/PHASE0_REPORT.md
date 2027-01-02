@@ -234,7 +234,7 @@ exit=0
 - Fix commit: `9555874`
 - sha256 at that commit: `9b3e6cfc873383e79aad988c1b168d8abf4e054c78954d8a14057aeeac64819c` (`VERSIONS.lock` at `95558744b2a0bc1e8ed7c3ed54a661e8227a14c3`) — checked there, not at HEAD
 - Changed files and their SHA-256 at HEAD:
-  - `VERSIONS.lock` — `90718c59efa993e248bd9252bf0385abd52864b955310f0f9105f56172c66962`
+  - `VERSIONS.lock` — `5b49823ba51847eddbf6836220525ce080c777ef1bcdb1992d2307dc059327bc`
 - Positive test: node bin/verify_versions.mjs at C -> ACCEPTED: all 313 files match VERSIONS.lock, exit 0 (docs/evidence/C-15/after.log)
 - Negative test: the same command at 3da0dbc -> REFUSED: 1 of 301 files do not match VERSIONS.lock, exit 1 — the recorded generation of this row (docs/evidence/C-15/before.log)
 - Adversarial test: one line appended to bin/closure_pack.mjs -> DIFFERS dced5994… vs 73caaa48… and REFUSED, exit 1; the line removed and the file restored, then ACCEPTED again
@@ -389,7 +389,7 @@ These rows carry evidence written on a commit that is not C (`164d30f99697b91e27
 | id | evidence recorded at | command cited | measured at C |
 |---|---|---|---|
 | C-09 | `3da0dbc` | — | no command cited — nothing to re-run |
-| C-15 | `3da0dbc` | `node bin/verify_versions.mjs` | REFUSED: 1 of 313 files do not match VERSIONS.lock — this build is not the reviewed build (exit 1) |
+| C-15 | `3da0dbc` | `node bin/verify_versions.mjs` | ACCEPTED: all 313 files match VERSIONS.lock (exit 0) |
 | CR-04 | `d0bb2b5` | — | no command cited — nothing to re-run |
 | CR-07 | `d0bb2b5` | — | no command cited — nothing to re-run |
 | RF-14 | `4232364` | — | no command cited — nothing to re-run |
