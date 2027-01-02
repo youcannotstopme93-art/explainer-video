@@ -25,7 +25,7 @@ import { filmAudioBitrateK, filmAudioArgs, prepareFilmAudio } from "../engine/en
 import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
-import { journalName } from "../engine/gate_journal.mjs";
+import { journalName, codeDigest } from "../engine/gate_journal.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -934,6 +934,16 @@ async function gate(film) {
   let settingsSha = null;
   if (fs.existsSync(settingsFile)) { try { const b = JSON.parse(fs.readFileSync(settingsFile, "utf8")); settingsSha = b.film_inputs ? b.film_inputs.fingerprint : (b.video ? b.video.fingerprint : null); } catch {} }
   const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile };
+  /* A verdict belongs to the film, the episode, the constitution, the settings,
+   * AND the code and sidecars that produced it. Keyed without the code, a journal
+   * replayed answers from a gate that had since changed; keyed without the mode,
+   * a fast run's half-block title measurement was replayed by a delivery run. */
+  const journalParts = { ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha,
+    code: codeDigest(SYSTEM), mode: FAST ? "fast" : "full" };
+  /* Delivery never resumes from an earlier run: a stored answer is not evidence
+   * that this code, on these inputs, produced it. The path still exists so a run
+   * cut by the window can resume inside itself, and it is unique per run. */
+  const journalBase = FAST ? journalName(filmSha, journalParts) : journalName(filmSha, { ...journalParts, run: String(Date.now()) });
   // every verdict is journalled as it lands, so a run cut by the window keeps
   // its evidence and the next window resumes at the last rule examined
   const report = await runGate(doc, { ...runCtx,
@@ -942,8 +952,8 @@ async function gate(film) {
     // the verdict depends on the episode, the constitution and the settings, not
     // only on the film: a journal named for the film alone replays answers that
     // were computed against inputs which have since changed
-    gateJournal: path.join(OUT, `${journalName(filmSha, { ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.jsonl`),
-    gateState: path.join(OUT, `${journalName(filmSha, { ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.state.json`) });
+    gateJournal: path.join(OUT, `${journalBase}.jsonl`),
+    gateState: path.join(OUT, `${journalBase}.state.json`) });
   // the report exists before the proof rule is evaluated on the second pass, and
   // it is bound to this run, this film and these settings
   /* Owner decision 2026-12-31: an auditable record of which gate let what through.
@@ -989,8 +999,8 @@ async function gate(film) {
   const items2 = (await runGate(doc, { ...runCtx, previousDecision, decision: report.decision, decisionNow: decisionWithoutProof,
     // pass 2 writes the verdict that is recorded: it must not replay answers
     // computed against inputs that have since changed either
-    gateJournal: path.join(OUT, `${journalName(filmSha, { pass: "2", ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.jsonl`),
-    gateState: path.join(OUT, `${journalName(filmSha, { pass: "2", ep: sha256(path.join(epDir, "episode.json")), cons: sha256(consFile), settings: settingsSha })}.state.json`) })).items;
+    gateJournal: path.join(OUT, `${journalBase}_pass2.jsonl`),
+    gateState: path.join(OUT, `${journalBase}_pass2.state.json`) })).items;
   report.items = items2;
   // the summary must describe the items that ship, not an earlier pass over
   // the same rules. Derive both from items2 in one place.

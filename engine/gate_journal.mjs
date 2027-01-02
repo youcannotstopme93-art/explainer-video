@@ -9,6 +9,8 @@
  * The key is the film plus a digest of the inputs the verdict depends on.
  */
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 
 export function inputsDigest(parts = {}) {
   const ordered = Object.keys(parts).sort().map((k) => `${k}=${parts[k] ?? ""}`).join("\n");
@@ -18,4 +20,30 @@ export function inputsDigest(parts = {}) {
 export function journalName(filmSha, parts) {
   const film = String(filmSha || "").slice(0, 12);
   return `gate_pass1_${film}_${inputsDigest(parts)}`;
+}
+
+/* The verdict depends on the code that produced it, not only on the film and the
+ * episode. A journal keyed without it replayed answers computed by an earlier
+ * gate: a rule that had just been added, or a check that had just been fixed,
+ * came back with the old answer, and deleting a sidecar changed nothing. */
+export function codeDigest(root) {
+  const dirs = ["bin", "engine", "config"];
+  const files = [];
+  for (const d of dirs) {
+    const dir = path.join(root, d);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      if (!/\.(mjs|js|json|py)$/.test(f)) continue;
+      files.push(path.join(d, f));
+    }
+  }
+  files.sort();
+  const h = crypto.createHash("sha256");
+  for (const f of files) {
+    h.update(f);
+    h.update("\u0000");
+    try { h.update(fs.readFileSync(path.join(root, f))); } catch {}
+    h.update("\u0000");
+  }
+  return h.digest("hex").slice(0, 12);
 }
