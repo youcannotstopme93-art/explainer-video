@@ -14,14 +14,14 @@
  ],
  "evidence_commit": {
   "note": "the commit that stores this pack; it is a later commit than the code it describes",
-  "head_when_generated": "17d17a2d35f3608e5fef27f76f620ed3ade61c63",
-  "head_date": "2027-01-02T09:16:43+02:00"
+  "head_when_generated": "f01a265b57aacd97103f874007df07334d7934ad",
+  "head_date": "2027-01-02T09:23:51+02:00"
  },
  "report_age": {
   "report": "docs/reports/PHASE2_REPORT.md",
   "last_report_commit": null,
   "last_report_date": null,
-  "head_date": "2027-01-02T09:16:43+02:00",
+  "head_date": "2027-01-02T09:23:51+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },
  "items": [
@@ -47,8 +47,9 @@
     }
    ],
    "sha256": {
-    "before:projects/second_test/out/film.mp4": null,
-    "after:projects/second_test/out/film.mp4": "4dbc74f9607f88370103845d75bdd096355af48f3eaf6dd1a26a3a577828f401"
+    "file": "projects/second_test/out/film.mp4",
+    "commit": "e91b712",
+    "sha256": "9e5299e7ce51d65e2885875e4012b552520325af8156ebd22feebf665ea162c6"
    },
    "tests": {
     "positive": "git ls-tree -r --name-only e91b712 projects/second_test/out | grep -q 'film.mp4'",
@@ -83,8 +84,9 @@
     }
    ],
    "sha256": {
-    "before:bin/produce.mjs": "ca46387adea9c9c86e6167f21e832094d49ad65cd5208fc609ae8c40970c6e0f",
-    "after:bin/produce.mjs": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
+    "file": "bin/produce.mjs",
+    "commit": "8537aab",
+    "sha256": "82214a9b7202d1b6b6847b154c75ae26b953803718ca28dbf91d3b4e598d3087"
    },
    "tests": {
     "positive": "node bin/produce_tests.mjs",

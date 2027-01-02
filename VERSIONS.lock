@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T07:23:13.471Z",
+  "written_at": "2027-01-02T07:32:17.770Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -123,8 +123,8 @@
       "bytes": 1944
     },
     "bin/closure_pack.mjs": {
-      "sha256": "fe81a9eaac9914fb2ad47bcec7db2da55687eaa02eaf096efec4eed4f94bab87",
-      "bytes": 8784
+      "sha256": "17e943306ceb649124ede3946e8082fa168e1e1d0018e5e8126a51610690b711",
+      "bytes": 8854
     },
     "bin/closure_record_tests.mjs": {
       "sha256": "570a87a2f5bef75bf862fd1b402e8db5f70b6b813743576f517a8b64b4031911",
@@ -261,6 +261,10 @@
     "bin/evidence/repro_D-GLYPH-03.mjs": {
       "sha256": "1eb905b07d761f2f1382f1c15af3a1651887e5f394af366f8a85a8da225ab6d0",
       "bytes": 2839
+    },
+    "bin/evidence/repro_P0_MASTER_AUDIO.mjs": {
+      "sha256": "8ab72e2b3a6545609f1f9239f78272ff66e2fbd216176386fcbbdcbd787d4eb6",
+      "bytes": 2471
     },
     "bin/evidence_bundle.mjs": {
       "sha256": "fe9b640a7f4f320dc2bad5e9f2960bb07394cb0877769205c59ac3ed5237235d",

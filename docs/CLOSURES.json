@@ -702,13 +702,14 @@
   },
   {
    "id": "P0_MASTER_AUDIO_FROM_STREAM",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "0",
    "title": "بتريت الماستر يقيس الستريم الفعلي مش ملف JSON",
-   "root_cause": "the master loudness was judged from a JSON record instead of the delivered stream, so a file that was not 320k could pass on a claim",
+   "root_cause": "the master's bitrate was judged from out/build_settings.json, a file anyone can edit, instead of the audio stream that ships: a film measuring 117 kbps passed while the record claimed 448k.",
    "fix_commit": "6b9844d",
    "files": [
-    "bin/constitution_v2.mjs"
+    "bin/constitution_v2.mjs",
+    "bin/master_audio_rule_tests.mjs"
    ],
    "sha_file": "bin/constitution_v2.mjs",
    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94",
@@ -717,12 +718,14 @@
     "file": "bin/constitution_v2.mjs",
     "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
    },
-   "positive_test": "MASTER_AUDIO_320K on a real 320k master passes",
-   "negative_test": "a 128k file claiming 448k fails",
-   "adversarial_test": "",
-   "exit_before": null,
-   "exit_after": null,
-   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 6b9844d^ into /tmp/before-P0_MASTER_AUDIO_FROM_STREAM, run the suite there (exit_before), then on 6b9844d (exit_after)"
+   "positive_test": "bin/evidence/repro_P0_MASTER_AUDIO.mjs on the fix — MASTER_AUDIO_320K: FAIL, '117 kbps aac in the file, 448k requested' (exit_after 0)",
+   "negative_test": "the same script on 6b9844d^ — MASTER_AUDIO_320K: PASS on the same file (exit_before 1): the defect reproduced on the parent",
+   "adversarial_test": "the pair is the reviewer's own forgery: a 128k encode of the clean-room film with a 448k claim in build_settings.json",
+   "exit_before": 1,
+   "exit_after": 0,
+   "next_step": "the two tests are named from the delivery, not yet run as a before/after pair: git archive 6b9844d^ into /tmp/before-P0_MASTER_AUDIO_FROM_STREAM, run the suite there (exit_before), then on 6b9844d (exit_after)",
+   "impact_review": "the clean-room film's own master measures 267 kbps AAC, so it now fails this rule honestly instead of passing on its 448k request; no approved setting was changed.",
+   "measured_note": "before tree: git archive 6b9844d^ config.json bin engine config docs into /tmp/before-P0_MASTER; project: the clean-room film re-encoded to 128k AAC with build_settings.json claiming 448k."
   },
   {
    "id": "P0_FIRST_RUN_PROOF",

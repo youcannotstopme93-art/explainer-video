@@ -1,17 +1,61 @@
 {
  "phase": "phase-0",
- "code_commit_tested": [],
+ "code_commit_tested": [
+  {
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "before": "6b9844d^",
+   "after": "6b9844d"
+  }
+ ],
  "evidence_commit": {
   "note": "the commit that stores this pack; it is a later commit than the code it describes",
-  "head_when_generated": "17d17a2d35f3608e5fef27f76f620ed3ade61c63",
-  "head_date": "2027-01-02T09:16:43+02:00"
+  "head_when_generated": "f01a265b57aacd97103f874007df07334d7934ad",
+  "head_date": "2027-01-02T09:23:51+02:00"
  },
  "report_age": {
   "report": "docs/reports/PHASE0_REPORT.md",
   "last_report_commit": "17d17a2d35f3608e5fef27f76f620ed3ade61c63",
   "last_report_date": "2027-01-02T09:16:43+02:00",
-  "head_date": "2027-01-02T09:16:43+02:00",
+  "head_date": "2027-01-02T09:23:51+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },
- "items": []
+ "items": [
+  {
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "title": "the master bitrate is measured on the stream",
+   "code_commit": {
+    "before": "6b9844d^",
+    "before_date": "2027-01-02T06:58:17+02:00",
+    "after": "6b9844d",
+    "after_date": "2027-01-02T07:00:08+02:00"
+   },
+   "commands": [
+    {
+     "when": "before",
+     "cmd": "node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/tmp/before-P0_MASTER --project=/tmp/p0_master_proj",
+     "exit": 1
+    },
+    {
+     "when": "after",
+     "cmd": "node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/workspace/merged_basira/basira --project=/tmp/p0_master_proj",
+     "exit": 0
+    }
+   ],
+   "sha256": {
+    "file": "bin/constitution_v2.mjs",
+    "commit": "6b9844d",
+    "sha256": "aed14ca40631ff8f38e59227c540dff711938536f0544ba9879428c35c714f94"
+   },
+   "tests": {
+    "positive": "node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/workspace/merged_basira/basira --project=/tmp/p0_master_proj",
+    "negative": "node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/tmp/before-P0_MASTER --project=/tmp/p0_master_proj",
+    "adversarial": "the pair is the reviewer's own forgery: a 128k encode of the clean-room film with a 448k claim in build_settings.json"
+   },
+   "review": "the clean-room film's own master measures 267 kbps AAC, so it now fails this rule honestly instead of passing on its 448k request; no approved setting was changed.",
+   "logs": {
+    "before": "evidence/phase-0/before/P0_MASTER_AUDIO_FROM_STREAM.log",
+    "after": "evidence/phase-0/after/P0_MASTER_AUDIO_FROM_STREAM.log"
+   }
+  }
+ ]
 }

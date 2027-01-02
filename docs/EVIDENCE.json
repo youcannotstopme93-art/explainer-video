@@ -30,6 +30,15 @@
    "file": "engine/title_ink.mjs",
    "before_cmd": "node bin/evidence/repro_D-GLYPH-03.mjs",
    "after_cmd": "node bin/glyph_rect_tests.mjs"
+  },
+  {
+   "id": "P0_MASTER_AUDIO_FROM_STREAM",
+   "title": "the master bitrate is measured on the stream",
+   "before_commit": "6b9844d^",
+   "fix_commit": "6b9844d",
+   "file": "bin/constitution_v2.mjs",
+   "before_cmd": "node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/tmp/before-P0_MASTER --project=/tmp/p0_master_proj",
+   "after_cmd": "node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/workspace/merged_basira/basira --project=/tmp/p0_master_proj"
   }
  ]
 }
