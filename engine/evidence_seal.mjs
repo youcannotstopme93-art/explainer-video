@@ -1,3 +1,4 @@
+import fs from "node:fs";
 /* A measurement on disk is a claim, and a claim anyone can edit is not evidence.
  *
  * Independent audit (2 Jan 2027): writing blackGaps: [] into out/gate_ctx_*.json
@@ -30,4 +31,12 @@ export function sealed(data, filmSha, root) {
 export function verifySeal(obj, filmSha, root) {
   if (!obj || typeof obj !== "object" || !obj.__seal) return false;
   return obj.__seal === seal(obj, filmSha, root);
+}
+
+/* Writing a sealed line, and failing loudly when it cannot be written: a gate whose
+ * audit line is missing has no record of its verdict (independent review, 2 Jan 2027). */
+export function appendSealed(file, entry, filmSha, root) {
+  const line = { ...entry, __seal: seal(entry, filmSha, root) };
+  fs.appendFileSync(file, JSON.stringify(line) + "\n");
+  return line;
 }

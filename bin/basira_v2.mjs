@@ -28,7 +28,7 @@ import { carriedBlocksFrom } from "../engine/build_report.mjs";
 import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
 import { journalName, codeDigest, inputsDigest } from "../engine/gate_journal.mjs";
-import { seal, sealed, verifySeal } from "../engine/evidence_seal.mjs";
+import { seal, sealed, verifySeal, appendSealed } from "../engine/evidence_seal.mjs";
 import { downgradeFast } from "../engine/gate_mode.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -997,9 +997,13 @@ async function gate(film) {
       const entry = { ...auditEntry, decision };
       /* sealed like any other measurement: a line pasted in after a real one cannot
        * verify, and the rule reads only lines that do (independent review, 2 Jan 2027) */
-      entry.__seal = seal(entry, entry.film_sha256, SYSTEM);
-      appendGateAuditEntry(path.join(OUT, "gate_audit.jsonl"), entry);
-    } catch (e) { console.error("[gate] audit append failed:", e.message); }
+      appendSealed(path.join(OUT, "gate_audit.jsonl"), entry, entry.film_sha256, SYSTEM);
+    } catch (e) {
+      /* a gate whose audit line cannot be written has no record of its verdict, so
+       * the run stops. It used to log this and carry on: the cleanroom run of
+       * 2 Jan 2027 printed "seal is not defined" and still reported a verdict. */
+      throw new Error(`gate: the audit line could not be written (${e.message}) — a verdict with no record is not a verdict`);
+    }
   };
 
   const writeGateReport = (decision) => {
