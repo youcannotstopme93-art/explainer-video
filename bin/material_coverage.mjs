@@ -32,7 +32,15 @@ export function probeDuration(file) {
  * material, its plate. Nothing else counts as picture. */
 export function partsOf(block) {
   const shots = Array.isArray(block.shots) ? block.shots.filter(Boolean) : [];
-  if (shots.length) return shots.map((s, i) => ({ index: i + 1, path: s.path, declared: typeof s.seconds === "number" ? s.seconds : null }));
+  /* a shot names its picture as `path` or as `material`, and its length as `seconds`
+   * or as the span between its start and end: a derived shot carries material and
+   * start/end, and reading only `path` made it invisible to coverage */
+  if (shots.length) return shots.map((s, i) => ({
+    index: i + 1,
+    path: s.path ?? s.material ?? block.plate ?? null,
+    declared: typeof s.seconds === "number" ? s.seconds
+      : (typeof s.start === "number" && typeof s.end === "number" ? +(s.end - s.start).toFixed(3) : null),
+  })).filter((p) => p.path);
   return block.plate ? [{ index: 1, path: block.plate, declared: null }] : [];
 }
 

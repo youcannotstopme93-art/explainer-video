@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T05:32:55.721Z",
+  "written_at": "2027-01-02T05:34:24.357Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -407,8 +407,8 @@
       "bytes": 1648
     },
     "bin/make_episode.mjs": {
-      "sha256": "c404ad728e15dde4b64a585abc56b37dccfa547c4b45711337f7ed87f54230f3",
-      "bytes": 7118
+      "sha256": "c3ce7ae369adcc1094074c27d3aa284b28964d44d5129035cf5e2529461c8a92",
+      "bytes": 7376
     },
     "bin/make_episode_tests.mjs": {
       "sha256": "d14d39c58ea5a60ec7e9a0cdbe2b752f1d11b4779afb44816323cba78241bd30",
@@ -439,8 +439,8 @@
       "bytes": 3683
     },
     "bin/material_coverage.mjs": {
-      "sha256": "110c516d62904b70912727343f03ae880381c75b7711d95de73372c7e6301033",
-      "bytes": 4399
+      "sha256": "275d9bc6b652d1de15c4261336467af443c0915a505278b1fa107948d1df46ef",
+      "bytes": 4814
     },
     "bin/material_coverage_tests.mjs": {
       "sha256": "fcbb8abf6057974c54365b4dd2d1832daa8073638527ecd6739d486f4c1c3fee",

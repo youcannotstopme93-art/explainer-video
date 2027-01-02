@@ -100,7 +100,12 @@ const ep = {
     const src = D.blocks.find((x) => x.block === b.id) || {};
     if (!Array.isArray(b.shots)) {
       const plateAbs = path.resolve(path.dirname(path.resolve(descPath)), src.plate || b.plate);
-      try { const shots = deriveShotsSync(plateAbs, { seconds: b.seconds }); if (shots.length) { b.shots = shots; derivedShots++; } } catch (e) { console.error(`[make_episode] ${b.id}: shots not derived — ${e.message}`); }
+      try {
+        const shots = deriveShotsSync(plateAbs, { seconds: b.seconds });
+        /* every shot carries the material it is cut from: a shot with no material is
+         * a picture nobody can account for, and coverage cannot see it */
+        if (shots.length) { b.shots = shots.map((sh) => ({ ...sh, material: b.plate, materialSha256: b.plateSha256 })); derivedShots++; }
+      } catch (e) { console.error(`[make_episode] ${b.id}: shots not derived — ${e.message}`); }
     }
     if (!Array.isArray(b.elements)) {
       const els = deriveElements({ block: b.id, titles: b.titles, words });
