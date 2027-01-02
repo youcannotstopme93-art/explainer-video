@@ -1,5 +1,6 @@
 {
  "phase": "phase-2",
+ "generated_at_head": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
  "code_commit_tested": [
   {
    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
@@ -14,14 +15,14 @@
  ],
  "evidence_commit": {
   "note": "the commit that stores this pack; it is a later commit than the code it describes",
-  "head_when_generated": "cbbebf6b5fa83cff79868dbe006eb68c81364532",
-  "head_date": "2027-01-02T10:38:28+02:00"
+  "head_when_generated": "ce6fdabd968dd41b62b7c9ff53829d99294e3525",
+  "head_date": "2027-01-02T10:38:39+02:00"
  },
  "report_age": {
   "report": "docs/reports/PHASE2_REPORT.md",
   "last_report_commit": null,
   "last_report_date": null,
-  "head_date": "2027-01-02T10:38:28+02:00",
+  "head_date": "2027-01-02T10:38:39+02:00",
   "note": "the dates are git's own (%cI). If the report's date is older than the head, the report predates the state it is read against, and that is visible here rather than assumed"
  },
  "items": [
