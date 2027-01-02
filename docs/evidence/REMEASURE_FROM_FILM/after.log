@@ -1,0 +1,18 @@
+# AFTER — HEAD, the fix in place
+cwd: /workspace/merged_basira/basira
+cmd: node bin/film_remeasure_gate_tests.mjs
+PASS the gate prints a second-pass measurement — {"frames":330,"gaps":4}
+PASS the second pass reports the frame count of the film on disk — measured 330 · ffprobe 330
+PASS a film replaced after a measurement is measured again, not remembered — measured 60 · ffprobe 60 · the earlier run said 330
+
+all cases pass
+exit=0
+
+# impact on a real film (projects/_cleanroom film, 15,918,312 bytes, sha 307eaa405bbd)
+cmd: node bin/basira.mjs /tmp/cr-gate --only=gate
+[basira] titles on film: PASS — 6 scored title moments of 6 across 1 block(s) · worst coverage 1 ("مرحبا بالعالم" @ 1.1s) 
+[basira] narrator in film: FAIL — film envelope vs recording over 15 windows of 0.5s (77 sounding 100ms frames) · r = -0.162
+[basira] pass 2 measures again: 330 frames, 0 black gaps
+[basira] gate: FAIL
+[basira] gate verdict FAIL — the run exits non-zero
+exit=1  (the gate's verdict on that project is FAIL; the point is that pass 2 measured it)
