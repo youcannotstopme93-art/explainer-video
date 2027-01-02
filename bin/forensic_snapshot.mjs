@@ -9,6 +9,7 @@
  * copy, a file added after it, or a file whose bytes changed).
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -93,7 +94,11 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
     console.log(r.ok ? "evidence matches the snapshot" : "evidence does not match the snapshot — refusing");
     process.exit(r.ok ? 0 : 1);
   }
-  const dest = path.join("/workspace/forensic", new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15));
+  /* the evidence store is the machine's, not the film's: an absolute film path in
+   * a system file is what NO_EPISODE_ABSOLUTE_PATHS refuses, so the default lives
+   * under the user's home and BASIRA_FORENSIC_ROOT overrides it */
+  const store = process.env.BASIRA_FORENSIC_ROOT || path.join(os.homedir(), "forensic");
+  const dest = path.join(store, new Date().toISOString().replace(/[-:T]/g, "").slice(0, 15));
   const r = snapshot(root, dest);
   console.log(`snapshot: ${r.dest} · ${r.count} file(s) · verify ${r.bad.length ? `${r.bad.length} bad` : "OK"}`);
   process.exit(r.bad.length ? 1 : 0);

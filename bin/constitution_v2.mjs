@@ -2809,8 +2809,25 @@ const UNIMPLEMENTED = (rule) => ({
 export function summarize(items) {
   const tally = (t, r) => items.filter((i) => i.type === t && i.result === r).length;
   const mandatory = items.filter((i) => i.type === "mandatory");
-  const decision = mandatory.some((i) => i.result === "FAIL" || i.result === undefined || i.result === null) ? "FAIL"
-    : mandatory.some((i) => i.result === "UNVERIFIED") ? "UNVERIFIED" : "PASS";
+  const human = items.filter((i) => i.type === "human");
+  /* An unknown result is a defect, not a pass: the independent audit (2 Jan 2027)
+   * showed "banana" and an empty list counted as PASS. Only the results the rule's
+   * own type allows can decide anything. */
+  const known = (i) => (ALLOWED[i.type] || []).includes(i.result);
+  const unknown = items.filter((i) => !known(i));
+  /* An owner decision that has not been made is not a pass either: eight human
+   * rules sat at PENDING_REVIEW and the run still exited 0 without the owner ever
+   * approving the film. Pending blocks the delivery exactly like UNVERIFIED. */
+  const pendingHuman = human.filter((i) => i.result === "PENDING_REVIEW");
+  /* A quality rule that reports FAIL is a violation, not a note: it used to be
+   * excluded from the decision, so a film could ship with a failing quality rule
+   * and a green exit code. */
+  const qualityFail = items.filter((i) => i.type === "quality" && i.result === "FAIL");
+  const decision = unknown.length ? "FAIL"
+    : qualityFail.length ? "FAIL"
+    : mandatory.some((i) => i.result === "FAIL" || i.result === undefined || i.result === null) ? "FAIL"
+    : mandatory.some((i) => i.result === "UNVERIFIED") ? "UNVERIFIED"
+    : pendingHuman.length ? "UNVERIFIED" : "PASS";
   return {
     decision,
     counts: {
@@ -2822,6 +2839,10 @@ export function summarize(items) {
       quality: items.filter((i) => i.type === "quality").length,
       quality_not_applicable: tally("quality", "NOT_APPLICABLE"),
       human: items.filter((i) => i.type === "human").length,
+      human_pending: pendingHuman.length,
+      human_approved: tally("human", "APPROVED"),
+      unknown_result: unknown.length,
+      quality_fail: qualityFail.length,
     },
   };
 }
@@ -2858,7 +2879,8 @@ const ALLOWED = {
   // NOT_APPLICABLE is a recorded owner decision for one episode, never a pass:
   // it is counted on its own and it never turns a quality rule green.
   quality: ["MEASURED", "UNVERIFIED", "FAIL", "NOT_APPLICABLE"],
-  human: ["PENDING_REVIEW"],
+  // APPROVED exists only with an owner approval bound to the film's sha256
+  human: ["PENDING_REVIEW", "APPROVED"],
 };
 
 export async function runGate(doc, ctx) {
@@ -2888,7 +2910,13 @@ export async function runGate(doc, ctx) {
   for (const rule of doc.rules) {
     if (done.has(rule.id)) { items.push(done.get(rule.id)); continue; }
     if (rule.type === "human") {
-      const it = { id: rule.id, type: rule.type, result: "PENDING_REVIEW", detail: "قرار صاحب القناة" };
+      /* An approval counts only when it names this film: a yes for another cut, or
+       * a yes with no hash, is not an approval of what is being graded. */
+      const ap = ctx.ownerApproval;
+      const bound = ap && ap.film_sha256 && ctx.filmSha && String(ap.film_sha256) === String(ctx.filmSha);
+      const it = bound
+        ? { id: rule.id, type: rule.type, result: "APPROVED", detail: `owner approval bound to film ${String(ctx.filmSha).slice(0, 12)} at ${ap.approved_at || "an unrecorded time"}` }
+        : { id: rule.id, type: rule.type, result: "PENDING_REVIEW", detail: ctx.filmSha ? `قرار صاحب القناة — لا موافقة على الفيلم ${String(ctx.filmSha).slice(0, 12)}` : "قرار صاحب القناة" };
       items.push(it); journal(it);
       continue;
     }

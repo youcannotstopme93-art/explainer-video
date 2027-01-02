@@ -941,7 +941,9 @@ async function gate(film) {
   const settingsFile = path.join(OUT, "build_settings.json");
   let settingsSha = null;
   if (fs.existsSync(settingsFile)) { try { const b = JSON.parse(fs.readFileSync(settingsFile, "utf8")); settingsSha = b.film_inputs ? b.film_inputs.fingerprint : (b.video ? b.video.fingerprint : null); } catch {} }
-  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile };
+  const runCtx = { ...ctx, runId: RUN_ID, settingsSha, constitutionFile: consFile, filmSha,
+    // an owner approval is only ever about one film, by hash
+    ownerApproval: (() => { const f = path.join(OUT, "owner_approval.json"); try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch { return null; } })() };
   /* A verdict belongs to the film, the episode, the constitution, the settings,
    * AND the code and sidecars that produced it. Keyed without the code, a journal
    * replayed answers from a gate that had since changed; keyed without the mode,
