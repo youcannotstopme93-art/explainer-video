@@ -129,6 +129,7 @@ for (const ph of phases) {
              * the history of a path that does not exist scans every commit */
   fs.writeFileSync(path.join(dir, "run-manifest.json"), JSON.stringify({
     phase: `phase-${ph}`,
+    generated_at_head: HEAD,
     code_commit_tested: rows.map((r) => ({ id: r.id, before: r.code_commit.before, after: r.code_commit.after })),
     evidence_commit: { note: "the commit that stores this pack; it is a later commit than the code it describes", head_when_generated: HEAD, head_date: dateOf(HEAD) },
     report_age: {

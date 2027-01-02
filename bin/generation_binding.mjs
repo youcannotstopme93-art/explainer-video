@@ -37,7 +37,7 @@ const isAncestor = (a, b) => { try { execFileSync("git", ["merge-base", "--is-an
 const blobAt = (c, p) => { try { return execFileSync("git", ["show", `${c}:${p}`], { cwd: ROOT, maxBuffer: 1 << 28 }); } catch { return null; } };
 const clean = (p) => { try { execFileSync("git", ["diff-index", "--quiet", "HEAD", "--", p], { cwd: ROOT, stdio: "ignore" }); return true; } catch { return false; } };
 const declaredOf = (text) => {
-  try { const j = JSON.parse(text); return j.generated_at_head || j.head || null; } catch { /* markdown */ }
+  try { const j = JSON.parse(text); return j.generated_at_head || j.head || j.head_when_generated || null; } catch { /* markdown */ }
   const m = text.match(/HEAD `([0-9a-f]{40})`/) || text.match(/HEAD ([0-9a-f]{40})/);
   return m ? m[1] : null;
 };
