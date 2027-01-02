@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "3e1cc854a4590412d8a43825ed870c6e04dfe0a6",
- "generated_at_head": "3e1cc854a4590412d8a43825ed870c6e04dfe0a6",
+ "head": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
+ "generated_at_head": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -13,8 +13,8 @@
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
-  "closure_says_closed": 19,
-  "both_closed": 15,
+  "closure_says_closed": 18,
+  "both_closed": 14,
   "closed_one_side_only": [
    {
     "id": "C-01",
@@ -240,6 +240,11 @@
     "id": "FIRST_RUN_PROOF",
     "reviewer_status": "VERIFIED",
     "closure_status": "OPEN"
+   },
+   {
+    "id": "SYSTEM_READ",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "REOPENED"
    },
    {
     "id": "THRESHOLDS",
@@ -1724,7 +1729,7 @@
    },
    "maps_to": "RF-01",
    "kind": "defect",
-   "closure_status": "CLOSED",
+   "closure_status": "REOPENED",
    "remaining": "القياس على جهاز المالك (الليدجر: SYSTEM_READ OPEN)",
    "run_log": [
     "docs/evidence/SYSTEM_READ/before.log",

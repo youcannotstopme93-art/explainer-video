@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "3e1cc854a4590412d8a43825ed870c6e04dfe0a6",
- "generated_at_head": "3e1cc854a4590412d8a43825ed870c6e04dfe0a6",
- "code_commit_tested": "3e1cc854a4590412d8a43825ed870c6e04dfe0a6",
- "generated_at": "2027-01-02T12:25:24.239Z",
+ "head": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
+ "generated_at_head": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
+ "code_commit_tested": "d91be8b850d58ac1b8585fccf31267e1ddc41482",
+ "generated_at": "2027-01-02T12:39:47.300Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -569,7 +569,7 @@
   },
   {
    "id": "SYSTEM_READ",
-   "status": "CLOSED",
+   "status": "REOPENED",
    "phase": "1",
    "title": "system reads go through one door",
    "root_cause": "before 2ff173a the rules read other system files with a direct fs.readFileSync on a joined system path (asset_registry.mjs:36, audio_bus.mjs:325, basira_v2.mjs:148 and more), with no reviewed list and no record of which system files a run had read; and bin/render_report.mjs, added later in d41b7fc, put two direct system reads back into the tree",
@@ -591,7 +591,7 @@
    "adversarial_test": "a new direct read appended to bin/render_report.mjs in a copy of bin/engine/config: the audit exits 1 and names bin/render_report.mjs:56 — a new read cannot slip in without the list being edited deliberately",
    "exit_before": 1,
    "exit_after": 0,
-   "next_step": "measured pair recorded; the audit runs green on the real tree",
+   "next_step": "extend the system_read audit to the || SYSTEM_DIR form, move the rule read behind systemReadSync, and re-measure the pair with the new adversarial case; the previous measured pair stays as evidence of what it measured, not as closure",
    "fix_commit_match": "code — 2ff173a is the commit that introduces engine/system_read.mjs and the reviewed list; d41b7fc is the later commit that reopened the hole in bin/render_report.mjs, closed in b3d7d51",
    "fix_commits": [
     "2ff173a",
@@ -601,7 +601,8 @@
    "evidence": [
     "docs/evidence/SYSTEM_READ/before.log",
     "docs/evidence/SYSTEM_READ/after.log"
-   ]
+   ],
+   "reopened_reason": "outside_source_audit_tests is red at 7b4fc22: a rule reads path.join(ctx.systemDir || SYSTEM_DIR, \"bin\", \"frame_ink_boxes.mjs\") — a system read that system_read_audit_tests does not see, because its pattern matches path.join(SYSTEM, ...) and path.join(ctx.systemDir, ...) but not the || SYSTEM_DIR form. The audit passed while a form of the defect was in the tree."
   },
   {
    "id": "THRESHOLDS",
