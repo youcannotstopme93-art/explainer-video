@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "b4ea030e0aca53c99a6f0cb42456ef18a698ca9c",
- "generated_at_head": "b4ea030e0aca53c99a6f0cb42456ef18a698ca9c",
+ "head": "a641fd3ce5addbd9220da05fefdbd90ba9a21746",
+ "generated_at_head": "a641fd3ce5addbd9220da05fefdbd90ba9a21746",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -10,48 +10,303 @@
   "not_closed": 18,
   "distinct_defects": 56,
   "distinct_not_verified": 15,
-  "reviewer_says_closed": 0,
-  "closure_says_closed": 9,
-  "both_closed": 0,
+  "reviewer_says_closed": 64,
+  "closure_says_closed": 8,
+  "both_closed": 6,
   "closed_one_side_only": [
    {
-    "id": "CR-07",
+    "id": "C-01",
     "reviewer_status": "VERIFIED",
-    "closure_status": "CLOSED"
+    "closure_status": "NOT IN LEDGER"
    },
    {
-    "id": "RF-20",
+    "id": "C-02",
     "reviewer_status": "VERIFIED",
-    "closure_status": "CLOSED"
+    "closure_status": "NOT IN LEDGER"
    },
    {
-    "id": "D-GLYPH-03",
+    "id": "C-03",
     "reviewer_status": "VERIFIED",
-    "closure_status": "CLOSED"
+    "closure_status": "NOT IN LEDGER"
    },
    {
-    "id": "STAGE_LOG_WRITTEN_BY_PRODUCE",
+    "id": "C-04",
     "reviewer_status": "VERIFIED",
-    "closure_status": "CLOSED"
+    "closure_status": "NOT IN LEDGER"
    },
    {
-    "id": "P0_MASTER_AUDIO_FROM_STREAM",
+    "id": "C-05",
     "reviewer_status": "VERIFIED",
-    "closure_status": "CLOSED"
+    "closure_status": "NOT IN LEDGER"
    },
    {
-    "id": "P0_CLEANROOM",
-    "reviewer_status": "UNVERIFIED",
-    "closure_status": "CLOSED"
+    "id": "C-06",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-07",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-08",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-10",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-13",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-14",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-16",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-01",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-02",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-03",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-05",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-06",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-08",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "CR-09",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-01",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-02",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-03",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-04",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-05",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-06",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-07",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-08",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-09",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-10",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-11",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-12",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-13",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-14",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-17",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-18",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-19",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RF-21",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RULE_BASIS_NO_FALSE_WIRED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "REOPENED"
+   },
+   {
+    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "CLOSED_CODE_ONLY"
+   },
+   {
+    "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "RULE_BASIS_FALSE_DECLARED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "MASTER_AUDIO_FROM_STREAM",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "REMEASURE_FROM_FILM",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "TITLE_HEIGHT_FIXTURE",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "JOURNAL_NOT_REUSED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "AUDIT_LINE_SEALED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "FIRST_RUN_PROOF",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "BLACK_GAPS",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "CODE_DIGEST",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "GATE_TESTED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "GATE_WIRING",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "SYSTEM_READ",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "THRESHOLDS",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "FIVE_RULES_PIXELS",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "MIX_ATOMIC",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "GATE_SELFTEST",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "EPISODE_ONLY_RULES",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "P0_FIRST_RUN_PROOF",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
    },
    {
     "id": "P0_EPISODE_JSON_BYTES",
     "reviewer_status": "PARTIAL",
-    "closure_status": "CLOSED"
-   },
-   {
-    "id": "P0_TITLE_HEIGHT_FIXTURE",
-    "reviewer_status": "VERIFIED",
     "closure_status": "CLOSED"
    },
    {
@@ -60,7 +315,7 @@
     "closure_status": "CLOSED"
    }
   ],
-  "with_run_logs": 11,
+  "with_run_logs": 12,
   "no_source": 1
  },
  "rows": [
@@ -1485,9 +1740,12 @@
    },
    "maps_to": null,
    "kind": "defect",
-   "closure_status": "CLOSED",
+   "closure_status": "PARTIAL",
    "remaining": "المشروع موجود في الشجرة (episode.json + المواد + الفيلم + render_report) — ده متحقق. بس «البوابة بتشتغل من كلون نضيف» مش متحقق عندي: عند 86277e5 الرن بيموت على 'glyph check failed: Cannot find module playwright-core'. عند d0bb2b5 نفس الأمر خلص في 40.5s وطلع 101 بند",
-   "run_log": []
+   "run_log": [
+    "docs/evidence/P0_CLEANROOM/before.log",
+    "docs/evidence/P0_CLEANROOM/after.log"
+   ]
   },
   {
    "id": "P0_EPISODE_JSON_BYTES",
