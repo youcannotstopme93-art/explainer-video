@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T09:39:40.194Z",
+  "written_at": "2027-01-02T09:43:27.374Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -531,8 +531,8 @@
       "bytes": 4437
     },
     "bin/merged_registry.mjs": {
-      "sha256": "5c6258bc1204766680f6bcafe3331e03c29885083b5474ec3030ce669ef743fc",
-      "bytes": 6141
+      "sha256": "9dc6128e16f9c4391b4e10447e0477ab9841d705276657e6c0c3c8135bd76c72",
+      "bytes": 6590
     },
     "bin/mix.mjs": {
       "sha256": "ccc065cf6ad808c705262b480d43694996158135fc1242daf8292de5297e8269",
