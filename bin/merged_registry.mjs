@@ -39,9 +39,16 @@ if (fs.existsSync(REG)) {
       seen.add(it.id);
       rows.push({
         id: it.id, title: it.title || "", source: it.source || g.source || "",
-        reviewer_status: it.status || "OPEN",
+        /* the reviewer's own verdict lives on reviewer_status; reading it.status
+         * silently turned 91 of 95 rows into OPEN and lost 64 VERIFIED verdicts */
+        reviewer_status: it.reviewer_status || it.status || "UNKNOWN",
+        reviewer_note: it.note || "",
+        evidence: it.evidence || it.evidence_state || "",
+        tests: it.tests || "",
+        maps_to: it.maps_to || null,
+        kind: g.id === "DEC" ? "decision" : "defect",
         closure_status: led ? led.status : "NOT IN LEDGER",
-        remaining: led ? (led.next_step || (led.status === "CLOSED" ? "" : led.not_proven_why || "")) : "no closure record",
+        remaining: it.remaining || (led ? (led.next_step || (led.status === "CLOSED" ? "" : led.not_proven_why || "")) : "no closure record"),
         run_log: logs(it.id),
       });
     }
@@ -56,15 +63,26 @@ for (const it of items) {
   if (seen.has(it.id)) continue;
   rows.push({
     id: it.id, title: it.title || "", source: `docs/CLOSURES.json (phase ${it.phase || "?"})`,
-    reviewer_status: "NOT IN REVIEWER REGISTRY", closure_status: it.status,
+    reviewer_status: "NOT IN REVIEWER REGISTRY", reviewer_note: "", evidence: "", tests: "", maps_to: null, kind: "defect",
+    closure_status: it.status,
     remaining: it.next_step || (it.status === "CLOSED" ? "" : it.not_proven_why || ""),
     run_log: logs(it.id),
   });
 }
 
 const count = (pred) => rows.filter(pred).length;
+const defectRows = rows.filter((r) => r.kind === "defect");
+const decisions = rows.filter((r) => r.kind === "decision");
+const distinctIds = new Set(defectRows.map((r) => r.maps_to || r.id));
+const distinctOpen = new Set(defectRows.filter((r) => r.reviewer_status !== "VERIFIED").map((r) => r.maps_to || r.id));
 const summary = {
   rows: rows.length,
+  defects: defectRows.length,
+  decisions_excluded: decisions.length,
+  closed_by_reviewer: defectRows.filter((r) => r.reviewer_status === "VERIFIED").length,
+  not_closed: defectRows.filter((r) => r.reviewer_status !== "VERIFIED").length,
+  distinct_defects: distinctIds.size,
+  distinct_not_verified: distinctOpen.size,
   reviewer_says_closed: count((r) => r.reviewer_status === "CLOSED"),
   closure_says_closed: count((r) => r.closure_status === "CLOSED"),
   both_closed: count((r) => r.reviewer_status === "CLOSED" && r.closure_status === "CLOSED"),

@@ -19,3 +19,9 @@ exit=0
 $ (cd /tmp/imm-adv && node bin/episode_input_immutable_tests.mjs)
 FAIL the input is byte-identical afterwards
 exit=1
+
+# NOTE — the ADVERSARIAL block above is meant to fail.
+# `(cd /tmp/imm-adv && node bin/episode_input_immutable_tests.mjs)` runs against a copy of
+# engine/episode_persist.mjs patched so that it writes over the input. Its exit=1 and its
+# "FAIL the input is byte-identical afterwards" are the expected result: they show the test
+# detects the defect. The PASSING runs are the ones against the real tree (5/5, exit 0).
