@@ -320,6 +320,31 @@ async function renderBlock(page, block, chunkSeconds, attempts = 3) {
       todo.push([t, t1, f]);
     }
   }
+  /* the chunk key: what this block's picture is made of. A change to its titles, its
+   * elements, its plate, the settings or the code rebuilds it; a change elsewhere does
+   * not (engine/chunk_key.mjs). */
+  {
+    const kf = keyFile(CHUNKS, block.id);
+    const plateSha = (() => { try { const p = blockPlateOf(block); if (!p) return null;
+      const m = (EP.materials || []).find((x) => x.path === p || (x.path || "").endsWith(String(p).split("/").pop()));
+      return (m && m.sha256) || (fs.existsSync(path.resolve(epDir, p)) ? sha256(path.resolve(epDir, p)) : null); } catch { return null; } })();
+    const currentKey = blockInputKey({ block, chunkSeconds, settingsFingerprint: (() => { try { const b = JSON.parse(fs.readFileSync(path.join(OUT, "build_settings.json"), "utf8")); return (b.video && b.video.fingerprint) || "none"; } catch { return "none"; } })(), codeDigest: codeDigest(SYSTEM), plateSha });
+    const storedKey = readKey(kf, fs);
+    const existing = fs.existsSync(CHUNKS) ? fs.readdirSync(CHUNKS).filter((f) => f.startsWith(block.id + "_") && f.endsWith(".mp4")).length : 0;
+    const plan = chunkPlan({ currentKey, storedKey, chunkCount: existing });
+    if (plan.rebuild) {
+      log(`${block.id}: ${plan.why} — rebuilding its chunks`);
+      if (storedKey) { const keep = path.join(CHUNKS, "history", `${block.id}_${storedKey.slice(0, 12)}`);
+        try { fs.mkdirSync(keep, { recursive: true }); for (const f of fs.readdirSync(CHUNKS).filter((x) => x.startsWith(block.id + "_") && x.endsWith(".mp4"))) fs.renameSync(path.join(CHUNKS, f), path.join(keep, f)); } catch {} }
+      else { for (const f of fs.readdirSync(CHUNKS).filter((x) => x.startsWith(block.id + "_") && x.endsWith(".mp4"))) { try { fs.rmSync(path.join(CHUNKS, f)); } catch {} } }
+      try { fs.mkdirSync(CHUNKS, { recursive: true }); fs.writeFileSync(kf, currentKey + "\n"); } catch {}
+      todo.length = 0;
+      for (let t = 0; t < block.seconds; t += chunkSeconds) {
+        const t1 = Math.min(block.seconds, t + chunkSeconds);
+        todo.push([t, t1, path.join(CHUNKS, `${block.id}_${String(Math.round(t * 1000)).padStart(6, "0")}.mp4`)]);
+      }
+    }
+  }
   const result = { id: block.id, status: "ok", chunks: todo.length, attempts: [], log: null };
   if (!todo.length) return result;
   const logDir = path.join(OUT, "logs");
@@ -356,6 +381,7 @@ async function renderBlock(page, block, chunkSeconds, attempts = 3) {
 
 import { cleanStage } from "./stage_clean.mjs";
 import { assertChunkHasPicture, blockPlateOf } from "./chunk_guard.mjs";
+import { blockInputKey, keyFile, readKey, chunkPlan } from "../engine/chunk_key.mjs";
 
 /* ---- 3b. blocks only: concat each block's chunks, no audio, no master ----- */
 async function assembleBlocks(timing = {}, blocks = EP.blocks) {
@@ -857,6 +883,20 @@ async function gate(film) {
   /* bound to the code that measured it and the film it measured (engine/render_report_binding.mjs) */
   { const u = renderReportUsable(renderReport, { code: codeDigest(SYSTEM), film: sha256(film) });
     if (!u.ok && renderReport) { log(`render report discarded: ${u.why}`); renderReport = null; } }
+  /* the measurement lives in the project as render_report.json; the gate reads it
+   * from there, so a number a person can read is the number the gate uses
+   * (independent review, 2 Jan 2027: it was written and never read) */
+  if (!renderReport) {
+    const rf = path.join(epDir, "render_report.json");
+    if (fs.existsSync(rf)) {
+      try {
+        const fromDisk = JSON.parse(fs.readFileSync(rf, "utf8"));
+        const u = renderReportUsable(fromDisk, { code: codeDigest(SYSTEM), film: sha256(film) });
+        if (u.ok) { renderReport = fromDisk; log("render report read from the project: bound to this code and this film"); }
+        else log(`render report in the project is not usable: ${u.why}`);
+      } catch (e) { log(`render report in the project is unreadable: ${e.message}`); }
+    } else log("no render_report.json in the project — the glyph measurement has nothing to read");
+  }
   if (renderReport) log(`title layer: cached for this film (${renderReport.in_film ? renderReport.in_film.result : "no in_film"})`);
   if (!renderReport && titles.length) {
     let srv = null, br = null;
