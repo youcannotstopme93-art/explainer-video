@@ -1,0 +1,11 @@
+{
+ "id": "second_test",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "endCard": "public/card.mp4",
+ "endCardSeconds": 3,
+ "motionPerMinute": 4,
+ "videoBitrateK": 12000,
+ "fileName": "film.mp4"
+}

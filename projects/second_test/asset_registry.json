@@ -1,0 +1,26 @@
+{
+ "version": "2.8",
+ "assets": [
+  {
+   "id": "card1",
+   "kind": "endcard",
+   "subject": "second test end card",
+   "filename": "card.mp4",
+   "sha256": "29f5324bf4d40f9eb89448ec20c0ffe57e0f6b22e5f9fe31f6c48b44e8d57a8d",
+   "bytes": 9356,
+   "spec": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "30/1",
+    "seconds": 3.0
+   },
+   "license_status": "OWN_OR_DERIVED",
+   "license": "generated for this project",
+   "source_type": "generated",
+   "authoritative": true,
+   "authoritative_since": "2027-01-02",
+   "authoritative_source": "second_test fixture: this project's own card",
+   "status": "APPROVED"
+  }
+ ]
+}

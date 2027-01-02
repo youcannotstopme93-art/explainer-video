@@ -1,0 +1,25 @@
+{
+ "approved_audio": {
+  "path": "raw/vo.wav",
+  "sha256": "6ebcff77a2cd9f19d786705487941df284a077d3d625872f73de4b4b32c1a7e5",
+  "fps": 30
+ },
+ "blocks": [
+  {
+   "block": "b01",
+   "plate": "raw/plate.mp4",
+   "plate_sha256": "90355935325572e5f247d00053f1c8a97b00a25386429bd8fc7400323dd2e6b3",
+   "plate_seconds": 8,
+   "audio_start_s": 0,
+   "audio_end_s": 8,
+   "license_status": "OWN_OR_DERIVED",
+   "license": "generated for this project",
+   "source_type": "generated"
+  }
+ ],
+ "words_alignment": {
+  "file": "words.json",
+  "sha256": "850a361c177f9b95da23bd6aae52cc366210937de6ec00f58ee4f94ed003e085",
+  "note": "second test project"
+ }
+}

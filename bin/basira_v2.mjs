@@ -49,7 +49,15 @@ const SYSTEM = path.resolve(HERE, "..");
  * that cannot be read is a refusal, not an empty list. */
 // an episode may declare its own registry (fixtures do); the system registry is
 // the default, and it is never skipped — a missing declaration is not "no registry"
-const registryPath = () => (EP && EP.registry) ? path.resolve(epDir, EP.registry) : path.join(SYSTEM, "registry", "ASSET_REGISTRY_v2.8.json");
+/* the project's own registry first: a project that carries asset_registry.json is
+ * answering for its own assets, and reading the machine's registry instead was how a
+ * cleanroom film got judged against Roanoke's library (independent review, 2 Jan 2027) */
+const registryPath = () => {
+  if (EP && EP.registry) return path.resolve(epDir, EP.registry);
+  const own = path.join(epDir, "asset_registry.json");
+  if (fs.existsSync(own)) return own;
+  return path.join(SYSTEM, "registry", "ASSET_REGISTRY_v2.8.json");
+};
 const CLOSER_SEARCH_DIRS = () => [path.join(SYSTEM, "assets", "fixed", "cards"), path.join(SYSTEM, "assets", "fixed"), path.join(epDir, "public"), epDir];
 function requireAuthoritativeSet() {
   try {

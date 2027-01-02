@@ -1,0 +1,82 @@
+{
+ "id": "second_test",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "approvedAudio": "public/vo.wav",
+ "approvedAudioSha256": "6ebcff77a2cd9f19d786705487941df284a077d3d625872f73de4b4b32c1a7e5",
+ "endCard": "public/card.mp4",
+ "endCardSeconds": 3,
+ "motionPerMinute": 4,
+ "videoBitrateK": 12000,
+ "fileName": "film.mp4",
+ "blocks": [
+  {
+   "id": "b01",
+   "plate": "public/plate.mp4",
+   "plateSha256": "90355935325572e5f247d00053f1c8a97b00a25386429bd8fc7400323dd2e6b3",
+   "seconds": 8,
+   "srcFps": 30,
+   "audioStart": 0,
+   "audioEnd": 8,
+   "titles": [
+    {
+     "text": "1590",
+     "gold": "",
+     "in": 0.5,
+     "out": 2.8
+    },
+    {
+     "text": "حكاية جزيرة",
+     "gold": "",
+     "in": 3.2,
+     "out": 5.6
+    }
+   ],
+   "shots": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 8,
+     "source": "derived:scene",
+     "material": "public/plate.mp4",
+     "materialSha256": "90355935325572e5f247d00053f1c8a97b00a25386429bd8fc7400323dd2e6b3"
+    }
+   ],
+   "elements": [
+    {
+     "block": "b01",
+     "type": "number",
+     "text": "1590",
+     "anchor": {
+      "word": "1590",
+      "at": 1.6
+     },
+     "status": "proposal",
+     "reason": "the narration says this number",
+     "source": "derived:number"
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "id": "b01_plate",
+   "kind": "video",
+   "path": "public/plate.mp4",
+   "sha256": "90355935325572e5f247d00053f1c8a97b00a25386429bd8fc7400323dd2e6b3",
+   "role": "block plate",
+   "license_status": "OWN_OR_DERIVED",
+   "license": "generated for this project",
+   "source_type": "generated",
+   "source": null,
+   "source_url": null,
+   "license_documented": true
+  }
+ ],
+ "wordsAlignment": {
+  "file": "words.json",
+  "sha256": "850a361c177f9b95da23bd6aae52cc366210937de6ec00f58ee4f94ed003e085",
+  "note": "second test project"
+ }
+}
