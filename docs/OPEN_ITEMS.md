@@ -88,3 +88,11 @@ Status: OPEN (logged 2 Jan 2027, independent review item 8 follow-up)
 - The gate still reports **125 px over 6 titles** from `renderReport.in_film.titles[].ink_height_px`, which is produced by `bin/titlecheck.mjs` from the EXPECTED layer. Its absolute white-line threshold (`GLYPH_INK`) counts bright plate as glyph.
 - `bin/titlecheck.mjs` now takes `inkHeight` from the plate-cancelling measure when it has one. The gate kept reporting 125, so either the expected-layer path has no plate reference to subtract, or the cached render report survived the code change. Both need to be closed before this item can be called closed.
 - Not closed, not waived: the window (93–112) and the type are untouched, and no number was adjusted.
+
+## D-RENDER-STALE-01 — an episode change does not invalidate a rendered chunk
+
+Status: OPEN (2 Jan 2027)
+
+- `episode.json` in `projects/_cleanroom` had its second title text changed. `node bin/basira.mjs projects/_cleanroom --only=render` logged "c01: decoding 200 frames", then went straight to the film summary; `out/cleanroom.mp4` kept its old sha256 `6fdcb916f867…` and its 06:47 timestamp. The film was not rebuilt.
+- So the title in the film still reads `تاني`, and the glyph measurement still returns 125 px for it. The fixture change is committed but has no effect until the chunk is rebuilt.
+- Next: find what the render uses to decide a block is current and make an episode change (titles, elements, timings) invalidate the chunk it touches. This is the same class as the other cache defects closed today: a derived artefact outliving its input.
