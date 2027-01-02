@@ -245,3 +245,36 @@ Three of the nine are spoken in a different block; two are spoken words used as 
 not spoken anywhere. Nothing has been moved or removed: the first three need the owner's word because
 the fix is a cross-block move, and the four unspoken ones need either his wording or his permission to
 remove them.
+
+## The nine, decided and applied (owner, 2 Jan 2027 02:08)
+
+| block | string | decision | what was done | commit |
+|---|---|---|---|---|
+| b04 | الفكرة اتغيّرت | delete from b04, do not move it automatically | the event at 1587 leaves b04.timeline1 | `7c9a78e` |
+| b04 | مفيش سفن | same | the event at 1589 leaves | `7c9a78e` |
+| b04 | أسطول أكبر | same | the event at 1590 leaves | `7c9a78e` |
+| b17 | بعث يدوّر عليهم | link it to the words at 488.1 and 488.3, prove the sync, no screen time past them | the event names the three tokens (487.86 · 488.10 · 488.34) and the one rendering «بعث»→«بعت»; the element now leaves at 488.74 s instead of 491.29 s | `dd41cc5` |
+| b28 | اللى نجوا | delete, no replacement wording | the cell is empty; the table keeps its two columns and three rows | `4895e38` |
+| b28 | منهم رجالة | same | the cell is empty | `4895e38` |
+| b28 | الباقى | same | the cell is empty | `4895e38` |
+| b28 | الفئة | document it as a named exception, not a header category | `documented_labels.json` entry with the source that makes it a column heading | `9847165` |
+| b28 | العدد | same | `documented_labels.json` entry with its source | `9847165` |
+
+What was checked before deleting the b04 labels: each of the three words is already drawn in the block
+that says it, as a title — «الفكرة اتغيّرت» (136.16 s, b05) is b05's title «الفكرة اتغيّرت المرة» at
+136.78 s; «مفيش سفن» (310.58 s, b11) is b11's title «1589 مفيش سفن» at 309.88 s; «أسطول أكبر»
+(314.36 s, b11) is b11's title «أسطول أكبر رايح» at 314.43 s. Nothing was moved, nothing was duplicated.
+
+A timeline event needs `at` + `label` (`engine/elements.js`), so the b04 label cannot be dropped on its
+own: the event goes with it, and 1587 · 1589 · 1590 leave that timeline. 1584, 1585 and 1588 stay.
+
+**NO_VALUE 9 -> 0.** The gate now refuses an element that outlives the words a linked label is drawn
+from (`SPOKEN_EXTENT`), and the elements_tests cases for this are: linked label passes, invented label
+refused, renamed token refused, a time the alignment has no word at refused, a rendering that points at
+an unrelated word refused, and an element that stays past its last word refused.
+
+What the b28 table looks like now, stated plainly: the two headers are still there and the numbers the
+narration gives are still there, but the column under «الفئة» is empty, because the three labels that
+filled it were the ones deleted. Removing the column, or the three rows, would be a different structural
+decision and has not been taken.
+
