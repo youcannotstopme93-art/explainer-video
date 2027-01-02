@@ -10,6 +10,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,6 +24,11 @@ export function pathsIn(node, out = new Set()) {
   return out;
 }
 
+/* the question is whether the path is in the COMMITTED tree, not on this disk:
+ * .gitignore carries *.log, so every evidence log was present locally and absent
+ * from the branch — the reviewer's 404s (2 Jan 2027) */
+const inHead = (root, p) => spawnSync("git", ["cat-file", "-e", `HEAD:${p}`], { cwd: root }).status === 0;
+
 export function missingPaths(doc, root, exists = (p) => fs.existsSync(p)) {
   return [...pathsIn(doc)].filter((p) => !exists(path.join(root, p))).sort();
 }
@@ -32,12 +38,12 @@ if (isMain) {
   let pass = 0, fail = 0;
   const ok = (n, c, e = "") => { if (c) { pass++; console.log(`PASS  ${n}`); } else { fail++; console.log(`FAIL  ${n} ${e}`); } };
   const doc = JSON.parse(fs.readFileSync(REG, "utf8"));
-  const missing = missingPaths(doc, ROOT);
-  ok("every evidence path the registry names exists in the tree", missing.length === 0, missing.join(" · "));
+  const missing = missingPaths(doc, ROOT, (p) => inHead(ROOT, p));
+  ok("every evidence path the registry names exists in the committed tree", missing.length === 0, missing.join(" · "));
   const all = [...pathsIn(doc)];
   ok("the registry names at least one path", all.length > 0, String(all.length));
-  ok("the reviewer's run log is where the registry says it is",
-    fs.existsSync(path.join(ROOT, "docs", "closure", "evidence", "reviewer", "runlog.json")));
+  ok("the reviewer's run log is in the committed tree",
+    inHead(ROOT, "docs/closure/evidence/reviewer/runlog.json"));
   /* negative and adversarial */
   const fake = { groups: [{ items: [{ evidence: "docs/closure/does-not-exist.json" }] }] };
   ok("a missing path is refused and named", missingPaths(fake, ROOT).length === 1, JSON.stringify(missingPaths(fake, ROOT)));

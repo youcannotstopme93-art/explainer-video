@@ -1,0 +1,4 @@
+SECOND_TEST_ARTEFACTS_TRACKED	before	e91b712^	git ls-tree -r --name-only e91b712^ projects/second_test/out | grep -q 'film.mp4'	exit 1
+SECOND_TEST_ARTEFACTS_TRACKED	after	e91b712	git ls-tree -r --name-only e91b712 projects/second_test/out | grep -q 'film.mp4'	exit 0
+STAGE_LOG_WRITTEN_BY_PRODUCE	before	8537aab^	node bin/produce_tests.mjs	exit 1
+STAGE_LOG_WRITTEN_BY_PRODUCE	after	8537aab	node bin/produce_tests.mjs	exit 0

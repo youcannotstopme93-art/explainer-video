@@ -1,0 +1,11 @@
+== P0_MASTER_AUDIO_FROM_STREAM · 6b9844d (fix)
+# P0_MASTER_AUDIO_FROM_STREAM — after
+commit: 6b9844d
+command: node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/workspace/merged_basira/basira --project=/tmp/p0_master_proj
+exit: 0
+
+--- output ---
+tree /workspace/merged_basira/basira
+gate exit 1
+MASTER_AUDIO_320K: FAIL — 117 kbps aac in the file, 448k requested — a 320k master measures about 315 kbps, and this master does not
+the rule refuses the inflated claim in this tree

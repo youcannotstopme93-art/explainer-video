@@ -1,0 +1,13 @@
+# RF-20 — before
+commit: c74e8fa^ (the rule before RF-20)
+command: node bin/master_audio_rule_tests.mjs
+exit: 1
+
+--- output ---
+PASS a 448k master with a 448k request passes — 1536 kbps pcm_s16le 48000 Hz 2 ch · requested 448k
+PASS a 128k file claiming 448k fails — 128 kbps aac in the file, 448k requested — a 320k master measures about 315 kbps, and this master does not
+PASS the refusal names both numbers — 128 kbps aac in the file, 448k requested — a 320k master measures about 315 kbps, and this master does not
+PASS a 192k request fails on its own — the build asked for 192k — the master floor is 320k
+FAIL an unrecorded request is UNVERIFIED, not FAIL — 1536 kbps pcm_s16le measured, and out/build_settings.json records no requested audio bitrate — the master's quality is unproven
+PASS and the UNVERIFIED names what is missing — 1536 kbps pcm_s16le measured, and out/build_settings.json records no requested audio bitrate — the master's quality is unproven
+PASS an unreadable film is UNVERIFIED, not a pass — ffprobe could not read the audio stream

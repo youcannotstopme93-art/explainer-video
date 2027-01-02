@@ -1,0 +1,30 @@
+# STAGE_LOG_WRITTEN_BY_PRODUCE — after
+commit: 8537aab
+command: node bin/produce_tests.mjs
+exit: 0
+seconds: 12.7
+
+--- output ---
+PASS  the cycle is verify, selftest, episode, frames, render, render_report, measure, elements, mix, encode, assemble, gate, delivery
+PASS  the cycle is thirteen stages
+PASS  a plan from a stage to a later stage keeps the order
+PASS  a plan that resumes never skips the version check
+PASS  the cycle runs the gate selftest
+PASS  the cycle measures the build before the mix
+PASS  the cycle runs the elements gate before the mix
+PASS  an unknown flag is refused
+PASS  the flags the cycle defines are accepted
+PASS  a plan that runs backwards is refused
+PASS  the real episode gets through verify, selftest, episode and frames
+PASS  an unpinned episode stops at the episode stage
+PASS  the stop names the rule that refused it
+PASS  a stopped run still writes STAGE_LOG.json
+PASS  the stage log carries all thirteen stages
+PASS  the stage log marks the stage that failed as fail with its exit code
+PASS  the stage log says the stages after the stop did not run
+PASS  the stage log carries the digest of the code that ran
+PASS  the stage log carries the HEAD it ran on
+PASS  a changed reviewed file stops the run at verify
+PASS  the stop says REFUSED
+
+21 passed, 0 failed

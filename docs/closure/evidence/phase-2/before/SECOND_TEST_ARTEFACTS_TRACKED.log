@@ -1,0 +1,7 @@
+# SECOND_TEST_ARTEFACTS_TRACKED — before
+commit: e91b712^
+command: git ls-tree -r --name-only e91b712^ projects/second_test/out | grep -q 'film.mp4'
+exit: 1
+seconds: 0.0
+
+--- output ---

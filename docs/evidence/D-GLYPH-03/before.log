@@ -1,0 +1,11 @@
+# D-GLYPH-03 — before
+commit: 66d0459
+command: node bin/evidence/repro_D-GLYPH-03.mjs
+exit: 1
+seconds: 0.3
+
+--- output ---
+parent 66d0459: the band measures 160 px for a 60 px title with a 120 px counter beside it
+inside the title's own box: 60 px
+DEFECT REPRODUCED on the parent: the counter counts as title ink
+the fixed measurement returns the title's own height

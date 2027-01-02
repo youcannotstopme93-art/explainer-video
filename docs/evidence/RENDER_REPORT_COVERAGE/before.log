@@ -1,0 +1,10 @@
+# RENDER_REPORT_COVERAGE — before
+commit: the tree before the fix
+command: node bin/titlecheck_journal_tests.mjs
+exit: 1
+
+--- output ---
+FAIL  a row from another film does not decide the report FAIL — 1 of 6 title moments are not on the film: "جزيرة" at 2.68s (entry) coverage 0.061 < 0.55 · worst 0.061 (جزيرة @ 2.68s) ·
+FAIL  the run wrote rows carrying this film's sha rows 6 · this film 0 · film f5778bd43c9649be
+
+0 passed, 2 failed

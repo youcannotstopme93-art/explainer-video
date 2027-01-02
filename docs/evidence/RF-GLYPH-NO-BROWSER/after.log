@@ -1,0 +1,5 @@
+gate exit 1
+died on the missing module: false
+measured the titles on the film: true
+[basira] titles on film: PASS — 2 title moment(s) carry ink on the film (the expected layer was not compared: no browser)
+[gate] no browser (Cannot find module 'playwright-core') — the titles are measured on the film alone

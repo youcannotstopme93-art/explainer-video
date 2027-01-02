@@ -1,0 +1,10 @@
+# P0_MASTER_AUDIO_FROM_STREAM — before
+commit: 6b9844d^
+command: node bin/evidence/repro_P0_MASTER_AUDIO.mjs --tree=/tmp/before-P0_MASTER --project=/tmp/p0_master_proj
+exit: 1
+
+--- output ---
+tree /tmp/before-P0_MASTER
+gate exit 1
+MASTER_AUDIO_320K: PASS — 117 kbps measured from a 448k AAC request (48000 Hz, 2 ch) — the rate is signal-dependent and the request is the approved setting
+DEFECT: a 117 kbps file claiming 448k PASSES in this tree

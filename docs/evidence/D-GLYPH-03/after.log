@@ -1,0 +1,13 @@
+# D-GLYPH-03 — after
+commit: 308face
+command: node bin/glyph_rect_tests.mjs
+exit: 0
+seconds: 0.0
+
+--- output ---
+PASS the title's box is found on the expected layer — {"x":700,"y":120,"w":500,"h":100}
+PASS a title alone measures its own height
+PASS the band-wide measure is inflated by the counter — 180
+PASS inside the title's box the counter does not count — 100
+PASS the gap frame for the first title is outside both titles — 7.8
+PASS and for the second too — 2.3

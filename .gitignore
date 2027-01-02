@@ -4,3 +4,7 @@ out/
 episode/public/
 episode/out/
 episode/film_evidence/
+
+# evidence logs are tracked: a log that is ignored is a 404 for a reviewer
+!docs/evidence/**
+!docs/closure/evidence/**

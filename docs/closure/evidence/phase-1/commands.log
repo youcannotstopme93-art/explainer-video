@@ -1,0 +1,2 @@
+D-GLYPH-03	before	66d0459	node bin/evidence/repro_D-GLYPH-03.mjs	exit 1
+D-GLYPH-03	after	308face	node bin/glyph_rect_tests.mjs	exit 0

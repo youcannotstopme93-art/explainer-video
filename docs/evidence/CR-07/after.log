@@ -1,0 +1,9 @@
+# CR-07 — after
+commit: the CR-07 fix
+command: node bin/evidence/repro_CR-07.mjs
+exit: 0
+
+--- output ---
+tree /workspace/merged_basira/basira
+check_sfx_tracks → FAIL | cue sheet has 1 cues but out/mix.m4a does not exist — nothing was mixed
+the check read the episode's own cue sheet

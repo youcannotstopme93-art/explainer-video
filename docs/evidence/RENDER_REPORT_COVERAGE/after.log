@@ -1,0 +1,10 @@
+# RENDER_REPORT_COVERAGE — after
+commit: the fix
+command: node bin/titlecheck_journal_tests.mjs
+exit: 0
+
+--- output ---
+PASS  a row from another film does not decide the report
+PASS  the run wrote rows carrying this film's sha
+
+2 passed, 0 failed

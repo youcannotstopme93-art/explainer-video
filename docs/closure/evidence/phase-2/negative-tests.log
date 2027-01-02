@@ -1,0 +1,28 @@
+== SECOND_TEST_ARTEFACTS_TRACKED · e91b712^ (parent)
+# SECOND_TEST_ARTEFACTS_TRACKED — before
+commit: e91b712^
+command: git ls-tree -r --name-only e91b712^ projects/second_test/out | grep -q 'film.mp4'
+exit: 1
+seconds: 0.0
+
+--- output ---
+
+
+== STAGE_LOG_WRITTEN_BY_PRODUCE · 8537aab^ (parent)
+# STAGE_LOG_WRITTEN_BY_PRODUCE — before
+commit: 8537aab^
+command: node bin/produce_tests.mjs
+exit: 1
+seconds: 0.0
+
+--- output ---
+file:///workspace/merged_basira/basira/bin/produce_tests.mjs:16
+import { STAGES, plan, unknownFlags, stageLogDoc } from "./produce.mjs";
+                                     ^^^^^^^^^^^
+SyntaxError: The requested module './produce.mjs' does not provide an export named 'stageLogDoc'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.24.0
