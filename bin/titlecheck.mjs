@@ -220,7 +220,13 @@ export async function titlesInFilm({ film, epDir, systemDir, ep, browser, port, 
           const goldMeasure = inkHeightFromDelta(nowGray, gapGray, BAND.w, BAND.h);
           const goldHeight = goldMeasure.height;
           const whiteHeight = top >= 0 ? bottom - top + 1 : null;
-          const inkHeight = Math.max(whiteHeight || 0, goldHeight || 0) || null;
+          /* The white-line measure reads the EXPECTED layer at an absolute
+           * threshold, so a bright plate counts as glyph: on the cleanroom film it
+           * reported 125 px while the film itself carries 104 px of ink (measured
+           * on the frame at 1.1 s, 2 Jan 2027). The plate-cancelling measure is the
+           * one that answers "how tall are the letters"; the absolute one is kept
+           * only for a frame with no plate reference to subtract. */
+          const inkHeight = goldMeasure.height != null ? goldMeasure.height : (whiteHeight || null);
           const blockHeight = bTop >= 0 ? bBottom - bTop + 1 : null;
           const row = { block: blockId, text: t.text, gold: t.gold || null, moment: m.name, at: +abs.toFixed(2),
             expected_ink_px: c.ink, coverage: c.ink ? +c.coverage.toFixed(3) : null, extra: +c.extra.toFixed(3),

@@ -78,3 +78,13 @@ The fix is technical and belongs here: a graded copy of that clip (shadow lift a
 gain, derived from the source and recorded as such) or a lighter scrim on a plate whose own YAVG is
 under 50, then re-frame and re-render b13. No other block is affected: b28 and b29 are at 87 and 78
 before the grade.
+
+## D-GLYPH-02 — the gate's glyph measure disagrees with the film
+
+Status: OPEN (logged 2 Jan 2027, independent review item 8 follow-up)
+
+- The instrument is proven: `bin/glyph_height_known_tests.mjs` (6/6) reads a 100 px glyph as 100, ignores a thin rule, and reads 100 over a bright plate where the old absolute measure read 171.
+- On the cleanroom film itself, the ink in the title band at 1.1 s measures **104 px** (`engine/title_ink.mjs`, delta against the plate frame) — inside the approved 93–112 window.
+- The gate still reports **125 px over 6 titles** from `renderReport.in_film.titles[].ink_height_px`, which is produced by `bin/titlecheck.mjs` from the EXPECTED layer. Its absolute white-line threshold (`GLYPH_INK`) counts bright plate as glyph.
+- `bin/titlecheck.mjs` now takes `inkHeight` from the plate-cancelling measure when it has one. The gate kept reporting 125, so either the expected-layer path has no plate reference to subtract, or the cached render report survived the code change. Both need to be closed before this item can be called closed.
+- Not closed, not waived: the window (93–112) and the type are untouched, and no number was adjusted.
