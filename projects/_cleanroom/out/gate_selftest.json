@@ -1,0 +1,635 @@
+{
+ "at": "2027-01-02T05:31:03.170Z",
+ "film_sha256": "307eaa405bbdff0be36035f9472c1ff562b774c463afd0ffef5812100dbbd245",
+ "cases": [
+  {
+   "rule": "DELIVERY_1080P",
+   "name": "a 720p film",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "DELIVERY_1080P",
+   "name": "a 1080p film",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a real one-second gap",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a dark scene with a candle (no gap)",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a deliberate 15-frame fade (0.5s)",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a 16-frame gap (0.533s)",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "no scan at all",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_LENGTH_MATCHES_AUDIO",
+   "name": "20.0s recording + 3.0s card, 23.0s film",
+   "expect": "PASS"
+  },
+  {
+   "rule": "FILM_LENGTH_MATCHES_AUDIO",
+   "name": "film stops at the recording, end card gone",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_LENGTH_MATCHES_AUDIO",
+   "name": "film 3s longer than recording plus card",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_LENGTH_MATCHES_AUDIO",
+   "name": "one frame short of recording plus card",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_LENGTH_MATCHES_AUDIO",
+   "name": "no frame count, only a duration",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_LENGTH_MATCHES_AUDIO",
+   "name": "no end-card length recorded",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "BLOCK_BOUNDARIES",
+   "name": "no blocks declared",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "DIGITS_LATIN",
+   "name": "no titles at all",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "TITLE_IN_BLOCK",
+   "name": "no titles at all",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_MISSING_BEFORE_SOURCE",
+   "name": "no materials list",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "ASSETS_REFERENCE_SHA",
+   "name": "no reference manifest",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SFX_BALANCE",
+   "name": "no audio report",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_MATCHES_BUILD",
+   "name": "film hash not recorded",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SFX_SOURCED",
+   "name": "no cue sheet for the mix",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "ENDCARDS",
+   "name": "no end-card set",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "MUSIC_MINUS_19DB",
+   "name": "no music stem",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LOGO_IN_FILM",
+   "name": "logo looked for in the wrong box",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LOGO_IN_FILM",
+   "name": "logo looked for where it is",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NARRATOR_IN_MIX",
+   "name": "a film whose sound is not the narrator",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NARRATOR_IN_MIX",
+   "name": "the narrator's sound is in the film",
+   "expect": "PASS"
+  },
+  {
+   "rule": "TITLE_IN_FILM",
+   "name": "no title check was run",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
+   "name": "no master to compare with",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "FILM_MATCHES_MASTER_AND_ENDCARD_AUDIO",
+   "name": "no film at all",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "LOGO_130",
+   "name": "no logo declared",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "LOGO_130",
+   "name": "a logo with no recorded hash",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "VOICE_SOURCE_UNTOUCHED",
+   "name": "no recorded narrator hash",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "MUSIC_SOURCE_UNTOUCHED",
+   "name": "no music file declared",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a material with no licence",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "NO_SUCCESS_WITHOUT_PROOF",
+   "name": "no gate report for this run",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "YOUTUBE_READONLY",
+   "name": "the code tree is clean",
+   "expect": "PASS"
+  },
+  {
+   "rule": "MASTER_LUFS",
+   "name": "loudness cannot be measured",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "TRUE_PEAK",
+   "name": "true peak cannot be measured",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "MASTER_LUFS",
+   "name": "a master at -9 LUFS",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "MASTER_LUFS",
+   "name": "a master at -16 LUFS",
+   "expect": "PASS"
+  },
+  {
+   "rule": "TRUE_PEAK",
+   "name": "a master peaking at +1.2 dBTP",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "TRUE_PEAK",
+   "name": "a master peaking at -2.4 dBTP",
+   "expect": "PASS"
+  },
+  {
+   "rule": "TITLE_SYNC",
+   "name": "no word alignment",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "TITLE_SYNC",
+   "name": "a title 3s late",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "TITLE_SYNC",
+   "name": "a title whose text is not in the recording",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "TITLE_SYNC",
+   "name": "one title mistimed, one text missing",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "TITLE_SYNC",
+   "name": "a title on its word",
+   "expect": "PASS"
+  },
+  {
+   "rule": "TITLE_SYNC",
+   "name": "a title timed in its block, not the film",
+   "expect": "PASS"
+  },
+  {
+   "rule": "TITLE_IN_BLOCK",
+   "name": "a title with a negative duration",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "ARABIC_SHAPING",
+   "name": "a glyph report that says nothing about connection",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "ARABIC_RTL",
+   "name": "the renderer declares no direction",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "ARABIC_SHAPING",
+   "name": "no glyph report",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "no subscribe asset declared",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "no materials list",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "RENDER_COMPLETE",
+   "name": "a block with no status",
+   "expect": "NOT_PASS"
+  },
+  {
+   "rule": "BUILD_GATE_SETTINGS_MATCH",
+   "name": "no build settings at all",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "SHOT_LIST_APPROVED",
+   "name": "no approved shot list",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_GENERATED_AS_DOCUMENT",
+   "name": "a generated item shown as a document",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_WEAK_VIDEO_FOR_RATIO",
+   "name": "no video materials",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "TEMPLATE_NOT_REPEATED",
+   "name": "one template everywhere",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "GATE_TESTED_ON_GOOD_AND_BAD",
+   "name": "no selftest record",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "BLOCK_TIMING_LOG",
+   "name": "no render report",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "RUN_FILES_SEPARATE",
+   "name": "output inside the reference assets",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "MAP_SELF_DRAWING",
+   "name": "an episode with no map",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "GRADE_IDENTITY",
+   "name": "the episode names no grade",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "VISIBLE_GLYPH_HEIGHT",
+   "name": "no title measurement",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "VISIBLE_GLYPH_HEIGHT",
+   "name": "no title measurement",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "AUDIO_BUS_MEASURED",
+   "name": "the bus measured inside the margin on the film",
+   "expect": "PASS"
+  },
+  {
+   "rule": "AUDIO_BUS_MEASURED",
+   "name": "a stem whose bytes changed since the mix",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "AUDIO_BUS_MEASURED",
+   "name": "no audio report at all",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_EPISODE_ABSOLUTE_PATHS",
+   "name": "the system tree as delivered",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_EPISODE_ABSOLUTE_PATHS",
+   "name": "a system file carrying an episode path",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a complete licensed material",
+   "expect": "PASS"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a material whose file is gone",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a licence of \"unverified\"",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a hash that is not the file's",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "an asset the owner supplied",
+   "expect": "PASS"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "an owner-supplied asset with no declaration",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "an ownership hash that is not the file's",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a generated asset with its tool and terms",
+   "expect": "PASS"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a generated asset with no terms recorded",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a material with no source at all",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "the owner's documented exemption",
+   "expect": "EXEMPT_OWNER_APPROVED"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "a complete licensed material",
+   "expect": "PASS"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "a licence of \"unverified\"",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "a material whose file is gone",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a material whose only provenance is its file path",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a licence string its own status calls unverified",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a rights statement that names no licence",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a licence written as n/a",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "an unnamed licence object",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a licence object that carries its name",
+   "expect": "PASS"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "a material whose only provenance is its file path",
+   "expect": "UNVERIFIED"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "a declared list that is not on disk",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a list mixing licensed, owner and generated",
+   "expect": "PASS"
+  },
+  {
+   "rule": "MATERIAL_SOURCE_BEFORE_BUILD",
+   "name": "a list mixing licensed, owner and generated",
+   "expect": "PASS"
+  },
+  {
+   "rule": "LICENSE_EVERY_ASSET",
+   "name": "a mixed list that also carries an exemption",
+   "expect": "EXEMPT_OWNER_APPROVED"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "declared, but no keyed layer was built",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a keyed layer, but the film has no button",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "the button really on the film",
+   "expect": "PASS"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a subscribe asset whose bytes changed",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "an appearance four times longer than the button on the film",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_SUCCESS_WITHOUT_PROOF",
+   "name": "one earlier run only",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_SUCCESS_WITHOUT_PROOF",
+   "name": "two earlier runs, same verdict",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_SUCCESS_WITHOUT_PROOF",
+   "name": "two earlier runs that disagree",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_SUCCESS_WITHOUT_PROOF",
+   "name": "earlier runs on a different film",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_SUCCESS_WITHOUT_PROOF",
+   "name": "this run's own entry in the history",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a 15-minute film with one appearance at 5:00",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a 15-minute film with both appearances",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a 8.3-minute film with one appearance at 5:00",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a 15.4-minute film with the button at 5:00 and 10:00",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SUBSCRIBE_BUTTON",
+   "name": "a 15.4-minute film with the button only at 10:00",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SPEC_SCOPE",
+   "name": "every spec in scope, none of the old wording present",
+   "expect": "PASS"
+  },
+  {
+   "rule": "SPEC_SCOPE",
+   "name": "a decision scoped to a different episode is counted, not failed",
+   "expect": "PASS"
+  },
+  {
+   "rule": "SPEC_SCOPE",
+   "name": "a decision with no scope at all",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SPEC_SCOPE",
+   "name": "an old episode's wording inside this episode",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SHOT_LIST_APPROVED",
+   "name": "a shot list the agent approved itself",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "SHOT_LIST_APPROVED",
+   "name": "a shot list the owner approved",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a one-second real gap",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a candle in a black room",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a lantern room darker than the threshold",
+   "expect": "PASS"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "forty sudden half-second cuts",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "one sudden half-second cut",
+   "expect": "FAIL"
+  },
+  {
+   "rule": "NO_BLACK_FRAMES",
+   "name": "a deliberate fade, ramp measured",
+   "expect": "PASS"
+  }
+ ],
+ "passed": 134,
+ "failed": 0,
+ "total": 134,
+ "summary": "PASS"
+}
