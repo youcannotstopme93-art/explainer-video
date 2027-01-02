@@ -27,6 +27,7 @@ import { normaliseMaterials } from "../engine/materials.mjs";
 import { assertCovered } from "./material_coverage.mjs";
 import { journalName, codeDigest, inputsDigest } from "../engine/gate_journal.mjs";
 import { sealed, verifySeal } from "../engine/evidence_seal.mjs";
+import { downgradeFast } from "../engine/gate_mode.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
@@ -158,6 +159,7 @@ const CHUNKS = path.join(OUT, "chunks");
 for (const d of [OUT, FRAMES, CHUNKS]) fs.mkdirSync(d, { recursive: true });
 const FPS = EP.fps || 30, W = EP.width || 1920, H = EP.height || 1080;
 const sha256 = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+
 const log = (...a) => console.log("[basira]", ...a);
 const run = (cmd, a) => new Promise((res, rej) => {
   const p = spawn(cmd, a, { stdio: ["ignore", "ignore", "pipe"] });
@@ -1017,7 +1019,11 @@ async function gate(film) {
   // the summary must describe the items that ship, not an earlier pass over
   // the same rules. Derive both from items2 in one place.
   const summary = summarize(items2);
-  report.decision = summary.decision;
+  /* A fast run measures half the blocks. Its verdict is a development reading,
+   * never a delivery: it is downgraded here, so no lock, no audit entry and no
+   * history line can carry a fast PASS (independent audit, 2 Jan 2027). */
+  report.decision = downgradeFast(summary.decision, FAST);
+  if (FAST && summary.decision !== report.decision) report.decision_note = "a fast run measured half the blocks — not a delivery verdict";
   report.counts = summary.counts;
   report.self_check = verifyReport(report);
   writeGateReport(report.decision);

@@ -1,5 +1,5 @@
 {
-  "written_at": "2027-01-02T04:22:49.352Z",
+  "written_at": "2027-01-02T04:23:17.793Z",
   "root": "/workspace/merged_basira/basira",
   "files": {
     "basira-gfx/mk.py": {
@@ -47,8 +47,8 @@
       "bytes": 3355
     },
     "bin/basira_v2.mjs": {
-      "sha256": "108f08332b233a18493ed371b0e72c8bbb4891a3e3fc3def6656cd080362ade4",
-      "bytes": 73204
+      "sha256": "e2d37f6768d3e79ada27c8347640bb2f83b141eeda9e13e3c8fb702f76a1eca4",
+      "bytes": 73660
     },
     "bin/bindings_consistency_tests.mjs": {
       "sha256": "16038cc972ccd2b004ead8849a534f6b51381685d3c10b1ed933748cee6d61a1",
@@ -229,6 +229,10 @@
     "bin/evidence_seal_tests.mjs": {
       "sha256": "25adbcecea4cd48225ce3264dedc84ee0c3f698698c5460caf555b522b3a418c",
       "bytes": 2910
+    },
+    "bin/fast_mode_tests.mjs": {
+      "sha256": "9178e1aeb50e2d252f0fc2423f0e4c233743661147bc1b6ccf5edae0dd47d71f",
+      "bytes": 907
     },
     "bin/film_evidence.mjs": {
       "sha256": "9ed4d8057220fd0a2e068e9150ea91ab37301046950bff5272164aa9dd602623",
@@ -889,6 +893,10 @@
     "engine/gate_limits.js": {
       "sha256": "f5479652871230de4fe19d86fbbdfbc0c58daf75e2aef9d72d780bb7a83b988b",
       "bytes": 1695
+    },
+    "engine/gate_mode.mjs": {
+      "sha256": "f3bca844c9e3a7fcd5e35b7f209803c97761c05150270df331a68159dab95323",
+      "bytes": 330
     },
     "engine/generated_video_rule.js": {
       "sha256": "4a687a30ce5cbe98d2f380c56c15b17ffb4f4fa9a519f34502d4913eeb03cb78",
