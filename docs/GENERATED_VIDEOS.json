@@ -1,118 +1,212 @@
 {
  "at": "2027-01-02",
- "method": "every clip episode.json declares in generatedBindings and unusedGenerated, resolved by name inside the project (out/ excluded) and hashed on disk, compared with the sha256 the episode records",
+ "method": "every video-*.mp4 and flow_*.mp4 under projects/roanoke_v6 (out/ excluded), plus every name episode.json declares in generatedBindings, unusedGenerated and as a block plate; each hashed and probed for duration on disk; a declared name with no file is missing",
  "counts": {
-  "bindings": 11,
-  "unused": 2,
-  "total": 13,
-  "present": 11,
-  "missing": 2,
-  "hash_mismatch": 0
+  "on_tree": 12,
+  "declared": 13,
+  "present_used": 11,
+  "present_unused": 1,
+  "missing": 2
  },
  "rows": [
   {
-   "block": "b01",
-   "clip": "flow_01_island_aerial-957f2230.mp4",
+   "name": "flow_01_island_aerial-957f2230.mp4",
    "path": "media/downloads/flow_01_island_aerial-957f2230.mp4",
-   "sha256_on_disk": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
-   "sha256_recorded": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
-   "state": "present"
+   "sha256": "78c04dfa9abd4f50948cab0a9e3acb8255bdcbceedae8b8064a7f47addf101b9",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b01"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b03",
-   "clip": "flow_03_settlement-bd5a9c46.mp4",
-   "path": "media/downloads/flow_03_settlement-bd5a9c46.mp4",
-   "sha256_on_disk": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
-   "sha256_recorded": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
-   "state": "present"
-  },
-  {
-   "block": "b04",
-   "clip": "flow_02_arrival-7b62b85a.mp4",
+   "name": "flow_02_arrival-7b62b85a.mp4",
    "path": "media/downloads/flow_02_arrival-7b62b85a.mp4",
-   "sha256_on_disk": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
-   "sha256_recorded": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
-   "state": "present"
+   "sha256": "baae4748775bb1fab6ff2648b3348060f4ad8c69ecceee49d4725ebc9024d649",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b04"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b16",
-   "clip": "video-713faf2b.mp4",
-   "path": "media/downloads/video-713faf2b.mp4",
-   "sha256_on_disk": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
-   "sha256_recorded": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
-   "state": "present"
+   "name": "flow_03_settlement-bd5a9c46.mp4",
+   "path": "media/downloads/flow_03_settlement-bd5a9c46.mp4",
+   "sha256": "502b0ea6bd0f612c82a39e2ce35fcef840371dfef209653febff6b7d8295a57c",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b03"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b18",
-   "clip": "video-e98d4c72.mp4",
-   "path": "media/downloads/video-e98d4c72.mp4",
-   "sha256_on_disk": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
-   "sha256_recorded": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
-   "state": "present"
+   "name": "video-37130f7f.mp4",
+   "path": null,
+   "sha256": null,
+   "seconds": null,
+   "state": "declared, missing from the tree",
+   "blocks": [],
+   "roles": [
+    "unused"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b13",
-   "clip": "video-473cf4ea.mp4",
+   "name": "video-473cf4ea.mp4",
    "path": "media/downloads/video-473cf4ea.mp4",
-   "sha256_on_disk": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
-   "sha256_recorded": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
-   "state": "present"
+   "sha256": "63a549a76cd5a59867266dbf52bccb041d461c67b017adb473e0ae089db25720",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b13"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b07",
-   "clip": "video-8c99e4f8.mp4",
+   "name": "video-713faf2b.mp4",
+   "path": "media/downloads/video-713faf2b.mp4",
+   "sha256": "848879d59c3818b5b436d76c9dc1a072cf7223f91295c4833b6eab8994a1e5b4",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b16"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
+  },
+  {
+   "name": "video-8c99e4f8.mp4",
    "path": "media/downloads/video-8c99e4f8.mp4",
-   "sha256_on_disk": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
-   "sha256_recorded": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
-   "state": "present"
+   "sha256": "46516e31e73a661726333606b0ad97c8203b02ae71161cda055a669022d37cca",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b07"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b17",
-   "clip": "video-e0557356.mp4",
-   "path": "media/downloads/video-e0557356.mp4",
-   "sha256_on_disk": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "sha256_recorded": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
-   "state": "present"
+   "name": "video-8f04c265.mp4",
+   "path": "media/downloads/video-8f04c265.mp4",
+   "sha256": "42364097e8daa7a6d9b013b0a86b5e4815901c978b0220217f99bcc547b542e0",
+   "seconds": 5.03,
+   "state": "present, unused",
+   "blocks": [],
+   "roles": [],
+   "drop_folder": true
   },
   {
-   "block": "b08",
-   "clip": "video-f508b55c.mp4",
-   "path": "media/video-f508b55c.mp4",
-   "sha256_on_disk": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
-   "sha256_recorded": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
-   "state": "present"
+   "name": "video-d0565560.mp4",
+   "path": null,
+   "sha256": null,
+   "seconds": null,
+   "state": "declared, missing from the tree",
+   "blocks": [],
+   "roles": [
+    "unused"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b15",
-   "clip": "video-dba364f7.mp4",
+   "name": "video-dba364f7.mp4",
    "path": "media/video-dba364f7.mp4",
-   "sha256_on_disk": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
-   "sha256_recorded": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
-   "state": "present"
+   "sha256": "572a5a3bdcc2fc99c3abe52f8c1f236d9801e2696772577eea0b7793d6656962",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b15"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   },
   {
-   "block": "b20",
-   "clip": "video-fe6dc819.mp4",
+   "name": "video-e0557356.mp4",
+   "path": "media/downloads/video-e0557356.mp4",
+   "sha256": "3b232d6b48b4935fe3a322ffd86d0fe56b057ee2ee94ad379a4ed2aa175b038f",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b17"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
+  },
+  {
+   "name": "video-e98d4c72.mp4",
+   "path": "media/downloads/video-e98d4c72.mp4",
+   "sha256": "92e213d69974b9fba06327661752be31fb8fcd5691815eb6a414baada5a82da9",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b18"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
+  },
+  {
+   "name": "video-f508b55c.mp4",
+   "path": "media/video-f508b55c.mp4",
+   "sha256": "96cd1106de8c29bec8aa80d048face54800305addec0fa7d2336c382caafa775",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b08"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
+  },
+  {
+   "name": "video-fe6dc819.mp4",
    "path": "media/video-fe6dc819.mp4",
-   "sha256_on_disk": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
-   "sha256_recorded": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
-   "state": "present"
-  },
-  {
-   "block": null,
-   "clip": "video-37130f7f.mp4",
-   "path": null,
-   "sha256_on_disk": null,
-   "sha256_recorded": "b4222fa5b79a1df027d4b621df018cfde81e55dcdf2e88ea6bc4a4f4c9472393",
-   "state": "missing (unused)"
-  },
-  {
-   "block": null,
-   "clip": "video-d0565560.mp4",
-   "path": null,
-   "sha256_on_disk": null,
-   "sha256_recorded": "0c75781ff515c1beaa5191570c6557d8825498ef439ad00faadd1b26d027a0ee",
-   "state": "missing (unused)"
+   "sha256": "e883be377947d3a88b7f0d1107793fad071614a93696bfd9779c1c2e63d259d8",
+   "seconds": 5.03,
+   "state": "present, used",
+   "blocks": [
+    "b20"
+   ],
+   "roles": [
+    "binding",
+    "plate"
+   ],
+   "drop_folder": true
   }
  ]
 }
