@@ -1,7 +1,7 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "d78771f982ca9095adbaec539132447d32df7525",
- "generated_at_head": "d78771f982ca9095adbaec539132447d32df7525",
+ "head": "95558744b2a0bc1e8ed7c3ed54a661e8227a14c3",
+ "generated_at_head": "95558744b2a0bc1e8ed7c3ed54a661e8227a14c3",
  "summary": {
   "rows": 96,
   "defects": 82,
@@ -11,8 +11,8 @@
   "distinct_defects": 56,
   "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
-  "closure_says_closed": 8,
-  "both_closed": 6,
+  "closure_says_closed": 9,
+  "both_closed": 7,
   "closed_one_side_only": [
    {
     "id": "C-01",
@@ -296,11 +296,6 @@
    },
    {
     "id": "EPISODE_ONLY_RULES",
-    "reviewer_status": "VERIFIED",
-    "closure_status": "OPEN"
-   },
-   {
-    "id": "P0_FIRST_RUN_PROOF",
     "reviewer_status": "VERIFIED",
     "closure_status": "OPEN"
    },
@@ -1722,7 +1717,7 @@
    },
    "maps_to": "C-08",
    "kind": "defect",
-   "closure_status": "OPEN",
+   "closure_status": "CLOSED",
    "remaining": "القياس على جهاز المالك",
    "run_log": []
   },
