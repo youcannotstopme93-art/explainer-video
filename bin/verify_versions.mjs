@@ -166,6 +166,8 @@ for (const f of FILES) {
 
 if (bad) {
   console.error(`\nREFUSED: ${bad} of ${FILES.length} files do not match VERSIONS.lock — this build is not the reviewed build`);
+  console.error(`  a file changed since the lock was written. If the change is intended, record it: node bin/verify_versions.mjs --write-lock`);
+  console.error(`  then run this check again before building. Nothing is built on an unrecorded change.`);
   process.exit(1);
 }
 const sup = Object.entries(lock.superseded || {});
