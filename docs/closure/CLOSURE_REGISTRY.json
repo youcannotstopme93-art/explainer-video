@@ -1,9 +1,9 @@
 {
  "note": "Every item with its status and its seven elements. A digest is tied to the commit that earned it (sha_at_commit) and is checked there, not at HEAD.",
- "head": "5fac5117ab54d5973cc6f7a0bac23dbfae65fbf5",
- "generated_at_head": "5fac5117ab54d5973cc6f7a0bac23dbfae65fbf5",
- "code_commit_tested": "5fac5117ab54d5973cc6f7a0bac23dbfae65fbf5",
- "generated_at": "2027-01-02T12:20:02.393Z",
+ "head": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
+ "generated_at_head": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
+ "code_commit_tested": "33f75c12b5efff600c36f3c5b87d93a4c8d5c3af",
+ "generated_at": "2027-01-02T12:21:36.586Z",
  "constraints": [
   {
    "id": "MEASURE_BOX_CEILING",
@@ -477,32 +477,34 @@
   },
   {
    "id": "CODE_DIGEST",
-   "status": "OPEN",
+   "status": "CLOSED",
    "phase": "1",
    "title": "codeDigest names the code that ran",
-   "root_cause": "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture — the commit that carries the fix",
-   "fix_commit": "dabcd74",
+   "root_cause": "at 38bab1b^ codeDigest hashed every file in bin, engine and config including the tests, so adding one test moved the digest and invalidated every stored measurement and every seal on an unchanged film (engine/gate_journal.mjs)",
+   "fix_commit": "38bab1b",
    "files": [
-    "VERSIONS.lock",
-    "bin/constitution_v2.mjs",
-    "bin/gate_wiring_tests.mjs",
-    "bin/selftest_record_tests.mjs",
+    "bin/code_digest_tests.mjs",
     "engine/gate_journal.mjs"
    ],
-   "sha_file": "bin/constitution_v2.mjs",
-   "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+   "sha_file": "engine/gate_journal.mjs",
+   "sha256": "fb5d1a91fdec747ea62a17d3fbc5194acebc43bb1481e845cf28d2d869382523",
    "sha_at_commit": {
-    "commit": "dabcd74",
-    "file": "bin/constitution_v2.mjs",
-    "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+    "commit": "38bab1b",
+    "file": "engine/gate_journal.mjs",
+    "sha256": "a28749716ddc6c82b421e991992a2a804068fad178b88860676c5cb1e8843b09"
    },
-   "positive_test": "bin/gate_wiring_tests.mjs — run on the fix commit",
-   "negative_test": "",
-   "adversarial_test": "",
-   "exit_before": null,
-   "exit_after": null,
-   "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-CODE_DIGEST, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-   "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+   "positive_test": "bin/code_digest_tests.mjs at HEAD: exit 0 — adding a test file leaves the digest at 3ffffcee0c38, changing a runtime file moves it to 2348732bfa20, and a tree missing two directories still yields a digest (docs/evidence/CODE_DIGEST/after.log)",
+   "negative_test": "the same test file against git archive 8a3de729 (38bab1b^) in /tmp/before-cd: exit 1 — adding a test moves the digest from 8327cde829cb to d02d40d5870a (docs/evidence/CODE_DIGEST/before.log)",
+   "adversarial_test": "on a real film, a test file added to the system tree after the measurement: the next run still reads the sealed cache — black gaps: 4 (cached for this film, seal verified) — instead of measuring again, because the digest did not move when nothing that runs changed",
+   "exit_before": 1,
+   "exit_after": 0,
+   "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+   "fix_commit_match": "code — 38bab1b is the commit that excludes tests from codeDigest (git log -S with the review comment in engine/gate_journal.mjs); the parent digests every file. The earlier dabcd74 was a keyword match and is replaced",
+   "impact_review": "on a real film — projects/second_test/out/film.mp4, 832,880 bytes, sha f5778bd43c9649be — two gate runs on a copy of the HEAD system tree: the first measures 4 gaps, then a test file is added and the second run still finds the sealed cache valid and measures the same four gaps in pass 2",
+   "evidence": [
+    "docs/evidence/CODE_DIGEST/before.log",
+    "docs/evidence/CODE_DIGEST/after.log"
+   ]
   },
   {
    "id": "GATE_TESTED",
