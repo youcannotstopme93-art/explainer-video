@@ -1,9 +1,16 @@
 # Titles and font — status on HEAD
 
 Repository `youcannotstopme93-art/explainer-video`, branch `roanoke-v6`.
-**This file describes commit `fa5e4c5a00c1a555682eae4ccfc58534f2d65970`** and nothing later. It is
-regenerated from the tree, the tests and the measurements at that commit. Any document in this repo
-that names another SHA is older than this one.
+**This file was generated from the tree at `df513b22e58f2e176b12145774d55c578b7be0ec`** and is carried
+by the commit that adds it, which changes nothing but documents. Every number in it was measured on
+that tree; any document in this repo that names another SHA is older than this one.
+
+`PROJECT_INVENTORY.json`, `AUDIT_REPORT.md` and `docs/VIDEO_INVENTORY.json` were regenerated at the same
+tree. Their two video counts (46 and 44) are not two answers to one question: 46 is every file under
+`media/` in its subdirectories, named by the episode or not, and 44 is every distinct path episode.json
+names, which reaches outside `media/` to 16 archive stills and misses the three `media/video-*.mp4` the
+walk does not visit. 25 are in both, 21 only in the audit, 19 only in the inventory, 65 in the union.
+The reconciliation, path by path, is in `docs/VIDEO_INVENTORY.json → reconciliation`.
 
 Two tracks, kept apart (owner, 2 Jan 2027 02:34). **A** is closing technical gaps in titles, elements
 and gates, with evidence and tests. **B** is producing the episode's graphics — the drawing, the maps,
