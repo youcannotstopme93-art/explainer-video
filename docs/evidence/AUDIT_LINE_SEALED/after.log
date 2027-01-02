@@ -1,0 +1,24 @@
+# AUDIT_LINE_SEALED — after the fix
+
+item: AUDIT_LINE_SEALED (phase 1)
+fix commit: d1ebeb8
+test file (identical on both sides): bin/audit_line_sealed_tests.mjs sha256 69159e504b305220a4258d6902df4e8ba6302648ac30df84ba61d1d630459102
+command: cd <repo> && node bin/audit_line_sealed_tests.mjs
+cwd: repo root · HEAD: 35578dbb5d60a205f61df4859c2a9b125f3bbb66
+date: 2027-01-02T14:18:22+02:00
+
+```
+PASS a sealed PASS line on disk, with no entry from this run, is not a pass — UNVERIFIED: no audit entry from this run in memory — a file on disk is a human record, not evidence that this run wrote it
+PASS a forged line pasted after a real one does not flip the verdict — FAIL: this run's audit entry records exit 1 — a gate that did not exit clean did not let this film through
+PASS a genuine entry from this run passes — PASS: this run's entry: episode.mp4 038fe897f450 · node bin/basira_v2.mjs projects/x --only=gate · exit 0 · PASS · allowed by every mandatory rule PASS
+PASS a line from another run cannot carry this run — FAIL: this run's audit entry carries run run-Z, not this run (run-A)
+
+all cases pass
+```
+exit code: 0
+
+impact review on a real film: projects/second_test/out/film.mp4, 832,880 bytes, sha256 f5778bd43c9649be…
+command: node bin/basira_v2.mjs /tmp/as-real --only=gate --gate-fast   (exit 1, gate verdict FAIL)
+the audit line the gate wrote for that film (out/gate_audit.jsonl, last line):
+  run 362779bf163e4be409544b1c · film_sha256 f5778bd43c96 · exit_code 1 · result FAIL · sealed (__seal a3a35b8388b0)
+verifySeal on that line with this tree: true

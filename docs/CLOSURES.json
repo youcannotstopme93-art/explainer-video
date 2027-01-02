@@ -371,32 +371,39 @@
     },
     {
       "id": "AUDIT_LINE_SEALED",
-      "status": "OPEN",
+      "status": "CLOSED",
       "phase": "1",
       "title": "the audit line is sealed",
-      "root_cause": "the selftest record is required to be sealed and bound, and gate_wiring builds its own fixture — the commit that carries the fix",
-      "fix_commit": "dabcd74",
+      "root_cause": "at d1ebeb8^ the rule check_gate_audit_log read the last sealed line of out/gate_audit.jsonl and trusted it: the seal is symmetric, so anyone can call seal() and paste a line that verifies, and a forged PASS line after a real FAIL line turned the rule back to PASS — a file on disk was taken as evidence that this run wrote it",
+      "fix_commit": "d1ebeb8",
       "files": [
-        "VERSIONS.lock",
+        "bin/audit_line_sealed_tests.mjs",
         "bin/constitution_v2.mjs",
-        "bin/gate_wiring_tests.mjs",
-        "bin/selftest_record_tests.mjs",
-        "engine/gate_journal.mjs"
+        "engine/evidence_seal.mjs"
       ],
       "sha_file": "bin/constitution_v2.mjs",
-      "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7",
+      "sha256": "32a533e76d8d7901c161069a79a80a4507794dc95ac28017bb31abf2d0c9ef8b",
       "sha_at_commit": {
-        "commit": "dabcd74",
+        "commit": "d1ebeb8",
         "file": "bin/constitution_v2.mjs",
-        "sha256": "35691812e8250e46ca38fdfa95bc2956bced921f4e5c9859d5d32ba11e4a37a7"
+        "sha256": "639cc0874e0e9e810f866ffdc0b9f01adf41f25ab747c0feedf445faf9fc662e"
       },
-      "positive_test": "bin/gate_wiring_tests.mjs — run on the fix commit",
-      "negative_test": "",
-      "adversarial_test": "",
-      "exit_before": null,
-      "exit_after": null,
-      "next_step": "measured before/after with git archive dabcd74^ into /tmp/before-AUDIT_LINE_SEALED, then the same suite on the fix commit; nothing here is claimed until those two logs exist",
-      "fix_commit_match": "keyword — the commit was found by matching the item's keyword in the log, not by reading its diff; verify before this record is used as proof"
+      "positive_test": "bin/audit_line_sealed_tests.mjs at HEAD: exit 0 — a genuine entry from this run passes (PASS), while a sealed PASS line on disk with no entry from this run is UNVERIFIED and a forged line pasted after a real FAIL line stays FAIL (docs/evidence/AUDIT_LINE_SEALED/after.log)",
+      "negative_test": "the same test file against git archive 153a32e (d1ebeb8^) in /tmp/before-audit: exit 1, two cases failed — the file alone passes and the forged line flips the verdict to PASS (docs/evidence/AUDIT_LINE_SEALED/before.log)",
+      "adversarial_test": "a forged PASS line sealed with the public seal() and pasted after a real FAIL line for the same run does not flip the verdict (FAIL, exit 1 recorded); a sealed line claiming another run cannot stand in for this run",
+      "exit_before": 1,
+      "exit_after": 0,
+      "next_step": "measured pair recorded; the record is pinned to the commit that carries the test",
+      "fix_commit_match": "code — d1ebeb8 is the commit that moves check_gate_audit_log from the file to ctx.auditEntry (git log -S auditEntry -- bin/constitution_v2.mjs); 153a32e sealed the lines and is the first half. The earlier dabcd74 was a keyword match and is replaced",
+      "fix_commits": [
+        "153a32e",
+        "d1ebeb8"
+      ],
+      "impact_review": "on a real film — projects/second_test/out/film.mp4, 832,880 bytes, sha f5778bd43c9649be… — the gate wrote a sealed audit line (run 362779bf163e, exit_code 1, result FAIL, __seal a3a35b8388b0) and verifySeal returns true on it; the rule now judges that in-memory entry, so the FAIL cannot be turned into a PASS by editing the file",
+      "evidence": [
+        "docs/evidence/AUDIT_LINE_SEALED/before.log",
+        "docs/evidence/AUDIT_LINE_SEALED/after.log"
+      ]
     },
     {
       "id": "FIRST_RUN_PROOF",

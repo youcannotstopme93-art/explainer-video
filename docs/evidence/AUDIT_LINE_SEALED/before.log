@@ -1,0 +1,21 @@
+# AUDIT_LINE_SEALED — before the fix
+
+item: AUDIT_LINE_SEALED (phase 1)
+tree: git archive 153a32eeda29939745e5a1f0791d729079ef92ed (parent of the fix commit d1ebeb8) extracted to /tmp/before-audit
+fix commit under test: d1ebeb8 "fix(audit): the rule judges the entry this run built in memory, not a line from a file"
+test file (identical on both sides): bin/audit_line_sealed_tests.mjs sha256 69159e504b305220a4258d6902df4e8ba6302648ac30df84ba61d1d630459102
+command: cd /tmp/before-audit && node bin/audit_line_sealed_tests.mjs
+cwd: /tmp/before-audit · HEAD: 153a32eeda29939745e5a1f0791d729079ef92ed (the tree is the archive of that commit)
+date: 2027-01-02T14:18:22+02:00
+
+```
+FAIL a sealed PASS line on disk, with no entry from this run, is not a pass — PASS: 1 audit entries · newest: episode.mp4 038fe897f450 · node bin/basira_v2.mjs projects/x --only=gate · exit 0 · PASS · allowed by every mandatory rule PASS
+FAIL a forged line pasted after a real one does not flip the verdict — PASS: 2 audit entries · newest: episode.mp4 038fe897f450 · node bin/basira_v2.mjs projects/x --only=gate · exit 0 · PASS · allowed by every mandatory rule PASS
+PASS a genuine entry from this run passes — PASS: 1 audit entries · newest: episode.mp4 038fe897f450 · node bin/basira_v2.mjs projects/x --only=gate · exit 0 · PASS · allowed by every mandatory rule PASS
+PASS a line from another run cannot carry this run — FAIL: the newest audit entry belongs to run run-Z, not this run (run-A) — a record of another run is not a record of this one
+
+2 case(s) failed
+```
+exit code: 1
+
+the defect: the rule reads the last sealed line of out/gate_audit.jsonl. A hand-written line sealed with the public seal() — for a film it never judged — passes the rule, and a forged PASS line pasted after a real FAIL line flips the verdict.
