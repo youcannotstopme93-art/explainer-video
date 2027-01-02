@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const arg = (k, d) => { const a = process.argv.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=")[1] : d; };
-const OUT = path.resolve(arg("out", path.join(ROOT, "..", "evidence_bundle")));
+const OUT = path.resolve(arg("out", path.join(ROOT, "docs", "evidence")));
 const MANIFEST = path.join(ROOT, "docs", "EVIDENCE.json");
 const head = () => spawnSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
 const shaAt = (commit, file) => {
@@ -33,6 +33,8 @@ const shaAt = (commit, file) => {
 const relock = () => spawnSync("node", [path.join(ROOT, "bin", "verify_versions.mjs"), "--write-lock"], { cwd: ROOT, encoding: "utf8" });
 
 fs.mkdirSync(OUT, { recursive: true });
+/* the logs live in the tree so a reviewer who runs nothing can read every exit
+ * code from the repository itself (owner, 2 Jan 2027) */
 const items = JSON.parse(fs.readFileSync(MANIFEST, "utf8")).items || [];
 const index = [];
 const stamp = head();
