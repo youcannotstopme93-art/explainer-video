@@ -4226,52 +4226,6 @@
    ],
    "elements": [
     {
-     "id": "b17.il",
-     "type": "illustration",
-     "in": 7.852,
-     "out": 16.852,
-     "hold": 9,
-     "rect": {
-      "x": 360,
-      "y": 140,
-      "w": 1200,
-      "h": 520
-     },
-     "source": {
-      "line": "the words spoken in this block",
-      "text": "1602 المركب ما وصلتش جيلبرت نزل الشاطئ وايت ما رجعش كرواتوان إيه أصلاً؟ ومانتيو كان منهم اسم مكان واسم ناس"
-     },
-     "data": {
-      "viewBox": [
-       400,
-       300
-      ],
-      "caption": "بعت",
-      "shapes": [
-       {
-        "kind": "text",
-        "x": 200,
-        "y": 120,
-        "text": "مكان",
-        "size": 40,
-        "fill": "gold"
-       },
-       {
-        "kind": "text",
-        "x": 200,
-        "y": 200,
-        "text": "ناس",
-        "size": 40,
-        "fill": "gold"
-       }
-      ]
-     },
-     "anchor": {
-      "word": "بعت",
-      "at": 487.852
-     }
-    },
-    {
      "id": "b17.timeline1",
      "type": "timeline",
      "in": 0.26,
