@@ -176,11 +176,18 @@ add("VISIBLE_GLYPH_HEIGHT", "no title measurement", { renderReport: { blocks: []
     const out = path.join(dir, "out"), aud = path.join(out, "audio");
     fs.mkdirSync(aud, { recursive: true });
     const tone = (freq, gain, dst) => spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", `sine=frequency=${freq}:duration=4:sample_rate=48000`, "-af", `volume=${gain}dB`, "-c:a", "pcm_s16le", dst]);
-    const voice = path.join(aud, "voice.wav"), bus = path.join(aud, "sfx_bus.wav"), sum = path.join(aud, "mix_sum.wav");
-    tone(220, -12, voice); tone(900, -30, bus);
+    /* the pipeline's own tools read the stems where the build writes them:
+     * out/audio/stems/voice.wav and out/audio/sfx_bus.wav */
+    fs.mkdirSync(path.join(aud, "stems"), { recursive: true });
+    const voice = path.join(aud, "stems", "voice.wav"), bus = path.join(aud, "sfx_bus.wav"), sum = path.join(aud, "mix_sum.wav");
+    tone(220, -12, voice); tone(900, -24, bus);   // the bus sits 12 LU under the narrator
     spawnSync("ffmpeg", ["-v", "error", "-y", "-i", voice, "-i", bus, "-filter_complex", "amix=inputs=2:duration=longest:normalize=0", "-c:a", "pcm_s16le", sum]);
     const film = path.join(out, "episode.mp4");
     spawnSync("ffmpeg", ["-v", "error", "-y", "-i", fixFilm, "-i", sum, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", film]);
+    /* the rule is measured cue by cue, so the fixture declares its cue: a film with
+     * no cue file has no per-cue measurement and can only be UNVERIFIED, never the
+     * PASS this case exists to prove */
+    fs.writeFileSync(path.join(dir, "sfx-cues.json"), JSON.stringify([{ at: 1.0, file: path.basename(bus), level_db: -24 }]));
     if (report) fs.writeFileSync(path.join(out, "audio_report.json"), JSON.stringify({
       stems: { voice: { file: path.relative(dir, voice), sha256: sha(voice) }, sfx: { file: path.relative(dir, bus), sha256: busSha || sha(bus) },
         music: null, sum: { file: path.relative(dir, sum), sha256: sha(sum) } },

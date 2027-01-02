@@ -12,7 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { STAGES, plan } from "./produce.mjs";
+import { STAGES, plan, unknownFlags } from "./produce.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -22,9 +22,14 @@ const run = (args, cwd = ROOT) => spawnSync("node", [path.join(ROOT, "bin", "pro
 
 /* 1 · the plan is the cycle, in order, and nothing is missing */
 const ids = STAGES.map((s) => s.id);
-ok("the cycle is verify, episode, frames, render, mix, encode, assemble, gate, delivery",
-  JSON.stringify(ids) === JSON.stringify(["verify", "episode", "frames", "render", "mix", "encode", "assemble", "gate", "delivery"]), ids.join(","));
-ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "mix").map((s) => s.id)) === JSON.stringify(["frames", "render", "mix"]));
+ok("the cycle is verify, selftest, episode, frames, render, measure, elements, mix, encode, assemble, gate, delivery", ids.join(",") === "verify,selftest,episode,frames,render,measure,elements,mix,encode,assemble,gate,delivery", ids.join(","));
+ok("a plan from a stage to a later stage keeps the order", JSON.stringify(plan("frames", "mix").map((s) => s.id)) === JSON.stringify(["verify", "frames", "render", "measure", "elements", "mix"]));
+ok("a plan that resumes never skips the version check", plan("mix").map((s) => s.id)[0] === "verify", plan("mix").map((s) => s.id).join(","));
+ok("the cycle runs the gate selftest", STAGES.some((s) => s.id === "selftest"));
+ok("the cycle measures the build before the mix", STAGES.findIndex((s) => s.id === "measure") < STAGES.findIndex((s) => s.id === "mix"));
+ok("the cycle runs the elements gate before the mix", STAGES.findIndex((s) => s.id === "elements") < STAGES.findIndex((s) => s.id === "mix"));
+ok("an unknown flag is refused", JSON.stringify(unknownFlags(["--from=mix", "--gaet"])) === JSON.stringify(["--gaet"]), JSON.stringify(unknownFlags(["--from=mix", "--gaet"])));
+ok("the flags the cycle defines are accepted", unknownFlags(["--from=mix", "--to=gate", "--list"]).length === 0);
 ok("a plan that runs backwards is refused", plan("mix", "frames") === null);
 
 /* 2 · positive: the real episode through verify, the preflight and the frames */
