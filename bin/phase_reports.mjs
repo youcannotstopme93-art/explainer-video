@@ -35,6 +35,19 @@ const shaAtHead = (file) => {
 };
 
 const doc = JSON.parse(fs.readFileSync(LEDGER, "utf8"));
+/* Owner, 2 Jan 2027: a report is not generated while an item in it is missing any
+ * of the seven elements. It refuses, names the item and the missing element, and
+ * exits non-zero — a report that prints "missing" and carries on is a report
+ * that has normalised the gap. */
+const SEVEN = (it) => {
+  const miss = [];
+  for (const f of ["root_cause", "fix_commit", "positive_test", "negative_test", "adversarial_test", "impact_review"])
+    if (!it[f] || !String(it[f]).trim()) miss.push(f);
+  if (!Number.isInteger(it.exit_before) || !Number.isInteger(it.exit_after) || it.exit_before === it.exit_after) miss.push("exit_before/exit_after (measured, and different)");
+  if (!/^[0-9a-f]{64}$/.test(String(it.sha256 || ""))) miss.push("sha256");
+  if (!it.sha_at_commit || !it.sha_at_commit.commit) miss.push("sha_at_commit");
+  return miss;
+};
 const items = doc.items || [];
 const CLOSED_FIELDS = ["root_cause", "fix_commit", "positive_test", "negative_test", "adversarial_test", "impact_review", "sha256"];
 const missing = (it) => {
@@ -59,6 +72,7 @@ const ledgerIds = new Set(items.map((i) => i.id));
 
 const esc = (s) => String(s == null ? "" : s).replace(/\|/g, "\\|").replace(/\n+/g, " ");
 const phaseName = { "0": "Phase 0", "1": "Phase 1", "2": "Phase 2" };
+const failedPhases = [];
 
 for (const ph of ["0", "1", "2"]) {
   const mine = items.filter((i) => String(i.phase || "") === ph);
@@ -74,6 +88,13 @@ for (const ph of ["0", "1", "2"]) {
   if (!mine.length) {
     L.push("No item in the ledger carries a closure record for this phase. That is the finding: the work done in this phase was reported in prose, and none of it has a record with the owner's seven elements. It is listed OPEN in the coverage table below rather than closed by memory.");
     L.push("");
+  }
+  const gaps = mine.map((it) => ({ id: it.id, miss: SEVEN(it) })).filter((g) => g.miss.length);
+  if (gaps.length) {
+    console.error(`${phaseName[ph]}: refusing to generate a report — ${gaps.length} item(s) are missing part of the seven`);
+    for (const g of gaps) console.error(`  ${g.id}: missing ${g.miss.join(", ")}`);
+    failedPhases.push(ph);
+    continue;
   }
   for (const it of mine) {
     L.push(`## ${it.id} — ${esc(it.title || "")}`);
@@ -123,4 +144,8 @@ for (const ph of ["0", "1", "2"]) {
   const f = path.join(OUT, `${phaseName[ph].replace(" ", "").toUpperCase()}_REPORT.md`);
   fs.writeFileSync(f, L.join("\n"));
   console.log(`wrote ${path.relative(ROOT, f)} — ${mine.length} item(s), ${registerIds.size} register id(s)`);
+}
+if (failedPhases.length) {
+  console.error(`no report written for: ${failedPhases.map((p) => phaseName[p]).join(", ")} — the ledger is not closed for those phases`);
+  process.exit(1);
 }
