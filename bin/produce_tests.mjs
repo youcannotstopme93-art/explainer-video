@@ -36,7 +36,12 @@ ok("a plan that runs backwards is refused", plan("mix", "frames") === null);
 {
   const r = run(["projects/roanoke_v6", "--to=frames"]);
   const doc = JSON.parse(r.stdout.slice(r.stdout.indexOf("{")));
-  ok("the real episode gets through verify, episode and frames", r.status === 0 && doc.stopped === null && doc.stages.length === 3, r.stdout.slice(-200));
+  /* the cycle runs the gate's own selftest before it trusts the gate, so a run to
+   * frames is four stages, and the order is the point */
+  const names = (doc.stages || []).map((s) => s.stage);
+  ok("the real episode gets through verify, selftest, episode and frames",
+    r.status === 0 && doc.stopped === null && names.join(",") === "verify,selftest,episode,frames",
+    `${names.join(",")} · ${r.stdout.slice(-120)}`);
 }
 
 /* 3 · negative: no pinned alignment — the run must stop at the episode stage */
