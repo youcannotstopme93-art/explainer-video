@@ -7268,5 +7268,8 @@
   "file": "words_aligned_vo_20270101.json",
   "sha256": "d1add8d01b6b05a629d9884173c22e364351e74d3c4035a248b6c23daea715a2",
   "note": "the alignment this episode is built on (clean VO, 1 Jan 2027); the build refuses any other file or a changed one"
- }
+ },
+ "generatedVideoSourceDirs": [
+  "/downloads"
+ ]
 }

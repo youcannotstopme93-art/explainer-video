@@ -661,6 +661,9 @@ async function assembleEncode() {
     snap.gate_code = collectGateCode(SYSTEM);
     snap.film = collectFilm(film);
     snap.run_id = RUN_ID;
+    /* what the encoder was asked for, so the master's audio can be judged against the
+     * approved setting rather than against a rate the signal decides */
+    snap.audio = { ...(snap.audio || {}), bitrate_k: filmAudioBitrateK(EP), codec: "aac", sample_rate: 48000 };
     fs.writeFileSync(snapFile, JSON.stringify(snap, null, 2));
     log(`film bound: ${snap.film.sha256.slice(0, 12)} · inputs ${snap.film_inputs.fingerprint.slice(0, 12)}`);
   }
