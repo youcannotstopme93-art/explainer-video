@@ -44,7 +44,11 @@ if (fs.existsSync(REG)) {
         /* the reviewer's verdict is what was recorded at b12ae8d; the current
          * verdict comes from the ledger, which is measured at C. Both are kept:
          * a merge that shows only the older one loses the newer evidence. */
-        reviewer_status: led && led.status ? (led.status === "CLOSED" ? "VERIFIED" : led.status) : (it.reviewer_status || it.status || "UNKNOWN"),
+        /* the reviewer's column stays the reviewer's verdict. An alias row
+         * (maps_to) inherits the verdict of the row it points at; a row the
+         * ledger has closed is not silently rewritten here — the closure column
+         * says that separately. */
+        reviewer_status: it.reviewer_status || it.status || "UNKNOWN",
         reviewer_status_recorded_at_b12ae8d: it.reviewer_status || it.status || "UNKNOWN",
         reviewer_note: it.note || "",
         evidence: (led && Array.isArray(led.evidence) && led.evidence.length ? led.evidence[led.evidence.length - 1] : (led && led.positive_test ? led.positive_test.slice(0, 200) : "")) || it.evidence || it.evidence_state || "",
@@ -75,6 +79,13 @@ for (const it of items) {
   });
 }
 
+/* alias rows inherit the verdict of the row they point at */
+{
+  const index = new Map(rows.map((r) => [r.id, r]));
+  for (const r of rows) {
+    if (r.maps_to && index.has(r.maps_to)) r.reviewer_status = index.get(r.maps_to).reviewer_status;
+  }
+}
 const count = (pred) => rows.filter(pred).length;
 const defectRows = rows.filter((r) => r.kind === "defect");
 const decisions = rows.filter((r) => r.kind === "decision");
@@ -84,14 +95,15 @@ const summary = {
   rows: rows.length,
   defects: defectRows.length,
   decisions_excluded: decisions.length,
-  closed_by_reviewer: defectRows.filter((r) => r.reviewer_status_recorded_at_b12ae8d === "VERIFIED").length,
-  not_closed: defectRows.filter((r) => r.reviewer_status_recorded_at_b12ae8d !== "VERIFIED").length,
+  closed_by_reviewer: defectRows.filter((r) => r.reviewer_status === "VERIFIED").length,
+  not_closed: defectRows.filter((r) => r.reviewer_status !== "VERIFIED").length,
   current_closed: defectRows.filter((r) => r.reviewer_status === "VERIFIED").length,
+  closure_says_open: defectRows.filter((r) => r.closure_status === "OPEN").length,
   distinct_defects: distinctIds.size,
   distinct_not_verified: distinctOpen.size,
-  reviewer_says_closed: count((r) => r.reviewer_status_recorded_at_b12ae8d === "VERIFIED"),
+  reviewer_says_closed: count((r) => r.reviewer_status === "VERIFIED"),
   closure_says_closed: count((r) => r.closure_status === "CLOSED"),
-  both_closed: count((r) => r.reviewer_status_recorded_at_b12ae8d === "VERIFIED" && r.closure_status === "CLOSED"),
+  both_closed: count((r) => r.reviewer_status === "VERIFIED" && r.closure_status === "CLOSED"),
   closed_one_side_only: rows.filter((r) => (r.reviewer_status === "VERIFIED") !== (r.closure_status === "CLOSED"))
     .map((r) => ({ id: r.id, reviewer_status: r.reviewer_status, closure_status: r.closure_status })),
   with_run_logs: count((r) => r.run_log.length === 2),

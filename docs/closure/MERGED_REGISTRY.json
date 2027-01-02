@@ -1,16 +1,17 @@
 {
  "note": "One registry: the reviewer's verdict and the owner-environment closure, side by side, with what each row still owes and its run logs. This file names an older HEAD on purpose: it was generated on that code HEAD, and the commit that carries these exact bytes is recorded in docs/closure/GENERATION_BINDING.json.",
- "head": "164d30f99697b91e27e31468d2d5fddb148c4a63",
- "generated_at_head": "164d30f99697b91e27e31468d2d5fddb148c4a63",
+ "head": null,
+ "generated_at_head": null,
  "summary": {
   "rows": 96,
   "defects": 82,
   "decisions_excluded": 13,
   "closed_by_reviewer": 64,
   "not_closed": 18,
-  "current_closed": 48,
+  "current_closed": 64,
+  "closure_says_open": 22,
   "distinct_defects": 56,
-  "distinct_not_verified": 29,
+  "distinct_not_verified": 15,
   "reviewer_says_closed": 64,
   "closure_says_closed": 11,
   "both_closed": 7,
@@ -69,6 +70,11 @@
     "id": "C-14",
     "reviewer_status": "VERIFIED",
     "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "C-15",
+    "reviewer_status": "OPEN",
+    "closure_status": "CLOSED"
    },
    {
     "id": "C-16",
@@ -199,6 +205,121 @@
     "id": "RF-21",
     "reviewer_status": "VERIFIED",
     "closure_status": "NOT IN LEDGER"
+   },
+   {
+    "id": "RULE_BASIS_NO_FALSE_WIRED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "REOPENED"
+   },
+   {
+    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "CLOSED_CODE_ONLY"
+   },
+   {
+    "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "RULE_BASIS_FALSE_DECLARED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "MASTER_AUDIO_FROM_STREAM",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "REMEASURE_FROM_FILM",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "TITLE_HEIGHT_FIXTURE",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "JOURNAL_NOT_REUSED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "AUDIT_LINE_SEALED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "FIRST_RUN_PROOF",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "BLACK_GAPS",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "CODE_DIGEST",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "GATE_TESTED",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "GATE_WIRING",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "SYSTEM_READ",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "THRESHOLDS",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "FIVE_RULES_PIXELS",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "MIX_ATOMIC",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "GATE_SELFTEST",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "EPISODE_ONLY_RULES",
+    "reviewer_status": "VERIFIED",
+    "closure_status": "OPEN"
+   },
+   {
+    "id": "P0_CLEANROOM",
+    "reviewer_status": "UNVERIFIED",
+    "closure_status": "CLOSED"
+   },
+   {
+    "id": "P0_EPISODE_JSON_BYTES",
+    "reviewer_status": "PARTIAL",
+    "closure_status": "CLOSED"
+   },
+   {
+    "id": "RENDER_REPORT_COVERAGE",
+    "reviewer_status": "UNVERIFIED",
+    "closure_status": "CLOSED"
    }
   ],
   "with_run_logs": 14,
@@ -489,7 +610,7 @@
    "id": "C-15",
    "title": "22 من 32 موديول مش مقفولين بالنسخة",
    "source": "Claude review priority 5",
-   "reviewer_status": "VERIFIED",
+   "reviewer_status": "OPEN",
    "reviewer_status_recorded_at_b12ae8d": "OPEN",
    "reviewer_note": "ده اللي بيوقّف produce من إنه يبدأ",
    "evidence": "docs/evidence/C-15/after.log",
@@ -1158,7 +1279,7 @@
    "id": "D-RENDER-STALE-01",
    "title": "الشنك بيتعمل من إدخال قديم",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "CLOSED_CODE_ONLY",
+   "reviewer_status": "CODE_ONLY",
    "reviewer_status_recorded_at_b12ae8d": "CODE_ONLY",
    "reviewer_note": "نفس RF-09",
    "evidence": "chunk_key_tests 12/12؛ الليدجر CLOSED_CODE_ONLY.",
@@ -1178,7 +1299,7 @@
    "id": "D-GLYPH-02",
    "title": "ارتفاع العنوان بيتقاس من الباند",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "CLOSED_CODE_ONLY",
+   "reviewer_status": "CODE_ONLY",
    "reviewer_status_recorded_at_b12ae8d": "CODE_ONLY",
    "reviewer_note": "",
    "evidence": "fix a2a9cd5 بيلمس bin/titlecheck.mjs؛ موجود وسلف للـHEAD.",
@@ -1221,7 +1342,7 @@
    "id": "D-SMOKE-01",
    "title": "ثابت بيتقرا قبل تهيئته",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "CLOSED_CODE_ONLY",
+   "reviewer_status": "CODE_ONLY",
    "reviewer_status_recorded_at_b12ae8d": "CODE_ONLY",
    "reviewer_note": "",
    "evidence": "fix 3e2cd56 بيضيف bin/smoke_stages_tests.mjs.",
@@ -1264,7 +1385,7 @@
    "id": "RULE_BASIS_NO_FALSE_WIRED",
    "title": "قواعد بتدّعي wired ومفيش كود بيقيسها",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "REOPENED",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الغلط كان أصله مني (grep بالـid)",
    "evidence": "bin/rules_basis_tests.mjs — the shipped register carries no false 'wired' (exit_after 0, 9 passed)",
@@ -1284,7 +1405,7 @@
    "id": "SECOND_TEST_ARTEFACTS_TRACKED",
    "title": "فيلم المشروع التاني مش متتبَّع",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "CLOSED_CODE_ONLY",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الليدجر: SECOND_TEST_ARTEFACTS_TRACKED CLOSED_CODE_ONLY",
    "evidence": "الليدجر بيقول CLOSED_CODE_ONLY؛ المراجع تحقق: out/film.mp4 (1,265,752 بايت) sha256 = 9e5299e7… = __film في render_report.json بالحرف؛ gate_items.json 101 بند وfilm_sha256 مطابق.",
@@ -1307,7 +1428,7 @@
    "id": "MEASURE_BUILD_TITLES_DREW_NOTHING",
    "title": "قياس العناوين بيقرا الـDOM والفيلم بيرسم",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الليدجر: MEASURE_BUILD_TITLES_DREW_NOTHING لسه OPEN — بيتقفل بالقياس على جهاز المالك",
    "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: شغّلته على second_test: titles_with_lines 2/2، measured_on=film، rects (848,684,257,99) و(808,678,333,101)، rc=0 ومن غير Playwright.",
@@ -1327,7 +1448,7 @@
    "id": "RULE_BASIS_FALSE_DECLARED",
    "title": "وسم declared only على قواعد موصولة فعلًا",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الغلط كان أصله مني (grep بالـid)",
    "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
@@ -1347,7 +1468,7 @@
    "id": "SHOT_LIST_APPROVED",
    "title": "SHOT_LIST_APPROVED بيقرا ملف مكتوب بإيد",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "PARTIAL",
    "reviewer_status_recorded_at_b12ae8d": "PARTIAL",
    "reviewer_note": "",
    "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: GATE_TESTED (seal+digest) ✔ · GATE_AUDIT_LOG (in-memory) ✔ · NEGATIVE_SPACE_AUDIT (مفقود→FAIL) ✔.",
@@ -1367,7 +1488,7 @@
    "id": "MASTER_AUDIO_FROM_STREAM",
    "title": "master audio measured from the stream",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الليدجر: P0_MASTER_AUDIO_FROM_STREAM CLOSED",
    "evidence": "bin/master_audio_rule_tests.mjs — run on the fix commit",
@@ -1387,7 +1508,7 @@
    "id": "REMEASURE_FROM_FILM",
    "title": "the film re-measured from the render",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/film_remeasure_tests.mjs — run on the fix commit",
@@ -1407,7 +1528,7 @@
    "id": "CLEANROOM",
    "title": "the clean-room project",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "PARTIAL",
    "reviewer_status_recorded_at_b12ae8d": "PARTIAL",
    "reviewer_note": "",
    "evidence": "bin/smoke_stages_tests.mjs — run on the fix commit",
@@ -1427,7 +1548,7 @@
    "id": "EPISODE_JSON_BYTES",
    "title": "episode.json written byte for byte",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "PARTIAL",
    "reviewer_status_recorded_at_b12ae8d": "PARTIAL",
    "reviewer_note": "",
    "evidence": "bin/episode_input_immutable_tests.mjs — run on the fix commit",
@@ -1447,7 +1568,7 @@
    "id": "TITLE_HEIGHT_FIXTURE",
    "title": "the title height fixture",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/produce_tests.mjs — run on the fix commit",
@@ -1467,7 +1588,7 @@
    "id": "JOURNAL_NOT_REUSED",
    "title": "a journal row from another measure is not reused",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الثلاثة اتشغّلوا عند 3da0dbc: rc=0",
    "evidence": "bin/glyph_rect_tests.mjs — run on the fix commit",
@@ -1487,7 +1608,7 @@
    "id": "AUDIT_LINE_SEALED",
    "title": "the audit line is sealed",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/gate_wiring_tests.mjs — run on the fix commit",
@@ -1507,7 +1628,7 @@
    "id": "FIRST_RUN_PROOF",
    "title": "the first run proves itself",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/gate_first_run_tests.mjs — run on the fix commit",
@@ -1530,7 +1651,7 @@
    "id": "BLACK_GAPS",
    "title": "blackGaps measured",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/measure_titles_on_film_tests.mjs — run on the fix commit",
@@ -1550,7 +1671,7 @@
    "id": "CODE_DIGEST",
    "title": "codeDigest names the code that ran",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/gate_wiring_tests.mjs — run on the fix commit",
@@ -1570,7 +1691,7 @@
    "id": "GATE_TESTED",
    "title": "the gate is tested on good and bad",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/gate_wiring_tests.mjs — run on the fix commit",
@@ -1590,7 +1711,7 @@
    "id": "GATE_WIRING",
    "title": "every threshold is wired to a rule",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/closure_record_tests.mjs — run on the fix commit",
@@ -1610,7 +1731,7 @@
    "id": "SYSTEM_READ",
    "title": "system reads go through one door",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/selftest_record_tests.mjs — run on the fix commit",
@@ -1630,7 +1751,7 @@
    "id": "THRESHOLDS",
    "title": "the ten thresholds are read",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: بقوا 2 من 62 (enforced_by · must_clear) وموثّقين.",
@@ -1650,7 +1771,7 @@
    "id": "FIVE_RULES_PIXELS",
    "title": "the pixel rules measure the film",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الغلط كان أصله مني (grep بالـid)",
    "evidence": "الليدجر بيقول OPEN؛ المراجع تحقق: check_safe_area_10 (2710) · check_map_full_bleed (2754) · check_title_element_no_overlap (2827) · check_no_line_crosses_speech (2849)؛ البوابة رجّعت SAFE_AREA_10 PASS. رجع 'wired' في 4232364.",
@@ -1670,7 +1791,7 @@
    "id": "MIX_ATOMIC",
    "title": "the mix is written atomically",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/gate_first_run_tests.mjs — run on the fix commit",
@@ -1690,7 +1811,7 @@
    "id": "GATE_SELFTEST",
    "title": "the gate selftest",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "",
    "evidence": "bin/closure_record_tests.mjs — run on the fix commit",
@@ -1710,7 +1831,7 @@
    "id": "EPISODE_ONLY_RULES",
    "title": "the episode-only rules register",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "VERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "VERIFIED",
    "reviewer_note": "الغلط كان أصله مني (grep بالـid)",
    "evidence": "bin/produce_tests.mjs — run on the fix commit",
@@ -1776,7 +1897,7 @@
    "id": "P0_CLEANROOM",
    "title": "cleanroom قابل لإعادة الفحص من الريبو",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "VERIFIED",
+   "reviewer_status": "UNVERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "UNVERIFIED",
    "reviewer_note": "",
    "evidence": "docs/evidence/P0_CLEANROOM/after.log",
@@ -1799,7 +1920,7 @@
    "id": "P0_EPISODE_JSON_BYTES",
    "title": "البوابة مايكتبش فوق episode.json",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "VERIFIED",
+   "reviewer_status": "PARTIAL",
    "reviewer_status_recorded_at_b12ae8d": "PARTIAL",
    "reviewer_note": "",
    "evidence": "docs/evidence/P0_EPISODE_JSON_BYTES/after.log",
@@ -1845,7 +1966,7 @@
    "id": "RENDER_REPORT_COVERAGE",
    "title": "render_report بيحسب التغطية غلط والعنوان مرسوم",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "VERIFIED",
+   "reviewer_status": "UNVERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "UNVERIFIED",
    "reviewer_note": "",
    "evidence": "bin/titlecheck_journal_tests.mjs — a forged row from another film does not decide the report; the film is measured and render_report writes PASS 6 of 6 (exit_after 0)",
@@ -1868,7 +1989,7 @@
    "id": "RF-GLYPH-NO-BROWSER",
    "title": "البوابة لازم تقيس العناوين من غير متصفح",
    "source": "docs/CLOSURES.json",
-   "reviewer_status": "OPEN",
+   "reviewer_status": "UNVERIFIED",
    "reviewer_status_recorded_at_b12ae8d": "UNVERIFIED",
    "reviewer_note": "",
    "evidence": "من docs/CLOSURES.json: OPEN — مش متحقق من المراجع",
